@@ -72,6 +72,10 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   is the ⚙️ drawer with language, theme, text size and high contrast. Pages whose own
   markup already names the app use `data-suite-brand="off"`, so the mount draws only
   the picker in the control block the page already had.
+- **Menu button.** Every header that is not a home page (no `data-suite-heading`)
+  shows a `← Menu` button, teclatlon's top-bar button, that links to the app root
+  (the footer's `data-suite-base`). It is drawn by the template and styled in
+  `suite-chrome.css`, so a page never writes it.
 - **Footer.** Links to the portal, `about/` and `legal/`. `data-suite-base` sets the relative path to
   the app root; `data-suite-contact` adds a mailto link.
 - **Labels.** The header needs one string, `core.chrome.appName`, in the app's

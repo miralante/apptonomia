@@ -74,6 +74,10 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   el ⚙️ con su cajón de idioma, tema, tamaño de letra y alto contraste. Las páginas cuyo
   propio marcado ya nombra la app usan `data-suite-brand="off"`, de modo que el montaje
   solo dibuja el selector en el bloque de controles que ya tenía la página.
+- **Botón de menú.** Toda cabecera que no es una página de inicio (sin `data-suite-heading`)
+  muestra un botón `← Menú`, el de la barra superior de teclatlon, que enlaza a la raíz
+  de la app (el `data-suite-base` del pie). Lo dibuja la plantilla y lo da estilo
+  `suite-chrome.css`, así que ninguna página lo escribe.
 - **Pie.** Enlaza al portal, a `about/` y a `legal/`. `data-suite-base` indica la ruta relativa a la raíz de la app;
   `data-suite-contact` añade un enlace mailto.
 - **Textos.** La cabecera necesita una sola cadena, `core.chrome.appName`, en los
