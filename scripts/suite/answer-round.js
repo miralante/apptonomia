@@ -65,7 +65,7 @@
     pendientes.forEach(function (b) {
       b.disabled = true;
       b.setAttribute('aria-disabled', 'true');
-      b.classList.add('bloqueada');
+      b.classList.add('blocked');
       b.addEventListener('click', bloquearEvento, true);
       b.addEventListener('keydown', bloquearEvento, true);
     });
@@ -77,11 +77,11 @@
       return b && !b.classList.contains('hidden');
     });
     ocultas.forEach(function (b) { b.classList.add('hidden'); });
-    var boton = zona.querySelector('.btn-entendido');
+    var boton = zona.querySelector('.btn-got-it');
     if (!boton) {
       boton = document.createElement('button');
       boton.type = 'button';
-      boton.className = 'btn btn-entendido';
+      boton.className = 'btn btn-got-it';
       zona.appendChild(boton);
     }
     boton.textContent = textoEntendido();
@@ -93,7 +93,7 @@
         b.removeEventListener('keydown', bloquearEvento, true);
         b.disabled = false;
         b.removeAttribute('aria-disabled');
-        b.classList.remove('bloqueada');
+        b.classList.remove('blocked');
       });
       ocultas.forEach(function (b) { b.classList.remove('hidden'); });
     }

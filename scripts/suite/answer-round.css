@@ -3,12 +3,12 @@
    Canonical source: apptonomia/scripts/suite/answer-round.css. The block between
    the markers is copied byte for byte into each app's shared stylesheet by
    apptonomia/scripts/sync-answer-round.js. Never edit a copy by hand. */
-.btn-entendido {
+.btn-got-it {
   margin-left: auto;
   white-space: nowrap;
 }
 
-button.bloqueada {
+button.blocked {
   opacity: 0.6;
 }
 /* suite:answer-round:end */

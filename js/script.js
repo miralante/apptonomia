@@ -101,7 +101,7 @@
       var i18nKey = pie.getAttribute('data-pie-key') || 'about.footerPortal';
       var extraClass = pie.getAttribute('data-pie-class');
       if (extraClass) pie.className = (pie.className ? pie.className + ' ' : '') + extraClass;
-      pie.innerHTML = '<a class="btn btn-secundario" href="../index.html" data-i18n="' + i18nKey + '"></a>';
+      pie.innerHTML = '<a class="btn btn-secondary-alt" href="../index.html" data-i18n="' + i18nKey + '"></a>';
       /* Re-apply the active locale's text to the freshly inserted node. */
       var t = App.i18n.t;
       var a = pie.querySelector('[data-i18n]');

@@ -246,7 +246,7 @@
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
-.slide-cover-card .slide-cover-picto { font-size: 28px; }
+.slide-cover-card .slide-cover-pictogram { font-size: 28px; }
 .slide-cover-card strong { font-size: 1.05rem; color: var(--deck-on-dark); }
 .slide-cover-card small { color: var(--deck-on-dark-soft); font-size: 0.78rem; }
 .slide-cover-card.card-1 { transform: translateY(-10px); }
@@ -431,7 +431,7 @@
 .slide-product[data-accent="#C0392B"] { --p-accent: #C0392B; }
 .slide-product[data-accent="#2E5C8A"] { --p-accent: #2E5C8A; }
 
-.slide-product-picto {
+.slide-product-pictogram {
   width: 48px; height: 48px;
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 12px;

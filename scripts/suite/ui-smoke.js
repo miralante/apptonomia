@@ -245,7 +245,7 @@ async function languageIsActive(page, button, language) {
   if (await button.getAttribute('aria-pressed') === 'true') return true;
   /* El desplegable marca la opcion activa con aria-selected, no aria-pressed. */
   if (await button.getAttribute('aria-selected') === 'true') return true;
-  return /\b(active|activo|selected|seleccionado)\b/.test(
+  return /\b(active|selected)\b/.test(
     (await button.getAttribute('class')) || '');
 }
 
@@ -845,7 +845,7 @@ async function exerciseNativeSettings(browser, baseUrl) {
       assert.strictEqual(await page.locator('html').getAttribute('data-theme'), 'contrast',
         'El alto contraste debe aplicar el tema de contraste de la suite');
       assert.strictEqual(await page.locator('html').getAttribute('data-a11y-contrast'), 'high');
-      assert.strictEqual(await page.locator('body').evaluate(node => node.classList.contains('alto-contraste')), false,
+      assert.strictEqual(await page.locator('body').evaluate(node => node.classList.contains('high-contrast')), false,
         'Sinonimia ya no debe llevar su propia clase de alto contraste');
       assert.deepEqual(
         await page.evaluate(() => JSON.parse(localStorage.getItem('sinonimia-idioma:accessibility'))),
@@ -1291,7 +1291,7 @@ async function exerciseSimpleStart(page, baseUrl, route) {
       /* Historias coloca una viñeta cada vez y sigue con la siguiente,
          así que acertar una no termina la pregunta. */
       if (classes.includes(SIMPLE_STARTS[path].accepted)) { accepted += 1; continue; }
-      const ack = page.locator('#explanationWrap .btn-entendido');
+      const ack = page.locator('#explanationWrap .btn-got-it');
       if (await ack.count() && await ack.first().isVisible().catch(() => false)) {
         await ack.first().click({ force: true });
       }
@@ -1988,7 +1988,7 @@ async function exerciseRoutimeSafeChat(page) {
         const alias = document.querySelector('#chatAlias').textContent;
         const group = data.escenarios.find(item => item.variantes.some(v => v.contacto === alias));
         const variant = group && group.variantes.find(v => v.contacto === alias);
-        const incoming = document.querySelectorAll('#chatMensajes .burbuja.ellos');
+        const incoming = document.querySelectorAll('#chatMensajes .bubble.them');
         const lastMessage = incoming.length ? incoming[incoming.length - 1].textContent : '';
         if (!variant) return '';
         let messageIndex = -1;
@@ -2011,7 +2011,7 @@ async function exerciseRoutimeSafeChat(page) {
           'Un fallo debe mostrar una pista socrática');
         assert.equal(await page.locator('#chatOpciones .btn-opcion:visible').count(), 0,
           'Mientras se ve la pista, las respuestas deben quedar ocultas');
-        await hintZone.locator('.btn-entendido').click({ timeout: 3000 });
+        await hintZone.locator('.btn-got-it').click({ timeout: 3000 });
         await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
         assert.equal(await safeButton.isEnabled(), true,
           '«Entendido» debe volver a mostrar y reactivar la respuesta segura');
@@ -2216,7 +2216,7 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
       return 1;
     }
     let label = '';
-    if (await safeClick('.btn-entendido')) label = 'ack';
+    if (await safeClick('.btn-got-it')) label = 'ack';
     else if (await safeClick('#btnPlay, #btnContinuarIntro')) label = 'start';
     else if (await safeClick(NEXTS)) label = 'next';
     else if (await page.locator(PAY).first().isVisible().catch(() => false)) {
@@ -2277,7 +2277,7 @@ const ECOS_RECORDER = `(() => {
     if (now && !playing) current = [];
     if (!now && playing) { window.__ecosLastSeq = current.slice(); window.__ecosPlaybacks += 1; }
     playing = now;
-    const lit = pads.findIndex(p => p.classList.contains('activo'));
+    const lit = pads.findIndex(p => p.classList.contains('active'));
     if (now && lit >= 0 && lit !== lastLit) current.push(lit);
     lastLit = now ? lit : -1;
   };

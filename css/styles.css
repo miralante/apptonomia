@@ -330,7 +330,7 @@
     .suite-card--soon:focus-visible {
       outline: none;
     }
-    .suite-card--soon .suite-picto {
+    .suite-card--soon .suite-pictogram {
       opacity: 0.85;
     }
     .suite-card--soon h3 {
@@ -393,7 +393,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    .suite-picto {
+    .suite-pictogram {
       width: 44px; height: 44px;
       border-radius: 12px;
       display: grid; place-items: center;
