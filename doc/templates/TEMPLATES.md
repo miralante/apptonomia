@@ -118,8 +118,11 @@ CI it is installed on the fly.
   app's colour and `--color-on-accent` the ink on it. The shared header paints
   its solid buttons with that pair (the "← Menú" button, the "Volver" link and
   the title of a subpage), so an app that declares neither shows a header in a
-  colour that is not its own. `check-drift.js` fails the build when the app
-  declares neither.
+  colour that is not its own. Both live in the **same stylesheet**, and both
+  follow the theme (in the dark theme the accent lightens and the ink darkens):
+  some pages — the 404 — load one stylesheet and not the other. `check-drift.js`
+  fails the build when the app declares neither, or when it declares them in
+  different stylesheets.
 - **No third-party runtime** — no CDN, no analytics, no remote AI.
 - **No build step** — plain HTML/CSS/JS served as Cloudflare static
   assets.

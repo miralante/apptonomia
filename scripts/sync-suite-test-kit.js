@@ -42,7 +42,11 @@ const APPS = [
   {
     app: 'calculia',
     name: 'Calculia',
-    css: ['/assets/css/brand.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
+    // tokens.css is not optional here: it carries the app's palette (surface,
+    // ink) that the shared drawer and the header button read. Without it the
+    // 404 page fell back to the neutral defaults and the settings drawer in
+    // the dark theme was unreadable.
+    css: ['/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/icono.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
@@ -79,7 +83,11 @@ const APPS = [
   {
     app: 'routime',
     name: 'Routime',
-    css: ['/assets/css/brand.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
+    // tokens.css is not optional here: it carries the app's palette (surface,
+    // ink) that the shared drawer and the header button read. Without it the
+    // 404 page fell back to the neutral defaults and the settings drawer in
+    // the dark theme was unreadable.
+    css: ['/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/sw-update.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/icono.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,

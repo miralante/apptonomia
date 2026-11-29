@@ -21,12 +21,13 @@ const HERE = __dirname;
 const BEGIN = '/* suite:suite-chrome:begin';
 const END = '/* suite:suite-chrome:end */';
 
-// The slot the shared header paints its solid buttons with: the app's own colour.
-// The suite's name for it is --accent; --acento and --color-primario are the names
-// some apps use. The ink on that fill: --color-on-accent, --texto-sobre-acento or
-// --texto-sobre-primario, whichever the app declares.
-const BRAND_NAMES = ['--accent', '--acento', '--color-primario'];
-const INK_NAMES = ['--color-on-accent', '--texto-sobre-acento', '--texto-sobre-primario'];
+// The slot the shared header paints its solid buttons with: the app's own
+// colour. The suite names it --accent, and the ink on that fill
+// --color-on-accent. Both are English: a token of the app's own palette is
+// named in the language of the code, not in Spanish, so the whole suite
+// reads the same two names.
+const BRAND_NAMES = ['--accent'];
+const INK_NAMES = ['--color-on-accent'];
 
 function arg(name) {
   const at = process.argv.indexOf(name);
@@ -87,15 +88,28 @@ function declares(body, names) {
 // colour. An app that declares no brand slot gets a neutral outline button, and one
 // that declares no ink gets a label that cannot be read: so both are required, in a
 // root scope, so they reach every page and every theme.
+//
+// The ink has to live in the SAME stylesheet as the slot it belongs to: a page can
+// load one file and not the other (the 404 page of calculia and routime loads
+// brand.css but not tokens.css), and then the button falls back to the inherited
+// ink - black on the app's dark accent, 2.38:1.
 function auditBrand(appRoot) {
   let brand = false;
   let ink = false;
+  const orphan = [];
   for (const file of cssFiles(appRoot)) {
+    let fileBrand = false;
+    let fileInk = false;
     for (const block of cssBlocks(fs.readFileSync(file, 'utf8'))) {
       if (!/(^|[\s,>+~])(:root|html)\b/.test(block.selector)) continue;
-      if (!brand && declares(block.body, BRAND_NAMES)) brand = true;
-      if (!ink && declares(block.body, INK_NAMES)) ink = true;
+      const hasSlot = declares(block.body, BRAND_NAMES);
+      const hasInk = declares(block.body, INK_NAMES);
+      if (hasSlot) fileBrand = true;
+      if (hasInk) fileInk = true;
+      if (hasSlot && !hasInk) orphan.push(path.relative(appRoot, file));
     }
+    if (fileBrand) brand = true;
+    if (fileInk) ink = true;
   }
   const problems = [];
   if (!brand) {
@@ -105,6 +119,11 @@ function auditBrand(appRoot) {
   if (!ink) {
     problems.push('the app declares no ink for that colour: set --color-on-accent ' +
       '(the text on --accent) in a :root scope of its own stylesheet');
+  }
+  for (const file of orphan) {
+    problems.push(file + ' declares the brand colour but not its ink: set ' +
+      '--color-on-accent in the same stylesheet, so a page that loads this file ' +
+      'alone still paints the "← Menú" button with a readable label');
   }
   return problems;
 }

@@ -117,8 +117,11 @@ CI se instala al vuelo.
   color de la app y `--color-on-accent` el texto sobre ese color. La cabecera
   compartida pinta con ese par sus botones sólidos (el «← Menú», el «Volver»
   y el título de una subpágina), así que una app que no los declara enseña una
-  cabecera de un color que no es el suyo. `check-drift.js` falla el build
-  cuando la app no declara ninguno de los dos.
+  cabecera de un color que no es el suyo. Los dos van **en la misma hoja**,
+  y los dos se adaptan al tema (en oscuro el acento se aclara y la tinta se
+  oscurece): hay páginas —la 404— que cargan una hoja y no otra. `check-drift.js`
+  falla el build cuando la app no declara ninguno de los dos, o cuando los
+  declara en hojas distintas.
 - **Sin dependencias de terceros en ejecución** — ni CDN, ni analítica, ni IA remota.
 - **Sin paso de build** — HTML/CSS/JS servidos como assets estáticos de Cloudflare.
 - **Sin marcadores en archivos commiteados** — `check.js` falla si queda alguno.

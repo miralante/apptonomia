@@ -79,12 +79,16 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   de la app (el `data-suite-base` del pie). Lo dibuja la plantilla y lo da estilo
   `suite-chrome.css`, así que ninguna página lo escribe.
 - **Color.** El botón de menú (y el "Volver" y el título de una subpágina) se pintan
-  con el color de la app: el slot de marca que declara —`--accent` (el nombre de la
-  suite) o `--acento` / `--color-primario`— y la tinta sobre ese color
-  (`--color-on-accent`, o `--texto-sobre-acento` / `--texto-sobre-primario`). Una app
-  que no declare color de marca recibe un botón de contorno neutral, nunca el color de
-  otra app. `scripts/suite/check-drift.js` falla el build cuando la app no declara ni
-  el color ni la tinta.
+  con el color de la app: el slot de marca que declara —`--accent`— y la tinta
+  sobre ese color —`--color-on-accent`—. Los dos nombres van en inglés, como
+  todo el código: un token de la paleta de la app se nombra en inglés, no en
+  castellano. Una app que no declare color de marca recibe un botón de contorno
+  neutral, nunca el color de otra app. La tinta se declara **en la misma hoja de
+  estilo que el color**: hay páginas (la 404) que cargan una hoja y no otra, y
+  si el color llega sin su tinta el botón sale con la tinta heredada —negra sobre
+  el color oscuro de la app— y no se lee. `scripts/suite/check-drift.js` falla el
+  build cuando la app no declara ni el color ni la tinta, o cuando los declara
+  en hojas distintas.
 - **Pie.** Enlaza al portal, a `about/` y a `legal/`. `data-suite-base` indica la ruta relativa a la raíz de la app;
   `data-suite-contact` añade un enlace mailto.
 - **Textos.** La cabecera necesita una sola cadena, `core.chrome.appName`, en los
