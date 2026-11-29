@@ -490,6 +490,21 @@ body > footer[data-suite-footer] { padding-inline: 48px; }
   padding-block: 4px;
 }
 
+/* The app's own colour, resolved once for the whole header. The filled buttons
+   (the "← Menú" button and the back link) are painted with the brand slot the
+   app sets: --accent (the suite's name for it) or --acento / --color-primario
+   (the names some apps use). The ink on that fill comes from --color-on-accent
+   or from --texto-sobre-acento / --texto-sobre-primario, whichever the app
+   defines, so a light accent in the dark theme keeps a dark ink. An app that
+   sets no brand slot gets a neutral outline button that inherits the page's own
+   ink: never the colour of another app. */
+.suite-chrome-menu,
+.back-link {
+  --suite-brand-fill: var(--accent, var(--acento, var(--color-primario, transparent)));
+  --suite-brand-line: var(--accent, var(--acento, var(--color-primario, currentColor)));
+  --suite-brand-ink: var(--color-on-accent, var(--texto-sobre-acento, var(--texto-sobre-primario, currentColor)));
+}
+
 .suite-chrome-brand {
   display: flex;
   align-items: center;
@@ -566,7 +581,7 @@ body > footer[data-suite-footer] { padding-inline: 48px; }
   text-align: start;
   font-size: var(--texto-grande, 1.5rem);
   line-height: 1.2;
-  color: var(--accent, var(--acento, inherit));
+  color: var(--accent, var(--acento, var(--color-primario, inherit)));
 }
 
 /* The back link of a subpage: a bordered button, the same in every suite app.
@@ -581,9 +596,9 @@ body > footer[data-suite-footer] { padding-inline: 48px; }
   min-height: var(--button-min, var(--boton-min, var(--tocable, 44px)));
   padding: 6px 16px;
   border-radius: var(--radius, var(--radio, 12px));
-  background: var(--accent, var(--acento, #1B6CA8));
-  border: 2px solid var(--accent, var(--acento, #1B6CA8));
-  color: var(--color-on-accent, #FFFFFF);
+  background: var(--suite-brand-fill);
+  border: 2px solid var(--suite-brand-line);
+  color: var(--suite-brand-ink);
   font-size: var(--text-small, var(--texto-pequeno, var(--texto-300, 1rem)));
   font-weight: 700;
   text-decoration: none;
@@ -592,7 +607,7 @@ body > footer[data-suite-footer] { padding-inline: 48px; }
 .back-link:hover { filter: brightness(1.08); }
 
 .back-link:focus-visible {
-  outline: 2px solid var(--accent, var(--acento, currentColor));
+  outline: 2px solid var(--suite-brand-line);
   outline-offset: 3px;
 }
 
@@ -699,7 +714,8 @@ body > footer[data-suite-footer] { padding-inline: 48px; }
 
 /* The "← Menú" button (teclatlon's top-bar button, drawn for every suite page). It has the
    look of the shared back link (.back-link: accent fill, on-accent text), so the header
-   shows one button in one style. Styled here, not through the app's .btn classes. */
+   shows one button in one style. Styled here, not through the app's .btn classes. The
+   fill is the app's own colour (--suite-brand-fill, resolved above). */
 .suite-chrome-menu {
   flex: 0 0 auto;
   display: inline-flex;
@@ -712,9 +728,9 @@ body > footer[data-suite-footer] { padding-inline: 48px; }
   font: inherit;
   font-size: var(--text-small, var(--texto-pequeno, var(--texto-300, 1rem)));
   font-weight: 700;
-  color: var(--color-on-accent, #FFFFFF);
-  background: var(--accent, var(--acento, #1B6CA8));
-  border: 2px solid var(--accent, var(--acento, #1B6CA8));
+  color: var(--suite-brand-ink);
+  background: var(--suite-brand-fill);
+  border: 2px solid var(--suite-brand-line);
   border-radius: var(--radius, var(--radio, 12px));
   text-decoration: none;
   cursor: pointer;
@@ -726,7 +742,7 @@ body > footer[data-suite-footer] { padding-inline: 48px; }
 .suite-chrome-menu:hover { filter: brightness(1.08); }
 
 .suite-chrome-menu:focus-visible {
-  outline: 2px solid var(--accent, var(--acento, currentColor));
+  outline: 2px solid var(--suite-brand-line);
   outline-offset: 3px;
 }
 

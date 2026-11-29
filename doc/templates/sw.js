@@ -22,7 +22,7 @@
  * traffic is the app's own files.
  */
 
-var VERSION = '{{SLUG}}-v1';
+var VERSION = '{{SLUG}}-v5';
 var FILES = [
   './',
   './index.html',
@@ -47,6 +47,10 @@ var FILES = [
   './js/locale-picker.js',
   './js/sw-register.js',
   './js/app.js',
+  './activity/',
+  './activity/index.html',
+  './activity/data.js',
+  './activity/app.js',
   './about/',
   './about/index.html',
   './about/styles.css',

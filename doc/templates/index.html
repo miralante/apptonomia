@@ -17,7 +17,7 @@
        screen is a state of the activity's page, and «A por más» returns to its entry point. -->
 </head>
 <body>
-  <a class="skip-link" href="#contenido" data-i18n="core.skipToContent">Ir al contenido</a>
+  <a class="skip-link" href="#content" data-i18n="core.skipToContent">Ir al contenido</a>
 
   <!-- Shared header and footer of the suite (js/suite-chrome.js). The star counter
        (data-suite-stars) is moved into the header row, left of the settings gear. -->
@@ -26,13 +26,26 @@
           data-suite-logo="assets/icons/icon.svg"
           data-suite-byline
           data-suite-portal="https://apptonomia.uk/"></header>
-  <span class="stars" data-suite-stars id="stars">⭐ 0</span>
+  <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
-  <main id="contenido" class="suite-body">
+  <main id="content" class="suite-body">
     <!-- The app's own content goes here. An activity page links up to its hub with
          the back link inside its data-suite-activity block. The achievement screen
          replaces this content inside <main>. -->
+    <!-- Activity pages: three blocks, one container each (styles.css, App rules).
+         <div class="situation-block">   the problem, its picture and the answers
+           <div class="options" id="options"></div>
+           <div class="help-block hidden" id="helpBlock">  the hint, with its «Entendido»
+             <p class="hint" id="hint"></p>
+           </div>
+           <div class="response-block">  the message of the try
+             <p class="feedback" id="feedback" aria-live="polite"></p>
+           </div>
+         </div>
+         App.feedback.lockUntilAck(buttons, bloqueAyuda, clearResponse) pauses a wrong try;
+         «Entendido» runs clearResponse, so the response and the hint leave together. -->
     <p data-i18n="home.intro"></p>
+    <p><a class="btn" href="activity/" data-i18n="home.start">Empezar</a></p>
   </main>
 
   <footer data-suite-footer

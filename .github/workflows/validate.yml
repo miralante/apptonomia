@@ -1,28 +1,9 @@
-# Canonical CI gate for the Miralante suite (apptonomia is portal-only:
-# no sw.js, so the cache-bump job exits 0 with "~ no sw.js found,
-# skipping").
-#
-# Runs the project's structural, forbidden-terms and secrets checks
-# on every push to main and every pull request against it. Deploy
-# to Cloudflare Workers (static assets) is handled by the `deploy`
-# job below — it runs `wrangler deploy` on every push to main after
-# all validation jobs pass.
-#
-# None of the scripts below require npm dependencies: they all run
-# with plain node and only use stdlib modules (fs, path, vm,
-# child_process). The repo has no package.json (the sibling
-# sinonimia project established this pattern) so there is nothing
-# to install.
-#
-# Job list:
-#   1. check           — placeholder no-op (apptonomia is a single
-#                         static page; no scripts/check.js).
-#   2. forbidden-terms — SPEC.md §4 audit across the public landing.
-#   3. cache-bump      — same shape as the rest of the suite; the
-#                         script prints "~ no sw.js found, skipping"
-#                         and exits 0 because the portal ships no SW.
-#   4. secrets-scan    — best-effort grep for accidentally committed
-#                         secrets.
+# CI gate for the Apptonomia portal. Pull requests and pushes to main
+# run structural, markup, forbidden-terms, secrets, template and browser
+# checks. The cache-bump check exits successfully because this portal has
+# no service worker. On pushes to main, the deploy job publishes to
+# Cloudflare Workers after its required validation jobs pass. See
+# CI-CD.md for the suite-wide test matrix and release procedure.
 #
 # The `secrets-scan` job is intentionally best-effort: it uses plain
 # regex patterns that match the most common shapes of accidentally
@@ -57,16 +38,6 @@ jobs:
           node-version: "20"
 
       - name: Run structural and i18n checks
-        # The landing ships its own scripts/check.js — added so that every
-        # sibling in the suite exposes the same `node scripts/check.js`
-        # entry point (JS syntax, Cloudflare per-file limits, CSP inline
-        # scripts, file-size budget).
-        #
-        # It was never wired into this workflow: the job below stayed a
-        # no-op from the days when the repo genuinely had no checker, so
-        # the portal's own structural gate ran nowhere but on a
-        # developer's machine. `npm run lint` is the same command the
-        # other seven siblings run in their own `check` job.
         run: npm run lint
 
       - name: Shared header/footer markup

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es" data-i18n-title="activity.title">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{DISPLAY_ES}}</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.json">
+  <!-- Load order: suite vocabulary, the app's brand, the app's components (same as the home). -->
+  <link rel="stylesheet" href="../assets/css/suite-base.css">
+  <link rel="stylesheet" href="../assets/css/brand.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/locale-picker.css">
+</head>
+<body>
+  <a class="skip-link" href="#content" data-i18n="core.skipToContent">Ir al contenido</a>
+
+  <!-- Shared header and footer, as on the home. The back link to the hub sits inside
+       data-suite-activity (the suite's activity block). -->
+  <header data-suite-header
+          data-suite-logo="../assets/icons/icon.svg"
+          data-suite-byline
+          data-suite-portal="https://apptonomia.uk/"></header>
+
+  <div class="suite-chrome-activity" data-suite-activity>
+    <a href="../" class="back-link" data-i18n="core.back">Menú de {{DISPLAY_ES}}</a>
+    <h1 data-i18n="activity.title">Actividad de ejemplo</h1>
+  </div>
+  <span class="stars" data-suite-stars id="stars">0 ⭐</span>
+
+  <main id="content" class="suite-body">
+    <p class="instruction" data-i18n="activity.instruction">Lee la pregunta y elige una respuesta.</p>
+
+    <div class="progress-bar" data-suite-progress>
+      <div class="progress-fill" id="progressFill"></div>
+      <span class="progress-text" id="progressText">0 / 0</span>
+    </div>
+
+    <section id="gameScreen" class="activity-round">
+      <!-- Activity pages: three blocks, one container each (the answer-round block in
+           suite-base.css; the layout of each block in styles.css).
+             bloque-situacion   the problem and its answers
+             bloque-ayuda       the hint (or the explanation), with its «Entendido»
+             bloque-respuesta   the message of the try -->
+      <div class="situation-block">
+        <p class="question-text" id="question"></p>
+        <div class="options" id="options"></div>
+        <div class="help-block hidden" id="helpBlock">
+          <p class="hint" id="hint"></p>
+        </div>
+        <div class="response-block">
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-next hidden" id="btnNext" data-i18n="core.next" data-i18n-aria="core.nextAria">Siguiente →</button>
+    </section>
+  </main>
+
+  <footer data-suite-footer
+          data-suite-base="../"
+          data-suite-contact="{{SUPPORT_EMAIL}}"></footer>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../strings.es.js"></script>
+  <script src="../strings.en.js"></script>
+  <script src="../js/suite-chrome.js"></script>
+  <script src="../js/stars-engine.js"></script>
+  <script src="../js/achievements-engine.js"></script>
+  <script src="../js/feedback.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../js/locale-picker-config.js" defer></script>
+  <script src="../js/locale-picker.js" defer></script>
+  <script src="../js/sw-register.js"></script>
+</body>
+</html>

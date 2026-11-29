@@ -2,6 +2,30 @@
 
 > **Deploy:** {{DEPLOY_MODE}}. The Cloudflare dashboard is the source of truth for project settings. This is a Worker with static assets, not classic Pages. {{LIVE_URL_NOTE}}
 
+## CI validation
+
+`.github/workflows/validate.yml` validates pushes and pull requests to the
+production branch. It runs these gates:
+
+```sh
+npm run lint
+npm run lint:markup
+node scripts/check-version-bump.js
+node scripts/scan-secrets.js
+npm run test:sw
+npm run test:ui
+```
+
+The workflow uses Node.js 22, installs Playwright 1.63.0 and Chromium, then
+runs the service-worker smoke and the Playwright specs. The generated app does
+not include the suite crawler by default. The `apptonomia` repository also
+checks the scaffold itself by generating a temporary app and running its
+structural, markup, secret-scan, service-worker, and Playwright gates.
+
+Before merging, require the validation checks in GitHub branch protection. A
+Cloudflare Git connector deployment may run independently of GitHub Actions;
+red CI does not undo an automatic production publish.
+
 ## Configuration
 
 | Setting | Value |

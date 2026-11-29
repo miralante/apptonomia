@@ -8,6 +8,9 @@ if (window.App.i18n) {
       appName: '{{DISPLAY_ES}}',
       chrome: { appName: '{{DISPLAY_ES}}' },
       understood: 'Entendido',
+      next: 'Siguiente →',
+      nextAria: 'Siguiente',
+      back: 'Menú de {{DISPLAY_ES}}',
       moreGoal: 'A por más',
       starEarned: '¡Has conseguido una nueva estrella!',
       roundComplete: '¡Has terminado!',
@@ -16,7 +19,17 @@ if (window.App.i18n) {
     },
     home: {
       title: '{{DISPLAY_ES}}',
-      intro: 'Bienvenida. Aquí irá el contenido de la app.'
+      intro: 'Bienvenida. Aquí irá el contenido de la app.',
+      start: 'Empezar'
+    },
+    activity: {
+      title: 'Actividad de ejemplo',
+      instruction: 'Lee la pregunta y elige una respuesta.',
+      hintLabel: 'Pista:'
+    },
+    feedback: {
+      success: ['¡Muy bien!', '¡Genial!', '¡Lo has conseguido!', '¡Estupendo!', '¡Sigue así!'],
+      encourage: ['Casi. ¡Inténtalo otra vez!', 'No pasa nada. ¡Otra vez!', 'Prueba de nuevo. ¡Tú puedes!']
     },
     stars: {
       reached: 'Ya tienes {n} estrellas',

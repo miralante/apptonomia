@@ -54,6 +54,7 @@ doc/templates/
 ├── 404.html                   ← root-absolute links (served at the asked URL)
 ├── about/ legal/             ← the pages the shared footer links to
 │                                 (settings and data reset live in the gear drawer, §B.5)
+├── activity/                  ← example activity page: question, answers, hint, reward (activity/app.js, data.js)
 ├── strings.es.js / .en.js     ← UI strings; es is the source of truth
 ├── js/
 │   ├── i18n.js                ← App.i18n core (the app owns it)
@@ -66,7 +67,7 @@ doc/templates/
 │   └── feedback.js            ← synced blocks (answer round, reward, celebration) + app hooks
 ├── assets/
 │   ├── css/suite-base.css     ← synced: design tokens (canonical copy lives here)
-│   ├── css/brand.css          ← the app's accent colours
+│   ├── css/brand.css          ← the app's own colour (--accent, --color-on-accent)
 │   ├── css/styles.css         ← synced suite-chrome block + the app's own rules
 │   ├── css/locale-picker.css
 │   ├── fonts/                 ← Atkinson Hyperlegible, Nunito (OFL)
@@ -113,6 +114,12 @@ CI it is installed on the fly.
 - **English technical code**; bilingual (es/en) UI and docs.
 - **Every localStorage key starts with `<slug>:`**, so the gear drawer's reset can
   clear the app's data without `localStorage.clear()`.
+- **The app's colour lives in `assets/css/brand.css`**: `--accent` is the
+  app's colour and `--color-on-accent` the ink on it. The shared header paints
+  its solid buttons with that pair (the "← Menú" button, the "Volver" link and
+  the title of a subpage), so an app that declares neither shows a header in a
+  colour that is not its own. `check-drift.js` fails the build when the app
+  declares neither.
 - **No third-party runtime** — no CDN, no analytics, no remote AI.
 - **No build step** — plain HTML/CSS/JS served as Cloudflare static
   assets.

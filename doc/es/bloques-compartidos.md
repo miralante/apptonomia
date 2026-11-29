@@ -78,6 +78,13 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   muestra un botón `← Menú`, el de la barra superior de teclatlon, que enlaza a la raíz
   de la app (el `data-suite-base` del pie). Lo dibuja la plantilla y lo da estilo
   `suite-chrome.css`, así que ninguna página lo escribe.
+- **Color.** El botón de menú (y el "Volver" y el título de una subpágina) se pintan
+  con el color de la app: el slot de marca que declara —`--accent` (el nombre de la
+  suite) o `--acento` / `--color-primario`— y la tinta sobre ese color
+  (`--color-on-accent`, o `--texto-sobre-acento` / `--texto-sobre-primario`). Una app
+  que no declare color de marca recibe un botón de contorno neutral, nunca el color de
+  otra app. `scripts/suite/check-drift.js` falla el build cuando la app no declara ni
+  el color ni la tinta.
 - **Pie.** Enlaza al portal, a `about/` y a `legal/`. `data-suite-base` indica la ruta relativa a la raíz de la app;
   `data-suite-contact` añade un enlace mailto.
 - **Textos.** La cabecera necesita una sola cadena, `core.chrome.appName`, en los

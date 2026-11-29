@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // scripts/suite/check-drift.js — fails when an app's copy of the shared header differs from
-// the canonical template in this folder. Run by every suite app's CI (job suite-drift):
-// the app checks out apptonomia next to itself and runs this script from there.
+// the canonical template in this folder, or when the app forgot the colour the shared header
+// paints with. Run by every suite app's CI (job suite-drift): the app checks out apptonomia
+// next to itself and runs this script from there.
 //
 //   node <template>/scripts/suite/check-drift.js --app <appRoot> --js <file> --css <file>
 //
@@ -19,6 +20,13 @@ const path = require('path');
 const HERE = __dirname;
 const BEGIN = '/* suite:suite-chrome:begin';
 const END = '/* suite:suite-chrome:end */';
+
+// The slot the shared header paints its solid buttons with: the app's own colour.
+// The suite's name for it is --accent; --acento and --color-primario are the names
+// some apps use. The ink on that fill: --color-on-accent, --texto-sobre-acento or
+// --texto-sobre-primario, whichever the app declares.
+const BRAND_NAMES = ['--accent', '--acento', '--color-primario'];
+const INK_NAMES = ['--color-on-accent', '--texto-sobre-acento', '--texto-sobre-primario'];
 
 function arg(name) {
   const at = process.argv.indexOf(name);
@@ -40,6 +48,67 @@ function markedBlock(text) {
   return text.slice(start, stop === -1 ? text.length : stop);
 }
 
+// Every .css file of the app, skipping the directories that are not the app's
+// (dependencies, git, the worktrees of other branches).
+function cssFiles(dir, out = []) {
+  let entries;
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch (e) {
+    return out;
+  }
+  for (const entry of entries) {
+    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === '.claude') continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) cssFiles(full, out);
+    else if (entry.name.toLowerCase().endsWith('.css')) out.push(full);
+  }
+  return out;
+}
+
+// The innermost CSS blocks with their selector. Enough to tell a token that belongs
+// to the app (a :root scope) from one that belongs to a single page (.page-about).
+function cssBlocks(text) {
+  const out = [];
+  const clean = text.replace(/\/\*[\s\S]*?\*\//g, '');
+  const re = /([^{}]+)\{([^{}]*)\}/g;
+  let m;
+  while ((m = re.exec(clean)) !== null) out.push({ selector: m[1].trim(), body: m[2] });
+  return out;
+}
+
+// Does this block declare one of these custom properties? The name has to end at
+// the colon: --accent is not --accent-soft.
+function declares(body, names) {
+  return names.some((name) => new RegExp('(^|[;{\\s])' + name + '\\s*:').test(body));
+}
+
+// The shared header paints the "← Menú" button and the back link with the app's own
+// colour. An app that declares no brand slot gets a neutral outline button, and one
+// that declares no ink gets a label that cannot be read: so both are required, in a
+// root scope, so they reach every page and every theme.
+function auditBrand(appRoot) {
+  let brand = false;
+  let ink = false;
+  for (const file of cssFiles(appRoot)) {
+    for (const block of cssBlocks(fs.readFileSync(file, 'utf8'))) {
+      if (!/(^|[\s,>+~])(:root|html)\b/.test(block.selector)) continue;
+      if (!brand && declares(block.body, BRAND_NAMES)) brand = true;
+      if (!ink && declares(block.body, INK_NAMES)) ink = true;
+    }
+  }
+  const problems = [];
+  if (!brand) {
+    problems.push('the app declares no brand colour for the shared header: set ' +
+      '--accent (the app\'s colour) in a :root scope of its own stylesheet');
+  }
+  if (!ink) {
+    problems.push('the app declares no ink for that colour: set --color-on-accent ' +
+      '(the text on --accent) in a :root scope of its own stylesheet');
+  }
+  return problems;
+}
+
 function main() {
   const app = arg('--app');
   const js = arg('--js');
@@ -52,6 +121,8 @@ function main() {
   const canonJs = eolFree(fs.readFileSync(path.join(HERE, 'suite-chrome.js'), 'utf8'));
   const canonCss = eolFree(fs.readFileSync(path.join(HERE, 'suite-chrome.css'), 'utf8')).replace(/\s+$/, '');
   const problems = [];
+  const brandProblems = auditBrand(app);
+  for (const p of brandProblems) problems.push(p);
 
   const jsPath = path.join(app, js);
   if (!fs.existsSync(jsPath)) {
@@ -76,9 +147,10 @@ function main() {
     console.error('suite drift: the shared header copy is not the template:');
     for (const p of problems) console.error('  - ' + p);
     console.error('Fix: edit the template in apptonomia/scripts/suite/ and run node scripts/sync-suite-chrome.js --apply there.');
+    console.error('For the colour of the header, set --accent and --color-on-accent in the app\'s own stylesheet.');
     process.exit(1);
   }
-  console.log('ok: suite-chrome copies match the template (' + js + ', ' + css + ')');
+  console.log('ok: suite-chrome copies match the template (' + js + ', ' + css + ') and the app declares the colour the header paints with');
 }
 
 main();
