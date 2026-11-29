@@ -1,11 +1,20 @@
 /* {{DISPLAY_EN}} — brand colours. Loads AFTER suite-base.css and only fills its
    brand slots. Check every pair with ../contrast/check-contrast.ps1 (WCAG AAA
-   for body text) before changing them. */
+   for body text) before changing them.
+
+   --accent is the app's own colour and --color-on-accent the ink on it. The
+   shared header paints its solid buttons with that pair: the "← Menú" button
+   of the header and the "Volver" link of a subpage take --accent, and the
+   title of a subpage takes it as text colour. A new app sets both here, in
+   clear and dark, or the header falls back to a colour that is not the app's.
+   --accent-soft is the pale version of the same colour: it backs the glyph
+   of the brand tile and the selected option of the language picker. */
 :root {
   --accent: #005A9C;
   --accent-soft: #E6F0FF;
   --accent-2: #8A5A00;
   --accent-2-soft: #F7EFDD;
+  --color-on-accent: #FFFFFF;
 }
 
 [data-theme="dark"] {
@@ -13,4 +22,5 @@
   --accent-soft: #1C2A3D;
   --accent-2: #F0C277;
   --accent-2-soft: #3A2E17;
+  --color-on-accent: #14161E;
 }

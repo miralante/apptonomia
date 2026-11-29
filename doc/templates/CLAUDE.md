@@ -128,10 +128,13 @@ install, never a project dependency).
 behind them.** `test:ui` is always the Playwright suite and `test:crawl`
 is always the crawler; the old name `test:playwright` does not exist.
 
-CI (`.github/workflows/validate.yml`) runs exactly these gates:
-`npm run lint`, `npm run lint:markup`, `npm run test:sw` and
-`npm run test:ui`. Do not push if one of them fails, is missing, or
-could not be run.
+CI (`.github/workflows/validate.yml`) runs `npm run lint`,
+`npm run lint:markup`, `node scripts/check-version-bump.js`,
+`node scripts/scan-secrets.js`, `npm run test:sw` and
+`npm run test:ui`. The same workflow runs on pull requests and pushes to
+the production branch. Do not push if a required gate fails, is missing, or
+could not be run. See [`CI-CD.md`](CI-CD.md) for the complete validation and
+Cloudflare deployment flow.
 
 #### Architecture
 

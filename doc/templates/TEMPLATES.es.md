@@ -53,6 +53,7 @@ doc/templates/
 ├── 404.html                   ← enlaces absolutos desde la raíz (se sirve en la URL pedida)
 ├── about/ legal/             ← las páginas que enlaza el pie compartido
 │                                 (ajustes y borrado de datos: cajón del ⚙️, §B.5)
+├── activity/                  ← página de actividad de ejemplo: pregunta, respuestas, pista y recompensa (activity/app.js, data.js)
 ├── strings.es.js / .en.js     ← textos; es es la fuente de verdad
 ├── js/
 │   ├── i18n.js                ← núcleo App.i18n (de la app)
@@ -65,7 +66,7 @@ doc/templates/
 │   └── feedback.js            ← bloques sincronizados (ronda, recompensa, celebración) + ganchos de la app
 ├── assets/
 │   ├── css/suite-base.css     ← sincronizado: tokens de diseño (la copia canónica vive aquí)
-│   ├── css/brand.css          ← colores de acento de la app
+│   ├── css/brand.css          ← el color de la app (--accent, --color-on-accent)
 │   ├── css/styles.css         ← bloque suite-chrome sincronizado + reglas propias
 │   ├── css/locale-picker.css
 │   ├── fonts/                 ← Atkinson Hyperlegible, Nunito (OFL)
@@ -112,6 +113,12 @@ CI se instala al vuelo.
 - **Código técnico en inglés**; interfaz y documentación bilingües (es/en).
 - **Toda clave de localStorage empieza por `<slug>:`**, para que
   el cajón del ⚙️ borre los datos de la app sin `localStorage.clear()`.
+- **El color de la app vive en `assets/css/brand.css`**: `--accent` es el
+  color de la app y `--color-on-accent` el texto sobre ese color. La cabecera
+  compartida pinta con ese par sus botones sólidos (el «← Menú», el «Volver»
+  y el título de una subpágina), así que una app que no los declara enseña una
+  cabecera de un color que no es el suyo. `check-drift.js` falla el build
+  cuando la app no declara ninguno de los dos.
 - **Sin dependencias de terceros en ejecución** — ni CDN, ni analítica, ni IA remota.
 - **Sin paso de build** — HTML/CSS/JS servidos como assets estáticos de Cloudflare.
 - **Sin marcadores en archivos commiteados** — `check.js` falla si queda alguno.

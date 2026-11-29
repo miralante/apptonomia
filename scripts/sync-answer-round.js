@@ -40,7 +40,7 @@ const APPS = [
   // The scaffold for new apps: its JS carries every block; its stylesheet only the
   // achievement screen (celebrate), the one component a new app starts with.
   { app: 'apptonomia/doc/templates', js: 'js/feedback.js', css: null },
-  { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['celebrate'] }
+  { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['celebrate', 'answer-round'] }
 ];
 
 // Canonical block files and the kind of file they are copied into.

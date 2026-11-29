@@ -79,7 +79,7 @@ opcional y no reemplaza las dependencias que declare el repositorio.
 | Memofun | `node scripts/scan-secrets.js`; `node scripts/i18n-keys-smoke.js` es informativo |
 | Okeymoney | — |
 | Routime | `node scripts/scan-secrets.js`; `node scripts/i18n-keys-smoke.js` es informativo |
-| Sinonimia | — |
+| Sinonimia | `npm run test:ingest-eol` — edición segura de datos con CRLF; `npm run test:offline` — caché y uso sin conexión |
 | Teclatlon | — |
 
 Memofun y Sinonimia ejecutan además `node scripts/smoke-prod.js` contra el sitio
@@ -89,7 +89,6 @@ Hay pruebas adicionales en algunos `package.json` que no son gates de cada PR.
 Ejecútalas cuando el cambio afecte esa función:
 
 - Calculia: `npm run test:quantities` y `npm run test:los-numeros`.
-- Sinonimia: `npm run test:offline`.
 - Routime: verifica en WebKit antes de integrar cada cambio. Para una actividad
   nueva o cambios de navegación, service worker o layout, ejecuta además
   `node scripts/cross-browser.js <slug>`; es una comprobación manual de

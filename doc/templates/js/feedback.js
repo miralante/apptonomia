@@ -24,6 +24,43 @@
   /* Resets the rest reminder after it was shown. */
   function restDone() {}
 
+  /* Positive message of a right try, in the response zone (class .success: the suite's green).
+     The messages are feedback.success in strings.<locale>.js. Format (suite-wide): the
+     phrase inside a span, followed by the 👏 clap. The clap goes after the phrase, not in
+     front: some stages do not give a star, so no star is shown here. */
+  function success(zone) {
+    var msg = App.i18n.pick('feedback.success');
+    if (zone) {
+      zone.textContent = '';
+      var span = document.createElement('span');
+      span.textContent = msg + ' 👏';
+      zone.appendChild(span);
+      zone.classList.remove('encourage');
+      zone.classList.add('success');
+    }
+    return msg;
+  }
+
+  /* Encouraging message of a wrong try, never punitive (class .encourage). The messages
+     are feedback.encourage in strings.<locale>.js. Format (suite-wide, the same in every
+     app): the phrase inside a span on the first line, followed by the 👀 icon. The icon
+     makes the mistake feel light; it is never a red cross or a warning sign. */
+  function encourage(zone) {
+    var msg = App.i18n.pick('feedback.encourage');
+    if (zone) {
+      zone.textContent = '';
+      var span = document.createElement('span');
+      span.textContent = msg + ' 👀';
+      zone.appendChild(span);
+      zone.classList.remove('success');
+      zone.classList.add('encourage');
+    }
+    return msg;
+  }
+
+  window.App.feedback.success = success;
+  window.App.feedback.encourage = encourage;
+
   /* suite:answer-round and suite:celebrate blocks are inserted below by the sync script. */
   /* suite:answer-round:begin
      Apptonomia answer round. ONE definition for every suite app.
@@ -39,7 +76,7 @@
        - Mistakes are never punished and retries are unlimited. */
 
   /* The label of the acknowledgement button, in the active language. */
-  function textoEntendido() {
+  function understoodLabel() {
     var value = window.App.i18n ? App.i18n.t('core.understood') : '';
     return value && value !== 'core.understood' ? value : 'Entendido';
   }
@@ -47,16 +84,16 @@
   /* Keeps the reading pause in a stable place, before the option group.
      Activities wrap their options differently, so find the nearest ancestor
      that shares a parent with the zone and put the zone in front of it. */
-  function colocarZonaAntesDeOpciones(buttons, zona) {
-    var primero = buttons && buttons.length ? buttons[0] : null;
-    if (!primero || !zona || !zona.parentNode) return;
+  function placeZoneBeforeOptions(buttons, zone) {
+    var first = buttons && buttons.length ? buttons[0] : null;
+    if (!first || !zone || !zone.parentNode) return;
 
-    var grupoOpciones = primero;
-    while (grupoOpciones.parentNode && grupoOpciones.parentNode !== zona.parentNode) {
-      grupoOpciones = grupoOpciones.parentNode;
+    var optionGroup = first;
+    while (optionGroup.parentNode && optionGroup.parentNode !== zone.parentNode) {
+      optionGroup = optionGroup.parentNode;
     }
-    if (grupoOpciones.parentNode === zona.parentNode) {
-      zona.parentNode.insertBefore(zona, grupoOpciones);
+    if (optionGroup.parentNode === zone.parentNode) {
+      zone.parentNode.insertBefore(zone, optionGroup);
     }
   }
 
@@ -69,69 +106,76 @@
    * @param {Element|Element[]|NodeList} buttons - answers of the current round
    * @param {Element} zona - wrap holding the hint (or explanation) text
    * @param {function} [alConfirmar] - called after the person taps «Entendido»
+   * @param {Element} [respuesta] - the response block (the message of the try). It is
+   *   emptied when «Entendido» is tapped, before alConfirmar runs, so the message of the
+   *   try never outlives the pause that closes it.
    */
-  function lockUntilAck(buttons, zona, alConfirmar) {
+  function lockUntilAck(buttons, zone, onConfirm, response) {
     /* Without a zone there is no «Entendido» to bring the answers back, so nothing is
        locked: locking here would leave the round with no answer to press. */
-    if (!zona) return;
+    if (!zone) return;
     /* A pause already waiting in this zone (two wrong answers before «Entendido») is
        released first, so its buttons and listeners are not lost; the new pause then
        locks them again. */
-    if (typeof zona.__suiteRelease === 'function') zona.__suiteRelease();
-    var opciones = buttons && typeof buttons.length === 'number' ? buttons : (buttons ? [buttons] : []);
-    var pendientes = Array.prototype.filter.call(opciones, function (b) {
+    if (typeof zone.__suiteRelease === 'function') zone.__suiteRelease();
+    var options = buttons && typeof buttons.length === 'number' ? buttons : (buttons ? [buttons] : []);
+    var pending = Array.prototype.filter.call(options, function (b) {
       return b && !b.disabled && b.getAttribute('aria-disabled') !== 'true';
     });
     /* `disabled` is enough for native buttons, but some activities use custom
        interactive elements whose click handlers can still run. Capture the
        events as well so no answer can be picked while the pause waits. */
-    function bloquearEvento(event) {
+    function blockEvent(event) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
-    pendientes.forEach(function (b) {
+    pending.forEach(function (b) {
       b.disabled = true;
       b.setAttribute('aria-disabled', 'true');
       b.classList.add('blocked');
-      b.addEventListener('click', bloquearEvento, true);
-      b.addEventListener('keydown', bloquearEvento, true);
+      b.addEventListener('click', blockEvent, true);
+      b.addEventListener('keydown', blockEvent, true);
     });
-    colocarZonaAntesDeOpciones(opciones, zona);
+    placeZoneBeforeOptions(options, zone);
     /* The zone holds the hint: it must show, also after an earlier «Entendido» hid it. */
-    zona.classList.remove('hidden');
+    zone.classList.remove('hidden');
     /* The answers are hidden while the hint shows, not only disabled. */
-    var ocultas = Array.prototype.filter.call(opciones, function (b) {
+    var hiddenItems = Array.prototype.filter.call(options, function (b) {
       return b && !b.classList.contains('hidden');
     });
-    ocultas.forEach(function (b) { b.classList.add('hidden'); });
-    var boton = zona.querySelector('.btn-got-it');
-    if (!boton) {
-      boton = document.createElement('button');
-      boton.type = 'button';
-      boton.className = 'btn btn-got-it';
-      zona.appendChild(boton);
+    hiddenItems.forEach(function (b) { b.classList.add('hidden'); });
+    var button = zone.querySelector('.btn-got-it');
+    if (!button) {
+      button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-got-it';
+      zone.appendChild(button);
     }
-    boton.textContent = textoEntendido();
-    boton.classList.remove('hidden');
+    button.textContent = understoodLabel();
+    button.classList.remove('hidden');
     function release() {
-      zona.__suiteRelease = null;
-      pendientes.forEach(function (b) {
-        b.removeEventListener('click', bloquearEvento, true);
-        b.removeEventListener('keydown', bloquearEvento, true);
+      zone.__suiteRelease = null;
+      pending.forEach(function (b) {
+        b.removeEventListener('click', blockEvent, true);
+        b.removeEventListener('keydown', blockEvent, true);
         b.disabled = false;
         b.removeAttribute('aria-disabled');
         b.classList.remove('blocked');
       });
-      ocultas.forEach(function (b) { b.classList.remove('hidden'); });
+      hiddenItems.forEach(function (b) { b.classList.remove('hidden'); });
     }
-    zona.__suiteRelease = release;
-    boton.onclick = function () {
+    zone.__suiteRelease = release;
+    button.onclick = function () {
       release();
-      boton.classList.add('hidden');
-      zona.classList.add('hidden');
-      if (alConfirmar) alConfirmar();
+      button.classList.add('hidden');
+      zone.classList.add('hidden');
+      if (response) {
+        response.textContent = '';
+        response.className = 'feedback';
+      }
+      if (onConfirm) onConfirm();
     };
-    boton.focus();
+    button.focus();
   }
 
   /**
@@ -142,8 +186,8 @@
    * @param {Element|Element[]|NodeList} buttons - all the answers of the round
    */
   function markCorrect(control, buttons) {
-    var opciones = buttons && typeof buttons.length === 'number' ? buttons : (buttons ? [buttons] : []);
-    Array.prototype.forEach.call(opciones, function (b) {
+    var options = buttons && typeof buttons.length === 'number' ? buttons : (buttons ? [buttons] : []);
+    Array.prototype.forEach.call(options, function (b) {
       if (!b || b === control) return;
       b.classList.add('hidden');
       b.disabled = true;
@@ -177,14 +221,16 @@
   function paintReward(container, stars, summary) {
     if (!container) return;
     container.textContent = '';
-    var estrellas = document.createElement('span');
-    estrellas.className = 'reward-stars';
-    estrellas.textContent = '⭐ ' + stars;
-    var texto = document.createElement('span');
-    texto.className = 'reward-summary';
-    texto.textContent = summary || '';
-    container.appendChild(estrellas);
-    container.appendChild(texto);
+    /* The element names cannot be `stars` and `text`: they would shadow the
+       parameters of the same name and the stars count would be lost. */
+    var starsEl = document.createElement('span');
+    starsEl.className = 'reward-stars';
+    starsEl.textContent = stars + ' ⭐';
+    var summaryEl = document.createElement('span');
+    summaryEl.className = 'reward-summary';
+    summaryEl.textContent = summary || '';
+    container.appendChild(starsEl);
+    container.appendChild(summaryEl);
   }
 
   window.App.feedback.paintReward = paintReward;

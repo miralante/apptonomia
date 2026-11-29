@@ -76,6 +76,13 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   shows a `← Menu` button, teclatlon's top-bar button, that links to the app root
   (the footer's `data-suite-base`). It is drawn by the template and styled in
   `suite-chrome.css`, so a page never writes it.
+- **Colour.** The menu button (and the subpage back link and title) are painted
+  with the app's own colour: the brand slot the app declares — `--accent` (the
+  suite's name) or `--acento` / `--color-primario` — and the ink on it
+  (`--color-on-accent`, or `--texto-sobre-acento` / `--texto-sobre-primario`). An
+  app that declares no brand slot gets a neutral outline button, never the colour
+  of another app. `scripts/suite/check-drift.js` fails the build when the app
+  declares neither the colour nor the ink.
 - **Footer.** Links to the portal, `about/` and `legal/`. `data-suite-base` sets the relative path to
   the app root; `data-suite-contact` adds a mailto link.
 - **Labels.** The header needs one string, `core.chrome.appName`, in the app's

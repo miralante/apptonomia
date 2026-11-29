@@ -7,6 +7,9 @@ if (window.App.i18n) {
       appName: '{{DISPLAY_EN}}',
       chrome: { appName: '{{DISPLAY_EN}}' },
       understood: 'Got it',
+      next: 'Next →',
+      nextAria: 'Next',
+      back: 'Back to menu',
       moreGoal: 'Go for more',
       starEarned: 'You earned a new star!',
       roundComplete: 'You finished!',
@@ -15,7 +18,17 @@ if (window.App.i18n) {
     },
     home: {
       title: '{{DISPLAY_EN}}',
-      intro: 'Welcome. The app content goes here.'
+      intro: 'Welcome. The app content goes here.',
+      start: 'Start'
+    },
+    activity: {
+      title: 'Example activity',
+      instruction: 'Read the question and choose an answer.',
+      hintLabel: 'Hint:'
+    },
+    feedback: {
+      success: ['Well done!', 'Great!', 'You got it!', 'Fantastic!', 'Keep it up!'],
+      encourage: ['Almost. Try again!', "That's okay. Try again!", 'Try once more. You can do it!']
     },
     stars: {
       reached: 'You have {n} stars',

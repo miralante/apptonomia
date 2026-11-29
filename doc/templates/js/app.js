@@ -27,7 +27,7 @@
     var counter = document.getElementById('stars');
     if (!counter || !window.ApptonomiaStars) return;
     var total = readStars();
-    counter.textContent = '⭐ ' + total;
+    App.chrome.paintStars(total, counter);
     window.ApptonomiaStars.goal(counter, total, {
       reached: App.i18n.t('stars.reached'),
       goal: App.i18n.t('stars.goal')
