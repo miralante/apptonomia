@@ -101,7 +101,19 @@ function valuesFor(opts) {
     NO_ENV_NARRATIVE: 'No environment variables or secrets are needed.',
     EXTRA_HEADER_LIST: '',
     CI_EXTRA: '',
-    CUSTOM_DOMAIN_NOTE: ''
+    CUSTOM_DOMAIN_NOTE: '',
+    // Slots of doc/templates/CI-CD.md. The ones that complete a sentence get a
+    // neutral text; the ones that are per-project get an empty default, so the
+    // generated document reads well before the maintainer fills it in.
+    DEPLOY_MODE: 'automatic deploy on push to the production branch',
+    CHECKS: 'structural and i18n checks, the shared header/footer markup check, the version bump check, the secret scan, the service-worker smoke and the Playwright suite',
+    BUILD_DETAIL: '',
+    FILES_DETAIL: '',
+    ROUTING_DETAIL: '',
+    CACHE_DETAIL: '`sw.js` uses network-first for page navigations and cache-first for every other file in `FILES`: online clients receive the server copy and the cache is used offline. It declares a `VERSION` and a `FILES` precache list. Bump `VERSION` in the same commit whenever a listed file changes; `scripts/check-version-bump.js` enforces this in CI. Bump liberally so installed clients receive fixes. See `CLAUDE.md` §B.1',
+    OPS_DETAIL: 'Push to the production branch to deploy automatically. Workers Builds handles production deploys, so no local `wrangler login` and no GitHub deploy secret are needed.',
+    DOMAIN_DETAIL: '',
+    PROJECT_NOTES: ''
   };
   return Object.assign(values, opts.set);
 }
