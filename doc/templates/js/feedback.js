@@ -26,14 +26,14 @@
 
   /* Positive message of a right try, in the response zone (class .success: the suite's green).
      The messages are feedback.success in strings.<locale>.js. Format (suite-wide): the
-     phrase inside a span, followed by the 👏 clap. The clap goes after the phrase, not in
+     phrase inside a span, followed by the 👍 thumb. The thumb goes after the phrase, not in
      front: some stages do not give a star, so no star is shown here. */
   function success(zone) {
     var msg = App.i18n.pick('feedback.success');
     if (zone) {
       zone.textContent = '';
       var span = document.createElement('span');
-      span.textContent = msg + ' 👏';
+      span.textContent = msg + ' 👍';
       zone.appendChild(span);
       zone.classList.remove('encourage');
       zone.classList.add('success');
