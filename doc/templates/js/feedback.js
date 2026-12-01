@@ -27,13 +27,28 @@
   /* Positive message of a right try, in the response zone (class .success: the suite's green).
      The messages are feedback.success in strings.<locale>.js. Format (suite-wide): the
      phrase inside a span, followed by the 👍 thumb. The thumb goes after the phrase, not in
-     front: some stages do not give a star, so no star is shown here. */
-  function success(zone) {
+     front: some stages do not give a star, so no star is shown here. When the activity
+     explains the answer (the `detail` argument), the praise and the explanation are written
+     on two lines: the praise is the greeting and the explanation is what to take from the
+     answer, so the explanation is the one that stands out. */
+  function success(zone, detail) {
     var msg = App.i18n.pick('feedback.success');
     if (zone) {
       zone.textContent = '';
       var span = document.createElement('span');
-      span.textContent = msg + ' 👍';
+      var explanation = String(detail || '').trim();
+      if (explanation) {
+        var praise = document.createElement('span');
+        praise.className = 'feedback-praise';
+        praise.textContent = msg + ' 👍';
+        span.appendChild(praise);
+        var detailSpan = document.createElement('span');
+        detailSpan.className = 'feedback-detail';
+        detailSpan.textContent = explanation;
+        span.appendChild(detailSpan);
+      } else {
+        span.textContent = msg + ' 👍';
+      }
       zone.appendChild(span);
       zone.classList.remove('encourage');
       zone.classList.add('success');
