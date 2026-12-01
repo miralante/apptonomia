@@ -18,7 +18,7 @@
      nativeName, prev)`. Se llama SIEMPRE, tenga o no `App.i18n`:
      hay páginas cuyo contenido no son tablas sino pares de bloques
      `[data-lang-block]` que se muestran u ocultan moviendo un
-     atributo en <html> (las about/ legal/ config/ de sinonimia).
+     atributo en <html> (about/, legal/ y about-app/ de Sinonimia).
 
    Accesibilidad:
    - Botón con `aria-haspopup="listbox"`, `aria-expanded`, `aria-label`
@@ -41,12 +41,12 @@
    Cabecera: el ⚙️ es el único control fijo. Abre el cajón de ajustes:
    idioma, tema, tamaño de letra, alto contraste y, si la app tiene sonido,
    sus interruptores. El idioma vive dentro del cajón, como primera fila, en
-   las siete apps que usan este componente, así que hay un solo sitio donde
+   las ocho apps que usan este componente, así que hay un solo sitio donde
    cambiar preferencias. Es el modelo de la suite y lo activa
    `languageInDrawer: true`.
 
-   Teclatlon trae su propio cajón (`settings: false`): el componente no lo
-   construye, solo monta el desplegable dentro del cajón de la app.
+   Teclatlon conserva sus propios controles de accesibilidad (`standardRows:
+   false`) y el componente mueve esos controles al cajón compartido.
 
    El cajón NO lleva enlace "Más ajustes": cada proyecto tiene su propia
    ruta de ajustes en su navegación, y un segundo acceso al mismo sitio
@@ -89,6 +89,9 @@
   var SETTINGS_KEY = cfg.settingsStorageKey || (STORAGE_KEY + ':accessibility');
   var SOUND_SETTINGS_KEY = cfg.soundStorageKey || 'apptonomia:sounds';
   var SOUND_SETTINGS_ENABLED = cfg.soundSettings !== false;
+  /* Prefijo de las claves que guarda la app (p. ej. 'calculia:'). Si existe, el
+     cajón muestra «Borrar todo y empezar de cero»; si no, la fila no aparece. */
+  var RESET_PREFIX = cfg.storagePrefix || null;
   var settingsState = null;
   var soundState = null;
   var baseRootFontSize = null;
@@ -222,9 +225,9 @@
      The language is not repeated in here, and there is no "more
      settings" link: each project already exposes its own settings
      route from its own navigation, so a second way in was a
-     duplicated control. Teclatlon opts out of the gear entirely
-     because its richer drawer is already part of its main screen.
-     With `languageInDrawer` the drawer DOES take the language as its
+     duplicated control. Teclatlon keeps its own accessibility rows in the
+     shared drawer (`standardRows: false`). With `languageInDrawer` the drawer
+     DOES take the language as its
      first row, and the header keeps the gear alone.
      ============================================================ */
   var SETTINGS_COPY = {
@@ -233,14 +236,26 @@
       small: 'Pequeño', normal: 'Normal', large: 'Grande',
       theme: 'Tema', themeLight: 'Claro', themeDark: 'Oscuro',
       language: '🌐 Idioma',
-      contrast: 'Alto contraste', successSound: 'Sonido de acierto', errorSound: 'Sonido de error', help: 'Se guarda en este dispositivo.'
+      contrast: 'Alto contraste', successSound: 'Sonido de acierto', errorSound: 'Sonido de error', help: 'Se guarda en este dispositivo.',
+      resetLabel: 'Borra el progreso, las estrellas y los ajustes de este dispositivo. La app vuelve a empezar de cero.',
+      resetButton: 'Borrar todo y empezar de cero', resetWarn: '¿Seguro? Se borrará todo lo guardado en este dispositivo. No se puede deshacer.',
+      resetYes: 'Sí, borrar todo', resetNo: 'No, cancelar',
+      personalLabel: 'Borra el nombre y los datos personales guardados en este dispositivo. El progreso se conserva.',
+      personalButton: 'Borrar los datos de la persona', personalWarn: '¿Seguro? Se borrarán los datos personales de este dispositivo. El progreso se conserva.',
+      personalYes: 'Sí, borrar', personalNo: 'No, cancelar', personalDone: 'Hecho. Se han borrado los datos personales.'
     },
     en: {
       title: 'Settings', close: 'Close settings', textSize: 'Text size',
       small: 'Small', normal: 'Normal', large: 'Large',
       theme: 'Theme', themeLight: 'Light', themeDark: 'Dark',
       language: '🌐 Language',
-      contrast: 'High contrast', successSound: 'Correct answer sound', errorSound: 'Error sound', help: 'Saved on this device.'
+      contrast: 'High contrast', successSound: 'Correct answer sound', errorSound: 'Error sound', help: 'Saved on this device.',
+      resetLabel: 'Deletes the progress, stars and settings saved on this device. The app starts again from zero.',
+      resetButton: 'Delete everything and start from zero', resetWarn: 'Are you sure? Everything saved on this device will be deleted. This cannot be undone.',
+      resetYes: 'Yes, delete everything', resetNo: 'No, cancel',
+      personalLabel: 'Deletes the name and personal data saved on this device. The progress is kept.',
+      personalButton: 'Erase the person’s data', personalWarn: 'Are you sure? The personal data saved on this device will be deleted. The progress is kept.',
+      personalYes: 'Yes, erase', personalNo: 'No, cancel', personalDone: 'Done. The personal data has been erased.'
     }
   };
 
@@ -338,6 +353,21 @@
     applyTheme();
   }
 
+  /* Borra solo las claves de esta app (por prefijo), nunca todo el almacenamiento,
+     porque el navegador puede compartir origen con otras apps de la suite. */
+  function clearAppStorage(prefix) {
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.indexOf(prefix) === 0) keys.push(key);
+      }
+    } catch (e) { /* storage may be off */ }
+    keys.forEach(function (key) {
+      try { localStorage.removeItem(key); } catch (e) { /* tolerated */ }
+    });
+  }
+
   function renderSettings(drawer) {
     var copy = SETTINGS_COPY[settingsLocale()];
     drawer.querySelector('[data-settings-title]').textContent = copy.title;
@@ -366,6 +396,20 @@
       });
     }
     drawer.querySelector('[data-settings-help]').textContent = copy.help;
+    if (RESET_PREFIX) {
+      drawer.querySelector('[data-settings-reset-label]').textContent = copy.resetLabel;
+      drawer.querySelector('[data-settings-reset]').textContent = copy.resetButton;
+      drawer.querySelector('[data-settings-reset-warn]').textContent = copy.resetWarn;
+      drawer.querySelector('[data-settings-reset-yes]').textContent = copy.resetYes;
+      drawer.querySelector('[data-settings-reset-no]').textContent = copy.resetNo;
+    }
+    if (typeof cfg.personalReset === 'function') {
+      drawer.querySelector('[data-settings-person-label]').textContent = copy.personalLabel;
+      drawer.querySelector('[data-settings-person]').textContent = copy.personalButton;
+      drawer.querySelector('[data-settings-person-warn]').textContent = copy.personalWarn;
+      drawer.querySelector('[data-settings-person-yes]').textContent = copy.personalYes;
+      drawer.querySelector('[data-settings-person-no]').textContent = copy.personalNo;
+    }
     drawer.querySelectorAll('[data-settings-size]').forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.getAttribute('data-settings-size') === settingsState.textSize));
     });
@@ -474,6 +518,29 @@
           '<input type="checkbox" data-settings-success></label>' +
         '<label class="locale-settings-row locale-settings-check"><span data-settings-error-label></span>' +
           '<input type="checkbox" data-settings-error></label>' +
+        '<div class="locale-settings-row locale-settings-reset" data-settings-person-row>' +
+          '<p data-settings-person-label></p>' +
+          '<button type="button" data-settings-person></button>' +
+          '<div class="locale-settings-reset-confirm" data-settings-person-confirm hidden>' +
+            '<p data-settings-person-warn></p>' +
+            '<div class="locale-settings-options" role="group">' +
+              '<button type="button" data-settings-person-no></button>' +
+              '<button type="button" data-settings-person-yes></button>' +
+            '</div>' +
+          '</div>' +
+          '<p class="locale-settings-person-done" data-settings-person-done aria-live="polite"></p>' +
+        '</div>' +
+        '<div class="locale-settings-row locale-settings-reset" data-settings-reset-row>' +
+          '<p data-settings-reset-label></p>' +
+          '<button type="button" data-settings-reset></button>' +
+          '<div class="locale-settings-reset-confirm" data-settings-reset-confirm hidden>' +
+            '<p data-settings-reset-warn></p>' +
+            '<div class="locale-settings-options" role="group">' +
+              '<button type="button" data-settings-reset-no></button>' +
+              '<button type="button" data-settings-reset-yes></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
         '<p class="locale-settings-help" data-settings-help></p>' +
       '</div>';
 
@@ -504,6 +571,58 @@
       drawer.querySelector('[data-settings-language-row]').appendChild(headerLocalePicker);
     }
     renderSettings(drawer);
+
+    /* Reset de datos: dos pasos. El botón primero muestra el aviso; «No» es la
+       opción por defecto y tiene el foco. «Sí» borra solo lo de esta app y recarga. */
+    if (!RESET_PREFIX) {
+      var resetRow = drawer.querySelector('[data-settings-reset-row]');
+      if (resetRow) resetRow.remove();
+    } else {
+      var resetButton = drawer.querySelector('[data-settings-reset]');
+      var resetConfirm = drawer.querySelector('[data-settings-reset-confirm]');
+      resetButton.addEventListener('click', function () {
+        resetButton.hidden = true;
+        resetConfirm.hidden = false;
+        drawer.querySelector('[data-settings-reset-no]').focus();
+      });
+      drawer.querySelector('[data-settings-reset-no]').addEventListener('click', function () {
+        resetConfirm.hidden = true;
+        resetButton.hidden = false;
+        resetButton.focus();
+      });
+      drawer.querySelector('[data-settings-reset-yes]').addEventListener('click', function () {
+        clearAppStorage(RESET_PREFIX);
+        window.location.reload();
+      });
+    }
+
+    /* Datos de la persona: dos pasos, como el borrado de arriba, pero no recarga
+       la app: solo borra lo que la app declara en cfg.personalReset. */
+    var personRow = drawer.querySelector('[data-settings-person-row]');
+    if (typeof cfg.personalReset !== 'function') {
+      if (personRow) personRow.remove();
+    } else {
+      var personButton = drawer.querySelector('[data-settings-person]');
+      var personConfirm = drawer.querySelector('[data-settings-person-confirm]');
+      var personDone = drawer.querySelector('[data-settings-person-done]');
+      personButton.addEventListener('click', function () {
+        personButton.hidden = true;
+        personConfirm.hidden = false;
+        drawer.querySelector('[data-settings-person-no]').focus();
+      });
+      drawer.querySelector('[data-settings-person-no]').addEventListener('click', function () {
+        personConfirm.hidden = true;
+        personButton.hidden = false;
+        personButton.focus();
+      });
+      drawer.querySelector('[data-settings-person-yes]').addEventListener('click', function () {
+        if (cfg.personalReset() === true) { window.location.reload(); return; }
+        personConfirm.hidden = true;
+        personButton.hidden = false;
+        renderSettings(drawer);
+        personDone.textContent = SETTINGS_COPY[settingsLocale()].personalDone;
+      });
+    }
 
     function open() {
       renderSettings(drawer);

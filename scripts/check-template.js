@@ -8,7 +8,7 @@
  *   node scripts/check-template.js --keep     # keep the generated app and print its path
  *
  * It creates a throw-away app with scripts/new-app.js in the OS temp folder and
- * runs, inside it: scripts/check.js, scripts/smoke-sw.js,
+ * runs, inside it: scripts/check.js, scripts/checks/i18n.js, scripts/smoke-sw.js,
  * scripts/checks/suite-markup.js and scripts/scan-secrets.js (and, with --ui,
  * `playwright test` from the machine-wide install). Any failure fails this script.
  * The template can no longer break without CI noticing.
@@ -44,6 +44,7 @@ try {
   console.log(accents ? 'ok       UTF-8 names survive the bootstrap' : '✗ UTF-8 names were mangled');
   ok = accents;
   ok = run('scripts/check.js', process.execPath, ['scripts/check.js']) && ok;
+  ok = run('scripts/checks/i18n.js', process.execPath, ['scripts/checks/i18n.js', '--html']) && ok;
   ok = run('scripts/smoke-sw.js', process.execPath, ['scripts/smoke-sw.js']) && ok;
   ok = run('scripts/checks/suite-markup.js', process.execPath, ['scripts/checks/suite-markup.js']) && ok;
   ok = run('scripts/scan-secrets.js', process.execPath, ['scripts/scan-secrets.js']) && ok;
