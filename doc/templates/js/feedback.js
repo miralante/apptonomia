@@ -32,7 +32,7 @@
      on two lines: the praise is the greeting and the explanation is what to take from the
      answer, so the explanation is the one that stands out. */
   function success(zone, detail) {
-    var msg = App.i18n.pick('feedback.success');
+    var msg = App.i18n.t('feedback.success');
     if (zone) {
       zone.textContent = '';
       var span = document.createElement('span');

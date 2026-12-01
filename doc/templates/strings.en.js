@@ -27,7 +27,7 @@ if (window.App.i18n) {
       hintLabel: 'Hint:'
     },
     feedback: {
-      success: ['Well done!', 'Great!', 'You got it!', 'Fantastic!', 'Keep it up!'],
+      success: 'Well done!',
       encourage: 'Almost. Try again!'
     },
     stars: {

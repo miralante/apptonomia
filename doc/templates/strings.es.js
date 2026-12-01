@@ -28,7 +28,7 @@ if (window.App.i18n) {
       hintLabel: 'Pista:'
     },
     feedback: {
-      success: ['¡Muy bien!', '¡Genial!', '¡Lo has conseguido!', '¡Estupendo!', '¡Sigue así!'],
+      success: '¡Muy bien!',
       encourage: 'Casi. ¡Inténtalo otra vez!'
     },
     stars: {
