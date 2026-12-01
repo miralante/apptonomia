@@ -4,7 +4,8 @@
 //   node <template>/scripts/suite/check-drift.js --app <appRoot> --project <id>
 //
 // Whole files, marked component blocks, the rendered 404 scaffold and the
-// shared markup checker are compared with their canonical sources. App-owned
+// shared markup checker, shared i18n checker, and locale-picker runtime are
+// compared with their canonical sources. App-owned locale-picker-config.js,
 // page content and styles outside shared markers remain app-owned.
 'use strict';
 
@@ -32,15 +33,15 @@ const CHROME = {
 
 // The rest of the canonical, synchronized suite kit, by app.
 const PROJECTS = {
-  apptonomia: { testKit: true, markup: true },
-  calculia: { testKit: true, markup: true, common: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
-  ludia: { testKit: true, markup: true, common: true },
-  memofun: { testKit: true, markup: true, common: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
-  okeymoney: { testKit: true, markup: true, common: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
-  routime: { testKit: true, markup: true, common: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
-  sinonimia: { testKit: true, markup: true, common: true, stars: true, feedback: ['celebrate'] },
-  teclatlon: { testKit: true, markup: true, common: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
-  template: { testKit: true, markup: true, common: true, stars: true, achievements: true, feedback: ['answer-round', 'celebrate'] },
+  apptonomia: { testKit: true, markup: true, i18n: true },
+  calculia: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
+  ludia: { testKit: true, markup: true, common: true, i18n: true },
+  memofun: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
+  okeymoney: { testKit: true, markup: true, common: true, i18n: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
+  routime: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
+  sinonimia: { testKit: true, markup: true, common: true, i18n: true, stars: true, feedback: ['celebrate'] },
+  teclatlon: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
+  template: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'celebrate'] },
 };
 
 const FEEDBACK = {
@@ -158,6 +159,14 @@ function check(root, project) {
     compareFile(root, 'scripts/serve.js', 'scripts/suite/serve.js', 'shared development server', problems);
     compareFile(root, 'tests/playwright.js', 'scripts/suite/tests-playwright.js', 'shared Playwright helper', problems);
     compareFile(root, 'tests/smoke.spec.js', 'scripts/suite/smoke.spec.js', 'shared Playwright smoke', problems);
+    const appId = project === 'template' ? 'apptonomia/doc/templates' : project;
+    const spec = TEST_KIT_APPS.find((entry) => entry.app === appId);
+    if (spec) {
+      const pickerScript = spec.scripts.find((src) => /locale-picker\.js$/.test(src));
+      const pickerCss = spec.css.find((href) => /locale-picker\.css$/.test(href));
+      if (pickerScript) compareFile(root, pickerScript.replace(/^\//, ''), 'doc/templates/js/locale-picker.js', 'shared language picker', problems);
+      if (pickerCss) compareFile(root, pickerCss.replace(/^\//, ''), 'doc/templates/assets/css/locale-picker.css', 'shared language picker styles', problems);
+    }
     const expected404 = render404(project);
     const current404 = read(path.join(root, '404.html'));
     if (expected404 === null) problems.push('canonical 404-page.html is missing');
@@ -166,6 +175,7 @@ function check(root, project) {
   }
   if (config.markup) compareFile(root, 'scripts/checks/suite-markup.js', 'scripts/suite/suite-markup.js', 'shared markup audit', problems);
   if (config.common) compareFile(root, 'scripts/check-common.js', 'scripts/suite/check-common.js', 'shared common checks', problems);
+  if (config.i18n) compareFile(root, 'scripts/checks/i18n.js', 'doc/templates/scripts/checks/i18n.js', 'shared i18n contract checker', problems);
   if (config.stars) compareFile(root, STARS[project], 'scripts/suite/stars-engine.js', 'shared stars engine', problems);
   if (config.achievements) compareFile(root, ACHIEVEMENTS[project], 'scripts/suite/achievements-engine.js', 'shared achievements engine', problems);
   if (config.suiteBase) compareFile(root, 'assets/css/suite-base.css', 'doc/templates/assets/css/suite-base.css', 'shared base stylesheet', problems);

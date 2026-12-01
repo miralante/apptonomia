@@ -11,6 +11,8 @@
 //
 // The 404 page is rendered, not copied: every app has its own stylesheets,
 // its own scripts and its own name, and those live in the table below.
+// The locale picker JS/CSS use doc/templates/ as their canonical source;
+// each app keeps only its layout path and locale-picker-config.js locally.
 //
 //   node scripts/sync-suite-test-kit.js            # --check (default): report drift, change nothing
 //   node scripts/sync-suite-test-kit.js --apply    # write the copies that differ
@@ -155,11 +157,29 @@ function render404(spec) {
 
 /* The files this script owns in every app: the copied ones and the rendered one. */
 function targetsOf(app) {
-  return [
+  const targets = [
     { rel: path.join(app, 'scripts', 'serve.js'), canonical: 'serve.js' },
     { rel: path.join(app, 'tests', 'playwright.js'), canonical: 'tests-playwright.js' },
     { rel: path.join(app, 'tests', 'smoke.spec.js'), canonical: 'smoke.spec.js' }
   ];
+  const spec = APPS.find((entry) => entry.app === app);
+  if (spec) {
+    const pickerScript = spec.scripts.find((src) => /locale-picker\.js$/.test(src));
+    const pickerCss = spec.css.find((href) => /locale-picker\.css$/.test(href));
+    if (pickerScript && pickerCss) {
+      targets.push({
+        rel: path.join(app, pickerScript.replace(/^\//, '')),
+        canonical: path.join('doc', 'templates', 'js', 'locale-picker.js'),
+        source: path.join(SUITE_ROOT, 'apptonomia', 'doc', 'templates', 'js', 'locale-picker.js')
+      });
+      targets.push({
+        rel: path.join(app, pickerCss.replace(/^\//, '')),
+        canonical: path.join('doc', 'templates', 'assets', 'css', 'locale-picker.css'),
+        source: path.join(SUITE_ROOT, 'apptonomia', 'doc', 'templates', 'assets', 'css', 'locale-picker.css')
+      });
+    }
+  }
+  return targets;
 }
 
 function onlyFilter() {
@@ -179,7 +199,7 @@ function main() {
 
     for (const target of targetsOf(spec.app)) {
       const dest = path.join(SUITE_ROOT, target.rel);
-      const expected = readOr(path.join(SUITE_DIR, target.canonical));
+      const expected = readOr(target.source || path.join(SUITE_DIR, target.canonical));
       const current = readOr(dest);
       if (current === expected) {
         console.log(`ok       ${target.rel}`);
@@ -222,4 +242,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { APPS, render404 };
+module.exports = { APPS, render404, targetsOf };
