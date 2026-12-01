@@ -17,6 +17,23 @@ sostiene está en [`../../CLAUDE.md`](../../CLAUDE.md) (§ "Shared components: o
   después regenera los tokens de versión y sube la `VERSION` del service worker de
   cada app que haya cambiado (ver abajo).
 
+La puerta `suite-drift` de CI comprueba **todo el código de suite que usa cada
+app**, no solo la cabecera: el componente de cabecera y pie, los bloques
+compartidos de interacción y logros, los motores de estrellas/logros, el kit de
+Playwright/servidor, la página 404 generada, la hoja base cuando la app la adopta
+y la copia del auditor de marcado. El crawler se valida por separado con
+`npm run test:crawl`. Este auditor
+se ejecuta además con `npm run lint:markup` y revisa las páginas HTML para
+comprobar los montajes de cabecera y pie. Ejemplo local, desde Apptonomia:
+
+```bash
+node scripts/suite/check-drift.js --app ../calculia --project calculia
+node scripts/suite/check-drift.js --app doc/templates --project template
+```
+
+Las hojas y scripts propios de cada app se conservan; solo se comparan ficheros
+enteros y bloques marcados que tienen una fuente canónica.
+
 ## Los bloques
 
 | Bloque | Fuente canónica | Se copia en | Script de sincronización |

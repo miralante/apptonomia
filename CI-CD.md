@@ -35,6 +35,15 @@ node scripts/check-version-bump.js
 npm run test:ui
 ```
 
+Además, el job `suite-drift` compara en cada repositorio todos los ficheros y
+bloques compartidos que usa esa app con sus fuentes canónicas en Apptonomia. La
+comprobación abarca el chrome compartido (cabecera y pie), bloques de
+interacción/logros, motores comunes, kit de tests, 404 generado y copia del
+auditor de marcado. El crawler se ejercita aparte con `npm run test:crawl`.
+Por separado, `npm run lint:markup`
+ejecuta ese auditor y valida los montajes de cada página. La propia plantilla
+se comprueba por separado en el workflow de Apptonomia.
+
 Apptonomia no tiene `sw.js`; su check de versión termina correctamente con el
 aviso de que no hay service worker. En las otras siete aplicaciones, el check
 falla si cambió un archivo precargado y no se incrementó su versión.
@@ -56,6 +65,21 @@ ejecuta sus comprobaciones, incluida la suite de Playwright:
 ```sh
 node scripts/check-template.js --ui
 ```
+
+### Política común de Playwright
+
+Las ocho aplicaciones y la plantilla incluyen `playwright.config.js`,
+`tests/playwright.js`, el script `npm run test:ui` y el mismo
+`tests/smoke.spec.js`, sincronizado desde `scripts/suite/smoke.spec.js`.
+Ese smoke valida únicamente el contrato compartido: carga e interfaz común,
+cajón de ajustes e idioma, ausencia de desbordamiento horizontal en móvil y
+respuesta 404 con navegación de vuelta.
+
+Las apps que siguen en desarrollo conservan solo este esqueleto general, sin
+specs funcionales específicas. Las regresiones propias de producto se mantienen
+en Memofun, Sinonimia y Teclatlon, que son las apps maduras de la suite. La
+plantilla genera únicamente el smoke general; `check-template.js --ui` lo
+ejecuta para comprobar que una app recién creada ya trae el contrato estándar.
 
 En los proyectos con `package.json`, instala primero las dependencias de
 desarrollo:

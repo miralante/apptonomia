@@ -39,7 +39,7 @@ pushes and never deploys. Then follow
 
 **The template is tested.** `node scripts/check-template.js --ui`
 generates a throw-away app and runs its `check.js`, `smoke-sw.js`,
-`suite-markup.js`, `scan-secrets.js` and Playwright suite. The
+`suite-markup.js`, `scan-secrets.js` and the shared Playwright smoke. The
 metaproject CI runs it on every push, so a change here that breaks a
 new app fails the build.
 
@@ -76,8 +76,7 @@ doc/templates/
 ├── _headers / wrangler.toml / .assetsignore   ← Cloudflare
 ├── package.json               ← commands only, no dependencies
 │                                 (lint, lint:markup, serve, test:sw, test:ui)
-├── playwright.config.js / tests/   ← canonical suite (machine-wide
-│                                 Playwright): canonical smoke + app specs
+├── playwright.config.js / tests/   ← shared Playwright smoke skeleton
 ├── scripts/
 │   ├── check.js               ← structure, i18n, sw.js ↔ disk, placeholders
 │   ├── smoke-sw.js            ← every precache entry loads; 404 behaviour
@@ -97,8 +96,8 @@ them here: edit the canonical source and run its sync script; with
 touching the sibling repos.
 
 **The gates of the test contract.** The template is born with
-`npm run lint`, `npm run lint:markup`, `npm run test:ui` (the Playwright
-specs in `tests/`) and `npm run test:sw`, plus `npm run serve` (the
+`npm run lint`, `npm run lint:markup`, `npm run test:ui` (the shared
+Playwright smoke in `tests/smoke.spec.js`) and `npm run test:sw`, plus `npm run serve` (the
 canonical server, for manual use). The template ships **no** crawler
 (`scripts/ui-smoke.js`), so it does **not** declare `test:crawl`: a gate
 pointing at a missing file is worse than no gate at all. If the app
@@ -120,9 +119,10 @@ CI it is installed on the fly.
   the title of a subpage), so an app that declares neither shows a header in a
   colour that is not its own. Both live in the **same stylesheet**, and both
   follow the theme (in the dark theme the accent lightens and the ink darkens):
-  some pages — the 404 — load one stylesheet and not the other. `check-drift.js`
-  fails the build when the app declares neither, or when it declares them in
-  different stylesheets.
+  some pages — the 404 — load one stylesheet and not the other. The CI
+  `check-drift.js` gate checks these tokens and all canonical suite components
+  used by the app: header/footer, shared blocks and engines, test kit, rendered
+  404 scaffold and markup checker.
 - **No third-party runtime** — no CDN, no analytics, no remote AI.
 - **No build step** — plain HTML/CSS/JS served as Cloudflare static
   assets.

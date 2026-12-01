@@ -38,7 +38,7 @@ despliega. Después sigue [`../es/crear-app.md`](../es/crear-app.md) §3.
 
 **La plantilla está probada.** `node scripts/check-template.js --ui`
 genera una app desechable y ejecuta su `check.js`, `smoke-sw.js`,
-`suite-markup.js`, `scan-secrets.js` y la batería de Playwright. La CI
+`suite-markup.js`, `scan-secrets.js` y el smoke compartido de Playwright. La CI
 del metaproyecto lo ejecuta en cada push: un cambio aquí que rompa una
 app nueva rompe la build.
 
@@ -75,8 +75,7 @@ doc/templates/
 ├── _headers / wrangler.toml / .assetsignore   ← Cloudflare
 ├── package.json               ← solo comandos, sin dependencias
 │                                 (lint, lint:markup, serve, test:sw, test:ui)
-├── playwright.config.js / tests/   ← batería canónica (Playwright de la
-│                                 máquina): smoke canónico + specs de la app
+├── playwright.config.js / tests/   ← esqueleto compartido de smoke Playwright
 ├── scripts/
 │   ├── check.js               ← estructura, i18n, sw.js ↔ disco, marcadores
 │   ├── smoke-sw.js            ← cada entrada del precache carga; comportamiento del 404
@@ -96,8 +95,8 @@ sincronización; con `--only apptonomia/doc/templates` llega a esta
 carpeta sin tocar los repos hermanos.
 
 **Las puertas del contrato de test.** La plantilla nace con
-`npm run lint`, `npm run lint:markup`, `npm run test:ui` (las specs de
-Playwright de `tests/`) y `npm run test:sw`, más `npm run serve` (el
+`npm run lint`, `npm run lint:markup`, `npm run test:ui` (el smoke
+compartido de Playwright en `tests/smoke.spec.js`) y `npm run test:sw`, más `npm run serve` (el
 servidor canónico, de uso manual). La plantilla **no** trae crawler
 (`scripts/ui-smoke.js`), así que **no** declara `test:crawl`: una puerta
 que apunta a un fichero inexistente es peor que no tenerla. Si la app
@@ -119,9 +118,10 @@ CI se instala al vuelo.
   y el título de una subpágina), así que una app que no los declara enseña una
   cabecera de un color que no es el suyo. Los dos van **en la misma hoja**,
   y los dos se adaptan al tema (en oscuro el acento se aclara y la tinta se
-  oscurece): hay páginas —la 404— que cargan una hoja y no otra. `check-drift.js`
-  falla el build cuando la app no declara ninguno de los dos, o cuando los
-  declara en hojas distintas.
+  oscurece): hay páginas —la 404— que cargan una hoja y no otra. La puerta
+  `check-drift.js` de CI comprueba estos tokens y todos los componentes canónicos
+  que usa la app: cabecera y pie, bloques y motores compartidos, kit de pruebas,
+  404 generado y auditor de marcado.
 - **Sin dependencias de terceros en ejecución** — ni CDN, ni analítica, ni IA remota.
 - **Sin paso de build** — HTML/CSS/JS servidos como assets estáticos de Cloudflare.
 - **Sin marcadores en archivos commiteados** — `check.js` falla si queda alguno.

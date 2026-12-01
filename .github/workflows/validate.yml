@@ -169,12 +169,14 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
   suite-drift:
-    name: Shared header copies match the template (this repo)
-    # apptonomia is the template: its own copies (js/, css/) must match scripts/suite/.
+    name: Shared suite components and scaffold match canonical sources
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Compare the shared header copies with the template
-        run: node scripts/suite/check-drift.js --app . --js js/suite-chrome.js --css css/styles.css
+      - name: Compare all shared suite components in Apptonomia
+        run: node scripts/suite/check-drift.js --app . --project apptonomia
+
+      - name: Compare all shared suite components in the app template
+        run: node scripts/suite/check-drift.js --app doc/templates --project template

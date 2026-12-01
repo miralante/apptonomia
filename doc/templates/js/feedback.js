@@ -53,9 +53,9 @@
   /* Encouraging message of a wrong try, never punitive (class .encourage). The message
      is feedback.encourage in strings.<locale>.js: ONE phrase for the whole suite, so the
      child always reads the same gentle nudge. Format (suite-wide, the same in every app):
-     the phrase inside a span, followed by the 👀 icon; the hint of the activity, when the
-     caller passes one, is written after it. The icon makes the mistake feel light; it is
-     never a red cross or a warning sign. */
+     the phrase on its own line, followed by the 👀 icon, and the hint of the activity, when
+     the caller passes one, on the line below and without the icon it carries in the strings.
+     The icon makes the mistake feel light; it is never a red cross or a warning sign. */
   function encourage(zone, hint) {
     var msg = App.i18n.t('feedback.encourage');
     if (zone) {

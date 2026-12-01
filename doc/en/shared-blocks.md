@@ -17,6 +17,23 @@ in [`../../CLAUDE.md`](../../CLAUDE.md) (§ "Shared components: one definition")
   the asset tokens and bump the service-worker `VERSION` of every app that
   changed (see below).
 
+The CI `suite-drift` gate checks **all suite-owned code used by each app**, not
+just the header: the shared header and footer component, interaction and
+achievement blocks, stars/achievements engines, the Playwright/server test kit,
+the rendered 404 page, the base stylesheet where adopted, and the copied markup
+auditor. The crawler is checked separately by `npm run test:crawl`.
+`npm run lint:markup` runs that auditor
+to check each app's HTML pages for the shared header and footer mounts. For a
+local drift check from Apptonomia:
+
+```bash
+node scripts/suite/check-drift.js --app ../calculia --project calculia
+node scripts/suite/check-drift.js --app doc/templates --project template
+```
+
+App-owned styles and scripts remain app-owned; only whole files and marked
+blocks with a canonical source are compared.
+
 ## The blocks
 
 | Block | Canonical source | Copied into | Sync script |
