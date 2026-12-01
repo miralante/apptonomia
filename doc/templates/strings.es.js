@@ -29,7 +29,7 @@ if (window.App.i18n) {
     },
     feedback: {
       success: ['¡Muy bien!', '¡Genial!', '¡Lo has conseguido!', '¡Estupendo!', '¡Sigue así!'],
-      encourage: ['Casi. ¡Inténtalo otra vez!', 'No pasa nada. ¡Otra vez!', 'Prueba de nuevo. ¡Tú puedes!']
+      encourage: 'Casi. ¡Inténtalo otra vez!'
     },
     stars: {
       reached: 'Ya tienes {n} estrellas',

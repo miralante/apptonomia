@@ -28,7 +28,7 @@ if (window.App.i18n) {
     },
     feedback: {
       success: ['Well done!', 'Great!', 'You got it!', 'Fantastic!', 'Keep it up!'],
-      encourage: ['Almost. Try again!', "That's okay. Try again!", 'Try once more. You can do it!']
+      encourage: 'Almost. Try again!'
     },
     stars: {
       reached: 'You have {n} stars',

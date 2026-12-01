@@ -41,16 +41,19 @@
     return msg;
   }
 
-  /* Encouraging message of a wrong try, never punitive (class .encourage). The messages
-     are feedback.encourage in strings.<locale>.js. Format (suite-wide, the same in every
-     app): the phrase inside a span on the first line, followed by the 👀 icon. The icon
-     makes the mistake feel light; it is never a red cross or a warning sign. */
-  function encourage(zone) {
-    var msg = App.i18n.pick('feedback.encourage');
+  /* Encouraging message of a wrong try, never punitive (class .encourage). The message
+     is feedback.encourage in strings.<locale>.js: ONE phrase for the whole suite, so the
+     child always reads the same gentle nudge. Format (suite-wide, the same in every app):
+     the phrase inside a span, followed by the 👀 icon; the hint of the activity, when the
+     caller passes one, is written after it. The icon makes the mistake feel light; it is
+     never a red cross or a warning sign. */
+  function encourage(zone, hint) {
+    var msg = App.i18n.t('feedback.encourage');
     if (zone) {
       zone.textContent = '';
       var span = document.createElement('span');
       span.textContent = msg + ' 👀';
+      if (hint) span.appendChild(document.createTextNode(' ' + hint));
       zone.appendChild(span);
       zone.classList.remove('success');
       zone.classList.add('encourage');
