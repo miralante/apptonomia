@@ -165,8 +165,15 @@ jobs:
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
+        env:
+          # The action installs wrangler with npx. In a non-interactive
+          # runner npm refuses to install a package it has not got cached
+          # ("no YES option"), and the action fell back to wrangler 3.
+          # NPM_CONFIG_YES lets npx install the pinned version itself.
+          NPM_CONFIG_YES: 'true'
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: '4'
 
   suite-drift:
     name: Shared suite components and scaffold match canonical sources
