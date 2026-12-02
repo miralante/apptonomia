@@ -11,7 +11,7 @@ if (window.App.i18n) {
       nextAria: 'Next',
       back: 'Back to menu',
       moreGoal: 'Go for more',
-      starEarned: 'You earned a new star!',
+      starEarned: 'You have earned a star!',
       roundComplete: 'You finished!',
       rest: 'You have been here a while. You can rest if you want.',
       skipToContent: 'Skip to content'

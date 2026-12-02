@@ -346,6 +346,10 @@ el fichero es idéntico en todas las apps y lo mantiene el metaproyecto
 `js/app.js` llama a `ApptonomiaStars.useStorageKey('{{SLUG}}:stars:last')` para que
 el cajón del ⚙️ borre también ese dato.
 Añade la clase `.stars-goal` (display block, un poco más pequeña) en la hoja compartida.
+La pantalla de logro (`App.feedback.celebrate`) pone como felicitación la frase
+`core.starEarned` («¡Has ganado una estrella!»): defínela en `strings.<locale>.js`
+y el bloque compartido la escribirá por ti, sustituyendo al «¡Has terminado!»
+genérico; si la activity tiene su propio mensaje, este se queda detrás.
 
 ### B.7 Recompensas (política común)
 

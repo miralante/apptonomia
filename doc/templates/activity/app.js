@@ -147,10 +147,22 @@
     else finish();
   });
 
+  /* The progress line of the achievement screen: "Ya tienes X estrellas · A por las Y
+     estrellas" (the stars engine, as in the other apps of the suite). The activity gives
+     a star for every right answer, so the line goes with the star the screen
+     congratulates. */
+  function starLine() {
+    if (!window.ApptonomiaStars) return '';
+    return window.ApptonomiaStars.line(readStars(), {
+      reached: App.i18n.t('stars.reached'),
+      goal: App.i18n.t('stars.goal')
+    });
+  }
+
   function finish() {
     if (el.progressFill) el.progressFill.style.width = '100%';
     if (el.progressText) el.progressText.textContent = items.length + ' / ' + items.length;
-    App.feedback.celebrate(App.i18n.t('core.roundComplete'), start);
+    App.feedback.celebrate(App.i18n.t('core.roundComplete'), start, starLine());
   }
 
   start();

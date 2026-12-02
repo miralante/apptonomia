@@ -12,7 +12,7 @@ if (window.App.i18n) {
       nextAria: 'Siguiente',
       back: 'Menú de {{DISPLAY_ES}}',
       moreGoal: 'A por más',
-      starEarned: '¡Has conseguido una nueva estrella!',
+      starEarned: '¡Has ganado una estrella!',
       roundComplete: '¡Has terminado!',
       rest: 'Llevas un buen rato. Puedes descansar si quieres.',
       skipToContent: 'Ir al contenido'
