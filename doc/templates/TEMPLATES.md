@@ -114,7 +114,12 @@ CI it is installed on the fly.
 - **Every localStorage key starts with `<slug>:`**, so the gear drawer's reset can
   clear the app's data without `localStorage.clear()`.
 - **The app's colour lives in `assets/css/brand.css`**: `--accent` is the
-  app's colour and `--color-on-accent` the ink on it. The shared header paints
+  app's colour and `--color-on-accent` the ink on it. It is the only colour of
+  the interface: it paints the "← Menú" button, the "Volver" link, the title
+  of a subpage, the buttons, the progress bar, the links and the focus ring.
+  Module colours (`--mod-*`) only mark the identity of a section or of an
+  activity (the title, the cards, the drawings): they never paint a control.
+  The shared header paints
   its solid buttons with that pair (the "← Menú" button, the "Volver" link and
   the title of a subpage), so an app that declares neither shows a header in a
   colour that is not its own. Both live in the **same stylesheet**, and both

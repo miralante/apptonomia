@@ -106,6 +106,14 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   el color oscuro de la app— y no se lee. `scripts/suite/check-drift.js` falla el
   build cuando la app no declara ni el color ni la tinta, o cuando los declara
   en hojas distintas.
+- **Un solo color de interfaz.** El color de marca de la app (`--accent`) es el
+  único que pinta la interfaz: el botón de menú, los botones (`.btn`,
+  `.btn-secondary`), la barra de progreso (`.progress-fill`), los enlaces y el
+  anillo de foco. Los colores de módulo (`--mod-*`) no son colores de
+  interfaz: marcan la identidad de una sección o de una actividad (el título,
+  las cards, los dibujos) y nunca se pintan en un control. Por eso una
+  actividad no declara color de botón propio: lo hereda del color de marca, y
+  así ninguna página mezcla el azul de otra cosa con el color de su app.
 - **Pie.** Enlaza al portal, a `about/` y a `legal/`. `data-suite-base` indica la ruta relativa a la raíz de la app;
   `data-suite-contact` añade un enlace mailto.
 - **Textos.** La cabecera necesita una sola cadena, `core.chrome.appName`, en los

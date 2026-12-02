@@ -104,6 +104,14 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   — black on the app's dark colour — and cannot be read.
   `scripts/suite/check-drift.js` fails the build when the app declares neither
   the colour nor the ink, or when it declares them in different stylesheets.
+- **One interface colour.** The app's brand colour (`--accent`) is the only
+  colour that paints the interface: the menu button, the buttons (`.btn`,
+  `.btn-secondary`), the progress bar (`.progress-fill`), the links and the
+  focus ring. Module colours (`--mod-*`) are not interface colours: they mark
+  the identity of a section or of an activity (the title, the cards, the
+  drawings) and never paint a control. That is why an activity does not
+  declare a button colour of its own: it inherits the brand colour, and no
+  page mixes another app's blue with the colour of its own app.
 - **Footer.** Links to the portal, `about/` and `legal/`. `data-suite-base` sets the relative path to
   the app root; `data-suite-contact` adds a mailto link.
 - **Labels.** The header needs one string, `core.chrome.appName`, in the app's

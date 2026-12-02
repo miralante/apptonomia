@@ -113,7 +113,12 @@ CI se instala al vuelo.
 - **Toda clave de localStorage empieza por `<slug>:`**, para que
   el cajón del ⚙️ borre los datos de la app sin `localStorage.clear()`.
 - **El color de la app vive en `assets/css/brand.css`**: `--accent` es el
-  color de la app y `--color-on-accent` el texto sobre ese color. La cabecera
+  color de la app y `--color-on-accent` el texto sobre ese color. Es el único
+  color de la interfaz: pinta el botón «← Menú», el «Volver», el título de una
+  subpágina, los botones, la barra de progreso, los enlaces y el anillo de
+  foco. Los colores de módulo (`--mod-*`) solo marcan la identidad de una
+  sección o de una actividad (el título, las cards, los dibujos): nunca
+  pintan un control. La cabecera
   compartida pinta con ese par sus botones sólidos (el «← Menú», el «Volver»
   y el título de una subpágina), así que una app que no los declara enseña una
   cabecera de un color que no es el suyo. Los dos van **en la misma hoja**,
