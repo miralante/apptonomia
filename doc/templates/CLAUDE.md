@@ -120,7 +120,7 @@ else belongs to a folder.
 
 The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
 apps by `apptonomia/scripts/suite/sync-suite-test-kit.js`, `apptonomia/scripts/suite/sync-check-common.js` and
-`scripts/suite/sync-suite-crawler.js`. Edit the canonical file and run the sync;
+`apptonomia/scripts/suite/sync-suite-crawler.js`. Edit the canonical file and run the sync;
 never edit a copy by hand.
 
 #### Commands
