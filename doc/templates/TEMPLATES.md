@@ -14,10 +14,10 @@ Do not copy it by hand. From the metaproject:
 
 ```bash
 cd apptonomia
-node scripts/new-app.js --slug mi-app --es "Mi App" --en "My App"
+node scripts/dev/new-app.js --slug mi-app --es "Mi App" --en "My App"
 ```
 
-[`scripts/new-app.js`](../../scripts/new-app.js) copies this folder to
+[`scripts/dev/new-app.js`](../../scripts/dev/new-app.js) copies this folder to
 `../mi-app`, fills every placeholder (reading and writing UTF-8, so
 accents and emoji survive), resolves the optional
 `{{#FLAG}}…{{/FLAG}}` sections, and stops — removing what it wrote —

@@ -14,10 +14,10 @@ No la copies a mano. Desde el metaproyecto:
 
 ```bash
 cd apptonomia
-node scripts/new-app.js --slug mi-app --es "Mi App" --en "My App"
+node scripts/dev/new-app.js --slug mi-app --es "Mi App" --en "My App"
 ```
 
-[`scripts/new-app.js`](../../scripts/new-app.js) copia esta carpeta a
+[`scripts/dev/new-app.js`](../../scripts/dev/new-app.js) copia esta carpeta a
 `../mi-app`, rellena todos los marcadores (lee y escribe en UTF-8, así
 que tildes y emojis llegan intactos), resuelve las secciones opcionales
 `{{#FLAG}}…{{/FLAG}}` y se detiene —borrando lo que había escrito— si

@@ -122,7 +122,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Generate an app from doc/templates and run its gates
-        # scripts/new-app.js into a temp folder, then its check.js, smoke-sw.js,
+        # scripts/dev/new-app.js into a temp folder, then its check.js, smoke-sw.js,
         # suite-markup.js, scan-secrets.js and Playwright smoke suite.
         run: node scripts/checks/check-template.js --ui
 

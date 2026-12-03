@@ -109,7 +109,7 @@ diccionarios estilo Sinonimia o entrenadores estilo Teclatlon.
 #    doc/templates/, rellena todos los marcadores en UTF-8 y se niega a
 #    terminar si alguno queda sin valor. No toca git.
 cd apptonomia
-node scripts/new-app.js --slug <slug> --es "<Nombre>" --en "<Name>"   [--email <correo de soporte>] [--shape single-purpose]   [--with HAS_CONTENT_CC_BY_SA] [--set CLAVE=valor]
+node scripts/dev/new-app.js --slug <slug> --es "<Nombre>" --en "<Name>"   [--email <correo de soporte>] [--shape single-purpose]   [--with HAS_CONTENT_CC_BY_SA] [--set CLAVE=valor]
 cd ../<slug>
 git init -b main
 git remote add origin git@github.com:miralante/<slug>.git
@@ -232,7 +232,7 @@ Reglas que no se rompen:
   en algún doc aparece un 404 que "redirige a la home", está mal.
 - **El servidor de test canónico es `scripts/dev/serve.js`** (copia byte a
   byte de `apptonomia/scripts/suite/serve.js`, repartida por
-  `apptonomia/scripts/sync-suite-test-kit.js`). Replica el
+  `apptonomia/scripts/suite/sync-suite-test-kit.js`). Replica el
   comportamiento de Cloudflare Pages, y `playwright.config.js` lo
   levanta como `webServer`.
 - **El smoke canónico es `tests/smoke.spec.js`** (3 tests: home + cajón
@@ -265,7 +265,7 @@ Para nacer con el contrato de test completo, la app nueva trae:
       si además lleva crawler); la plantilla no declara ninguno.
 
 La plantilla de [`doc/templates/`](../templates/) ya trae todo esto: se
-genera con `node scripts/new-app.js` y se verifica con
+genera con `node scripts/dev/new-app.js` y se verifica con
 `node scripts/checks/check-template.js`.
 
 ---

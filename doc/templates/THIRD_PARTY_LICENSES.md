@@ -6,7 +6,7 @@ file documents the licenses of the third-party assets shipped in the
 deployed site.
 
 > The optional sections below are wrapped in `{{#FLAG}} … {{/FLAG}}`
-> markers. `apptonomia/scripts/new-app.js` keeps a section when its
+> markers. `apptonomia/scripts/dev/new-app.js` keeps a section when its
 > flag is passed (`--with HAS_CONTENT_CC_BY_SA,HAS_THIRD_PARTY_IMAGES`)
 > and removes it otherwise, so the committed file never carries a
 > marker.

@@ -38,13 +38,13 @@ blocks with a canonical source are compared.
 
 | Block | Canonical source | Copied into | Sync script |
 |---|---|---|---|
-| **suite-chrome** (shared header and footer) | `scripts/suite/suite-chrome.js` (whole file) and `scripts/suite/suite-chrome.css` (marked block) | JS: `assets/js/suite-chrome.js`. CSS: the app's shared stylesheet. Targets: the scaffold, calculia, routime, memofun, okeymoney, teclatlon | `scripts/sync-suite-chrome.js` |
-| **answer-round** (right and wrong answer, hint) | `scripts/suite/answer-round.js` and `.css` (marked blocks) | `assets/js/feedback.js` and the shared stylesheet. Targets: calculia, memofun, okeymoney, routime, teclatlon, the scaffold (JS only) | `scripts/sync-answer-round.js` |
-| **reward-screen** (stars and summary) | `scripts/suite/reward-screen.js` and `.css` (marked blocks) | same as answer-round | `scripts/sync-answer-round.js` |
-| **celebrate** (achievement screen: congratulation, "Ya tienes X · A por las Y", button "A por más"; shown in the page, not as a layer; no timer, no end screen) | `scripts/suite/celebrate.js` and `.css` (marked blocks) | same as answer-round; also the new-app template's `assets/css/suite-base.css` | `scripts/sync-answer-round.js` |
-| **screen-body** (the body of a screen: a column at full width; the gap comes from the app's own `.stack`) | `scripts/suite/screen-body.css` (marked block) | the app's shared stylesheet; not the new-app template | `scripts/sync-answer-round.js` |
-| **stars-engine** (`window.MiralanteStars`) | `scripts/suite/stars-engine.js` (whole file) | `assets/js/stars-engine.js` (sinonimia: `js/stars-engine.js`). Targets: calculia, memofun, routime, sinonimia, teclatlon, the scaffold | `scripts/sync-stars-engine.js` |
-| **achievements-engine** (`window.ApptonomiaAchievements`) | `scripts/suite/achievements-engine.js` (whole file) | `assets/js/achievements-engine.js`. Targets: calculia, okeymoney, memofun, routime, teclatlon, the scaffold | `scripts/sync-achievements-engine.js` |
+| **suite-chrome** (shared header and footer) | `scripts/suite/suite-chrome.js` (whole file) and `scripts/suite/suite-chrome.css` (marked block) | JS: `assets/js/suite-chrome.js`. CSS: the app's shared stylesheet. Targets: the scaffold, calculia, routime, memofun, okeymoney, teclatlon | `scripts/suite/sync-suite-chrome.js` |
+| **answer-round** (right and wrong answer, hint) | `scripts/suite/answer-round.js` and `.css` (marked blocks) | `assets/js/feedback.js` and the shared stylesheet. Targets: calculia, memofun, okeymoney, routime, teclatlon, the scaffold (JS only) | `scripts/suite/sync-answer-round.js` |
+| **reward-screen** (stars and summary) | `scripts/suite/reward-screen.js` and `.css` (marked blocks) | same as answer-round | `scripts/suite/sync-answer-round.js` |
+| **celebrate** (achievement screen: congratulation, "Ya tienes X · A por las Y", button "A por más"; shown in the page, not as a layer; no timer, no end screen) | `scripts/suite/celebrate.js` and `.css` (marked blocks) | same as answer-round; also the new-app template's `assets/css/suite-base.css` | `scripts/suite/sync-answer-round.js` |
+| **screen-body** (the body of a screen: a column at full width; the gap comes from the app's own `.stack`) | `scripts/suite/screen-body.css` (marked block) | the app's shared stylesheet; not the new-app template | `scripts/suite/sync-answer-round.js` |
+| **stars-engine** (`window.MiralanteStars`) | `scripts/suite/stars-engine.js` (whole file) | `assets/js/stars-engine.js` (sinonimia: `js/stars-engine.js`). Targets: calculia, memofun, routime, sinonimia, teclatlon, the scaffold | `scripts/suite/sync-stars-engine.js` |
+| **achievements-engine** (`window.ApptonomiaAchievements`) | `scripts/suite/achievements-engine.js` (whole file) | `assets/js/achievements-engine.js`. Targets: calculia, okeymoney, memofun, routime, teclatlon, the scaffold | `scripts/suite/sync-achievements-engine.js` |
 
 Two kinds of copy exist:
 
@@ -76,8 +76,8 @@ pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
 kit) are app-specific.
 
 The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
-apps by `scripts/sync-suite-test-kit.js`, `scripts/sync-check-common.js` and
-`scripts/sync-suite-crawler.js`. `scripts/suite/check-drift.js` is the CI gate
+apps by `scripts/suite/sync-suite-test-kit.js`, `scripts/suite/sync-check-common.js` and
+`scripts/suite/sync-suite-crawler.js`. `scripts/suite/check-drift.js` is the CI gate
 that compares every copy with its canonical source.
 
 ## Commands
@@ -85,8 +85,8 @@ that compares every copy with its canonical source.
 Run from `apptonomia/`:
 
 ```bash
-node scripts/sync-suite-chrome.js            # --check (default): report drift, change nothing
-node scripts/sync-suite-chrome.js --apply    # copy the canonical sources where they differ
+node scripts/suite/sync-suite-chrome.js            # --check (default): report drift, change nothing
+node scripts/suite/sync-suite-chrome.js --apply    # copy the canonical sources where they differ
 ```
 
 The other sync scripts take the same two modes. Check mode exits with code 1
@@ -153,7 +153,7 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
 - **Timing.** The script renders as soon as it runs, which must happen after the
   mounts it fills. It also renders again on `DOMContentLoaded`, so it works from
   `<head>` too.
-- **Markup audit.** `scripts/sync-suite-chrome.js` checks every HTML page of the
+- **Markup audit.** `scripts/suite/sync-suite-chrome.js` checks every HTML page of the
   suite for both mounts and for both scripts (`suite-chrome.js`, `locale-picker.js`),
   and fails on the old `data-pie-app` marker. A page that cannot carry them is listed
   in `AUDIT_EXEMPT` with its reason.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/sync-suite-base.js
+// scripts/suite/sync-suite-base.js
 //
 // Keeps the suite base stylesheet identical in every app that adopts it.
 // The canonical source is the app template:
@@ -9,8 +9,8 @@
 //
 // Each app's brand (assets/css/brand.css) is NOT touched: it is owned by the app.
 //
-//   node scripts/sync-suite-base.js            # --check (default): report drift, change nothing
-//   node scripts/sync-suite-base.js --apply    # copy the canonical file where it differs
+//   node scripts/suite/sync-suite-base.js            # --check (default): report drift, change nothing
+//   node scripts/suite/sync-suite-base.js --apply    # copy the canonical file where it differs
 //
 // Node only, no dependencies. Exit code 1 when any copy differs (check mode).
 // Apps are added to TARGETS when they adopt the template.
@@ -20,7 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SUITE_ROOT = path.resolve(__dirname, '..', '..');
+const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
 const CANONICAL = path.join(SUITE_ROOT, 'apptonomia', 'doc', 'templates', 'assets', 'css', 'suite-base.css');
 const DEST = 'assets/css/suite-base.css';
 

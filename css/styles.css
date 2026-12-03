@@ -475,7 +475,7 @@ body > footer[data-suite-footer] { padding-inline: 48px; }
    Shared header and footer of every suite app, styles. ONE definition for the
    whole suite. Canonical source: apptonomia/scripts/suite/suite-chrome.css. The
    block between the markers is copied byte for byte into the app's shared
-   stylesheet by apptonomia/scripts/sync-suite-chrome.js. Never edit a copy by hand.
+   stylesheet by apptonomia/scripts/suite/sync-suite-chrome.js. Never edit a copy by hand.
 
    The header row reads left to right: brand (logo, name, byline), the activity
    block of a subpage (back link, icon, title) in the centre, then the controls

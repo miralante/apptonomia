@@ -13,7 +13,7 @@
 
    Shared rules (Cloudflare limits, inline scripts, CSP quoting) come from
    scripts/suite/check-common.js. Its copies in the other apps are kept in
-   sync by scripts/sync-check-common.js.
+   sync by scripts/suite/sync-check-common.js.
 
    Checks:
    1. JS syntax: every js/*.js parses (node --check).

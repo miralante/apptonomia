@@ -109,7 +109,7 @@ dictionaries or Teclatlon-style trainers.
 #    doc/templates/, fills every placeholder in UTF-8 and refuses to
 #    finish if one is left without a value. It never touches git.
 cd apptonomia
-node scripts/new-app.js --slug <slug> --es "<Nombre>" --en "<Name>"   [--email <support address>] [--shape single-purpose]   [--with HAS_CONTENT_CC_BY_SA] [--set KEY=value]
+node scripts/dev/new-app.js --slug <slug> --es "<Nombre>" --en "<Name>"   [--email <support address>] [--shape single-purpose]   [--with HAS_CONTENT_CC_BY_SA] [--set KEY=value]
 cd ../<slug>
 git init -b main
 git remote add origin git@github.com:miralante/<slug>.git
@@ -230,7 +230,7 @@ Rules that don't get broken:
   is wrong.
 - **The canonical test server is `scripts/dev/serve.js`** (a byte-for-byte
   copy of `apptonomia/scripts/suite/serve.js`, distributed by
-  `apptonomia/scripts/sync-suite-test-kit.js`). It replicates the
+  `apptonomia/scripts/suite/sync-suite-test-kit.js`). It replicates the
   Cloudflare Pages behaviour, and `playwright.config.js` runs it as the
   `webServer`.
 - **The canonical smoke is `tests/smoke.spec.js`** (3 tests: home +
@@ -263,7 +263,7 @@ To be born with the full test contract, the new app brings:
       when it ships the crawler); the template declares neither.
 
 The [`doc/templates/`](../templates/) scaffold already carries all of
-this: it is generated with `node scripts/new-app.js` and verified with
+this: it is generated with `node scripts/dev/new-app.js` and verified with
 `node scripts/checks/check-template.js`.
 
 ---

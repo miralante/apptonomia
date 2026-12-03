@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /*
- * scripts/new-app.js — creates a new suite app from doc/templates/.
+ * scripts/dev/new-app.js — creates a new suite app from doc/templates/.
  *
- *   node scripts/new-app.js --slug mi-app --es "Mi App" [--en "My App"] [options]
+ *   node scripts/dev/new-app.js --slug mi-app --es "Mi App" [--en "My App"] [options]
  *
  * Options:
  *   --dest <dir>        where to create it (default ../<slug>); must not exist or be empty
@@ -30,7 +30,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const TEMPLATE_DIR = path.join(__dirname, '..', 'doc', 'templates');
+const TEMPLATE_DIR = path.join(__dirname, '..', '..', 'doc', 'templates');
 const SKIP = new Set(['TEMPLATES.md', 'TEMPLATES.es.md']);
 const TEXT_EXT = /\.(md|html|css|js|json|toml|yml|yaml|txt|svg)$/i;
 const TEXT_NAMES = new Set(['_headers', '.assetsignore', '.graphifyignore', 'LICENSE']);
@@ -139,7 +139,7 @@ function render(text, values, flags) {
 function createApp(opts) {
   const values = valuesFor(opts);
   const flags = new Set(opts.with);
-  const dest = path.resolve(opts.dest || path.join(__dirname, '..', '..', values.SLUG));
+  const dest = path.resolve(opts.dest || path.join(__dirname, '..', '..', '..', values.SLUG));
   if (fs.existsSync(dest) && fs.readdirSync(dest).length) {
     throw new Error(`${dest} already exists and is not empty`);
   }

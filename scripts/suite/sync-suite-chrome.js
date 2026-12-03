@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/sync-suite-chrome.js
+// scripts/suite/sync-suite-chrome.js
 //
 // Keeps the shared header and footer identical in every suite app. Canonical
 // sources live in scripts/suite/:
@@ -12,8 +12,8 @@
 // at the end of the stylesheet, which must already exist. A missing JS file is
 // created.
 //
-//   node scripts/sync-suite-chrome.js            # --check (default): report drift, change nothing
-//   node scripts/sync-suite-chrome.js --apply    # copy the canonical sources where they differ
+//   node scripts/suite/sync-suite-chrome.js            # --check (default): report drift, change nothing
+//   node scripts/suite/sync-suite-chrome.js --apply    # copy the canonical sources where they differ
 //
 // Node only, no dependencies. Exit code 1 when any copy differs (check mode).
 //
@@ -27,8 +27,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const SUITE_ROOT = path.resolve(__dirname, '..', '..');
-const SUITE_DIR = path.join(__dirname, 'suite');
+const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
+const SUITE_DIR = path.join(__dirname);
 const NAME = 'suite-chrome';
 
 const TARGETS = [

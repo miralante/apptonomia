@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/sync-answer-round.js
+// scripts/suite/sync-answer-round.js
 //
 // Keeps the answer round and the closing reward screen identical in every suite
 // app. Each block is defined once in scripts/suite/ and copied, byte for byte and
@@ -14,8 +14,8 @@
 // markers is touched. A missing block is inserted (JS: before the IIFE's last
 // "})();"; CSS: at the end of the file).
 //
-//   node scripts/sync-answer-round.js            # --check (default): report drift, change nothing
-//   node scripts/sync-answer-round.js --apply    # copy the canonical blocks where they differ
+//   node scripts/suite/sync-answer-round.js            # --check (default): report drift, change nothing
+//   node scripts/suite/sync-answer-round.js --apply    # copy the canonical blocks where they differ
 //
 // Node only, no dependencies. Exit code 1 when any copy differs (check mode).
 
@@ -24,8 +24,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const SUITE_ROOT = path.resolve(__dirname, '..', '..');
-const SUITE_DIR = path.join(__dirname, 'suite');
+const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
+const SUITE_DIR = path.join(__dirname);
 
 // Apps that carry the blocks, with the shared files each one holds.
 const APPS = [

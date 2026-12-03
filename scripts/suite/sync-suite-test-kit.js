@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/sync-suite-test-kit.js
+// scripts/suite/sync-suite-test-kit.js
 //
 // Keeps the test kit of the suite identical in every app. Canonical sources
 // live in scripts/suite/:
@@ -14,9 +14,9 @@
 // The locale picker JS/CSS use doc/templates/ as their canonical source;
 // each app keeps only its layout path and locale-picker-config.js locally.
 //
-//   node scripts/sync-suite-test-kit.js            # --check (default): report drift, change nothing
-//   node scripts/sync-suite-test-kit.js --apply    # write the copies that differ
-//   node scripts/sync-suite-test-kit.js --only app1,app2
+//   node scripts/suite/sync-suite-test-kit.js            # --check (default): report drift, change nothing
+//   node scripts/suite/sync-suite-test-kit.js --apply    # write the copies that differ
+//   node scripts/suite/sync-suite-test-kit.js --only app1,app2
 //
 // Node only, no dependencies. Exit code 1 when any copy differs (check mode).
 
@@ -25,8 +25,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const SUITE_ROOT = path.resolve(__dirname, '..', '..');
-const SUITE_DIR = path.join(__dirname, 'suite');
+const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
+const SUITE_DIR = path.join(__dirname);
 const PORTAL = 'https://apptonomia.uk/';
 
 /* Each app: its name, its own stylesheets and scripts, and the mounts of the

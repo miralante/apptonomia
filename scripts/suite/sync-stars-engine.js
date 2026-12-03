@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// scripts/sync-stars-engine.js
+// scripts/suite/sync-stars-engine.js
 //
 // Keeps the stars engine identical in every suite app that shows stars.
 // Canonical source: scripts/suite/stars-engine.js (this folder's parent).
 //
-//   node scripts/sync-stars-engine.js            # --check (default): report drift, change nothing
-//   node scripts/sync-stars-engine.js --apply    # copy the canonical file where it differs
+//   node scripts/suite/sync-stars-engine.js            # --check (default): report drift, change nothing
+//   node scripts/suite/sync-stars-engine.js --apply    # copy the canonical file where it differs
 //
 // Node only, no dependencies. Exit code 1 when any copy differs (check mode).
 
@@ -15,8 +15,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const SUITE_ROOT = path.resolve(__dirname, '..', '..');
-const CANONICAL = path.join(__dirname, 'suite', 'stars-engine.js');
+const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
+const CANONICAL = path.join(__dirname, 'stars-engine.js');
 
 // Apps that show a star counter. ludia, okeymoney and apptonomia have none.
 const TARGETS = [

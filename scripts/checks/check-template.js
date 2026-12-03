@@ -7,7 +7,7 @@
  *   node scripts/checks/check-template.js --ui       # also the Playwright smoke suite
  *   node scripts/checks/check-template.js --keep     # keep the generated app and print its path
  *
- * It creates a throw-away app with scripts/new-app.js in the OS temp folder and
+ * It creates a throw-away app with scripts/dev/new-app.js in the OS temp folder and
  * runs, inside it: scripts/checks/check.js, scripts/checks/i18n.js, scripts/checks/smoke-sw.js,
  * scripts/checks/suite-markup.js and scripts/checks/scan-secrets.js (and, with --ui,
  * `playwright test` from the machine-wide install). Any failure fails this script.
@@ -19,7 +19,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { createApp } = require('../new-app.js');
+const { createApp } = require('../dev/new-app.js');
 
 const keep = process.argv.includes('--keep');
 const ui = process.argv.includes('--ui');

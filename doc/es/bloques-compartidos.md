@@ -38,13 +38,13 @@ enteros y bloques marcados que tienen una fuente canónica.
 
 | Bloque | Fuente canónica | Se copia en | Script de sincronización |
 |---|---|---|---|
-| **suite-chrome** (cabecera y pie compartidos) | `scripts/suite/suite-chrome.js` (fichero entero) y `scripts/suite/suite-chrome.css` (bloque marcado) | JS: `assets/js/suite-chrome.js`. CSS: la hoja compartida de la app. Destinos: la plantilla, calculia, routime, memofun, okeymoney, teclatlon | `scripts/sync-suite-chrome.js` |
-| **answer-round** (respuesta correcta e incorrecta, pista) | `scripts/suite/answer-round.js` y `.css` (bloques marcados) | `assets/js/feedback.js` y la hoja compartida. Destinos: calculia, memofun, okeymoney, routime, teclatlon, la plantilla (solo JS) | `scripts/sync-answer-round.js` |
-| **reward-screen** (estrellas y resumen) | `scripts/suite/reward-screen.js` y `.css` (bloques marcados) | igual que answer-round | `scripts/sync-answer-round.js` |
-| **celebrate** (pantalla de logros: felicitación, "Ya tienes X · A por las Y", botón "A por más"; se muestra en la propia página, no como capa; sin temporizador ni pantalla final) | `scripts/suite/celebrate.js` y `.css` (bloques marcados) | igual que answer-round; también `assets/css/suite-base.css` de la plantilla de app nueva | `scripts/sync-answer-round.js` |
-| **screen-body** (el cuerpo de una pantalla: columna a todo el ancho; el hueco lo pone el `.stack` de cada app) | `scripts/suite/screen-body.css` (bloque marcado) | la hoja compartida de cada app; no la plantilla de app nueva | `scripts/sync-answer-round.js` |
-| **stars-engine** (`window.MiralanteStars`) | `scripts/suite/stars-engine.js` (fichero entero) | `assets/js/stars-engine.js` (sinonimia: `js/stars-engine.js`). Destinos: calculia, memofun, routime, sinonimia, teclatlon, la plantilla | `scripts/sync-stars-engine.js` |
-| **achievements-engine** (`window.ApptonomiaAchievements`) | `scripts/suite/achievements-engine.js` (fichero entero) | `assets/js/achievements-engine.js`. Destinos: calculia, okeymoney, memofun, routime, teclatlon, la plantilla | `scripts/sync-achievements-engine.js` |
+| **suite-chrome** (cabecera y pie compartidos) | `scripts/suite/suite-chrome.js` (fichero entero) y `scripts/suite/suite-chrome.css` (bloque marcado) | JS: `assets/js/suite-chrome.js`. CSS: la hoja compartida de la app. Destinos: la plantilla, calculia, routime, memofun, okeymoney, teclatlon | `scripts/suite/sync-suite-chrome.js` |
+| **answer-round** (respuesta correcta e incorrecta, pista) | `scripts/suite/answer-round.js` y `.css` (bloques marcados) | `assets/js/feedback.js` y la hoja compartida. Destinos: calculia, memofun, okeymoney, routime, teclatlon, la plantilla (solo JS) | `scripts/suite/sync-answer-round.js` |
+| **reward-screen** (estrellas y resumen) | `scripts/suite/reward-screen.js` y `.css` (bloques marcados) | igual que answer-round | `scripts/suite/sync-answer-round.js` |
+| **celebrate** (pantalla de logros: felicitación, "Ya tienes X · A por las Y", botón "A por más"; se muestra en la propia página, no como capa; sin temporizador ni pantalla final) | `scripts/suite/celebrate.js` y `.css` (bloques marcados) | igual que answer-round; también `assets/css/suite-base.css` de la plantilla de app nueva | `scripts/suite/sync-answer-round.js` |
+| **screen-body** (el cuerpo de una pantalla: columna a todo el ancho; el hueco lo pone el `.stack` de cada app) | `scripts/suite/screen-body.css` (bloque marcado) | la hoja compartida de cada app; no la plantilla de app nueva | `scripts/suite/sync-answer-round.js` |
+| **stars-engine** (`window.MiralanteStars`) | `scripts/suite/stars-engine.js` (fichero entero) | `assets/js/stars-engine.js` (sinonimia: `js/stars-engine.js`). Destinos: calculia, memofun, routime, sinonimia, teclatlon, la plantilla | `scripts/suite/sync-stars-engine.js` |
+| **achievements-engine** (`window.ApptonomiaAchievements`) | `scripts/suite/achievements-engine.js` (fichero entero) | `assets/js/achievements-engine.js`. Destinos: calculia, okeymoney, memofun, routime, teclatlon, la plantilla | `scripts/suite/sync-achievements-engine.js` |
 
 Hay dos tipos de copia:
 
@@ -76,8 +76,8 @@ Los nombres de los scripts npm son el contrato (`npm run lint`,
 `scripts/suite/` (el kit canónico) son de cada app.
 
 El kit canónico vive en `apptonomia/scripts/suite/` y se reparte a las apps
-con `scripts/sync-suite-test-kit.js`, `scripts/sync-check-common.js` y
-`scripts/sync-suite-crawler.js`. `scripts/suite/check-drift.js` es la puerta
+con `scripts/suite/sync-suite-test-kit.js`, `scripts/suite/sync-check-common.js` y
+`scripts/suite/sync-suite-crawler.js`. `scripts/suite/check-drift.js` es la puerta
 de CI que compara cada copia con su fuente canónica.
 
 ## Comandos
@@ -85,8 +85,8 @@ de CI que compara cada copia con su fuente canónica.
 Desde `apptonomia/`:
 
 ```bash
-node scripts/sync-suite-chrome.js            # --check (por defecto): informa de diferencias, no cambia nada
-node scripts/sync-suite-chrome.js --apply    # copia las fuentes canónicas donde difieren
+node scripts/suite/sync-suite-chrome.js            # --check (por defecto): informa de diferencias, no cambia nada
+node scripts/suite/sync-suite-chrome.js --apply    # copia las fuentes canónicas donde difieren
 ```
 
 Los demás scripts de sincronización usan los mismos dos modos. El modo de
@@ -156,7 +156,7 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
 - **Momento.** El script pinta en cuanto se ejecuta, lo que debe ocurrir después de los
   montajes que rellena. También vuelve a pintar en `DOMContentLoaded`, así que funciona
   desde `<head>`.
-- **Auditoría de marcado.** `scripts/sync-suite-chrome.js` comprueba en cada página HTML
+- **Auditoría de marcado.** `scripts/suite/sync-suite-chrome.js` comprueba en cada página HTML
   de la suite que están los dos montajes y los dos scripts (`suite-chrome.js`,
   `locale-picker.js`), y falla si queda la marca antigua `data-pie-app`. Una página que
   no puede llevarlos se lista en `AUDIT_EXEMPT` con su motivo.

@@ -2,7 +2,7 @@
    Apptonomia feedback scaffold for new apps. Copy it to assets/js/feedback.js.
 
    The blocks between the suite markers are the same in every app: they are copied
-   from apptonomia/scripts/suite/ by apptonomia/scripts/sync-answer-round.js and
+   from apptonomia/scripts/suite/ by apptonomia/scripts/suite/sync-answer-round.js and
    must not be edited here. Everything outside the markers is the app's own:
    the sounds, the rest reminder and the success/encouragement messages.
    ========================================================================== */
@@ -111,7 +111,7 @@
      Apptonomia answer round. ONE definition for every suite app.
      Canonical source: apptonomia/scripts/suite/answer-round.js. The block between
      the begin/end markers is copied byte-for-byte into assets/js/feedback.js of
-     each app by apptonomia/scripts/sync-answer-round.js. Never edit a copy by hand.
+     each app by apptonomia/scripts/suite/sync-answer-round.js. Never edit a copy by hand.
 
      Rules (the same in every app):
        - Right answer: the chosen answer stays, the other answers are hidden, and
@@ -252,7 +252,7 @@
      Apptonomia closing screen of an activity. ONE definition for every suite app.
      Canonical source: apptonomia/scripts/suite/reward-screen.js. The block between
      the begin/end markers is copied byte for byte into assets/js/feedback.js of each
-     app by apptonomia/scripts/sync-answer-round.js. Never edit a copy by hand.
+     app by apptonomia/scripts/suite/sync-answer-round.js. Never edit a copy by hand.
 
      The reward is the stars won, with a short summary. Nothing else is shown here
      (no money, no points, no ranking). */
@@ -285,7 +285,7 @@
      Apptonomia achievement screen ("logros"). ONE definition for every suite app.
      Canonical source: apptonomia/scripts/suite/celebrate.js. The block between the
      begin/end markers is copied byte for byte into assets/js/feedback.js of each app
-     (and into the new-app template) by apptonomia/scripts/sync-answer-round.js.
+     (and into the new-app template) by apptonomia/scripts/suite/sync-answer-round.js.
      Never edit a copy by hand.
 
      The achievement is a state of the page, not a layer over it: it takes the place

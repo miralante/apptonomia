@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/sync-cloudflare-skills.js
+// scripts/suite/sync-cloudflare-skills.js
 //
 // Keep the per-project copy of every Cloudflare skill (cloudflare, wrangler,
 // workers-best-practices, durable-objects, agents-sdk, web-perf, turnstile-spin,
@@ -16,11 +16,11 @@
 //     `ask`/`update` graphify commands). They just need SHA-based copy/refresh.
 //
 // Usage:
-//   node scripts/sync-cloudflare-skills.js            # check (default)
-//   node scripts/sync-cloudflare-skills.js --apply    # copy where drifted
-//   node scripts/sync-cloudflare-skills.js --list     # show the canonical list
-//   node scripts/sync-cloudflare-skills.js --target <dir>...     # restrict
-//   node scripts/sync-cloudflare-skills.js --from <user-skills-dir>  # override source
+//   node scripts/suite/sync-cloudflare-skills.js            # check (default)
+//   node scripts/suite/sync-cloudflare-skills.js --apply    # copy where drifted
+//   node scripts/suite/sync-cloudflare-skills.js --list     # show the canonical list
+//   node scripts/suite/sync-cloudflare-skills.js --target <dir>...     # restrict
+//   node scripts/suite/sync-cloudflare-skills.js --from <user-skills-dir>  # override source
 //
 // Exit codes:
 //   0  success (no drift, or all drift fixed)
@@ -85,7 +85,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log('Usage: node scripts/sync-cloudflare-skills.js [(--check)|--apply] [--list] [--from <dir>] [--target <dir>...]');
+  console.log('Usage: node scripts/suite/sync-cloudflare-skills.js [(--check)|--apply] [--list] [--from <dir>] [--target <dir>...]');
   console.log('');
   console.log('Syncs the 13 Cloudflare skills from a single canonical source to every');
   console.log('Apptonomia suite project\'s .claude/skills/ folder.');
@@ -141,8 +141,8 @@ function copySkillFiles(srcRoot, dstRoot) {
 }
 
 function discoverSuiteDir() {
-  // <suite>/<project>/scripts/sync-cloudflare-skills.js — suite is two levels up.
-  return path.resolve(__dirname, '..', '..');
+  // <suite>/<project>/scripts/suite/sync-cloudflare-skills.js — suite is three levels up.
+  return path.resolve(__dirname, '..', '..', '..');
 }
 
 function resolveSource(args) {

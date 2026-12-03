@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const KIT = path.join(__dirname, '..', 'sync-suite-test-kit.js');
+const KIT = path.join(__dirname, '..', 'suite', 'sync-suite-test-kit.js');
 const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
 const source = fs.readFileSync(KIT, 'utf8').replace(/\nmain\(\);[\s\S]*$/, '\n');
 const sandbox = vm.createContext({ require, console, process, __dirname: path.dirname(KIT), __filename: KIT });

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// scripts/sync-check-common.js
+// scripts/suite/sync-check-common.js
 //
 // Keeps scripts/checks/check-common.js identical in every suite app and in the
 // new-app template. Canonical source: scripts/suite/check-common.js.
 //
-//   node scripts/sync-check-common.js            # --check (default): report drift, change nothing
-//   node scripts/sync-check-common.js --apply    # copy the canonical file where it differs
-//   node scripts/sync-check-common.js --only calculia,memofun   # limit to some targets
+//   node scripts/suite/sync-check-common.js            # --check (default): report drift, change nothing
+//   node scripts/suite/sync-check-common.js --apply    # copy the canonical file where it differs
+//   node scripts/suite/sync-check-common.js --only calculia,memofun   # limit to some targets
 //
 // Node only, no dependencies. Exit code 1 when any copy differs (check mode).
 
@@ -16,8 +16,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const SUITE_ROOT = path.resolve(__dirname, '..', '..');
-const CANONICAL = path.join(__dirname, 'suite', 'check-common.js');
+const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
+const CANONICAL = path.join(__dirname, 'check-common.js');
 
 const TARGETS = [
   { app: 'calculia', dest: 'scripts/checks/check-common.js' },
@@ -67,7 +67,7 @@ function main() {
   }
 
   if (!apply && drift) {
-    console.log(`\n${drift} copy(ies) out of date. Run: node scripts/sync-check-common.js --apply`);
+    console.log(`\n${drift} copy(ies) out of date. Run: node scripts/suite/sync-check-common.js --apply`);
     process.exitCode = 1;
   }
 }

@@ -46,7 +46,7 @@ Portada        index.html de la app: todo el catálogo
 ## Cómo funciona en el código
 
 El bloque del logro vive en `apptonomia/scripts/suite/celebrate.js` y `celebrate.css`,
-y `scripts/sync-answer-round.js` lo copia en el `assets/js/feedback.js` y la hoja
+y `scripts/suite/sync-answer-round.js` lo copia en el `assets/js/feedback.js` y la hoja
 compartida de cada app:
 
 - `celebrate(message, after, goal)` pone la recompensa en `<main>` (`#app-celebration`),

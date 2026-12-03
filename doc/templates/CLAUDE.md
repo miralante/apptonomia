@@ -112,9 +112,15 @@ the folder only says what kind of script it is. `scripts/ingest/` (the content
 pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
 kit in apptonomia) are app-specific.
 
+The root of `scripts/` is not a dumping ground: it holds only the entry
+points that run other scripts. Apptonomia keeps one there
+(`apptonomia/scripts/sync-graphify-skill.js`, the CLI that drives `graphify update` and
+the meta-graph builder); in every other app the root is empty. Everything
+else belongs to a folder.
+
 The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
-apps by `scripts/sync-suite-test-kit.js`, `scripts/sync-check-common.js` and
-`scripts/sync-suite-crawler.js`. Edit the canonical file and run the sync;
+apps by `apptonomia/scripts/suite/sync-suite-test-kit.js`, `apptonomia/scripts/suite/sync-check-common.js` and
+`scripts/suite/sync-suite-crawler.js`. Edit the canonical file and run the sync;
 never edit a copy by hand.
 
 #### Commands
@@ -366,7 +372,7 @@ canonical source for the policy is the metaproject's guide §7.
 Si la app muestra estrellas, usa `js/stars-engine.js` (`window.ApptonomiaStars`):
 logros cada 10 y el objetivo “a por” es el siguiente múltiplo de 5. No copies la lógica;
 el fichero es idéntico en todas las apps y lo mantiene el metaproyecto
-(`apptonomia/scripts/sync-stars-engine.js`). Pon las frases en `strings.<locale>.js`
+(`apptonomia/scripts/suite/sync-stars-engine.js`). Pon las frases en `strings.<locale>.js`
 (`stars.reached`, `stars.goal`) y muestra la línea con `ApptonomiaStars.goal(el, total, strings)`.
 `js/app.js` llama a `ApptonomiaStars.useStorageKey('{{SLUG}}:stars:last')` para que
 el cajón del ⚙️ borre también ese dato.
@@ -389,4 +395,4 @@ política completa está en `apptonomia/doc/es/spec.md` §2.6. En resumen:
 - Un logro nuevo se anuncia una sola vez, al terminar la actividad, con un aviso neutro. No hay página para perseguirlos ni aparecen en "Sobre la app".
 - Se guardan solo en el dispositivo, con la fecha de la primera vez.
 - Motor común: `js/achievements-engine.js` (`window.ApptonomiaAchievements`), copia idéntica del canónico `apptonomia/scripts/suite/achievements-engine.js`. Las reglas van en `js/achievements-catalog.js`, y los textos en `strings.<locale>.js` (`achievementNew`, `achievement<Id>`, `achievement<Id>Desc`).
-- Mantén las copias con `node apptonomia/scripts/sync-achievements-engine.js --apply`.
+- Mantén las copias con `node apptonomia/scripts/suite/sync-achievements-engine.js --apply`.

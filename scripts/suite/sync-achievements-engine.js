@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// scripts/sync-achievements-engine.js
+// scripts/suite/sync-achievements-engine.js
 //
 // Keeps the achievements engine identical in every suite app that gives
 // achievements. Canonical source: scripts/suite/achievements-engine.js.
 //
-//   node scripts/sync-achievements-engine.js            # --check (default): report drift, change nothing
-//   node scripts/sync-achievements-engine.js --apply    # copy the canonical file where it differs
+//   node scripts/suite/sync-achievements-engine.js            # --check (default): report drift, change nothing
+//   node scripts/suite/sync-achievements-engine.js --apply    # copy the canonical file where it differs
 //
 // Node only, no dependencies. Exit code 1 when any copy differs (check mode).
 
@@ -15,8 +15,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const SUITE_ROOT = path.resolve(__dirname, '..', '..');
-const CANONICAL = path.join(__dirname, 'suite', 'achievements-engine.js');
+const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
+const CANONICAL = path.join(__dirname, 'achievements-engine.js');
 
 // Apps that give achievements. Apps without rewards (sinonimia)
 // have none; the template is the scaffold every new sibling starts from.

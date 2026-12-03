@@ -16,7 +16,7 @@ const HERE = __dirname;
 const TEMPLATE_ROOT = path.resolve(HERE, '..', '..');
 const BEGIN = (name) => `/* suite:${name}:begin`;
 const END = (name) => `/* suite:${name}:end */`;
-const { APPS: TEST_KIT_APPS, render404: renderCanonical404 } = require('../sync-suite-test-kit.js');
+const { APPS: TEST_KIT_APPS, render404: renderCanonical404 } = require('./sync-suite-test-kit.js');
 
 // Paths for suite-chrome (the shared header AND footer component).
 const CHROME = {
@@ -211,7 +211,7 @@ function main() {
   if (problems.length) {
     console.error(`suite drift (${project}): ${problems.length} problem(s):`);
     for (const problem of problems) console.error(`  - ${problem}`);
-    console.error('Fix shared blocks from apptonomia/scripts/suite/ and sync them with the relevant scripts/sync-*.js --apply command.');
+    console.error('Fix shared blocks from apptonomia/scripts/suite/ and sync them with the relevant scripts/suite/sync-*.js --apply command.');
     process.exit(1);
   }
   console.log(`ok: all canonical suite components and scaffold files match (${project})`);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/sync-suite-crawler.js
+// scripts/suite/sync-suite-crawler.js
 //
 // Keeps the UI crawler of the suite identical in every app that has one.
 // The canonical source lives in scripts/suite/:
@@ -11,9 +11,9 @@
 // bytes serve every app and the per-app differences live in the `APP ===`
 // branches inside it.
 //
-//   node scripts/sync-suite-crawler.js            # --check (default): report drift, change nothing
-//   node scripts/sync-suite-crawler.js --apply    # write the copies that differ
-//   node scripts/sync-suite-crawler.js --only calculia,ludia
+//   node scripts/suite/sync-suite-crawler.js            # --check (default): report drift, change nothing
+//   node scripts/suite/sync-suite-crawler.js --apply    # write the copies that differ
+//   node scripts/suite/sync-suite-crawler.js --only calculia,ludia
 //
 // Node only, no dependencies. Exit code 1 when any copy differs (check mode).
 //
@@ -27,8 +27,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const SUITE_ROOT = path.resolve(__dirname, '..', '..');
-const SUITE_DIR = path.join(__dirname, 'suite');
+const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
+const SUITE_DIR = path.join(__dirname);
 const CANONICAL = 'ui-smoke.js';
 const REL = path.join('scripts', 'browser', 'ui-smoke.js');
 
