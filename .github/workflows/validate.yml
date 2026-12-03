@@ -48,7 +48,7 @@ jobs:
     # Enforces SPEC.md §4 ("Mandatory rule: zero mentions in the
     # user-facing product") across the public landing: index.html,
     # js/*.js, and about/privacidad.html. Mirrors the FORBIDDEN_TERMS
-    # blocklist in calculia/okeymoney/teclatlon/scripts/check.js and
+    # blocklist in calculia/okeymoney/teclatlon/scripts/checks/check.js and
     # sinonimia/scripts/validar.js (where js/data.*.js is excluded —
     # dictionary entries may legitimately name a real bureaucratic
     # concept; apptonomia ships no dictionary, so no such exception
@@ -65,7 +65,7 @@ jobs:
           node-version: "20"
 
       - name: Scan landing for disability/OT/minors mentions
-        run: node scripts/check-forbidden-terms.js
+        run: node scripts/checks/check-forbidden-terms.js
 
   cache-bump:
     name: sw.js VERSION bump check (skipped — portal has no sw.js)
@@ -87,7 +87,7 @@ jobs:
         # because the portal does not ship a service worker.
         env:
           DIFF_BASE: ${{ github.event.pull_request.base.sha || (github.event.before == '0000000000000000000000000000000000000000' && 'HEAD~1') || github.event.before }}
-        run: node scripts/check-version-bump.js
+        run: node scripts/checks/check-version-bump.js
 
   secrets-scan:
     name: secrets scan
@@ -102,7 +102,7 @@ jobs:
           node-version: "20"
 
       - name: Scan for accidentally committed secrets
-        run: node scripts/scan-secrets.js
+        run: node scripts/checks/scan-secrets.js
 
   template:
     name: new-app template produces a passing app
@@ -124,7 +124,7 @@ jobs:
       - name: Generate an app from doc/templates and run its gates
         # scripts/new-app.js into a temp folder, then its check.js, smoke-sw.js,
         # suite-markup.js, scan-secrets.js and Playwright smoke suite.
-        run: node scripts/check-template.js --ui
+        run: node scripts/checks/check-template.js --ui
 
   playwright:
     name: Playwright UI suite

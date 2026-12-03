@@ -4,7 +4,7 @@
 // Keeps the UI crawler of the suite identical in every app that has one.
 // The canonical source lives in scripts/suite/:
 //
-//   ui-smoke.js   -> <app>/scripts/ui-smoke.js   (whole file, copied as is)
+//   ui-smoke.js   -> <app>/scripts/browser/ui-smoke.js   (whole file, copied as is)
 //
 // The crawler is one file for the whole suite: it discovers the app it runs
 // in from the name of its own folder (`path.basename(ROOT)`), so the same
@@ -17,7 +17,7 @@
 //
 // Node only, no dependencies. Exit code 1 when any copy differs (check mode).
 //
-// Scope: the apps that own scripts/ui-smoke.js. Teclatlon keeps its own
+// Scope: the apps that own scripts/browser/ui-smoke.js. Teclatlon keeps its own
 // crawler (a different, much shorter one) and Apptonomia has none, so
 // neither takes part.
 
@@ -30,7 +30,7 @@ const crypto = require('crypto');
 const SUITE_ROOT = path.resolve(__dirname, '..', '..');
 const SUITE_DIR = path.join(__dirname, 'suite');
 const CANONICAL = 'ui-smoke.js';
-const REL = path.join('scripts', 'ui-smoke.js');
+const REL = path.join('scripts', 'browser', 'ui-smoke.js');
 
 /* Every app with the shared crawler. Teclatlon has its own (much shorter)
    crawler and Apptonomia has none: neither is listed here. */

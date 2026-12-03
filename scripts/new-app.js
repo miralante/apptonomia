@@ -23,7 +23,7 @@
  *      a value — a half-filled scaffold is worse than none.
  *
  * It never touches git, never pushes, never deploys. Plain Node, no dependencies.
- * scripts/check-template.js runs it into a temporary folder in CI.
+ * scripts/checks/check-template.js runs it into a temporary folder in CI.
  */
 'use strict';
 
@@ -110,7 +110,7 @@ function valuesFor(opts) {
     BUILD_DETAIL: '',
     FILES_DETAIL: '',
     ROUTING_DETAIL: '',
-    CACHE_DETAIL: '`sw.js` uses network-first for page navigations and cache-first for every other file in `FILES`: online clients receive the server copy and the cache is used offline. It declares a `VERSION` and a `FILES` precache list. Bump `VERSION` in the same commit whenever a listed file changes; `scripts/check-version-bump.js` enforces this in CI. Bump liberally so installed clients receive fixes. See `CLAUDE.md` §B.1',
+    CACHE_DETAIL: '`sw.js` uses network-first for page navigations and cache-first for every other file in `FILES`: online clients receive the server copy and the cache is used offline. It declares a `VERSION` and a `FILES` precache list. Bump `VERSION` in the same commit whenever a listed file changes; `scripts/checks/check-version-bump.js` enforces this in CI. Bump liberally so installed clients receive fixes. See `CLAUDE.md` §B.1',
     OPS_DETAIL: 'Push to the production branch to deploy automatically. Workers Builds handles production deploys, so no local `wrangler login` and no GitHub deploy secret are needed.',
     DOMAIN_DETAIL: '',
     PROJECT_NOTES: ''

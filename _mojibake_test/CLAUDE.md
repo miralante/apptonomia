@@ -87,7 +87,7 @@ location.
 | Public landing (SEO, Open Graph, JSON-LD `ItemList`, multilingual copy) | This repo's `index.html`, `js/strings.es.js`, `js/strings.en.js` |
 | **Suite compliance checklist** (UNE 153101, WCAG AAA, public-facing wording "usuario/a tipo", settings/data-reset, landing typography) | [`doc/en/guia-de-cumplimiento.md`](doc/en/guia-de-cumplimiento.md) �  [`doc/es/guia-de-cumplimiento.md`](doc/es/guia-de-cumplimiento.md) |
 | **Creating a new sibling** (required files, scripts, doc tree, sw.js cache contract) | [`doc/en/crear-app.md`](doc/en/crear-app.md) �  [`doc/es/crear-app.md`](doc/es/crear-app.md) |
-| **File templates for new siblings** (CLAUDE.md, README.md, sw.js, scripts/check.js, doc tree) | [`doc/templates/`](doc/templates/) |
+| **File templates for new siblings** (CLAUDE.md, README.md, sw.js, scripts/checks/check.js, doc tree) | [`doc/templates/`](doc/templates/) |
 | Cross-project convention: settings/data-reset pattern | [`doc/en/guia-de-cumplimiento.md` �5](doc/en/guia-de-cumplimiento.md#5-settings--data-reset-pattern) �  [`doc/es/guia-de-cumplimiento.md` �5](doc/es/guia-de-cumplimiento.md#5-settings--data-reset-pattern) � also �B.5.1 below for the canonical reference (`crear-app.md` + `doc/templates/`) |
 | Cross-project convention: landing typography | [`doc/en/guia-de-cumplimiento.md` ��6](doc/en/guia-de-cumplimiento.md#6-landing-typography) �  [`doc/es/guia-de-cumplimiento.md` ��6](doc/es/guia-de-cumplimiento.md#6-tipografҭa-del-portal) |
 | Human contribution flow | [`CONTRIBUTING.md`](CONTRIBUTING.md) �  [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) |
@@ -171,14 +171,14 @@ ships plain HTML/CSS/JS.
   index (one node per project + similarity edges); the deep graphs
   live inside each project's own `graphify-out/`.
 - **Per-project validation** (each project has its own
-  `node scripts/check.js`):
+  `node scripts/checks/check.js`):
   ```
-  cd ../calculia && node scripts/check.js
-  cd ../memofun   && node scripts/check.js
-  cd ../okeymoney && node scripts/check.js
-  cd ../sinonimia && node scripts/check.js
-  cd ../teclatlon && node scripts/check.js
-  cd ../routime   && node scripts/check.js
+  cd ../calculia && node scripts/checks/check.js
+  cd ../memofun   && node scripts/checks/check.js
+  cd ../okeymoney && node scripts/checks/check.js
+  cd ../sinonimia && node scripts/checks/check.js
+  cd ../teclatlon && node scripts/checks/check.js
+  cd ../routime   && node scripts/checks/check.js
   ```
 
 ### A.2 Mandatory workflow
@@ -220,7 +220,7 @@ git log --oneline -3
 
 #### A.2.3 Before finishing
 
-1. Run any relevant per-sibling `node scripts/check.js` (each
+1. Run any relevant per-sibling `node scripts/checks/check.js` (each
    sibling's only "test" step).
 2. Report only verifications you actually ran; clearly flag any
    remaining manual tests.
@@ -465,7 +465,7 @@ references** (not as the canon � the canon stays the
 ### B.6 GEO, AEO and LLMO (search-, answer-engine- and LLM-visibility)
 
 Beyond the classic SEO carried by `app.config.json` +
-`scripts/build-head.js` (title, description, Open Graph, Twitter
+`scripts/build/build-head.js` (title, description, Open Graph, Twitter
 Card, hreflang, JSON-LD `SoftwareApplication` / `BreadcrumbList`,
 sitemap, robots.txt), the metaproject and the six siblings adopt
 three additional layers, all defined in
@@ -476,20 +476,20 @@ three additional layers, all defined in
 - **GEO** ��� semantic / Dublin Core only. Six `<meta name="DC.*">`
   (title, creator, subject, description, language, type) plus
   `DC.rights`, sourced from `app.config.json > dc*` and rendered by
-  `scripts/build-head.js`. No `geo.region` / `geo.placename` since
+  `scripts/build/build-head.js`. No `geo.region` / `geo.placename` since
   the suite is global and bilingual.
 - **AEO** ��� `FAQPage` JSON-LD only, no visible FAQ block. 3����S5
   `{question, answer}` pairs per project in `app.config.json > faq`,
   injected as an extra `@type: FAQPage` node in the existing `@graph`
-  by `scripts/build-head.js`. No `QAPage`, no `SpeakableSpecification`,
+  by `scripts/build/build-head.js`. No `QAPage`, no `SpeakableSpecification`,
   no RSS/Atom feed (no real change surface).
-- **LLMO** ��� `/llms.txt` per project (`scripts/build-llms-txt.js`),
+- **LLMO** ��� `/llms.txt` per project (`scripts/build/build-llms-txt.js`),
   linked from `<head>` via `<link rel="alternate" type="text/markdown">`,
   plus a known-AI-crawler allowlist (GPTBot, ClaudeBot, Claude-Web,
   anthropic-ai, cohere-ai, PerplexityBot, CCBot, Google-Extended,
   Applebot-Extended) merged into the existing `robots.txt`.
 
 The four gates (Dublin Core count, FAQPage node, `llms.txt`
-existence, AI-crawler UA list) are enforced by `scripts/check.js`
+existence, AI-crawler UA list) are enforced by `scripts/checks/check.js`
 in the metaproject and in every sibling that adopts them ��� see
 the cross-project table in ��7.4 of either guide.

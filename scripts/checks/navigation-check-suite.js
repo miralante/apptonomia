@@ -5,7 +5,7 @@ var cp=require('child_process'),path=require('path');
 var projects=['calculia','memofun','okeymoney','routime','sinonimia','teclatlon'], failed=[];
 var base=process.argv[2];
 projects.forEach(function(p){
-  var args=[path.join(__dirname,'..',p,'scripts','navigation-check.js')];
+  var args=[path.join(__dirname, '..', '..', p, 'scripts', 'navigation-check.js')];
   if(base)args.push(base);
   console.log('\n=== '+p+' ===');
   var r=cp.spawnSync(process.execPath,args,{encoding:'utf8'});

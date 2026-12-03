@@ -25,7 +25,7 @@ If you are an AI agent working on this repository:
      [`doc/es/crear-app.md`](doc/es/crear-app.md) +
      [`doc/templates/`](doc/templates/)
    - **File templates for new siblings** (CLAUDE.md, README.md,
-     sw.js, scripts/check.js, doc tree) →
+     sw.js, scripts/checks/check.js, doc tree) →
      [`doc/templates/`](doc/templates/)
 3. Do not duplicate that content here. Keep `AGENTS.md` as a
    pointer.

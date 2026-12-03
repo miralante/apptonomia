@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /* ============================================================
-   Apptonomia: scripts/check.js
+   Apptonomia: scripts/checks/check.js
    Structural check with no dependencies (plain Node only).
-   Usage: node scripts/check.js
+   Usage: node scripts/checks/check.js
 
    Why a second check script: the sibling projects (Calculia,
    Memofun, Okeymoney, Sinonimia, Teclatlon, Routime, Ludia) all ship a
-   `scripts/check.js` as the canonical structural gate. Apptonomia's
-   zero-mention rule lives in `scripts/check-forbidden-terms.js`; this file
+   `scripts/checks/check.js` as the canonical structural gate. Apptonomia's
+   zero-mention rule lives in `scripts/checks/check-forbidden-terms.js`; this file
    covers the rest of the suite's standard structural checks, so
-   `node scripts/check.js` means the same thing in every app.
+   `node scripts/checks/check.js` means the same thing in every app.
 
    Shared rules (Cloudflare limits, inline scripts, CSP quoting) come from
    scripts/suite/check-common.js. Its copies in the other apps are kept in
@@ -32,9 +32,9 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const common = require('./suite/check-common.js');
+const common = require('../suite/check-common.js');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 const report = common.newReport();
 
 /* 1. JS syntax on js/*.js */

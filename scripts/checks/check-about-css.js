@@ -7,8 +7,8 @@
    must use the standard class names (no legacy names, no data-hue).
 
    Usage (from the Apptonomia root or from apptonomia/):
-     node apptonomia/scripts/check-about-css.js          # report only
-     node apptonomia/scripts/check-about-css.js --apply  # copy canonical to drifted apps
+     node apptonomia/scripts/checks/check-about-css.js          # report only
+     node apptonomia/scripts/checks/check-about-css.js --apply  # copy canonical to drifted apps
    Exit code 1 when drift is found in check mode.
    ============================================================ */
 'use strict';
@@ -16,7 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SUITE = path.resolve(__dirname, '..', '..');
+const SUITE = path.resolve(__dirname, '..', '..', '..');
 const CANON = path.join(SUITE, 'apptonomia', 'doc', 'templates', 'about', 'styles.css');
 const CANON_LEGAL = path.join(SUITE, 'apptonomia', 'doc', 'templates', 'legal', 'styles.css');
 const APPS = ['apptonomia', 'calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'sinonimia'];

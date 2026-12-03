@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/build-meta-graph.js
+// scripts/build/build-meta-graph.js
 //
 // Build a thin cross-project meta-graph for the Apptonomia suite.
 // One node per sibling project (in apptonomia/, calculia/, memofun/,
@@ -21,8 +21,8 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-const SUITE_DIR = path.resolve(__dirname, '..', '..');
-const OUT_DIR = path.join(__dirname, '..', 'graphify-out-meta');
+const SUITE_DIR = path.resolve(__dirname, '..', '..', '..');
+const OUT_DIR = path.join(__dirname, '..', '..', 'graphify-out-meta');
 const PROJECTS = ['apptonomia', 'calculia', 'memofun', 'okeymoney', 'sinonimia', 'teclatlon', 'routime', 'enroca'];
 
 // Tokens we strip when normalising community names: case, accents, punctuation.
@@ -170,7 +170,7 @@ function build() {
     meta: {
       suite_dir: SUITE_DIR,
       generated_at: new Date().toISOString(),
-      generator: 'apptonomia/scripts/build-meta-graph.js',
+      generator: 'apptonomia/scripts/build/build-meta-graph.js',
       node_count: nodes.length,
       edge_count: edges.length,
       min_edge_weight: 2,
@@ -231,7 +231,7 @@ function htmlShell(meta, nodes, edges) {
 <body>
 <header>
   <h1>Apptonomia meta-graph</h1>
-  <p>One node per sibling project. Two edge kinds: grey undirected edges between siblings (weight = number of normalised community names shared between two per-project graphs) and orange directed edges from <code>apptonomia</code> to each sibling (the metaproject root that carries the cross-project plumbing). Built by <code>apptonomia/scripts/build-meta-graph.js</code>.</p>
+  <p>One node per sibling project. Two edge kinds: grey undirected edges between siblings (weight = number of normalised community names shared between two per-project graphs) and orange directed edges from <code>apptonomia</code> to each sibling (the metaproject root that carries the cross-project plumbing). Built by <code>apptonomia/scripts/build/build-meta-graph.js</code>.</p>
 </header>
 <div id="chart"></div>
 <div id="tooltip"></div>

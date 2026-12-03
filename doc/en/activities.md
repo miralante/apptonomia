@@ -71,7 +71,7 @@ suite. The plumbing surfaces are:
 
 - **No third-party runtime.** The landing and the plumbing
   scripts make no `fetch` to an external host at runtime.
-- **No build step.** `node scripts/check.js`, `node scripts/
+- **No build step.** `node scripts/checks/check.js`, `node scripts/
   sync-graphify-skill.js`, and `node scripts/
   build-meta-graph.js` are plain Node scripts — no `npm
   install` needed.

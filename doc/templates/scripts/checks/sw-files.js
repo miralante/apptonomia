@@ -1,6 +1,6 @@
 /*
- * scripts/sw-files.js — reads the precache list of sw.js. Shared by
- * scripts/check.js and scripts/smoke-sw.js so both parse it the same way.
+ * scripts/checks/sw-files.js — reads the precache list of sw.js. Shared by
+ * scripts/checks/check.js and scripts/checks/smoke-sw.js so both parse it the same way.
  * No dependencies.
  */
 'use strict';

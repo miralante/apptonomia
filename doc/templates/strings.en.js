@@ -1,5 +1,5 @@
 /* {{DISPLAY_EN}} — interface strings, in English. Same keys as strings.es.js:
-   scripts/check.js fails when they differ. */
+   scripts/checks/check.js fails when they differ. */
 window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({

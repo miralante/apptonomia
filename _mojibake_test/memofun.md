@@ -98,7 +98,7 @@ Run before any modification:
 ```bash
 git status --short
 git log --oneline -3
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 Keep uncommitted changes that are not yours (A.3 covers destructive
@@ -116,12 +116,12 @@ belongs to the in-flight work before adding new changes.
 
 #### A.2.3 Before finishing
 
-1. Always run `node scripts/check.js`  it enforces i18n parity, the
+1. Always run `node scripts/checks/check.js`  it enforces i18n parity, the
    no-clinical-language rule, `sw.js`/`manifest.json`/`decks/`
    integrity, and CSP quoting in one pass (92 checks).
 2. If this project ships a service worker (see �B.1): bump `VERSION`
    in `sw.js` whenever a cached file changes, and add any new file to
-   `FILES`. Run `node scripts/check-version-bump.js` to verify the
+   `FILES`. Run `node scripts/checks/check-version-bump.js` to verify the
    bump is consistent (this is the same check that runs as the
    `cache-bump` job in `.github/workflows/ci.yml`  run it locally
    before pushing so the CI gate doesn't fail later).
@@ -130,7 +130,7 @@ belongs to the in-flight work before adding new changes.
    that runs as the `i18n-smoke` job in `.github/workflows/ci.yml`
    (which uses `continue-on-error: true`; pass `--strict` if you want
    it to gate the build).
-4. Run `node scripts/scan-secrets.js` if your change touched anything
+4. Run `node scripts/checks/scan-secrets.js` if your change touched anything
    that might look like an API key, a token, or a private key  same
    check as the `secrets-scan` job in CI, runnable locally before
    pushing to catch the issue without burning a CI run.
@@ -180,7 +180,7 @@ should be cached):
 - Edit `sw.js` and increment the `VERSION` literal (e.g.
   `memofun-vN` � `memofun-vN+1`).
 - Add any new file to `FILES` / `ARCHIVOS` at the same time.
-- Run `node scripts/check-version-bump.js` to verify the bump is
+- Run `node scripts/checks/check-version-bump.js` to verify the bump is
   consistent with the changes (this is the same check that runs
   as the `cache-bump` job in CI  run it locally before pushing
   so the CI gate doesn't fail later).
@@ -526,7 +526,7 @@ unchanged and still binding.
    as a default. **Size budget: the saved file in
    `assets/img/decks/<deck-slug>/<file>.<ext>` must end up under
    200 KB on disk** (d1024 px on the long edge) 
-   `scripts/check.js` **fails the build over 200 KB**, a hard
+   `scripts/checks/check.js` **fails the build over 200 KB**, a hard
    gate, not a soft aesthetic preference. Save it under
    `assets/img/decks/<deck-slug>/<file>.<ext>` and fill in all of
    `imagen`'s subfields, including the TASL attribution
@@ -564,6 +564,6 @@ as part of every change:
 - `node scripts/limpiar-graphify-cache.js`  dry-run; shows what
   would be removed from `graphify-out/`. Pass `--apply` to actually
   delete it (safe: the next graphify run rebuilds it from scratch).
-- `node scripts/scan-secrets.js`  pattern-based grep that the CI
+- `node scripts/checks/scan-secrets.js`  pattern-based grep that the CI
   `secrets-scan` job runs in push; useful to run locally before
   pushing if your diff added anything that looks like a token.

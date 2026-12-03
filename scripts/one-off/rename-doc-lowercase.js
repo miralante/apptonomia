@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/rename-doc-lowercase.js
+// scripts/one-off/rename-doc-lowercase.js
 //
 // One-time lowercasing pass for `doc/<lang>/*.md` filenames across the
 // Apptonomia suite. Designed for the cross-project plumbing in this
@@ -44,10 +44,10 @@
 //
 // Usage:
 //
-//   node scripts/rename-doc-lowercase.js                    # default: check mode on all siblings
-//   node scripts/rename-doc-lowercase.js --apply            # actually rename + update refs + bump VERSION
-//   node scripts/rename-doc-lowercase.js --target ../<proj> # restrict to one sibling (repeatable)
-//   node scripts/rename-doc-lowercase.js --dry-run          # show what would change without touching anything
+//   node scripts/one-off/rename-doc-lowercase.js                    # default: check mode on all siblings
+//   node scripts/one-off/rename-doc-lowercase.js --apply            # actually rename + update refs + bump VERSION
+//   node scripts/one-off/rename-doc-lowercase.js --target ../<proj> # restrict to one sibling (repeatable)
+//   node scripts/one-off/rename-doc-lowercase.js --dry-run          # show what would change without touching anything
 //                                                            #   (uses `git mv` for renames so the diff is visible)
 //
 // Flags:
@@ -123,8 +123,8 @@ const SUITE_SLUGS = [
 ];
 
 function discoverSuiteDir() {
-  // this script lives at apptonomia/scripts/rename-doc-lowercase.js
-  return path.resolve(__dirname, '..', '..');
+  // this script lives at apptonomia/scripts/one-off/rename-doc-lowercase.js
+  return path.resolve(__dirname, '..', '..', '..');
 }
 
 function defaultTargets(suiteDir, includeMeta) {
@@ -164,7 +164,7 @@ function parseArgs(argv) {
 function printUsage() {
   console.log([
     'Usage:',
-    '  node scripts/rename-doc-lowercase.js [--check | --apply | --dry-run]',
+    '  node scripts/one-off/rename-doc-lowercase.js [--check | --apply | --dry-run]',
     '                                       [--target <dir> ...] [--include-meta]',
     '',
     'Default is --check. See the script header for the full reference.',

@@ -2,13 +2,13 @@
 # deploys from its Git connector, reading wrangler.toml and _headers.
 #
 # Jobs:
-#   check        scripts/check.js — syntax, anatomy, i18n parity, sw.js ↔ disk,
+#   check        scripts/checks/check.js — syntax, anatomy, i18n parity, sw.js ↔ disk,
 #                .assetsignore, placeholders. Also the shared-markup audit.
-#   cache-bump   scripts/check-version-bump.js — a cached file changed without
+#   cache-bump   scripts/checks/check-version-bump.js — a cached file changed without
 #                a VERSION bump in sw.js. Needs the full history: with a shallow
 #                clone the PR base is missing and the script would silently fall
 #                back to HEAD~1, checking only the last commit.
-#   secrets-scan scripts/scan-secrets.js — best-effort pattern scan.
+#   secrets-scan scripts/checks/scan-secrets.js — best-effort pattern scan.
 #   ui           npm run test:sw (service-worker smoke) and npm run test:ui
 #                (the Playwright specs in tests/). Locally Playwright is the
 #                machine-wide install (CLAUDE.md); here it is installed on the
@@ -16,7 +16,7 @@
 #
 # The gate names are the contract of the suite, not the technology behind
 # them: `test:ui` is always the Playwright suite and `test:crawl` is always
-# the crawler (only in the apps that ship scripts/ui-smoke.js). Every gate
+# the crawler (only in the apps that ship scripts/browser/ui-smoke.js). Every gate
 # invoked here must exist in package.json, or the step fails silently.
 name: Validate
 
@@ -67,7 +67,7 @@ jobs:
         # parent commit on a branch's first push (event.before is all zeros).
         env:
           DIFF_BASE: ${{ github.event.pull_request.base.sha || (github.event.before == '0000000000000000000000000000000000000000' && 'HEAD~1') || github.event.before }}
-        run: node scripts/check-version-bump.js
+        run: node scripts/checks/check-version-bump.js
 
   secrets-scan:
     name: scan for committed secrets
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-      - run: node scripts/scan-secrets.js
+      - run: node scripts/checks/scan-secrets.js
 
   ui:
     name: service worker and Playwright smoke

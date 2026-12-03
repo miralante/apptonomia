@@ -1,6 +1,6 @@
 /* {{DISPLAY_ES}} — textos de la interfaz, en español (fuente de verdad).
    Las claves son código y van en inglés. strings.en.js debe tener las mismas
-   claves: scripts/check.js falla si no coinciden. */
+   claves: scripts/checks/check.js falla si no coinciden. */
 window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({

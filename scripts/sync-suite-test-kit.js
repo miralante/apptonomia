@@ -4,7 +4,7 @@
 // Keeps the test kit of the suite identical in every app. Canonical sources
 // live in scripts/suite/:
 //
-//   serve.js           -> <app>/scripts/serve.js         (whole file, copied as is)
+//   serve.js           -> <app>/scripts/dev/serve.js         (whole file, copied as is)
 //   tests-playwright.js-> <app>/tests/playwright.js       (whole file, copied as is)
 //   smoke.spec.js      -> <app>/tests/smoke.spec.js       (whole file, copied as is)
 //   404-page.html      -> <app>/404.html                  (rendered with the app's values)
@@ -158,7 +158,7 @@ function render404(spec) {
 /* The files this script owns in every app: the copied ones and the rendered one. */
 function targetsOf(app) {
   const targets = [
-    { rel: path.join(app, 'scripts', 'serve.js'), canonical: 'serve.js' },
+    { rel: path.join(app, 'scripts', 'dev', 'serve.js'), canonical: 'serve.js' },
     { rel: path.join(app, 'tests', 'playwright.js'), canonical: 'tests-playwright.js' },
     { rel: path.join(app, 'tests', 'smoke.spec.js'), canonical: 'smoke.spec.js' }
   ];

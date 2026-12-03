@@ -37,7 +37,7 @@ pushes and never deploys. Then follow
 | `--with A,B` | none | keeps the `{{#A}}…{{/A}}` sections (`HAS_CONTENT_CC_BY_SA`, `HAS_THIRD_PARTY_IMAGES`) |
 | `--set KEY=value` | — | any placeholder; the rest of the CI-CD.md / SECURITY.md ones have neutral defaults in `new-app.js` |
 
-**The template is tested.** `node scripts/check-template.js --ui`
+**The template is tested.** `node scripts/checks/check-template.js --ui`
 generates a throw-away app and runs its `check.js`, `smoke-sw.js`,
 `suite-markup.js`, `scan-secrets.js` and the shared Playwright smoke. The
 metaproject CI runs it on every push, so a change here that breaks a
@@ -99,9 +99,9 @@ touching the sibling repos.
 `npm run lint`, `npm run lint:markup`, `npm run test:ui` (the shared
 Playwright smoke in `tests/smoke.spec.js`) and `npm run test:sw`, plus `npm run serve` (the
 canonical server, for manual use). The template ships **no** crawler
-(`scripts/ui-smoke.js`), so it does **not** declare `test:crawl`: a gate
+(`scripts/browser/ui-smoke.js`), so it does **not** declare `test:crawl`: a gate
 pointing at a missing file is worse than no gate at all. If the app
-adopts the canonical crawler, the gate is `node scripts/ui-smoke.js`.
+adopts the canonical crawler, the gate is `node scripts/browser/ui-smoke.js`.
 Playwright is not a project dependency: it never goes into
 `devDependencies`; locally it comes from the machine-wide install and in
 CI it is installed on the fly.

@@ -135,7 +135,7 @@ aristas:
   `apptonomia → <hermano>`, reflejando que el metaproyecto carga
   el plumbing entre proyectos.
 
-El meta-grafo se regenera con `scripts/build-meta-graph.js`
+El meta-grafo se regenera con `scripts/build/build-meta-graph.js`
 después de cada ejecución de `update --apply`. No es la fuente
 de verdad de ningún hermano — el `graphify-out/graph.json`
 propio de cada hermano lo es.
@@ -182,7 +182,7 @@ Receta:
    que `js/strings.es.js`, traducido.
 2. Añade el locale a la lista `SUPPORTED` en `js/bootstrap.js`.
 3. Añade un botón al selector de idioma en `index.html`.
-4. Actualiza `scripts/check.js` para incluir el nuevo locale en
+4. Actualiza `scripts/checks/check.js` para incluir el nuevo locale en
    el chequeo de paridad.
 5. Actualiza los badges de `README.md` + `README.es.md` (el
    badge `i18n`) para listar el nuevo locale.
@@ -241,7 +241,7 @@ detalles específicos por app.
 ## 6. Testing
 
 No hay `npm test` en este repo. El chequeo estructural es
-`node scripts/check.js`, que:
+`node scripts/checks/check.js`, que:
 
 1. Verifica que cada archivo `.js` del árbol enviado parsee.
 2. Verifica que `_redirects` se mantenga dentro de los límites

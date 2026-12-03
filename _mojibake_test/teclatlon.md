@@ -102,7 +102,7 @@ plain HTML/CSS/JS served as static files.
 - **Validate everything** (this repo's only "test" step, and what CI
   runs on every PR via `.github/workflows/validate.yml`):
   ```
-  node scripts/check.js
+  node scripts/checks/check.js
   ```
   It checks JS syntax, es/en key parity between `strings.es.js` and
   `strings.en.js` (root app and `legal/`), that every `sw.js` `FILES`
@@ -157,7 +157,7 @@ Run before any modification:
 ```bash
 git status --short
 git log --oneline -3
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 Keep uncommitted changes that are not yours (A.3 covers destructive
@@ -175,10 +175,10 @@ belongs to the in-flight work before adding new changes.
 
 #### A.2.3 Before finishing
 
-1. Always run `node scripts/check.js`.
+1. Always run `node scripts/checks/check.js`.
 2. If this project ships a service worker (see �B.1): bump `VERSION`
    in `sw.js` whenever a cached file changes, and add any new file to
-   `FILES`. Run `node scripts/check-version-bump.js` to verify the
+   `FILES`. Run `node scripts/checks/check-version-bump.js` to verify the
    bump is consistent.
 3. If you touched `index.html`, `styles.css`, `sw.js`, `app.js`,
    `data.js`, the `strings.*.js` or `assets/js/*` files, or added
@@ -238,7 +238,7 @@ cached):
 - Edit `sw.js` and increment the `VERSION` literal (e.g.
   `teclatlon-vN` � `teclatlon-vN+1`).
 - Add any new file to `FILES` at the same time.
-- Run `node scripts/check-version-bump.js` to verify the bump is
+- Run `node scripts/checks/check-version-bump.js` to verify the bump is
   consistent with the changes (this is the same check that runs
   as the `cache-bump` job in CI  run it locally before pushing
   so the CI gate doesn't fail later).
@@ -277,7 +277,7 @@ also the source of �A.2.3 step 2.
   parity. If a new locale is added, the same change applies there
   too. Never ship a product change that exists only in one language.
 - **Self-test**: change the `es` file, then mirror in the `en` file
-  before opening the PR. `scripts/check.js` enforces key parity but
+  before opening the PR. `scripts/checks/check.js` enforces key parity but
   not translation quality  proofread both.
 - Full reference (App.i18n core, number/time formatting, recipe to
   add a third language): [`doc/en/I18N.md`](doc/en/I18N.md) �

@@ -197,7 +197,7 @@ npm run test:ui
 
 | Command | What it checks |
 |---|---|
-| `npm run lint` | Structural checks (`scripts/check.js`): JS syntax, canonical file anatomy, `sw.js` ↔ disk parity, es/en key parity, catalog-parity lock |
+| `npm run lint` | Structural checks (`scripts/checks/check.js`): JS syntax, canonical file anatomy, `sw.js` ↔ disk parity, es/en key parity, catalog-parity lock |
 | `npm run lint:markup` | The shared header/footer of every page (`scripts/checks/suite-markup.js`) |
 | `npm run test:ui` | The Playwright specs in `tests/`, in real Chromium |
 
@@ -208,7 +208,7 @@ If the sibling is a PWA, also run:
 
 ```bash
 npm run test:sw
-node scripts/check-version-bump.js
+node scripts/checks/check-version-bump.js
 ```
 
 `npm run test:sw` checks that every precached file loads and that the 404
@@ -226,7 +226,7 @@ the URL that was asked for and never redirects.
 
 Playwright is **not** a project dependency: locally it comes from the
 machine-wide install, in CI it is installed on the fly. The crawler gate
-(`test:crawl`, `node scripts/ui-smoke.js`) exists only in the apps that ship
+(`test:crawl`, `node scripts/browser/ui-smoke.js`) exists only in the apps that ship
 that file.
 
 ---

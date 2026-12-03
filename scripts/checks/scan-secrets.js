@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Apptonomia — scripts/scan-secrets.js
+ * Apptonomia — scripts/checks/scan-secrets.js
  *
  * Best-effort scan for accidentally committed secrets (API keys, tokens,
  * private keys, etc.). Pattern-based grep over the working tree; not a
@@ -8,11 +8,11 @@
  * (https://docs.github.com/code-security/secret-scanning) but a fast
  * pre-commit / pre-push check that catches the most obvious mistakes.
  *
- * Run manually: node scripts/scan-secrets.js
+ * Run manually: node scripts/checks/scan-secrets.js
  *
  * Wired into the `secrets-scan` job in .github/workflows/validate.yml so
  * every push and PR is checked with the exact same logic. Same shape as
- * the sibling projects' scripts/scan-secrets.js (memofun, routime); this
+ * the sibling projects' scripts/checks/scan-secrets.js (memofun, routime); this
  * copy exists because the workflow referenced a script that had never
  * been committed here — and the YAML error that would have surfaced the
  * missing file also stopped the whole workflow from starting.
@@ -25,7 +25,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 const PATTERNS = [
   'api[_-]?key',
   'secret[_-]?key',
@@ -49,8 +49,8 @@ const PATTERN_RE = new RegExp(PATTERNS.join('|'), 'i');
 // pattern-bearing string in a script or workflow.
 const PRUNED_DIRS = ['.git', 'node_modules', '.claude', '.wrangler', 'graphify-out', 'test-results'];
 const EXEMPT_FILES = [
-  'scripts/scan-secrets.js',          // defines PATTERNS as a Node array
-  'doc/templates/scripts/scan-secrets.js', // the new-app copy of this file
+  'scripts/checks/scan-secrets.js',          // defines PATTERNS as a Node array
+  'doc/templates/scripts/checks/scan-secrets.js', // the new-app copy of this file
   '.github/workflows/validate.yml'    // names the secrets it injects
 ].map((p) => p.toLowerCase());
 

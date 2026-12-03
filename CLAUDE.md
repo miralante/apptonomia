@@ -109,7 +109,7 @@ location.
 | **Suite compliance checklist** (UNE 153101, WCAG AAA, public-facing wording "usuario/a tipo", settings/data-reset, landing typography) | [`doc/en/guia-de-cumplimiento.md`](doc/en/guia-de-cumplimiento.md) → [`doc/es/guia-de-cumplimiento.md`](doc/es/guia-de-cumplimiento.md) |
 | **Pedagogical guide for creating learning elements across the suite** | [`doc/en/creating-elements-guide.md`](doc/en/creating-elements-guide.md) ↔ [`doc/es/guia-crear-elementos.md`](doc/es/guia-crear-elementos.md) |
 | **Creating a new sibling** (required files, scripts, doc tree, sw.js cache contract) | [`doc/en/crear-app.md`](doc/en/crear-app.md) → [`doc/es/crear-app.md`](doc/es/crear-app.md) |
-| **File templates for new siblings** (CLAUDE.md, README.md, sw.js, scripts/check.js, SECURITY, doc tree) | [`doc/templates/`](doc/templates/) |
+| **File templates for new siblings** (CLAUDE.md, README.md, sw.js, scripts/checks/check.js, SECURITY, doc tree) | [`doc/templates/`](doc/templates/) |
 | Cross-project convention: settings/data-reset pattern | [`doc/en/guia-de-cumplimiento.md` §5](doc/en/guia-de-cumplimiento.md#5-settings--data-reset-pattern) ↔ [`doc/es/guia-de-cumplimiento.md` §5](doc/es/guia-de-cumplimiento.md#5-settings--data-reset-pattern) — also §B.5.1 below for the canonical reference (`crear-app.md` + `doc/templates/`) |
 | Cross-project convention: landing typography | [`doc/en/guia-de-cumplimiento.md` §6](doc/en/guia-de-cumplimiento.md#6-landing-typography) → [`doc/es/guia-de-cumplimiento.md` §6](doc/es/guia-de-cumplimiento.md#6-tipografía-del-portal) |
 | Human contribution flow | [`CONTRIBUTING.md`](CONTRIBUTING.md) → [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) |
@@ -137,6 +137,31 @@ Every project listed below has its own `CLAUDE.md`, its own `sw.js`
 > without naming one, ask which one before editing. Each sibling has
 > its own version bumping, its own cache contract, and its own deploy
 > channel — touching one is never automatic for the others.
+
+## Scripts layout (suite-wide)
+
+Every app of the suite organises `scripts/` the same way, so a script that
+lives in one app can be found in the same place in the others:
+
+| Folder | What lives there |
+|---|---|
+| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
+| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
+| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
+| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
+| `scripts/dev/` | local servers, git hooks and housekeeping |
+| `scripts/one-off/` | one-shot scripts, kept for the record |
+
+The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
+`npm run test:sw`, `npm run test:sw-redirects`, `npm run test:offline`);
+the folder only says what kind of script it is. `scripts/ingest/` (the content
+pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
+kit in apptonomia) are app-specific.
+
+The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
+apps by `scripts/sync-suite-test-kit.js`, `scripts/sync-check-common.js` and
+`scripts/sync-suite-crawler.js`. Edit the canonical file and run the sync;
+never edit a copy by hand.
 
 #### A.1.2 Commands
 
@@ -207,7 +232,7 @@ ships plain HTML/CSS/JS.
   cd ../sinonimia  && npm run lint
   cd ../teclatlon  && npm run lint
   ```
-  `npm run lint` is `node scripts/check.js`; `npm run lint:markup` is
+  `npm run lint` is `node scripts/checks/check.js`; `npm run lint:markup` is
   `node scripts/checks/suite-markup.js` (the shared header/footer
   component check). Both run in each app's own CI
   (`.github/workflows/validate.yml`).
@@ -507,7 +532,7 @@ references** (not as the canon — the canon stays the
 ### B.6 GEO, AEO and LLMO (search-, answer-engine- and LLM-visibility)
 
 Beyond the classic SEO carried by `app.config.json` +
-`scripts/build-head.js` (title, description, Open Graph, Twitter
+`scripts/build/build-head.js` (title, description, Open Graph, Twitter
 Card, hreflang, JSON-LD `SoftwareApplication` / `BreadcrumbList`,
 sitemap, robots.txt), the metaproject and the six siblings adopt
 three additional layers, all defined in
@@ -518,21 +543,21 @@ three additional layers, all defined in
 - **GEO** — semantic / Dublin Core only. Six `<meta name="DC.*">`
   (title, creator, subject, description, language, type) plus
   `DC.rights`, sourced from `app.config.json > dc*` and rendered by
-  `scripts/build-head.js`. No `geo.region` / `geo.placename` since
+  `scripts/build/build-head.js`. No `geo.region` / `geo.placename` since
   the suite is global and bilingual.
 - **AEO** — `FAQPage` JSON-LD only, no visible FAQ block. 3–5
   `{question, answer}` pairs per project in `app.config.json > faq`,
   injected as an extra `@type: FAQPage` node in the existing `@graph`
-  by `scripts/build-head.js`. No `QAPage`, no `SpeakableSpecification`,
+  by `scripts/build/build-head.js`. No `QAPage`, no `SpeakableSpecification`,
   no RSS/Atom feed (no real change surface).
-- **LLMO** — `/llms.txt` per project (`scripts/build-llms-txt.js`),
+- **LLMO** — `/llms.txt` per project (`scripts/build/build-llms-txt.js`),
   linked from `<head>` via `<link rel="alternate" type="text/markdown">`,
   plus a known-AI-crawler allowlist (GPTBot, ClaudeBot, Claude-Web,
   anthropic-ai, cohere-ai, PerplexityBot, CCBot, Google-Extended,
   Applebot-Extended) merged into the existing `robots.txt`.
 
 The four gates (Dublin Core count, FAQPage node, `llms.txt`
-existence, AI-crawler UA list) are enforced by `scripts/check.js`
+existence, AI-crawler UA list) are enforced by `scripts/checks/check.js`
 in the metaproject and in every sibling that adopts them — see
 the cross-project table in §7.4 of either guide.
 

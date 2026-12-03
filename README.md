@@ -138,9 +138,9 @@ node scripts/sync-graphify-skill.js update --apply # rebuild stale per-project g
 
 No 
 pm install` needed — the scripts only use Node's standard library.
-There is no `scripts/check.js` for this repo (the landing itself is a
+There is no `scripts/checks/check.js` for this repo (the landing itself is a
 single static page with no build step); the other suite repos have
-their own checks. As a lighter equivalent, `scripts/check-forbidden-terms.js`
+their own checks. As a lighter equivalent, `scripts/checks/check-forbidden-terms.js`
 runs in CI and scans the public landing (`index.html`, `js/*.js`,
 `about/privacidad.html`) for the suite-wide blocklist (disability /
 occupational therapy / minors) — see the `forbidden-terms` job in

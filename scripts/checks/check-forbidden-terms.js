@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
- * scripts/check-forbidden-terms.js
+ * scripts/checks/check-forbidden-terms.js
  *
  * Apptonomia landing audit. Scans every user-facing HTML/JS file in this
  * repo and fails if any blocklisted term slips in. Runs as its own CI
  * job (`.github/workflows/validate.yml` -> `forbidden-terms`) so the
  * landing stays free of disability/clinical/minors labelling even
- * though the project intentionally has no `scripts/check.js`
+ * though the project intentionally has no `scripts/checks/check.js`
  * (see README.md).
  *
  * Scope: the public landing page only.
@@ -35,7 +35,7 @@
 var fs = require('fs');
 var path = require('path');
 
-var ROOT = path.resolve(__dirname, '..');
+var ROOT = path.resolve(__dirname, '..', '..');
 
 // --- 1. Term list ---
 // `match` distinguishes substring terms (Spanish phrases and unambiguous

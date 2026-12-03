@@ -39,7 +39,7 @@ HTML/CSS/JS served as static files.
 - **Validate everything** (this repo's only "test" step, and what CI runs
   on every PR via `.github/workflows/validate.yml`):
   ```
-  node scripts/check.js
+  node scripts/checks/check.js
   ```
   It checks JS syntax, activity folder structure, es/en key parity
   (`tools/`, `site/`, `settings/`, `legal/`), `sw.js` � disk parity, and
@@ -115,7 +115,7 @@ single-topic app needs.
   there too. Never ship a product change that exists only in one
   language.
 - **Self-test**: change the `es` file, then mirror in the `en` file
-  before opening the PR. `scripts/check.js` enforces key parity but
+  before opening the PR. `scripts/checks/check.js` enforces key parity but
   not translation quality  proofread both.
 - Full reference (App.i18n core, number/time formatting, landing
   selector, recipe to add a third language):
@@ -131,7 +131,7 @@ BCP-47 map, per-locale decimal separator). To add a third language, see
 [`doc/es/I18N.md`](doc/es/I18N.md))  it documents the three remaining
 binary `es`/`en` spots and the recipe (registers the locale, adds a
 button, writes 12 `strings.<locale>.js` files, updates `sw.js` and
-`scripts/check.js`'s `STRING_LOCALES`, bumps `VERSION`).
+`scripts/checks/check.js`'s `STRING_LOCALES`, bumps `VERSION`).
 
 ## graphify
 
@@ -150,7 +150,7 @@ for the topic (`doc/en/SPEC.md` for product/accessibility rules,
 not a copy in this file. Keep changes minimal and on-target.
 
 Before finishing:
-1. Run `node scripts/check.js`.
+1. Run `node scripts/checks/check.js`.
 2. If you add or rename an activity: create `tools/<slug>/` with the 6
    canonical files, add its card to `site/index.html` (+ `site/strings.*.js`),
    its progress row to `settings/index.html` (+ `settings/strings.*.js`),

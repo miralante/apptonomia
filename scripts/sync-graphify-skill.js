@@ -429,7 +429,7 @@ function runGraphifyUpdate(projectDir, interpreter, opts) {
 }
 
 function rebuildMetaGraph(suiteDir) {
-  const script = path.join(suiteDir, 'apptonomia', 'scripts', 'build-meta-graph.js');
+  const script = path.join(suiteDir, 'apptonomia', 'scripts', 'build', 'build-meta-graph.js');
   if (!fs.existsSync(script)) {
     console.log(`Meta-graph builder not found at ${script} (skipping).`);
     return { code: -1, stdout: '', stderr: 'no build-meta-graph.js' };

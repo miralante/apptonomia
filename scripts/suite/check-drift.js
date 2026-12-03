@@ -156,7 +156,7 @@ function check(root, project) {
   auditBrand(root, problems);
 
   if (config.testKit) {
-    compareFile(root, 'scripts/serve.js', 'scripts/suite/serve.js', 'shared development server', problems);
+    compareFile(root, 'scripts/dev/serve.js', 'scripts/suite/serve.js', 'shared development server', problems);
     compareFile(root, 'tests/playwright.js', 'scripts/suite/tests-playwright.js', 'shared Playwright helper', problems);
     compareFile(root, 'tests/smoke.spec.js', 'scripts/suite/smoke.spec.js', 'shared Playwright smoke', problems);
     const appId = project === 'template' ? 'apptonomia/doc/templates' : project;
@@ -174,7 +174,7 @@ function check(root, project) {
     else if (eolFree(current404) !== eolFree(expected404)) problems.push('404.html: differs from the rendered shared 404 scaffold');
   }
   if (config.markup) compareFile(root, 'scripts/checks/suite-markup.js', 'scripts/suite/suite-markup.js', 'shared markup audit', problems);
-  if (config.common) compareFile(root, 'scripts/check-common.js', 'scripts/suite/check-common.js', 'shared common checks', problems);
+  if (config.common) compareFile(root, 'scripts/checks/check-common.js', 'scripts/suite/check-common.js', 'shared common checks', problems);
   if (config.i18n) compareFile(root, 'scripts/checks/i18n.js', 'doc/templates/scripts/checks/i18n.js', 'shared i18n contract checker', problems);
   if (config.stars) compareFile(root, STARS[project], 'scripts/suite/stars-engine.js', 'shared stars engine', problems);
   if (config.achievements) compareFile(root, ACHIEVEMENTS[project], 'scripts/suite/achievements-engine.js', 'shared achievements engine', problems);

@@ -74,7 +74,7 @@ de la suite. Las superficies del plumbing son:
 - **Sin runtime de terceros.** El portal y los scripts de
   plumbing no hacen ningún `fetch` a un host externo en tiempo
   de ejecución.
-- **Sin paso de build.** `node scripts/check.js`, `node
+- **Sin paso de build.** `node scripts/checks/check.js`, `node
   scripts/sync-graphify-skill.js` y `node scripts/build-meta-
   graph.js` son scripts Node planos — no hace falta
   `npm install`.

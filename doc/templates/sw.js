@@ -8,14 +8,14 @@
  * The browser installs a new worker when this file's bytes change. That is why
  * **any change to a file in FILES must bump VERSION in the same commit** (see
  * CLAUDE.md §B.1): the new VERSION is a new cache, and `activate` deletes the old
- * ones. `scripts/check-version-bump.js` fails CI when the bump is missing.
+ * ones. `scripts/checks/check-version-bump.js` fails CI when the bump is missing.
  *
  * Precache requests use `cache: 'reload'`, so the install never copies a stale
  * file from the browser's HTTP cache into the new cache.
  *
  * === Bumping VERSION ===
  * Increment N in `var VERSION = '{{SLUG}}-vN'`. Add any new shipped file to FILES.
- * Run `node scripts/check.js` and `node scripts/smoke-sw.js`; both must pass.
+ * Run `node scripts/checks/check.js` and `node scripts/checks/smoke-sw.js`; both must pass.
  *
  * === No third-party runtime ===
  * Plain HTML/CSS/JS. No analytics, no telemetry, no remote AI. The only network
@@ -57,7 +57,7 @@ var FILES = [
   './legal/',
   './legal/index.html',
   './legal/styles.css',
-  // Add every shipped file here. scripts/check.js fails when a shipped file is
+  // Add every shipped file here. scripts/checks/check.js fails when a shipped file is
   // missing from this list or a listed file is missing on disk.
 ];
 

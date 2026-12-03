@@ -54,6 +54,31 @@ Two kinds of copy exist:
   owned by the block. The rest of the file belongs to the app. A missing block
   is inserted (JS: before the IIFE's last `})();`; CSS: at the end of the file).
 
+## Scripts layout
+
+Every app of the suite organises `scripts/` the same way, so a script that
+lives in one app can be found in the same place in the others:
+
+| Folder | What lives there |
+|---|---|
+| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
+| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
+| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
+| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
+| `scripts/dev/` | local servers, git hooks and housekeeping |
+| `scripts/one-off/` | one-shot scripts, kept for the record |
+
+The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
+`npm run test:sw`, `npm run test:sw-redirects`, `npm run test:offline`);
+the folder only says what kind of script it is. `scripts/ingest/` (the content
+pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
+kit) are app-specific.
+
+The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
+apps by `scripts/sync-suite-test-kit.js`, `scripts/sync-check-common.js` and
+`scripts/sync-suite-crawler.js`. `scripts/suite/check-drift.js` is the CI gate
+that compares every copy with its canonical source.
+
 ## Commands
 
 Run from `apptonomia/`:
@@ -70,7 +95,7 @@ After `--apply` on an app:
 
 ```bash
 cd ../calculia                              # any sibling; the scaffold is apptonomia/doc/templates
-node scripts/check.js                       # the app's structural gate
+node scripts/checks/check.js                       # the app's structural gate
 ```
 
 No `?v=` token is needed: assets are served `no-cache`.
@@ -147,7 +172,7 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
 2. Add one line to the list of targets (`TARGETS` or `APPS`, depending on the
    script) of the sync script of each block the app will take.
 3. Run the sync with `--apply`, then the asset tokens, then the app's
-   `scripts/check.js`.
+   `scripts/checks/check.js`.
 4. For a PWA, add the new file to the service worker's cache list and bump its
    `VERSION` in the same change.
 

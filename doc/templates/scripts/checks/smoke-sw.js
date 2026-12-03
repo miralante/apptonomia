@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /*
- * scripts/smoke-sw.js — service-worker precache smoke.
+ * scripts/checks/smoke-sw.js — service-worker precache smoke.
  *
- *   node scripts/smoke-sw.js
+ *   node scripts/checks/smoke-sw.js
  *
  * The service worker installs with cache.addAll(FILES), which is atomic: ONE
  * entry that does not answer 200 makes the whole install fail, and then no
  * update ever reaches the readers. This smoke serves the app the way
- * Cloudflare does (scripts/serve.js) and requests every FILES entry, exactly
+ * Cloudflare does (scripts/dev/serve.js) and requests every FILES entry, exactly
  * as the install would. It also checks that an unknown deep path answers 404
  * with 404.html, and that 404.html does not redirect or use relative links
  * (Cloudflare serves it at the requested URL, so "./" would be another 404).
@@ -19,7 +19,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { startServer, ROOT } = require('./serve.js');
+const { startServer, ROOT } = require('../dev/serve.js');
 const { readSwFiles, entryToFile } = require('./sw-files.js');
 
 async function main() {

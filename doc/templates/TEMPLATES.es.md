@@ -36,7 +36,7 @@ despliega. Después sigue [`../es/crear-app.md`](../es/crear-app.md) §3.
 | `--with A,B` | ninguna | conserva las secciones `{{#A}}…{{/A}}` (`HAS_CONTENT_CC_BY_SA`, `HAS_THIRD_PARTY_IMAGES`) |
 | `--set CLAVE=valor` | — | cualquier marcador; el resto de los de CI-CD.md / SECURITY.md tienen valores neutros en `new-app.js` |
 
-**La plantilla está probada.** `node scripts/check-template.js --ui`
+**La plantilla está probada.** `node scripts/checks/check-template.js --ui`
 genera una app desechable y ejecuta su `check.js`, `smoke-sw.js`,
 `suite-markup.js`, `scan-secrets.js` y el smoke compartido de Playwright. La CI
 del metaproyecto lo ejecuta en cada push: un cambio aquí que rompa una
@@ -98,9 +98,9 @@ carpeta sin tocar los repos hermanos.
 `npm run lint`, `npm run lint:markup`, `npm run test:ui` (el smoke
 compartido de Playwright en `tests/smoke.spec.js`) y `npm run test:sw`, más `npm run serve` (el
 servidor canónico, de uso manual). La plantilla **no** trae crawler
-(`scripts/ui-smoke.js`), así que **no** declara `test:crawl`: una puerta
+(`scripts/browser/ui-smoke.js`), así que **no** declara `test:crawl`: una puerta
 que apunta a un fichero inexistente es peor que no tenerla. Si la app
-adopta el crawler canónico, la puerta es `node scripts/ui-smoke.js`.
+adopta el crawler canónico, la puerta es `node scripts/browser/ui-smoke.js`.
 Playwright no es una dependencia del proyecto: no va en
 `devDependencies`; en local viene de la instalación de la máquina y en
 CI se instala al vuelo.

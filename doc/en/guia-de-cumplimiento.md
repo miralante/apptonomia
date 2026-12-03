@@ -308,7 +308,7 @@ styles and cache version; no runtime imports from a sibling are needed.
 Classic SEO (titles, descriptions, Open Graph, Twitter Card,
 hreflang, JSON-LD `SoftwareApplication` / `BreadcrumbList`,
 sitemap, robots.txt) is already covered by **`app.config.json` +
-`scripts/build-head.js`** in every sibling and by
+`scripts/build/build-head.js`** in every sibling and by
 [`../../scripts/sync-graphify-skill.js`](../../scripts/sync-graphify-skill.js)
 at the metaproject level. This section documents the three
 additional layers the team has decided to adopt for the metaproject
@@ -348,7 +348,7 @@ a coordinate:
   "GNU AGPL v3.0 — content CC BY 4.0, see LICENSE").
 
 They are rendered as `<meta name="DC.*">` in the block that
-`scripts/build-head.js` inserts between the
+`scripts/build/build-head.js` inserts between the
 `<!-- build:head:start -->` and `<!-- build:head:end -->` markers.
 The fields live in `app.config.json` with `dc*` names (`dcCreator`,
 `dcSubject`, `dcRights`, …).
@@ -372,7 +372,7 @@ already covered by the suite's broader policy:
 
 Each project declares 3–5 `{question, answer}` pairs in
 `app.config.json > faq[]`, worded literally from the project's
-`meta.description` (no clinical language), and `scripts/build-head.js`
+`meta.description` (no clinical language), and `scripts/build/build-head.js`
 injects them into the existing JSON-LD block as an additional
 `@type: FAQPage` node in the `@graph` (it does not replace the
 existing `SoftwareApplication` or `BreadcrumbList` nodes). If a
@@ -419,7 +419,7 @@ The LLMO layer covers two things:
 
    The `<head>` declares `<link rel="alternate" type="text/markdown"
    href="/llms.txt">` so crawlers discover it unambiguously.
-   `scripts/build-llms-txt.js` generates it from `app.config.json
+   `scripts/build/build-llms-txt.js` generates it from `app.config.json
    > llms*`.
 
 2. **`robots.txt` allows the known AI crawlers** rather than
@@ -470,15 +470,15 @@ The LLMO layer covers two things:
 
 | Layer | Who emits it | Where it lives | Who verifies it |
 |---|---|---|---|
-| Classic SEO | `scripts/build-head.js` from `app.config.json` | `index.html` | `scripts/check.js` + browser |
-| GEO (Dublin Core) | `scripts/build-head.js` from `app.config.json` | `index.html` | `scripts/check.js` (asserts the 7 `<meta name="DC.*">` tags exist) |
-| AEO (`FAQPage`) | `scripts/build-head.js` from `app.config.json` | JSON-LD block in `index.html` | `scripts/check.js` (validates `@type FAQPage` + Q/A count ≥ 3) |
-| LLMO (`/llms.txt`) | `scripts/build-llms-txt.js` from `app.config.json` | `llms.txt` at the root | `scripts/check.js` (existence + parse + section count) |
-| LLMO (AI crawlers) | `scripts/build-robots.js` (or equivalent) | `robots.txt` at the root | `scripts/check.js` (UA-list presence, non-exhaustive) |
+| Classic SEO | `scripts/build/build-head.js` from `app.config.json` | `index.html` | `scripts/checks/check.js` + browser |
+| GEO (Dublin Core) | `scripts/build/build-head.js` from `app.config.json` | `index.html` | `scripts/checks/check.js` (asserts the 7 `<meta name="DC.*">` tags exist) |
+| AEO (`FAQPage`) | `scripts/build/build-head.js` from `app.config.json` | JSON-LD block in `index.html` | `scripts/checks/check.js` (validates `@type FAQPage` + Q/A count ≥ 3) |
+| LLMO (`/llms.txt`) | `scripts/build/build-llms-txt.js` from `app.config.json` | `llms.txt` at the root | `scripts/checks/check.js` (existence + parse + section count) |
+| LLMO (AI crawlers) | `scripts/build-robots.js` (or equivalent) | `robots.txt` at the root | `scripts/checks/check.js` (UA-list presence, non-exhaustive) |
 
-`scripts/check.js` will grow in each sibling to apply the new
+`scripts/checks/check.js` will grow in each sibling to apply the new
 gates (self-check rows 11–14 in §10 below). The metaproject's
-`apptonomia/scripts/check.js` exposes the same four gates adapted
+`apptonomia/scripts/checks/check.js` exposes the same four gates adapted
 to the portal.
 
 ---
@@ -516,7 +516,7 @@ per-app deploy contract.
 > `sw.js` `ARCHIVOS` / `FILES` MUST bump `VERSION` in the same
 > commit.
 
-`scripts/check-version-bump.js` enforces this in CI by diffing
+`scripts/checks/check-version-bump.js` enforces this in CI by diffing
 against the previous commit and failing when a cached file changed
 but `VERSION` did not.
 
@@ -549,8 +549,8 @@ copy-paste file scaffolds.
 | `assets/js/{utils,i18n,tts,storage,feedback}.js` | yes (if reusing shared core) | The shared core. Trimmable per project. |
 | `assets/css/styles.css` (or `css/styles.css`) | yes | Design tokens + components. |
 | `assets/fonts/*.woff2` | yes | Atkinson Hyperlegible + Nunito, self-hosted. |
-| `scripts/check.js` | yes | Plain-Node structural lint + i18n parity check. |
-| `scripts/check-version-bump.js` | yes (if PWA) | CI gate for `sw.js` cache bump. |
+| `scripts/checks/check.js` | yes | Plain-Node structural lint + i18n parity check. |
+| `scripts/checks/check-version-bump.js` | yes (if PWA) | CI gate for `sw.js` cache bump. |
 | `doc/<lang>/{index,spec,roles,team,i18n,technical,quick-guide,readme}.md` | yes | Bilingual docs. |
 | `doc/<lang>/activities.md` | yes (if catalogue > 1) | Activity catalogue. |
 | `doc/<lang>/creating-elements-guide.md` | yes (if catalogue > 1) | Didactic + gamification + neuromarketing recipes for the audience. |
@@ -611,12 +611,12 @@ points at the doc that explains the rule.
 |---|---|---|
 | 1 | I have not added any clinical term (e.g. "discapacidad intelectual") to a public surface (README, landing, talks, social copy). | §3 above |
 | 2 | I have not added the term "usuario/a tipo" to the user-facing UI of any app. | §3 above + each `spec.md` §4 |
-| 3 | Every UI string I touched exists in **both** `strings.es.js` and `strings.en.js`. | each `spec.md` + `scripts/check.js` (es/en parity gate) |
+| 3 | Every UI string I touched exists in **both** `strings.es.js` and `strings.en.js`. | each `spec.md` + `scripts/checks/check.js` (es/en parity gate) |
 | 4 | My UI copy follows UNE 153101 (short sentences, one idea per screen, everyday vocabulary). | §1 above + each `spec.md` §3 |
 | 5 | I have not added any third-party runtime call (`fetch` to an external API, Google Fonts, an analytics beacon). | §4 above |
-| 6 | If I changed a file listed in the sibling's `sw.js` `ARCHIVOS`, I bumped `VERSION` in the same commit. | §8 above + `scripts/check-version-bump.js` |
+| 6 | If I changed a file listed in the sibling's `sw.js` `ARCHIVOS`, I bumped `VERSION` in the same commit. | §8 above + `scripts/checks/check-version-bump.js` |
 | 7 | I have not bundled a `localStorage.clear()` call anywhere; any wipe I added is scoped to the sibling's own prefix. | §5 above |
-| 8 | I ran the sibling's `node scripts/check.js` and it passed. | §9 above |
+| 8 | I ran the sibling's `node scripts/checks/check.js` and it passed. | §9 above |
 | 9 | I have not edited another sibling from this PR. | metaproject `CLAUDE.md` §A.2.2 |
 | 10 | I have not run a deploy. | metaproject `CLAUDE.md` §A.3 |
 | 11 | I added (or did not touch) the six `<meta name="DC.*">` in the project's `<head>`, sourced from `app.config.json`. | §7.1 above |
@@ -664,7 +664,7 @@ visitor will not see a code change until `VERSION` in `sw.js` is
 incremented. The `cache-bump` job in `.github/workflows/validate.yml`
 fails the PR if a file in `ARCHIVOS` / `FILES` changed in the
 diff but `VERSION` did not. The corresponding local gate is
-`scripts/check-version-bump.js`.
+`scripts/checks/check-version-bump.js`.
 
 **Rule**: every commit that touches any file in `ARCHIVOS` /
 `FILES` must bump `VERSION` in the same commit. The bump is
@@ -693,7 +693,7 @@ sessions and want to publish, run this runbook.
 4. **Run the local gate** to confirm the bump makes the check
    pass:
    ```bash
-   node <sibling>/scripts/check-version-bump.js
+   node <sibling>/scripts/checks/check-version-bump.js
    ```
    Expected output (one line, mojibake in some terminals):
    ```
@@ -702,7 +702,7 @@ sessions and want to publish, run this runbook.
    ```
 5. **Run the structural check** to confirm nothing else broke:
    ```bash
-   node <sibling>/scripts/check.js
+   node <sibling>/scripts/checks/check.js
    ```
 6. **Stage, commit, push** — all in one pass, with a descriptive
    message:
@@ -732,7 +732,7 @@ per sibling, one line of current state).
 
 | Sibling | Outstanding work | Last touched |
 |---|---|---|
-| `apptonomia/` | Workflow + template synced (turn 6). `scripts/check-version-bump.js` created (turn 7). Nothing outstanding in `sw.js` (portal has no SW). | 2026-09-16 |
+| `apptonomia/` | Workflow + template synced (turn 6). `scripts/checks/check-version-bump.js` created (turn 7). Nothing outstanding in `sw.js` (portal has no SW). | 2026-09-16 |
 | `calculia/` | Workflow + template synced (turn 6). Has the `cache-bump` job and the script (turn 6). **`sw.js` is modified by the parallel session; VERSION still at `v66`; the gate will fail until bumped.** | 2026-09-16 |
 | `memofun/` | **Committed locally** as `2fb2cf1` (turn 9): `sw.js` bumped to `v73`, workflow sync, README badges, deck content from parallel session. **Not pushed** — pending `git push` operator decision. | 2026-09-16 |
 | `okeymoney/` | **Committed locally** as `aea54aa` (turn 9): `sw.js` bumped to `v113`, workflow sync, README badges, tools/* + assets/* from parallel session. **Not pushed** — pending `git push` operator decision. | 2026-09-16 |
@@ -774,7 +774,7 @@ sessions see the rationale, not just the state.
   to the suite, including the file templates under
   [`templates/`](../templates/).
 - [`tecnico.md`](tecnico.md) — how the metaproject plumbing works
-  (`scripts/sync-graphify-skill.js`, `scripts/check.js`, the
+  (`scripts/sync-graphify-skill.js`, `scripts/checks/check.js`, the
   meta-graph).
 - [`i18n.md`](i18n.md) — how to add a new language to the Apptonomia
   landing (es/en are the only locales shipped today).

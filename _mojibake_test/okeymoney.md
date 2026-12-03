@@ -61,7 +61,7 @@ plain HTML/CSS/JS served as static files.
 - **Validate everything** (this repo's only "test" step, and what CI
   runs on every PR via `.github/workflows/validate.yml`):
   ```
-  node scripts/check.js
+  node scripts/checks/check.js
   ```
   It checks JS syntax, es/en key parity between `strings.es.js` and
   `strings.en.js` (root app and `legal/`), that every `sw.js` `FILES`
@@ -96,7 +96,7 @@ that every flow asking for a price is built from.
   locale is added, the same change applies there too. Never ship a
   product change that exists only in one language.
 - **Self-test**: change the `es` file, then mirror in the `en` file
-  before opening the PR. `scripts/check.js` enforces key parity but
+  before opening the PR. `scripts/checks/check.js` enforces key parity but
   not translation quality  proofread both.
 - Full reference (App.i18n core, number/time formatting, landing
   selector, recipe to add a third language):
@@ -122,7 +122,7 @@ on-target; note deliberate v1 simplifications (SPEC.md �7) before
 "fixing" something that was cut on purpose.
 
 Before finishing:
-1. Run `node scripts/check.js`.
+1. Run `node scripts/checks/check.js`.
 2. If you touched `index.html`, `styles.css`, `sw.js`, or added assets,
    bump `VERSION` in `sw.js` and add new files to `FILES`.
 3. Report only verifications you actually ran; flag remaining manual

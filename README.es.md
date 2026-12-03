@@ -141,9 +141,9 @@ node scripts/sync-graphify-skill.js update --apply # reconstruye grafos por-proy
 ```
 
 No hace falta `npm install` — los scripts solo usan la librería estándar
-de Node. Este repo no tiene `scripts/check.js` (la landing es una sola
+de Node. Este repo no tiene `scripts/checks/check.js` (la landing es una sola
 página estática sin paso de build); cada repo de la suite tiene sus
-propios checks. Como equivalente ligero, `scripts/check-forbidden-terms.js`
+propios checks. Como equivalente ligero, `scripts/checks/check-forbidden-terms.js`
 corre en CI y escanea la landing pública (`index.html`, `js/*.js`,
 `about/privacidad.html`) buscando la blocklist común de la suite
 (discapacidad / terapia ocupacional / menores) — consulta el job

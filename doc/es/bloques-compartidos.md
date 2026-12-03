@@ -54,6 +54,31 @@ Hay dos tipos de copia:
   bloque. El resto del fichero es de la app. Un bloque que falta se inserta (en JS,
   antes del último `})();` del IIFE; en CSS, al final del fichero).
 
+## Estructura de scripts
+
+Todas las apps de la suite organizan `scripts/` igual, de modo que un script
+que vive en una app se encuentra en el mismo sitio en las demás:
+
+| Carpeta | Qué hay dentro |
+|---|---|
+| `scripts/browser/` | scripts que conducen un navegador real (Playwright/Chromium): el crawler de UI, la puerta de redirecciones del SW, el smoke offline |
+| `scripts/build/` | generadores que escriben en la app (head, llms.txt, datos del diccionario) |
+| `scripts/checks/` | puertas y auditorías que corren con Node pelado, sin navegador |
+| `scripts/content/` | herramientas de autoría de contenido (fichas, pictogramas, traducciones) |
+| `scripts/dev/` | servidores locales, hooks de git y limpieza |
+| `scripts/one-off/` | scripts de un solo uso, guardados por si acaso |
+
+Los nombres de los scripts npm son el contrato (`npm run lint`,
+`npm run test:crawl`, `npm run test:sw`, `npm run test:sw-redirects`,
+`npm run test:offline`); la carpeta solo dice qué clase de script es.
+`scripts/ingest/` (la pipeline de contenido), `scripts/download/` (cachés) y
+`scripts/suite/` (el kit canónico) son de cada app.
+
+El kit canónico vive en `apptonomia/scripts/suite/` y se reparte a las apps
+con `scripts/sync-suite-test-kit.js`, `scripts/sync-check-common.js` y
+`scripts/sync-suite-crawler.js`. `scripts/suite/check-drift.js` es la puerta
+de CI que compara cada copia con su fuente canónica.
+
 ## Comandos
 
 Desde `apptonomia/`:
@@ -71,7 +96,7 @@ Tras `--apply` en una app:
 
 ```bash
 cd ../calculia                              # cualquier hermana; la plantilla es apptonomia/doc/templates
-node scripts/check.js                       # la puerta estructural de la app
+node scripts/checks/check.js                       # la puerta estructural de la app
 ```
 
 No hace falta ningún `?v=`: los recursos se sirven con `no-cache`.
@@ -150,7 +175,7 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
 2. Añade una línea a la lista de destinos (`TARGETS` o `APPS`, según el script) de la
    sincronización de cada bloque que vaya a tomar la app.
 3. Ejecuta la sincronización con `--apply`, después los tokens de versión, y después el
-   `scripts/check.js` de la app.
+   `scripts/checks/check.js` de la app.
 4. Si es una PWA, añade el fichero nuevo a la lista de caché del service worker y sube
    su `VERSION` en el mismo cambio.
 

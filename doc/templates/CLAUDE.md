@@ -92,6 +92,31 @@ the rest of the Miralante suite. Read [`doc/en/spec.md`](doc/en/spec.md)
 (or [`doc/es/spec.md`](doc/es/spec.md)) before touching the product;
 it is the source of truth, not this file.
 
+## Scripts layout (suite-wide)
+
+Every app of the suite organises `scripts/` the same way, so a script that
+lives in one app can be found in the same place in the others:
+
+| Folder | What lives there |
+|---|---|
+| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
+| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
+| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
+| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
+| `scripts/dev/` | local servers, git hooks and housekeeping |
+| `scripts/one-off/` | one-shot scripts, kept for the record |
+
+The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
+`npm run test:sw`, `npm run test:sw-redirects`, `npm run test:offline`);
+the folder only says what kind of script it is. `scripts/ingest/` (the content
+pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
+kit in apptonomia) are app-specific.
+
+The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
+apps by `scripts/sync-suite-test-kit.js`, `scripts/sync-check-common.js` and
+`scripts/sync-suite-crawler.js`. Edit the canonical file and run the sync;
+never edit a copy by hand.
+
 #### Commands
 
 There is no build step and no runtime dependency — it's plain
@@ -99,12 +124,12 @@ HTML/CSS/JS served as static files. `package.json` only names the
 commands; it has no dependencies (Playwright is the machine-wide
 install, never a project dependency).
 
-- **Preview**: `npm run serve` (or `node scripts/serve.js`), then open
+- **Preview**: `npm run serve` (or `node scripts/dev/serve.js`), then open
   http://127.0.0.1:8080/. This is the canonical test server of the suite:
   it replicates Cloudflare Pages (CSP from `_headers`, folder → index.html,
   `404.html` with a 404 status). The 404 page is served at the URL that
   was asked for and never redirects — its links are root-absolute.
-- **Structural checks**: `npm run lint` (`scripts/check.js`) — JS syntax,
+- **Structural checks**: `npm run lint` (`scripts/checks/check.js`) — JS syntax,
   es/en key parity, the `data-i18n` keys of every page, `sw.js` ↔ disk
   parity both ways, `.assetsignore`, and leftover bootstrap placeholders.
   Read the script before changing the file layout — it encodes the
@@ -115,12 +140,12 @@ install, never a project dependency).
   in real Chromium. `tests/smoke.spec.js` is the canonical smoke (home +
   settings drawer with the language row, no horizontal scroll at 320 px,
   404 with its status); the app's own flows go in `tests/app.spec.js`.
-- **Service-worker smoke**: `npm run test:sw` (`scripts/smoke-sw.js`) —
+- **Service-worker smoke**: `npm run test:sw` (`scripts/checks/smoke-sw.js`) —
   every `FILES` entry of `sw.js` must load, or the install fails for
   every reader; it also checks that `404.html` does not redirect.
 - **Crawler** (optional): if the app adopts the suite crawler
-  (`scripts/ui-smoke.js`), declare the gate
-  `"test:crawl": "node scripts/ui-smoke.js"`. Until the app ships that
+  (`scripts/browser/ui-smoke.js`), declare the gate
+  `"test:crawl": "node scripts/browser/ui-smoke.js"`. Until the app ships that
   file there is no `test:crawl` gate — a gate pointing at a missing
   file is worse than no gate.
 
@@ -129,8 +154,8 @@ behind them.** `test:ui` is always the Playwright suite and `test:crawl`
 is always the crawler; the old name `test:playwright` does not exist.
 
 CI (`.github/workflows/validate.yml`) runs `npm run lint`,
-`npm run lint:markup`, `node scripts/check-version-bump.js`,
-`node scripts/scan-secrets.js`, `npm run test:sw` and
+`npm run lint:markup`, `node scripts/checks/check-version-bump.js`,
+`node scripts/checks/scan-secrets.js`, `npm run test:sw` and
 `npm run test:ui`. The same workflow runs on pull requests and pushes to
 the production branch. Do not push if a required gate fails, is missing, or
 could not be run. See [`CI-CD.md`](CI-CD.md) for the complete validation and
@@ -186,12 +211,12 @@ belongs to the in-flight work before adding new changes.
 1. Always run `npm run lint` (and `npm run lint:markup`).
 2. If this project ships a service worker (see §B.1): bump `VERSION`
    in `sw.js` whenever a cached file changes, and add any new file to
-   `FILES`. Run `node scripts/check-version-bump.js` to verify the
+   `FILES`. Run `node scripts/checks/check-version-bump.js` to verify the
    bump is consistent.
 3. **The CI gate `cache-bump` in `.github/workflows/validate.yml` will
    fail the PR if step 2 is missed** — so step 2 is enforced
    automatically on every push. Do not treat the local
-   `node scripts/check-version-bump.js` run as optional: it is the
+   `node scripts/checks/check-version-bump.js` run as optional: it is the
    only check that runs *before* push and the only one that prints
    the file list you'd be forgetting to bump.
 4. Report only verifications you actually ran; flag remaining manual
@@ -250,7 +275,7 @@ should be cached):
 - Edit `sw.js` and increment the `VERSION` literal (e.g.
   `{{SLUG}}-vN` → `{{SLUG}}-vN+1`).
 - Add any new file to `FILES` / `ARCHIVOS` at the same time.
-- Run `node scripts/check-version-bump.js` to verify the bump is
+- Run `node scripts/checks/check-version-bump.js` to verify the bump is
   consistent with the changes.
 
 Bump liberally rather than conservatively. The cost of bumping is
@@ -318,21 +343,21 @@ This project follows the suite-wide GEO/AEO/LLMO layers defined in
 ↔ [`../apptonomia/doc/es/guia-de-cumplimiento.md` §7](../apptonomia/doc/es/guia-de-cumplimiento.md#7-geo-aeo-y-llmo-presencia-en-buscadores-answer-engines-y-llms)
 and summarised in [`../apptonomia/CLAUDE.md` §B.6](../apptonomia/CLAUDE.md#b6-geo-aeo-and-llmo-search--answer-engine--and-llm-visibility):
 
-- **GEO** — six `<meta name="DC.*">` rendered by `scripts/build-head.js`
+- **GEO** — six `<meta name="DC.*">` rendered by `scripts/build/build-head.js`
   from `app.config.json > dc*` (geography-agnostic, Dublin Core).
 - **AEO** — `FAQPage` JSON-LD injected into the existing `@graph` by
-  `scripts/build-head.js`, with 3–5 `{question, answer}` pairs sourced
+  `scripts/build/build-head.js`, with 3–5 `{question, answer}` pairs sourced
   from `app.config.json > faq[]`. No visible FAQ block on the landing.
 - **LLMO** — `/llms.txt` at the project root, linked from `<head>`
   via `<link rel="alternate" type="text/markdown">`, generated by
-  `scripts/build-llms-txt.js` from `app.config.json > llms*`. Plus a
+  `scripts/build/build-llms-txt.js` from `app.config.json > llms*`. Plus a
   known-AI-crawler allowlist (GPTBot, ClaudeBot, CCBot, Google-Extended,
   Applebot-Extended, PerplexityBot, anthropic-ai, cohere-ai, Claude-Web)
   in `robots.txt`.
 
-When the app adopts `app.config.json` + `scripts/build-head.js`, add
+When the app adopts `app.config.json` + `scripts/build/build-head.js`, add
 the four gates (Dublin Core count, `FAQPage` node, `llms.txt`
-existence, AI-crawler UA list) to `scripts/check.js`: the scaffold's
+existence, AI-crawler UA list) to `scripts/checks/check.js`: the scaffold's
 check.js does not carry them yet, because a new app has no SEO head. The
 canonical source for the policy is the metaproject's guide §7.
 

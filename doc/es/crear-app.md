@@ -122,7 +122,7 @@ npm run lint && npm run lint:markup && npm run test:sw && npm run test:ui
 No copies la carpeta a mano ni sustituyas los marcadores con `sed`
 o PowerShell: `sed -i ''` solo funciona en macOS, y en Windows
 PowerShell 5.1 `Get-Content`/`Set-Content` sin `-Encoding UTF8`
-estropean tildes y emojis. `node scripts/check-template.js --ui`
+estropean tildes y emojis. `node scripts/checks/check-template.js --ui`
 (en la CI del metaproyecto) demuestra que la plantilla sigue
 generando una app que pasa sus propias comprobaciones.
 
@@ -159,15 +159,15 @@ viable que debes tener **antes** del primer despliegue:
 - `strings.es.js` + `strings.en.js`
 - `assets/css/styles.css` (o `css/styles.css`)
 - `assets/fonts/*.woff2` (Atkinson Hyperlegible + Nunito)
-- `scripts/check.js` (portar de `templates/scripts/check.js`)
-- Si es PWA: `manifest.json` + `sw.js` + `scripts/check-version-bump.js`
-  + `scripts/smoke-sw.js`
+- `scripts/checks/check.js` (portar de `templates/scripts/checks/check.js`)
+- Si es PWA: `manifest.json` + `sw.js` + `scripts/checks/check-version-bump.js`
+  + `scripts/checks/smoke-sw.js`
 - `package.json` con las puertas canónicas (`lint`, `lint:markup`,
   `test:ui`, y `test:sw` / `test:crawl` si la app las trae) — ver §4.3
 - `playwright.config.js` + `tests/playwright.js` (el shim) +
   `tests/smoke.spec.js` (el smoke canónico) + las specs propias de la
   app en `tests/`
-- `scripts/serve.js` (el servidor de test canónico)
+- `scripts/dev/serve.js` (el servidor de test canónico)
 - `404.html` (la página 404 canónica, sin redirección)
 - `.github/workflows/validate.yml` con el job de CI que ejecuta las
   puertas (ver §9)
@@ -198,13 +198,13 @@ tecnología que hay detrás:
 
 | Puerta | Qué hace | Fichero que la implementa | Obligatoria |
 |---|---|---|---|
-| `npm run lint` | Checks estructurales: sintaxis JS, anatomía de archivos, paridad `sw.js` ↔ disco, paridad de claves es/en, marcadores pendientes | `scripts/check.js` | Sí |
+| `npm run lint` | Checks estructurales: sintaxis JS, anatomía de archivos, paridad `sw.js` ↔ disco, paridad de claves es/en, marcadores pendientes | `scripts/checks/check.js` | Sí |
 | `npm run lint:markup` | Auditoría del chrome compartido (cabecera y pie) en todas las páginas | `scripts/checks/suite-markup.js` | Sí |
 | `npm run test:ui` | La suite de specs de Playwright (`tests/*.spec.js`) en Chromium real; incluye el smoke canónico | `tests/smoke.spec.js` + las specs de la app | Sí |
-| `npm run test:crawl` | El crawler: recorre todas las rutas públicas y pulsa todos los controles | `scripts/ui-smoke.js` | Opcional — solo si la app lo trae |
-| `npm run test:sw` | Smoke del service worker: cada entrada del precache carga y el 404 no redirige | `scripts/smoke-sw.js` | Sí si la app es PWA |
-| `npm run test:sw-redirects` | Redirecciones 307 del service worker | `scripts/check-sw-redirects.js` | No — solo si la app lo trae |
-| `npm run serve` | El servidor de test canónico: replica Cloudflare Pages (CSP de `_headers`, carpeta → `index.html`, `404.html` con estado 404) | `scripts/serve.js` | De uso manual — la CI no la invoca |
+| `npm run test:crawl` | El crawler: recorre todas las rutas públicas y pulsa todos los controles | `scripts/browser/ui-smoke.js` | Opcional — solo si la app lo trae |
+| `npm run test:sw` | Smoke del service worker: cada entrada del precache carga y el 404 no redirige | `scripts/checks/smoke-sw.js` | Sí si la app es PWA |
+| `npm run test:sw-redirects` | Redirecciones 307 del service worker | `scripts/browser/check-sw-redirects.js` | No — solo si la app lo trae |
+| `npm run serve` | El servidor de test canónico: replica Cloudflare Pages (CSP de `_headers`, carpeta → `index.html`, `404.html` con estado 404) | `scripts/dev/serve.js` | De uso manual — la CI no la invoca |
 
 Reglas que no se rompen:
 
@@ -215,7 +215,7 @@ Reglas que no se rompen:
 - **El crawler es opcional.** Hoy lo traen 7 de las 8 apps (calculia,
   ludia, memofun, okeymoney, routime, sinonimia, teclatlon);
   apptonomia, que es un portal de aterrizaje, no. Una app que **no**
-  trae `scripts/ui-smoke.js` **no declara** `test:crawl`: una puerta que
+  trae `scripts/browser/ui-smoke.js` **no declara** `test:crawl`: una puerta que
   apunta a un fichero inexistente es peor que no tenerla.
 - **Playwright nunca es una dependencia de ejecución.** Las apps que
   traen specs declaran `@playwright/test` en `devDependencies` (y `playwright`
@@ -230,7 +230,7 @@ Reglas que no se rompen:
 - **El 404 no redirige.** Cloudflare lo sirve en la URL pedida, así que
   la página es todo root-absoluto, sin meta refresh ni redirect JS. Si
   en algún doc aparece un 404 que "redirige a la home", está mal.
-- **El servidor de test canónico es `scripts/serve.js`** (copia byte a
+- **El servidor de test canónico es `scripts/dev/serve.js`** (copia byte a
   byte de `apptonomia/scripts/suite/serve.js`, repartida por
   `apptonomia/scripts/sync-suite-test-kit.js`). Replica el
   comportamiento de Cloudflare Pages, y `playwright.config.js` lo
@@ -246,11 +246,11 @@ Para nacer con el contrato de test completo, la app nueva trae:
 
 - [ ] `package.json` con las puertas `lint`, `lint:markup` y `test:ui`;
       además `test:sw` si es PWA y `test:crawl` **solo** si trae
-      `scripts/ui-smoke.js`.
+      `scripts/browser/ui-smoke.js`.
 - [ ] `playwright.config.js` + `tests/playwright.js` (el shim) +
       `tests/smoke.spec.js` (el smoke canónico) + `tests/app.spec.js` (los
       flujos de la app).
-- [ ] `scripts/serve.js` (el servidor canónico), que es también el
+- [ ] `scripts/dev/serve.js` (el servidor canónico), que es también el
       `webServer` de `playwright.config.js`.
 - [ ] `404.html` (la página canónica): todo root-absoluto, sin
       redirección, con la cabecera y el pie compartidos.
@@ -266,7 +266,7 @@ Para nacer con el contrato de test completo, la app nueva trae:
 
 La plantilla de [`doc/templates/`](../templates/) ya trae todo esto: se
 genera con `node scripts/new-app.js` y se verifica con
-`node scripts/check-template.js`.
+`node scripts/checks/check-template.js`.
 
 ---
 
@@ -286,10 +286,10 @@ de Apptonomia y elimina las funciones que el hermano no usa.
    a `<slug>:`. Este es el prefijo con el que empieza cada clave
    de `localStorage` del hermano (ver
    [`guia-de-cumplimiento.md` §5.2 regla 1](guia-de-cumplimiento.md#5-patrón-de-ajustes--borrado-de-datos)).
-3. **Recorta.** `node scripts/check.js` reporta "exports no usados"
+3. **Recorta.** `node scripts/checks/check.js` reporta "exports no usados"
    por módulo del núcleo después de que el código del hermano lo
    haya importado. Elimina lo no usado; quédate con lo referenciado.
-4. **Ejecuta** `scripts/check.js` del hermano — afirma que el
+4. **Ejecuta** `scripts/checks/check.js` del hermano — afirma que el
    prefijo de almacenamiento existe y que ninguna clave se escribe
    fuera de él.
 
@@ -333,7 +333,7 @@ Entonces en **cada** commit que toque un archivo listado en
 
 1. Bumpea `VERSION` (p. ej. `<slug>-v1` → `<slug>-v2`).
 2. Añade el nuevo archivo a `ARCHIVOS` si es un archivo nuevo.
-3. Ejecuta `node scripts/check-version-bump.js` — falla en CI
+3. Ejecuta `node scripts/checks/check-version-bump.js` — falla en CI
    cuando un archivo en caché cambió pero `VERSION` no, así que
    este es el gate automático que atrapa el error de "olvidé
    bumpear".
@@ -378,7 +378,7 @@ Los nombres de archivo en español usan `indice`, `equipo`,
 (sin acentos, todo en minúsculas, guiones). Los nombres en inglés
 usan `index`, `team`, `technical`, `quick-guide`, `activities`,
 `creating-elements-guide`. Este patrón lo aplica el metaproyecto y
-es lo que `scripts/check.js` verifica.
+es lo que `scripts/checks/check.js` verifica.
 
 ### 7.1 Mínimo por idioma
 
@@ -454,14 +454,14 @@ cópiala literal y ajusta el campo `name:`.
 
 | Job | Puerta que invoca | Qué comprueba | Dónde arreglar |
 |---|---|---|---|
-| `check` | `npm run lint` | Sintaxis JS, anatomía de archivos, paridad sw ↔ disco, paridad es/en de claves | Salida de `scripts/check.js` |
+| `check` | `npm run lint` | Sintaxis JS, anatomía de archivos, paridad sw ↔ disco, paridad es/en de claves | Salida de `scripts/checks/check.js` |
 | `check` | `npm run lint:markup` | Chrome compartido: cabecera y pie en todas las páginas | Salida de `scripts/checks/suite-markup.js` |
-| `cache-bump` | `node scripts/check-version-bump.js` (solo PWA) | Un archivo en caché cambió pero `VERSION` no | Bumpea `VERSION` en `sw.js` |
-| `secrets-scan` | `node scripts/scan-secrets.js` | Ninguna API key / token / PEM en el árbol de trabajo | Mueve el secreto fuera del repo, rótalo |
-| `ui` | `npm run test:sw` (solo PWA) | Cada entrada del precache carga; el 404 no redirige | Salida de `scripts/smoke-sw.js` |
+| `cache-bump` | `node scripts/checks/check-version-bump.js` (solo PWA) | Un archivo en caché cambió pero `VERSION` no | Bumpea `VERSION` en `sw.js` |
+| `secrets-scan` | `node scripts/checks/scan-secrets.js` | Ninguna API key / token / PEM en el árbol de trabajo | Mueve el secreto fuera del repo, rótalo |
+| `ui` | `npm run test:sw` (solo PWA) | Cada entrada del precache carga; el 404 no redirige | Salida de `scripts/checks/smoke-sw.js` |
 | `ui` | `npm run test:ui` | Smoke canónico + specs de la app en Chromium | La spec que falla |
 | `ui` | `npm run test:crawl` (opcional) | El crawler: recorre las rutas públicas y pulsa todos los controles | La ruta o el control que falla |
-| `i18n-smoke` (opcional, no viene en la plantilla) | `node scripts/i18n-keys-smoke.js` | Cada clave `data-i18n*` está registrada para cada locale | Añade la clave que falta a `strings.<locale>.js` |
+| `i18n-smoke` (opcional, no viene en la plantilla) | `node scripts/checks/i18n-keys-smoke.js` | Cada clave `data-i18n*` está registrada para cada locale | Añade la clave que falta a `strings.<locale>.js` |
 
 Reglas de este job:
 
@@ -472,7 +472,7 @@ Reglas de este job:
   `package.json` no define es un fallo silencioso de CI.
 - **Toda puerta de test de `package.json` la invoca el workflow**
   (salvo `serve`, que es de uso manual). `npm run test:crawl` solo
-  aparece si la app trae `scripts/ui-smoke.js`.
+  aparece si la app trae `scripts/browser/ui-smoke.js`.
 - **Playwright se instala al vuelo en CI**
   (`npm install --no-save --no-audit --no-fund @playwright/test@1.63.0`
   y `npx playwright install --with-deps chromium`), nunca como
@@ -482,7 +482,7 @@ Los gates `lint`, `lint:markup` y `test:ui` son obligatorios: cada
 hermano debe definirlos y la CI debe ejecutarlos en cada PR y push a
 la rama de producción. Antes de hacer push, ejecuta `npm run lint`,
 `npm run lint:markup` y `npm run test:ui`; para una PWA ejecuta además
-`npm run test:sw` y `node scripts/check-version-bump.js`.
+`npm run test:sw` y `node scripts/checks/check-version-bump.js`.
 No hagas push si una prueba obligatoria falta, falla o no se pudo ejecutar.
 
 ---

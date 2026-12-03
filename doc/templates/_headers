@@ -2,7 +2,7 @@
 #
 # Read by Cloudflare at the edge and never served. Do NOT list it in
 # .assetsignore: wrangler would then skip it and no header would apply. Cloudflare
-# allows at most 100 rules per file; scripts/check.js counts them.
+# allows at most 100 rules per file; scripts/checks/check.js counts them.
 #
 # Cache policy: every asset is revalidated on each request (no-cache).
 # Offline speed comes from the service worker, whose VERSION bump (CLAUDE.md

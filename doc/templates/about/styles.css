@@ -3,7 +3,7 @@
 
    Esta hoja es IDÉNTICA en todas las apps de la suite: se copia tal cual a
    <app>/about/styles.css. No la edites dentro de una app: cambia la plantilla
-   y cópiala a todas (scripts/check-about-css.js avisa si hay desvío).
+   y cópiala a todas (scripts/checks/check-about-css.js avisa si hay desvío).
 
    Vocabulario: solo variables --about-* (abajo). Cada app define sus tokens
    en assets/css/tokens.css con nombres EN (--color-text, --space…) o ES

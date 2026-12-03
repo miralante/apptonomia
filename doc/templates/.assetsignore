@@ -1,7 +1,7 @@
 # Files Cloudflare must NOT publish (wrangler static assets). Without this file
 # wrangler publishes the whole repo root: .git/, CLAUDE.md, doc/, scripts/...
 # Rule of thumb: would a visitor ever need this file to use the app? If not,
-# it goes below. scripts/check.js fails if one of these paths is missing here.
+# it goes below. scripts/checks/check.js fails if one of these paths is missing here.
 .assetsignore
 .git/
 .github/

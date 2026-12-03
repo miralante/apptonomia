@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * scripts/check-version-bump.js — canonical cache-bump gate for the
+ * scripts/checks/check-version-bump.js — canonical cache-bump gate for the
  * Apptonomia suite.
  *
  * Fails if a file listed in sw.js's cache manifest changed in this
@@ -30,14 +30,15 @@
  *
  * Wired into the `cache-bump` job in .github/workflows/validate.yml
  * so every push and PR is checked with the exact same logic. Same
- * script (verbatim) lives in calculia/memofun/okeymoney/teclatlon/
- * routime; sinonimia is being migrated.
+ * script lives in the other siblings; this copy reads sw.js through
+ * scripts/checks/sw-files.js, the same parser as check.js and smoke-sw.js.
  */
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { parseSw, entryToRel } = require('./sw-files.js');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 
 function git(args) {
   return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
@@ -51,18 +52,10 @@ function readSw(ref) {
   const src = ref
     ? git(['show', ref + ':sw.js'])
     : fs.readFileSync(swPath, 'utf8');
-  const versionMatch = src.match(/VERSION\s*=\s*['"]([^'"]+)['"]/);
-  const listMatch = src.match(
-    /var\s+(?:ARCHIVOS|FILES)\s*=\s*\[([\s\S]*?)\];/
-  );
-  const files = listMatch
-    ? Array.from(listMatch[1].matchAll(/['"]\.\/([^'"]+)['"]/g)).map(function (m) {
-        return m[1];
-      })
-    : [];
+  const parsed = parseSw(src) || { version: null, files: [] };
   return {
-    version: versionMatch ? versionMatch[1] : null,
-    files: files,
+    version: parsed.version,
+    files: parsed.files.map(entryToRel),
     exists: true,
   };
 }
@@ -90,42 +83,6 @@ if (!isGitRepo) {
   console.log('~ skipping VERSION-bump check: not a git repository');
   process.exit(0);
 }
-
-/* --- Redirect-free links, sanitised service-worker caches -------------
-   Third cache-layer check, same slot as the one above. Cloudflare answers
-   EVERY "/x.html" URL with a 307 to its extensionless form (verified on all
-   eight sites). fetch() follows it before the worker sees it, so the response
-   arrives with status 200 AND redirected === true, the Cache API preserves
-   that flag across a store/load round trip, and Chrome then refuses to serve
-   it to a top-level navigation: "Response served by service worker has
-   redirections". Measured: online navigation survives, offline navigation
-   (served from the cache) aborts with net::ERR_FAILED.
-
-   This gate fails if a page links to a ".html" URL, or if sw.js can store a
-   followed redirect (cache.addAll, or a cache.put without deRedirect).
-
-   Fix links with: node ../scripts/one-off/fix-html-links.js --apply
-   Prove the gate with: node ../scripts/one-off/test-check-sw-redirects.js
-   ------------------------------------------------------------------- */
-(function () {
-  const suiteTool = require('path').join(__dirname, '..', '..', 'scripts', 'check-sw-redirects.js');
-  if (!require('fs').existsSync(suiteTool)) {
-    console.log('~ skipping SW-redirect check: ' + suiteTool + ' not found');
-    return;
-  }
-  try {
-    const out = require('node:child_process').execFileSync(
-      process.execPath, [suiteTool, 'apptonomia'],
-      { cwd: require('path').join(__dirname, '..'), encoding: 'utf8', stdio: 'pipe' }
-    );
-    console.log(String(out).trim());
-  } catch (e) {
-    console.error(String(e.stdout || e.message).trim());
-    console.error('  Fix links with: node ../scripts/one-off/fix-html-links.js --apply');
-    process.exitCode = 1;
-  }
-})();
-
 
 const base = resolveBase();
 if (!base) {
@@ -185,3 +142,4 @@ console.log(
       : ', VERSION unchanged as expected') +
     ')'
 );
+

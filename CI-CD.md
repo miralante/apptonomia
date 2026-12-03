@@ -31,7 +31,7 @@ En los ocho proyectos, la validación incluye:
 ```sh
 npm run lint
 npm run lint:markup
-node scripts/check-version-bump.js
+node scripts/checks/check-version-bump.js
 npm run test:ui
 ```
 
@@ -63,7 +63,7 @@ Apptonomia usa en su lugar una prueba de la plantilla que genera una app y
 ejecuta sus comprobaciones, incluida la suite de Playwright:
 
 ```sh
-node scripts/check-template.js --ui
+node scripts/checks/check-template.js --ui
 ```
 
 ### Política común de Playwright
@@ -97,16 +97,16 @@ opcional y no reemplaza las dependencias que declare el repositorio.
 
 | Proyecto | Checks de CI adicionales |
 |---|---|
-| Apptonomia | `node scripts/check-forbidden-terms.js`; `node scripts/scan-secrets.js` |
+| Apptonomia | `node scripts/checks/check-forbidden-terms.js`; `node scripts/checks/scan-secrets.js` |
 | Calculia | — |
 | Ludia | — |
-| Memofun | `node scripts/scan-secrets.js`; `node scripts/i18n-keys-smoke.js` es informativo |
+| Memofun | `node scripts/checks/scan-secrets.js`; `node scripts/checks/i18n-keys-smoke.js` es informativo |
 | Okeymoney | — |
-| Routime | `node scripts/scan-secrets.js`; `node scripts/i18n-keys-smoke.js` es informativo |
+| Routime | `node scripts/checks/scan-secrets.js`; `node scripts/checks/i18n-keys-smoke.js` es informativo |
 | Sinonimia | `npm run test:ingest-eol` — edición segura de datos con CRLF; `npm run test:offline` — caché y uso sin conexión |
 | Teclatlon | — |
 
-Memofun y Sinonimia ejecutan además `node scripts/smoke-prod.js` contra el sitio
+Memofun y Sinonimia ejecutan además `node scripts/checks/smoke-prod.js` contra el sitio
 publicado cada seis horas. Sus workflows también permiten lanzarlo manualmente.
 
 Hay pruebas adicionales en algunos `package.json` que no son gates de cada PR.
@@ -115,7 +115,7 @@ Ejecútalas cuando el cambio afecte esa función:
 - Calculia: `npm run test:quantities` y `npm run test:los-numeros`.
 - Routime: verifica en WebKit antes de integrar cada cambio. Para una actividad
   nueva o cambios de navegación, service worker o layout, ejecuta además
-  `node scripts/cross-browser.js <slug>`; es una comprobación manual de
+  `node scripts/browser/cross-browser.js <slug>`; es una comprobación manual de
   Chromium, Firefox y WebKit, separada del workflow de CI.
 - Los proyectos que lo incluyan: `npm run test:contrast` para cambios de
   contraste o estilos relacionados.

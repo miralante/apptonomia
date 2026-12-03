@@ -118,7 +118,7 @@ deserves its own thread.
    project's language policy).
 2. Mirror the change in `strings.en.js`.
 3. If the change touches visible HTML structure, run
-   `node scripts/check.js` to verify key parity.
+   `node scripts/checks/check.js` to verify key parity.
 4. Open a PR with a one-line description.
 
 ### New language
@@ -164,7 +164,7 @@ whole suite. Before opening a PR:
 
 ## ✅ Checklist before opening a PR
 
-- [ ] `node scripts/check.js` passes locally (the project ships one).
+- [ ] `node scripts/checks/check.js` passes locally (the project ships one).
 - [ ] If you added UI strings, `es` and `en` are in sync.
 - [ ] You tested in at least one real desktop browser (Chrome /
       Firefox / Safari).

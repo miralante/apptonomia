@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/sync-check-common.js
 //
-// Keeps scripts/check-common.js identical in every suite app and in the
+// Keeps scripts/checks/check-common.js identical in every suite app and in the
 // new-app template. Canonical source: scripts/suite/check-common.js.
 //
 //   node scripts/sync-check-common.js            # --check (default): report drift, change nothing
@@ -20,14 +20,14 @@ const SUITE_ROOT = path.resolve(__dirname, '..', '..');
 const CANONICAL = path.join(__dirname, 'suite', 'check-common.js');
 
 const TARGETS = [
-  { app: 'calculia', dest: 'scripts/check-common.js' },
-  { app: 'okeymoney', dest: 'scripts/check-common.js' },
-  { app: 'memofun', dest: 'scripts/check-common.js' },
-  { app: 'routime', dest: 'scripts/check-common.js' },
-  { app: 'teclatlon', dest: 'scripts/check-common.js' },
-  { app: 'ludia', dest: 'scripts/check-common.js' },
-  { app: 'sinonimia', dest: 'scripts/check-common.js' },
-  { app: 'apptonomia/doc/templates', dest: 'scripts/check-common.js' },
+  { app: 'calculia', dest: 'scripts/checks/check-common.js' },
+  { app: 'okeymoney', dest: 'scripts/checks/check-common.js' },
+  { app: 'memofun', dest: 'scripts/checks/check-common.js' },
+  { app: 'routime', dest: 'scripts/checks/check-common.js' },
+  { app: 'teclatlon', dest: 'scripts/checks/check-common.js' },
+  { app: 'ludia', dest: 'scripts/checks/check-common.js' },
+  { app: 'sinonimia', dest: 'scripts/checks/check-common.js' },
+  { app: 'apptonomia/doc/templates', dest: 'scripts/checks/check-common.js' },
 ];
 
 function sha256(file) {

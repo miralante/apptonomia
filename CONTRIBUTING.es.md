@@ -124,7 +124,7 @@ toda la suite y se merece su propio hilo.
    política de idiomas del proyecto).
 2. Refleja el cambio en `strings.en.js`.
 3. Si el cambio toca la estructura HTML visible, ejecuta
-   `node scripts/check.js` para verificar la paridad de claves.
+   `node scripts/checks/check.js` para verificar la paridad de claves.
 4. Abre un PR con una descripción de una línea.
 
 ### Nuevo idioma
@@ -172,7 +172,7 @@ toda la suite. Antes de abrir un PR:
 
 ## ✅ Checklist antes de abrir PR
 
-- [ ] `node scripts/check.js` pasa en local (el proyecto lo trae).
+- [ ] `node scripts/checks/check.js` pasa en local (el proyecto lo trae).
 - [ ] Si añadiste cadenas de UI, `es` y `en` están en sincronía.
 - [ ] Probaste el flujo en al menos un navegador real de escritorio
       (Chrome / Firefox / Safari).

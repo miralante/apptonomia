@@ -10,8 +10,8 @@ production branch. It runs these gates:
 ```sh
 npm run lint
 npm run lint:markup
-node scripts/check-version-bump.js
-node scripts/scan-secrets.js
+node scripts/checks/check-version-bump.js
+node scripts/checks/scan-secrets.js
 npm run test:sw
 npm run test:ui
 ```

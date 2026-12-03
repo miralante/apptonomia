@@ -324,7 +324,7 @@ otra aplicación durante la ejecución.
 SEO clásico (títulos, descripciones, Open Graph, Twitter Card,
 hreflang, JSON-LD `SoftwareApplication` / `BreadcrumbList`, sitemap,
 robots.txt) está cubierto por **`app.config.json` +
-`scripts/build-head.js`** en cada hermano y por
+`scripts/build/build-head.js`** en cada hermano y por
 [`../../scripts/sync-graphify-skill.js`](../../scripts/sync-graphify-skill.js)
 en el metaproyecto. Este apartado recoge las tres capas adicionales
 que el equipo del portal ha decidido adoptar para el metaproyecto y
@@ -364,7 +364,7 @@ fijar una coordenada:
   (p. ej. "GNU AGPL v3.0 — contenido CC BY 4.0, ver LICENSE").
 
 Se renderizan como `<meta name="DC.*">` en el bloque que
-`scripts/build-head.js` inserta entre los marcadores
+`scripts/build/build-head.js` inserta entre los marcadores
 `<!-- build:head:start -->` y `<!-- build:head:end -->`. Los campos
 viven en `app.config.json` con nombres `dc*` (`dcCreator`,
 `dcSubject`, `dcRights`, …).
@@ -388,7 +388,7 @@ que la política general de la suite ya recoge:
 
 Cada proyecto declara 3–5 pares `{question, answer}` en
 `app.config.json > faq[]` redactados literalmente a partir del
-`meta.description` (sin lenguaje clínico), y `scripts/build-head.js`
+`meta.description` (sin lenguaje clínico), y `scripts/build/build-head.js`
 los inyecta en el bloque JSON-LD preexistente, como un nodo
 adicional `@type: FAQPage` en el `@graph` (no reemplaza el nodo
 `SoftwareApplication` ni el `BreadcrumbList` ya existentes). Si
@@ -435,7 +435,7 @@ La capa LLMO cubre dos cosas:
 
    El `<head>` declara `<link rel="alternate" type="text/markdown"
    href="/llms.txt">` para que los crawlers lo descubran sin
-   ambigüedad. `scripts/build-llms-txt.js` lo genera a partir de
+   ambigüedad. `scripts/build/build-llms-txt.js` lo genera a partir de
    `app.config.json > llms*`.
 
 2. **`robots.txt` permite los crawlers de IA conocidos**, no los
@@ -486,15 +486,15 @@ La capa LLMO cubre dos cosas:
 
 | Capa | Quién lo emite | Dónde vive | Quién lo verifica |
 |---|---|---|---|
-| SEO clásico | `scripts/build-head.js` a partir de `app.config.json` | `index.html` | `scripts/check.js` + navegador |
-| GEO (Dublin Core) | `scripts/build-head.js` a partir de `app.config.json` | `index.html` | `scripts/check.js` (comprueba que los 7 `<meta name="DC.*">` existen) |
-| AEO (`FAQPage`) | `scripts/build-head.js` a partir de `app.config.json` | bloque JSON-LD en `index.html` | `scripts/check.js` (valida @type FAQPage + count de Q/A ≥ 3) |
-| LLMO (`/llms.txt`) | `scripts/build-llms-txt.js` a partir de `app.config.json` | `llms.txt` en la raíz | `scripts/check.js` (existencia + parseo + nº de secciones) |
-| LLMO (AI crawlers) | `scripts/build-robots.js` (o sustitución) | `robots.txt` en la raíz | `scripts/check.js` (lista de UAs presentes, no exhaustiva) |
+| SEO clásico | `scripts/build/build-head.js` a partir de `app.config.json` | `index.html` | `scripts/checks/check.js` + navegador |
+| GEO (Dublin Core) | `scripts/build/build-head.js` a partir de `app.config.json` | `index.html` | `scripts/checks/check.js` (comprueba que los 7 `<meta name="DC.*">` existen) |
+| AEO (`FAQPage`) | `scripts/build/build-head.js` a partir de `app.config.json` | bloque JSON-LD en `index.html` | `scripts/checks/check.js` (valida @type FAQPage + count de Q/A ≥ 3) |
+| LLMO (`/llms.txt`) | `scripts/build/build-llms-txt.js` a partir de `app.config.json` | `llms.txt` en la raíz | `scripts/checks/check.js` (existencia + parseo + nº de secciones) |
+| LLMO (AI crawlers) | `scripts/build-robots.js` (o sustitución) | `robots.txt` en la raíz | `scripts/checks/check.js` (lista de UAs presentes, no exhaustiva) |
 
-`scripts/check.js` se ampliará en cada hermano para aplicar los
+`scripts/checks/check.js` se ampliará en cada hermano para aplicar los
 nuevos gates (filas 11–14 de la auto-verificación §10). El
-metaproyecto expone `apptonomia/scripts/check.js` con los mismos
+metaproyecto expone `apptonomia/scripts/checks/check.js` con los mismos
 cuatro gates adaptados al portal.
 
 ---
@@ -535,7 +535,7 @@ para el contrato de despliegue por app.
 > `FILES` del `sw.js` del hermano DEBE bumpear `VERSION` en el
 > mismo commit.
 
-`scripts/check-version-bump.js` lo aplica en CI haciendo diff
+`scripts/checks/check-version-bump.js` lo aplica en CI haciendo diff
 contra el commit anterior y fallando cuando un archivo en caché
 cambió pero `VERSION` no.
 
@@ -568,8 +568,8 @@ para andamios de archivo para copiar y pegar.
 | `assets/js/{utils,i18n,tts,storage,feedback}.js` | sí (si reusa núcleo compartido) | Núcleo compartido. Recortable por proyecto. |
 | `assets/css/styles.css` (o `css/styles.css`) | sí | Tokens de diseño + componentes. |
 | `assets/fonts/*.woff2` | sí | Atkinson Hyperlegible + Nunito, auto-alojadas. |
-| `scripts/check.js` | sí | Lint estructural Node plano + check de paridad i18n. |
-| `scripts/check-version-bump.js` | sí (si PWA) | Gate CI para el bump de caché del `sw.js`. |
+| `scripts/checks/check.js` | sí | Lint estructural Node plano + check de paridad i18n. |
+| `scripts/checks/check-version-bump.js` | sí (si PWA) | Gate CI para el bump de caché del `sw.js`. |
 | `doc/<lang>/{index,spec,roles,team,i18n,technical,quick-guide,readme}.md` | sí | Docs bilingües. |
 | `doc/<lang>/activities.md` | sí (si catálogo > 1) | Catálogo de actividades. |
 | `doc/<lang>/creating-elements-guide.md` | sí (si catálogo > 1) | Recetas didácticas + gamificación + neuromarketing para el público. |
@@ -631,12 +631,12 @@ fila apunta al doc que explica la regla.
 |---|---|---|
 | 1 | No he añadido ningún término clínico (p. ej. "discapacidad intelectual") a una superficie pública (README, portal, charlas, copy de redes). | §3 arriba |
 | 2 | No he añadido el término "usuario/a tipo" a la UI de usuario de ninguna app. | §3 arriba + cada `spec.md` §4 |
-| 3 | Cada cadena de UI que he tocado existe en **ambos** `strings.es.js` y `strings.en.js`. | cada `spec.md` + `scripts/check.js` (gate de paridad es/en) |
+| 3 | Cada cadena de UI que he tocado existe en **ambos** `strings.es.js` y `strings.en.js`. | cada `spec.md` + `scripts/checks/check.js` (gate de paridad es/en) |
 | 4 | Mi copy de UI sigue UNE 153101 (frases cortas, una idea por pantalla, vocabulario cotidiano). | §1 arriba + cada `spec.md` §3 |
 | 5 | No he añadido ninguna llamada a runtime de terceros (`fetch` a una API externa, Google Fonts, beacon de analítica). | §4 arriba |
-| 6 | Si he cambiado un archivo listado en `ARCHIVOS` del `sw.js` del hermano, he bumpeado `VERSION` en el mismo commit. | §8 arriba + `scripts/check-version-bump.js` |
+| 6 | Si he cambiado un archivo listado en `ARCHIVOS` del `sw.js` del hermano, he bumpeado `VERSION` en el mismo commit. | §8 arriba + `scripts/checks/check-version-bump.js` |
 | 7 | No he empaquetado ninguna llamada a `localStorage.clear()`; cualquier borrado que haya añadido está acotado al prefijo propio del hermano. | §5 arriba |
-| 8 | He ejecutado `node scripts/check.js` del hermano y ha pasado. | §9 arriba |
+| 8 | He ejecutado `node scripts/checks/check.js` del hermano y ha pasado. | §9 arriba |
 | 9 | No he editado otro hermano desde este PR. | metaproyecto `CLAUDE.md` §A.2.2 |
 | 10 | No he ejecutado ningún despliegue. | metaproyecto `CLAUDE.md` §A.3 |
 | 11 | He añadido (o no toqué) los seis `<meta name="DC.*">` en el `<head>` del proyecto, a partir de `app.config.json`. | §7.1 arriba |
@@ -684,7 +684,7 @@ persona visitante recurrente no vea un cambio de código hasta
 que se incrementa `VERSION` en `sw.js`. El job `cache-bump` en
 `.github/workflows/validate.yml` falla el PR si un archivo en
 `ARCHIVOS` / `FILES` cambió en el diff pero `VERSION` no. El
-gate local equivalente es `scripts/check-version-bump.js`.
+gate local equivalente es `scripts/checks/check-version-bump.js`.
 
 **Regla**: cada commit que toca un archivo en `ARCHIVOS` /
 `FILES` debe bumpear `VERSION` en el mismo commit. El bump es
@@ -713,7 +713,7 @@ paralelas y quieras publicar, ejecuta este runbook.
 4. **Ejecuta el gate local** para confirmar que el bump hace
    pasar el check:
    ```bash
-   node <hermano>/scripts/check-version-bump.js
+   node <hermano>/scripts/checks/check-version-bump.js
    ```
    Salida esperada (una línea, mojibake en algunas terminales):
    ```
@@ -723,7 +723,7 @@ paralelas y quieras publicar, ejecuta este runbook.
 5. **Ejecuta el check estructural** para confirmar que nada
    más se rompió:
    ```bash
-   node <hermano>/scripts/check.js
+   node <hermano>/scripts/checks/check.js
    ```
 6. **Stage, commit, push** — todo en una pasada, con un mensaje
    descriptivo:
@@ -755,7 +755,7 @@ estado (una entrada por hermano, una línea del estado actual).
 
 | Hermano | Trabajo pendiente | Última actualización |
 |---|---|---|
-| `apptonomia/` | Workflow + template sincronizados (turno 6). `scripts/check-version-bump.js` creado (turno 7). Nada pendiente en `sw.js` (el portal no tiene SW). | 2026-09-16 |
+| `apptonomia/` | Workflow + template sincronizados (turno 6). `scripts/checks/check-version-bump.js` creado (turno 7). Nada pendiente en `sw.js` (el portal no tiene SW). | 2026-09-16 |
 | `calculia/` | Workflow + template sincronizados (turno 6). Tiene el job `cache-bump` y el script (turno 6). **`sw.js` modificado por la sesión paralela; VERSION sigue en `v66`; el gate fallará hasta que se bumpee.** | 2026-09-16 |
 | `memofun/` | **Commiteado localmente** como `2fb2cf1` (turno 9): `sw.js` bumpeado a `v73`, sync de workflow, badges README, contenido de barajas de la sesión paralela. **No pusheado** — pendiente de decisión de `git push`. | 2026-09-16 |
 | `okeymoney/` | **Commiteado localmente** como `aea54aa` (turno 9): `sw.js` bumpeado a `v113`, sync de workflow, badges README, tools/* + assets/* de la sesión paralela. **No pusheado** — pendiente de decisión de `git push`. | 2026-09-16 |
@@ -800,7 +800,7 @@ solo el estado.
   [`templates/`](../templates/).
 - [`tecnico.md`](tecnico.md) — cómo funciona el plumbing del
   metaproyecto (`scripts/sync-graphify-skill.js`,
-  `scripts/check.js`, el meta-grafo).
+  `scripts/checks/check.js`, el meta-grafo).
 - [`i18n.md`](i18n.md) — cómo añadir un nuevo idioma al portal
   Apptonomia (es/en son los únicos locales enviados hoy).
 - [`guia-rapida.md`](guia-rapida.md) — paso a paso para una nueva

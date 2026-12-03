@@ -122,7 +122,7 @@ npm run lint && npm run lint:markup && npm run test:sw && npm run test:ui
 Do not copy the folder by hand and replace placeholders with `sed`
 or PowerShell: `sed -i ''` only works on macOS, and Windows
 PowerShell 5.1 `Get-Content`/`Set-Content` without `-Encoding UTF8`
-mangle accents and emoji. `node scripts/check-template.js --ui`
+mangle accents and emoji. `node scripts/checks/check-template.js --ui`
 (run in the metaproject's CI) proves the template still produces an
 app that passes its own gates.
 
@@ -158,16 +158,16 @@ viable subset you must have **before** the first deploy:
 - `strings.es.js` + `strings.en.js`
 - `assets/css/styles.css` (or `css/styles.css`)
 - `assets/fonts/*.woff2` (Atkinson Hyperlegible + Nunito)
-- `scripts/check.js` (port from `templates/scripts/check.js`)
-- If PWA: `manifest.json` + `sw.js` + `scripts/check-version-bump.js`
-  + `scripts/smoke-sw.js`
+- `scripts/checks/check.js` (port from `templates/scripts/checks/check.js`)
+- If PWA: `manifest.json` + `sw.js` + `scripts/checks/check-version-bump.js`
+  + `scripts/checks/smoke-sw.js`
 - `package.json` with the canonical gates (`lint`, `lint:markup`,
   `test:ui`, and `test:sw` / `test:crawl` when the app ships them) — see
   §4.3
 - `playwright.config.js` + `tests/playwright.js` (the shim) +
   `tests/smoke.spec.js` (the canonical smoke) + the app's own specs in
   `tests/`
-- `scripts/serve.js` (the canonical test server)
+- `scripts/dev/serve.js` (the canonical test server)
 - `404.html` (the canonical 404 page, no redirect)
 - `.github/workflows/validate.yml` with the CI job that runs the gates
   (see §9)
@@ -196,13 +196,13 @@ it:
 
 | Gate | What it does | File that implements it | Mandatory |
 |---|---|---|---|
-| `npm run lint` | Structural checks: JS syntax, file anatomy, `sw.js` ↔ disk parity, es/en key parity, leftover placeholders | `scripts/check.js` | Yes |
+| `npm run lint` | Structural checks: JS syntax, file anatomy, `sw.js` ↔ disk parity, es/en key parity, leftover placeholders | `scripts/checks/check.js` | Yes |
 | `npm run lint:markup` | The shared chrome audit (header and footer) across every page | `scripts/checks/suite-markup.js` | Yes |
 | `npm run test:ui` | The Playwright spec suite (`tests/*.spec.js`) in real Chromium; includes the canonical smoke | `tests/smoke.spec.js` + the app's specs | Yes |
-| `npm run test:crawl` | The crawler: it walks every public route and presses every control | `scripts/ui-smoke.js` | Optional — only if the app ships it |
-| `npm run test:sw` | Service-worker smoke: every precache entry loads and the 404 does not redirect | `scripts/smoke-sw.js` | Yes if the app is a PWA |
-| `npm run test:sw-redirects` | The service worker's 307 redirects | `scripts/check-sw-redirects.js` | No — only if the app ships it |
-| `npm run serve` | The canonical test server: it replicates Cloudflare Pages (CSP from `_headers`, folder → `index.html`, `404.html` with a 404 status) | `scripts/serve.js` | Manual use — CI never calls it |
+| `npm run test:crawl` | The crawler: it walks every public route and presses every control | `scripts/browser/ui-smoke.js` | Optional — only if the app ships it |
+| `npm run test:sw` | Service-worker smoke: every precache entry loads and the 404 does not redirect | `scripts/checks/smoke-sw.js` | Yes if the app is a PWA |
+| `npm run test:sw-redirects` | The service worker's 307 redirects | `scripts/browser/check-sw-redirects.js` | No — only if the app ships it |
+| `npm run serve` | The canonical test server: it replicates Cloudflare Pages (CSP from `_headers`, folder → `index.html`, `404.html` with a 404 status) | `scripts/dev/serve.js` | Manual use — CI never calls it |
 
 Rules that don't get broken:
 
@@ -213,7 +213,7 @@ Rules that don't get broken:
 - **The crawler is optional.** Seven of the eight apps ship it today
   (calculia, ludia, memofun, okeymoney, routime, sinonimia, teclatlon);
   apptonomia, which is a landing portal, does not. An app that does
-  **not** ship `scripts/ui-smoke.js` **does not declare** `test:crawl`:
+  **not** ship `scripts/browser/ui-smoke.js` **does not declare** `test:crawl`:
   a gate pointing at a missing file is worse than no gate at all.
 - **Playwright is never a runtime dependency.** The apps that ship specs
   declare `@playwright/test` in `devDependencies` (and `playwright` too when
@@ -228,7 +228,7 @@ Rules that don't get broken:
   URL, so the page is all root-absolute, with no meta refresh and no
   redirect JS. If a doc anywhere says a 404 "redirects to the home", it
   is wrong.
-- **The canonical test server is `scripts/serve.js`** (a byte-for-byte
+- **The canonical test server is `scripts/dev/serve.js`** (a byte-for-byte
   copy of `apptonomia/scripts/suite/serve.js`, distributed by
   `apptonomia/scripts/sync-suite-test-kit.js`). It replicates the
   Cloudflare Pages behaviour, and `playwright.config.js` runs it as the
@@ -244,11 +244,11 @@ To be born with the full test contract, the new app brings:
 
 - [ ] `package.json` with the `lint`, `lint:markup` and `test:ui` gates;
       plus `test:sw` if it is a PWA and `test:crawl` **only** if it ships
-      `scripts/ui-smoke.js`.
+      `scripts/browser/ui-smoke.js`.
 - [ ] `playwright.config.js` + `tests/playwright.js` (the shim) +
       `tests/smoke.spec.js` (the canonical smoke) + `tests/app.spec.js` (the
       app's flows).
-- [ ] `scripts/serve.js` (the canonical server), which is also the
+- [ ] `scripts/dev/serve.js` (the canonical server), which is also the
       `webServer` of `playwright.config.js`.
 - [ ] `404.html` (the canonical page): all root-absolute, no redirect,
       with the shared header and footer.
@@ -264,7 +264,7 @@ To be born with the full test contract, the new app brings:
 
 The [`doc/templates/`](../templates/) scaffold already carries all of
 this: it is generated with `node scripts/new-app.js` and verified with
-`node scripts/check-template.js`.
+`node scripts/checks/check-template.js`.
 
 ---
 
@@ -284,10 +284,10 @@ remove functions the sibling doesn't use.
    `<slug>:`. This is the prefix every `localStorage` key in the
    sibling starts with (see
    [`guia-de-cumplimiento.md` §5.2 rule 1](guia-de-cumplimiento.md#5-settings--data-reset-pattern)).
-3. **Trim**. `node scripts/check.js` reports `unused exports` per
+3. **Trim**. `node scripts/checks/check.js` reports `unused exports` per
    core module after it has been imported by the sibling's code.
    Remove what is unused; keep what is referenced.
-4. **Run** the sibling's `scripts/check.js` — it asserts the
+4. **Run** the sibling's `scripts/checks/check.js` — it asserts the
    storage prefix exists and that no key is written outside it.
 
 ### 5.2 Don't
@@ -328,7 +328,7 @@ Then on **every** commit that touches a file listed in
 
 1. Bump `VERSION` (e.g. `<slug>-v1` → `<slug>-v2`).
 2. Add the new file to `ARCHIVOS` if it is a new file.
-3. Run `node scripts/check-version-bump.js` — it fails CI when
+3. Run `node scripts/checks/check-version-bump.js` — it fails CI when
    a cached file changed but `VERSION` didn't, so this is the
    automated gate that catches the "forgot to bump" mistake.
 
@@ -372,7 +372,7 @@ The Spanish file names use `indice`, `equipo`, `tecnico`,
 all lowercase, hyphens). The English file names use `index`,
 `team`, `technical`, `quick-guide`, `activities`,
 `creating-elements-guide`. This pattern is enforced by the
-metaproject and is what `scripts/check.js` checks.
+metaproject and is what `scripts/checks/check.js` checks.
 
 ### 7.1 Per-language minimum
 
@@ -441,14 +441,14 @@ copy it verbatim and adjust the `name:` field.
 
 | Job | Gate it calls | What it checks | Where to fix |
 |---|---|---|---|
-| `check` | `npm run lint` | JS syntax, file anatomy, sw ↔ disk parity, es/en key parity | `scripts/check.js` output |
+| `check` | `npm run lint` | JS syntax, file anatomy, sw ↔ disk parity, es/en key parity | `scripts/checks/check.js` output |
 | `check` | `npm run lint:markup` | Shared chrome: header and footer on every page | `scripts/checks/suite-markup.js` output |
-| `cache-bump` | `node scripts/check-version-bump.js` (PWA only) | A cached file changed but `VERSION` didn't | Bump `VERSION` in `sw.js` |
-| `secrets-scan` | `node scripts/scan-secrets.js` | No API key / token / PEM in the working tree | Move the secret out of the repo, rotate it |
-| `ui` | `npm run test:sw` (PWA only) | Every precache entry loads; the 404 does not redirect | `scripts/smoke-sw.js` output |
+| `cache-bump` | `node scripts/checks/check-version-bump.js` (PWA only) | A cached file changed but `VERSION` didn't | Bump `VERSION` in `sw.js` |
+| `secrets-scan` | `node scripts/checks/scan-secrets.js` | No API key / token / PEM in the working tree | Move the secret out of the repo, rotate it |
+| `ui` | `npm run test:sw` (PWA only) | Every precache entry loads; the 404 does not redirect | `scripts/checks/smoke-sw.js` output |
 | `ui` | `npm run test:ui` | Canonical smoke + the app's specs in Chromium | The failing spec |
 | `ui` | `npm run test:crawl` (optional) | The crawler: it walks every public route and presses every control | The failing route or control |
-| `i18n-smoke` (optional, not in the template) | `node scripts/i18n-keys-smoke.js` | Every `data-i18n*` key is registered for every locale | Add the missing key to `strings.<locale>.js` |
+| `i18n-smoke` (optional, not in the template) | `node scripts/checks/i18n-keys-smoke.js` | Every `data-i18n*` key is registered for every locale | Add the missing key to `strings.<locale>.js` |
 
 Rules of that job:
 
@@ -459,7 +459,7 @@ Rules of that job:
   silent CI failure.
 - **Every test gate in `package.json` is called by the workflow** (except
   `serve`, which is for manual use). `npm run test:crawl` only shows up
-  if the app ships `scripts/ui-smoke.js`.
+  if the app ships `scripts/browser/ui-smoke.js`.
 - **Playwright is installed on the fly in CI**
   (`npm install --no-save --no-audit --no-fund @playwright/test@1.63.0`
   and `npx playwright install --with-deps chromium`), never as a project
@@ -469,7 +469,7 @@ The `lint`, `lint:markup` and `test:ui` gates are mandatory: every
 sibling must define them, and CI must run them on each PR and push to the
 production branch. Before pushing, run `npm run lint`,
 `npm run lint:markup` and `npm run test:ui`; for a PWA also run
-`npm run test:sw` and `node scripts/check-version-bump.js`.
+`npm run test:sw` and `node scripts/checks/check-version-bump.js`.
 Do not push if a required test is missing, fails, or could not be run.
 
 ---

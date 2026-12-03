@@ -8,11 +8,11 @@
    the doc/{en,es}/guia-de-cumplimiento.md §7.3 for when to add it).
 
    Usage:
-     node scripts/build-llms-txt.js                          # builds the portal (apptonomia itself)
-     node scripts/build-llms-txt.js ../calculia              # builds ../calculia/llms.txt
-     node scripts/build-llms-txt.js ../calculia --check      # dry-run: exits 0 if no diff
-     node scripts/build-llms-txt.js --apply --all            # build every sibling in one pass
-     node scripts/build-llms-txt.js --apply --target ../<s>  # build one specific sibling
+     node scripts/build/build-llms-txt.js                          # builds the portal (apptonomia itself)
+     node scripts/build/build-llms-txt.js ../calculia              # builds ../calculia/llms.txt
+     node scripts/build/build-llms-txt.js ../calculia --check      # dry-run: exits 0 if no diff
+     node scripts/build/build-llms-txt.js --apply --all            # build every sibling in one pass
+     node scripts/build/build-llms-txt.js --apply --target ../<s>  # build one specific sibling
 
    The script is idempotent: re-running with the same config
    produces the same file. It does NOT touch robots.txt (see
@@ -121,17 +121,17 @@ function main() {
   });
 
   var here = __dirname;
-  var suiteRoot = path.resolve(here, '..', '..');
+  var suiteRoot = path.resolve(here, '..', '..', '..');
   var siblings = [];
   if (allFlag) {
     siblings = findSiblingDirs(suiteRoot);
-    siblings.unshift({ slug: 'apptonomia', dir: path.resolve(here, '..') });
+    siblings.unshift({ slug: 'apptonomia', dir: path.resolve(here, '..', '..') });
   } else if (targetArg) {
     siblings = [{ slug: path.basename(targetArg), dir: path.resolve(suiteRoot, targetArg) }];
   } else if (siblingArg) {
     siblings = [{ slug: path.basename(siblingArg), dir: path.resolve(suiteRoot, siblingArg) }];
   } else {
-    siblings = [{ slug: 'apptonomia', dir: path.resolve(here, '..') }];
+    siblings = [{ slug: 'apptonomia', dir: path.resolve(here, '..', '..') }];
   }
 
   var errors = 0;

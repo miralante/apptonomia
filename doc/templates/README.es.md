@@ -203,7 +203,7 @@ npm run test:ui
 
 | Comando | Qué comprueba |
 |---|---|
-| `npm run lint` | Checks estructurales (`scripts/check.js`): sintaxis JS, anatomía canónica de archivos, paridad `sw.js` ↔ disco, paridad es/en de claves, lock de paridad de catálogo |
+| `npm run lint` | Checks estructurales (`scripts/checks/check.js`): sintaxis JS, anatomía canónica de archivos, paridad `sw.js` ↔ disco, paridad es/en de claves, lock de paridad de catálogo |
 | `npm run lint:markup` | La cabecera y el pie compartidos de todas las páginas (`scripts/checks/suite-markup.js`) |
 | `npm run test:ui` | Las specs de Playwright de `tests/`, en Chromium real |
 
@@ -214,7 +214,7 @@ Si el hermano es PWA, ejecuta también:
 
 ```bash
 npm run test:sw
-node scripts/check-version-bump.js
+node scripts/checks/check-version-bump.js
 ```
 
 `npm run test:sw` comprueba que cada archivo precacheado carga y que la
@@ -232,7 +232,7 @@ sirve en la URL que se pidió y nunca redirige.
 
 Playwright **no** es una dependencia del proyecto: en local viene de la
 instalación de la máquina, y en CI se instala al vuelo. La puerta del
-crawler (`test:crawl`, `node scripts/ui-smoke.js`) solo existe en las apps
+crawler (`test:crawl`, `node scripts/browser/ui-smoke.js`) solo existe en las apps
 que traen ese fichero.
 
 ---

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
- * scripts/check.js: structural check of {{DISPLAY_EN}}.
+ * scripts/checks/check.js: structural check of {{DISPLAY_EN}}.
  *
- *   node scripts/check.js
+ *   node scripts/checks/check.js
  *
  * Plain Node, no dependencies, no `npm install`. CI runs it on every push/PR.
  * Shared rules (Cloudflare limits, CSP, inline scripts, the zero-mention
- * rule, es/en parity) come from scripts/check-common.js, which is a copy of
+ * rule, es/en parity) come from scripts/checks/check-common.js, which is a copy of
  * apptonomia/scripts/suite/check-common.js. Do not edit that copy.
  *
  * Checks:
@@ -38,7 +38,7 @@ const { execFileSync } = require('node:child_process');
 const { readSwFiles, entryToFile } = require('./sw-files.js');
 const common = require('./check-common.js');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 const report = common.newReport();
 
 /* Folders that are never part of the deployed app. */
@@ -70,7 +70,7 @@ const REQUIRED = [
   'doc/en/index.md', 'doc/es/indice.md', '.graphifyignore',
 ];
 const IS_PWA = fs.existsSync(path.join(ROOT, 'manifest.json'));
-if (IS_PWA) REQUIRED.push('sw.js', 'manifest.json', 'scripts/check-version-bump.js', 'scripts/smoke-sw.js');
+if (IS_PWA) REQUIRED.push('sw.js', 'manifest.json', 'scripts/checks/check-version-bump.js', 'scripts/checks/smoke-sw.js');
 for (const file of REQUIRED) {
   report.checks++;
   if (!fs.existsSync(path.join(ROOT, file))) report.failures.push(`missing required file: ${file}`);

@@ -20,7 +20,7 @@ module.exports = defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } }
   ],
   webServer: {
-    command: `node scripts/serve.js ${PORT}`,
+    command: `node scripts/dev/serve.js ${PORT}`,
     url: `http://127.0.0.1:${PORT}/`,
     reuseExistingServer: !process.env.CI
   }

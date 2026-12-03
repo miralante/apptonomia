@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* Repair UTF-8 text that was decoded/encoded repeatedly as Windows-1252.
- * Usage: node scripts/fix-suite-encoding.js [--check] [repo ...]
+ * Usage: node scripts/one-off/fix-suite-encoding.js [--check] [repo ...]
  */
 const fs = require('fs');
 const path = require('path');
 
-const root = path.resolve(__dirname, '..', '..');
+const root = path.resolve(__dirname, '..', '..', '..');
 const repos = process.argv.slice(2).filter(a => a !== '--check');
 const check = process.argv.includes('--check');
 const targets = repos.length ? repos : ['apptonomia', 'calculia', 'memofun', 'okeymoney', 'sinonimia', 'teclatlon', 'routime'];

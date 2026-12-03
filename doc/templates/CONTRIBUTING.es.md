@@ -142,14 +142,14 @@ apps de la suite:
 
 | Comando | Qué ejecuta |
 |---|---|
-| `npm run lint` | Checks estructurales (`scripts/check.js`): sintaxis, anatomía de archivos, `sw.js` ↔ disco, paridad de claves es/en |
+| `npm run lint` | Checks estructurales (`scripts/checks/check.js`): sintaxis, anatomía de archivos, `sw.js` ↔ disco, paridad de claves es/en |
 | `npm run lint:markup` | Auditoría de la cabecera y el pie compartidos (`scripts/checks/suite-markup.js`) |
 | `npm run test:ui` | Las specs de Playwright de `tests/`, en Chromium real |
-| `npm run test:sw` | El smoke del service worker (`scripts/smoke-sw.js`), solo PWA |
+| `npm run test:sw` | El smoke del service worker (`scripts/checks/smoke-sw.js`), solo PWA |
 | `npm run serve` | El servidor de test canónico en http://127.0.0.1:8080/ — se comporta como Cloudflare |
 
 `test:ui` es siempre la suite de Playwright; `test:crawl` es siempre el
-crawler (`node scripts/ui-smoke.js`), y solo lo declaran las apps que lo
+crawler (`node scripts/browser/ui-smoke.js`), y solo lo declaran las apps que lo
 traen. Playwright **no** es una dependencia del proyecto: en local viene
 de la instalación de la máquina, y en CI se instala al vuelo. La página
 404 nunca redirige — Cloudflare la sirve en la URL que se pidió.
@@ -163,7 +163,7 @@ de la instalación de la máquina, y en CI se instala al vuelo. La página
 - [ ] `npm run test:ui` pasa en local (suite de Playwright obligatoria:
       el smoke canónico más las specs propias de la app).
 - [ ] Si es PWA, pasan `npm run test:sw` y
-      `node scripts/check-version-bump.js`.
+      `node scripts/checks/check-version-bump.js`.
 - [ ] Si añadiste cadenas de UI, **todos los locales soportados**
       están en sincronía (al menos `es` y `en`).
 - [ ] Probaste el flujo en al menos un navegador real de escritorio
