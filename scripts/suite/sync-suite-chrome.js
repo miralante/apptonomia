@@ -153,7 +153,7 @@ function main() {
    own CI runs the same check on every push and PR. */
 // apptonomia/doc/templates is the scaffold of every new app: its pages must pass too.
 const AUDIT_APPS = ['apptonomia', 'apptonomia/doc/templates', 'calculia', 'ludia', 'memofun', 'okeymoney', 'routime', 'sinonimia', 'teclatlon'];
-const { auditApp } = require('./suite/suite-markup.js');
+const { auditApp } = require('./suite-markup.js');
 const MARKUP_CHECK = path.join('scripts', 'checks', 'suite-markup.js');
 
 // Each app's copy of the markup check must equal the canonical file. Returns the drifted copies.
