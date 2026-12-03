@@ -50,7 +50,8 @@ const BLOCKS = [
   { name: 'celebrate', canonical: 'celebrate.js', kind: 'js' },
   { name: 'answer-round', canonical: 'answer-round.css', kind: 'css' },
   { name: 'reward-screen', canonical: 'reward-screen.css', kind: 'css' },
-  { name: 'celebrate', canonical: 'celebrate.css', kind: 'css' }
+  { name: 'celebrate', canonical: 'celebrate.css', kind: 'css' },
+  { name: 'screen-body', canonical: 'screen-body.css', kind: 'css' }
 ];
 
 function beginMarker(name) { return '/* suite:' + name + ':begin'; }
