@@ -1,0 +1,92 @@
+#!/usr/bin/env node
+// scripts/suite/sync-whole-files.js
+//
+// Keeps the whole-file shared scripts identical in every app that carries them. Each entry
+// is one canonical file in scripts/suite/ and the copies it is written to:
+//
+//   carousel.js     -> calculia assets/js/carousel.js, the template js/carousel.js
+//   recall-card.js  -> memofun assets/js/recall-card.js, the template js/recall-card.js
+//
+// The marked blocks (CSS, and the JS blocks of feedback.js) are synced by sync-suite-blocks.js.
+//
+//   node scripts/suite/sync-whole-files.js                       # --check (default): report drift, change nothing
+//   node scripts/suite/sync-whole-files.js --apply               # copy the canonical files where they differ
+//   node scripts/suite/sync-whole-files.js --only <app>[,<app>]  # limit the run (e.g. apptonomia/doc/templates)
+//
+// Node only, no dependencies. Exit code 1 when any copy differs (check mode).
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
+const SUITE_DIR = __dirname;
+
+// sinonimia and ludia do not use these. The template is the file-scaffold every new sibling
+// starts from (doc/templates/), so it carries every whole-file script.
+const FILES = [
+  {
+    canonical: 'carousel.js',
+    targets: [
+      { app: 'calculia', dest: 'assets/js/carousel.js' },
+      { app: 'apptonomia/doc/templates', dest: 'js/carousel.js' }
+    ]
+  },
+  {
+    canonical: 'recall-card.js',
+    targets: [
+      { app: 'memofun', dest: 'assets/js/recall-card.js' },
+      { app: 'apptonomia/doc/templates', dest: 'js/recall-card.js' }
+    ]
+  }
+];
+
+function sha256(file) {
+  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+}
+
+function onlyFilter() {
+  const at = process.argv.indexOf('--only');
+  if (at === -1) return () => true;
+  const names = String(process.argv[at + 1] || '').split(',').filter(Boolean);
+  return (app) => names.includes(app);
+}
+
+function main() {
+  const apply = process.argv.includes('--apply');
+  const wanted = onlyFilter();
+  let drift = 0;
+
+  for (const file of FILES) {
+    const canonical = path.join(SUITE_DIR, file.canonical);
+    const canonicalHash = sha256(canonical);
+
+    for (const t of file.targets) {
+      if (!wanted(t.app)) continue;
+      const dest = path.join(SUITE_ROOT, t.app, t.dest);
+      const rel = path.join(t.app, t.dest);
+      const exists = fs.existsSync(dest);
+      if (exists && sha256(dest) === canonicalHash) {
+        console.log(`ok       ${rel}`);
+        continue;
+      }
+      drift += 1;
+      if (apply) {
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.copyFileSync(canonical, dest);
+        console.log(`${exists ? 'updated ' : 'created '}  ${rel}`);
+      } else {
+        console.log(`${exists ? 'drift   ' : 'missing '}  ${rel}`);
+      }
+    }
+  }
+
+  if (!apply && drift > 0) {
+    console.log(`\n${drift} copy(ies) differ from their canonical file in scripts/suite/. Run with --apply.`);
+    process.exitCode = 1;
+  }
+}
+
+main();

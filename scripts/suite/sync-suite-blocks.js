@@ -5,7 +5,7 @@
 // in scripts/suite/ and copied, byte for byte and between its own markers, into
 // each app:
 //
-//   answer-round.js   -> assets/js/feedback.js           (right / wrong answer, hint, «Entendido»)
+//   answer-round.js   -> assets/js/feedback.js           (right / wrong answer, hint, acknowledgement button)
 //   reward-screen.js  -> assets/js/feedback.js           (closing screen: stars and summary)
 //   celebrate.js      -> assets/js/feedback.js           (achievement screen)
 //   answer-round.css  -> the app's shared stylesheet     (styles of the answer round)
@@ -14,6 +14,9 @@
 //   screen-body.css   -> the app's shared stylesheet     (body of a screen)
 //   screen-menu.css   -> the app's shared stylesheet     (menu of a screen: cards, levels)
 //   carousel.css      -> the app's shared stylesheet     (explanation carousel: card, arrows)
+//   recall-card.css   -> the template's shared stylesheet  (recall card: question, reveal, controls)
+//
+// The whole-file scripts (carousel.js, recall-card.js) are synced by sync-whole-files.js.
 //
 // Markers: "suite:<name>:begin" ... "suite:<name>:end". Nothing outside the
 // markers is touched. A missing block is inserted (JS: before the IIFE's last
@@ -34,7 +37,7 @@ const SUITE_DIR = path.join(__dirname);
 
 // Apps that carry the blocks, with the shared files each one holds.
 const APPS = [
-  { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css' },
+  { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
   { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/componentes.css', only: ['answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
   { app: 'okeymoney', js: 'assets/js/feedback.js', css: 'assets/css/componentes.css', only: ['answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
   { app: 'routime', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
@@ -45,7 +48,7 @@ const APPS = [
   // The scaffold for new apps: its JS carries every block; its stylesheet only the
   // achievement screen (celebrate), the one component a new app starts with.
   { app: 'apptonomia/doc/templates', js: 'js/feedback.js', css: null },
-  { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['celebrate', 'answer-round', 'carousel'] }
+  { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['celebrate', 'answer-round', 'carousel', 'recall-card'] }
 ];
 
 // Canonical block files and the kind of file they are copied into.
@@ -58,7 +61,8 @@ const BLOCKS = [
   { name: 'celebrate', canonical: 'celebrate.css', kind: 'css' },
   { name: 'screen-body', canonical: 'screen-body.css', kind: 'css' },
   { name: 'screen-menu', canonical: 'screen-menu.css', kind: 'css' },
-  { name: 'carousel', canonical: 'carousel.css', kind: 'css' }
+  { name: 'carousel', canonical: 'carousel.css', kind: 'css' },
+  { name: 'recall-card', canonical: 'recall-card.css', kind: 'css' }
 ];
 
 function beginMarker(name) { return '/* suite:' + name + ':begin'; }

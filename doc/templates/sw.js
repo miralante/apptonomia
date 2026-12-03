@@ -22,7 +22,7 @@
  * traffic is the app's own files.
  */
 
-var VERSION = '{{SLUG}}-v10';
+var VERSION = '{{SLUG}}-v12';
 var FILES = [
   './',
   './index.html',
@@ -42,6 +42,7 @@ var FILES = [
   './js/suite-chrome.js',
   './js/stars-engine.js',
   './js/carousel.js',
+  './js/recall-card.js',
   './js/achievements-engine.js',
   './js/feedback.js',
   './js/locale-picker-config.js',

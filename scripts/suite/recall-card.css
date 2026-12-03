@@ -1,0 +1,63 @@
+/* suite:recall-card:begin
+   The recall card, styles. ONE definition for every suite app.
+   Canonical source: apptonomia/scripts/suite/recall-card.css. Copied byte for byte
+   into each app's shared stylesheet by apptonomia/scripts/suite/sync-suite-blocks.js.
+   Never edit a copy by hand. The card asks one question; its answer stays hidden until
+   the person reveals it (wiring: js/recall-card.js). */
+.recall-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius, 12px);
+  box-shadow: var(--shadow);
+  min-height: 280px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  color: var(--color-text);
+  touch-action: pan-y;
+  transform: scaleX(1);
+  transition: transform var(--motion-fast, 150ms) ease;
+}
+
+/* The squash: the card closes to a line while its content changes, then opens again. */
+.recall-card.is-flipping { transform: scaleX(0); }
+
+/* The answer has appeared: the border takes the success colour and the card pulses once,
+   barely (at most 3%). */
+.recall-card.is-revealed {
+  border-color: var(--color-success);
+  animation: recall-card-reveal 0.48s ease;
+}
+
+@keyframes recall-card-reveal {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* The text of the question or of the answer. */
+.recall-card-text {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.recall-card-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.recall-card-controls .btn { min-width: 48px; min-height: var(--button-min, 48px); transform: translateZ(0); }
+.recall-card-controls [hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .recall-card, .recall-card.is-revealed { transition: none; animation: none; }
+}
+/* suite:recall-card:end */
