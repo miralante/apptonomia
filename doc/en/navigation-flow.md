@@ -47,7 +47,7 @@ Home           index.html of the app: the whole catalogue
 
 The achievement block lives in `apptonomia/scripts/suite/celebrate.js` and
 `celebrate.css`, copied into each app's `assets/js/feedback.js` and shared
-stylesheet by `scripts/suite/sync-answer-round.js`:
+stylesheet by `scripts/suite/sync-suite-blocks.js`:
 
 - `celebrate(message, after, goal)` puts the reward in `<main>` (`#app-celebration`),
   marks `<main>` with `.is-celebrating`, and hides the rest of the content while it

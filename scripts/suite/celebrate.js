@@ -2,7 +2,7 @@
      Apptonomia achievement screen ("logros"). ONE definition for every suite app.
      Canonical source: apptonomia/scripts/suite/celebrate.js. The block between the
      begin/end markers is copied byte for byte into assets/js/feedback.js of each app
-     (and into the new-app template) by apptonomia/scripts/suite/sync-answer-round.js.
+     (and into the new-app template) by apptonomia/scripts/suite/sync-suite-blocks.js.
      Never edit a copy by hand.
 
      The achievement is a state of the page, not a layer over it: it takes the place
@@ -135,7 +135,7 @@
     if (!layer) {
       layer = document.createElement('div');
       layer.id = 'app-celebration';
-      layer.className = 'celebration hidden';
+      layer.className = 'celebration screen-body hidden';
       layer.setAttribute('role', 'region');
       layer.setAttribute('aria-labelledby', 'app-celebration-message');
       layer.innerHTML = '<div class="emoji" aria-hidden="true">⭐</div>' +

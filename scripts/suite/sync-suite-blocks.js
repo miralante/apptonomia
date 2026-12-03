@@ -1,21 +1,25 @@
 #!/usr/bin/env node
-// scripts/suite/sync-answer-round.js
+// scripts/suite/sync-suite-blocks.js
 //
-// Keeps the answer round and the closing reward screen identical in every suite
-// app. Each block is defined once in scripts/suite/ and copied, byte for byte and
-// between its own markers, into each app:
+// Keeps the shared suite blocks identical in every app. Each block is defined once
+// in scripts/suite/ and copied, byte for byte and between its own markers, into
+// each app:
 //
 //   answer-round.js   -> assets/js/feedback.js           (right / wrong answer, hint, «Entendido»)
 //   reward-screen.js  -> assets/js/feedback.js           (closing screen: stars and summary)
+//   celebrate.js      -> assets/js/feedback.js           (achievement screen)
 //   answer-round.css  -> the app's shared stylesheet     (styles of the answer round)
 //   reward-screen.css -> the app's shared stylesheet     (styles of the closing screen)
+//   celebrate.css     -> the app's shared stylesheet     (styles of the achievement screen)
+//   screen-body.css   -> the app's shared stylesheet     (body of a screen)
+//   screen-menu.css   -> the app's shared stylesheet     (menu of a screen: cards, levels)
 //
 // Markers: "suite:<name>:begin" ... "suite:<name>:end". Nothing outside the
 // markers is touched. A missing block is inserted (JS: before the IIFE's last
 // "})();"; CSS: at the end of the file).
 //
-//   node scripts/suite/sync-answer-round.js            # --check (default): report drift, change nothing
-//   node scripts/suite/sync-answer-round.js --apply    # copy the canonical blocks where they differ
+//   node scripts/suite/sync-suite-blocks.js            # --check (default): report drift, change nothing
+//   node scripts/suite/sync-suite-blocks.js --apply    # copy the canonical blocks where they differ
 //
 // Node only, no dependencies. Exit code 1 when any copy differs (check mode).
 
@@ -51,7 +55,8 @@ const BLOCKS = [
   { name: 'answer-round', canonical: 'answer-round.css', kind: 'css' },
   { name: 'reward-screen', canonical: 'reward-screen.css', kind: 'css' },
   { name: 'celebrate', canonical: 'celebrate.css', kind: 'css' },
-  { name: 'screen-body', canonical: 'screen-body.css', kind: 'css' }
+  { name: 'screen-body', canonical: 'screen-body.css', kind: 'css' },
+  { name: 'screen-menu', canonical: 'screen-menu.css', kind: 'css' }
 ];
 
 function beginMarker(name) { return '/* suite:' + name + ':begin'; }
