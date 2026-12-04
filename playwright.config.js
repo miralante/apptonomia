@@ -10,7 +10,7 @@ module.exports = defineConfig({
   workers: 1,
   slowMo: 0,
   use: {
-    baseURL: `${origin}/project/`,
+    baseURL: `${origin}/`,
     headless: true,
   },
   webServer: {
