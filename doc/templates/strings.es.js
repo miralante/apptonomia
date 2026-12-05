@@ -20,7 +20,8 @@ if (window.App.i18n) {
     home: {
       title: '{{DISPLAY_ES}}',
       intro: 'Bienvenida. Aquí irá el contenido de la app.',
-      start: 'Empezar'
+      start: 'Empezar',
+      greeting: 'Hola. ¿Qué quieres hacer hoy?'
     },
     activity: {
       title: 'Actividad de ejemplo',

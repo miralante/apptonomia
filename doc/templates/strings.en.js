@@ -19,7 +19,8 @@ if (window.App.i18n) {
     home: {
       title: '{{DISPLAY_EN}}',
       intro: 'Welcome. The app content goes here.',
-      start: 'Start'
+      start: 'Start',
+      greeting: 'Hi. What do you want to do today?'
     },
     activity: {
       title: 'Example activity',

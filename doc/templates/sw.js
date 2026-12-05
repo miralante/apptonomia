@@ -22,7 +22,7 @@
  * traffic is the app's own files.
  */
 
-var VERSION = '{{SLUG}}-v13';
+var VERSION = '{{SLUG}}-v14';
 var FILES = [
   './',
   './index.html',
