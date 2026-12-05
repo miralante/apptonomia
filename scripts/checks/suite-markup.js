@@ -197,16 +197,28 @@ function chromeOrderProblem(html, file, appRoot) {
   return null;
 }
 
-/* The kinds of page: the home (the app's first page), an interior page (a hub, about/,
-   legal/), an activity (a page with the activity components) and the 404. Every page
-   declares its kind on <body data-suite-kind="...">, so the tests and the checks know
-   which expectations apply to it. */
-const KINDS = ['home', 'interior', 'activity', 'error'];
+/* The kinds of page: the home (the app's first page), an info page (about/, legal/ and the
+   other pages that only inform), a hub (a menu of activities: it has the instruction and no
+   progress bar), an activity (a page with the activity components) and the 404. Every page
+   declares its kind on <body data-suite-kind="...">, so the tests and the checks know which
+   expectations apply to it. */
+const KINDS = ['home', 'info', 'hub', 'activity', 'error'];
 
 /* The kind declared on <body>: null when the attribute is absent, the value otherwise. */
 function bodyKind(html) {
   const tag = html.match(/<body\b([^>]*)>/);
   return tag ? attrOf(tag[1], 'data-suite-kind') : null;
+}
+
+/* The flow of an activity, declared on <body data-suite-flow="...">. Only "single" is
+   declared: a single-screen activity (one task on one screen, no sequence of items), which
+   needs no progress bar. Every other activity is a sequence and keeps the bar. */
+const FLOWS = ['single'];
+
+/* The flow declared on <body>: null when absent, the value otherwise. */
+function bodyFlow(html) {
+  const tag = html.match(/<body\b([^>]*)>/);
+  return tag ? attrOf(tag[1], 'data-suite-flow') : null;
 }
 
 /* Returns the list of problems of one page, empty when it conforms. `isActivity(slug, folder)`
@@ -227,6 +239,13 @@ function pageProblems(file, appRoot, appName, isActivity = () => false) {
   if (oldFoot) out.push('still uses data-pie-app');
   if (kind === null) out.push('body has no data-suite-kind (' + KINDS.join(', ') + ')');
   else if (!KINDS.includes(kind)) out.push('body data-suite-kind "' + kind + '" is not one of ' + KINDS.join(', '));
+  const flow = bodyFlow(html);
+  if (flow !== null && !FLOWS.includes(flow)) out.push('body data-suite-flow "' + flow + '" is not one of ' + FLOWS.join(', '));
+  if (flow !== null && kind !== 'activity') out.push('body data-suite-flow applies only to an activity');
+  /* A hub is a menu: its instruction is in the body, and it has no progress bar (a menu is
+     not a sequence). The runtime check of the smoke reads the same two facts. */
+  if (kind === 'hub' && !/class="instruction"/.test(html)) out.push('a hub has no instruction (class="instruction") in its body');
+  if (kind === 'hub' && /data-suite-progress/.test(html)) out.push('a hub has a progress bar (data-suite-progress); a hub has none');
   if (backLinkOutsideActivity(html)) out.push('back link outside its data-suite-activity block');
   const order = chromeOrderProblem(html, file, appRoot);
   if (order) out.push(order);

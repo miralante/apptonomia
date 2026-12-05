@@ -55,6 +55,7 @@ doc/templates/
 ├── about/ legal/             ← the pages the shared footer links to
 │                                 (settings and data reset live in the gear drawer, §B.5)
 ├── activity/                  ← example activity page: question, answers, hint, reward (activity/app.js, data.js)
+├── hub/                       ← example hub page: a menu of activities, with the instruction and no progress bar
 ├── strings.es.js / .en.js     ← UI strings; es is the source of truth
 ├── js/
 │   ├── i18n.js                ← App.i18n core (the app owns it)

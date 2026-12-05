@@ -54,6 +54,7 @@ doc/templates/
 ├── about/ legal/             ← las páginas que enlaza el pie compartido
 │                                 (ajustes y borrado de datos: cajón del ⚙️, §B.5)
 ├── activity/                  ← página de actividad de ejemplo: pregunta, respuestas, pista y recompensa (activity/app.js, data.js)
+├── hub/                       ← página de grupo de ejemplo: un menú de actividades, con instrucción y sin barra de progreso
 ├── strings.es.js / .en.js     ← textos; es es la fuente de verdad
 ├── js/
 │   ├── i18n.js                ← núcleo App.i18n (de la app)

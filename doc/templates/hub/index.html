@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-i18n-title="hub.title">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{DISPLAY_ES}}</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.json">
+  <!-- Load order: suite vocabulary, the app's brand, the app's components (same as the home). -->
+  <link rel="stylesheet" href="../assets/css/suite-base.css">
+  <link rel="stylesheet" href="../assets/css/brand.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/locale-picker.css">
+</head>
+<!-- A hub is a menu of activities: it has the instruction (what to choose) and no progress
+     bar. Its links lead to the activities, one per card. The kind is checked by
+     scripts/checks/suite-markup.js and by the smoke. -->
+<body data-suite-kind="hub">
+  <a class="skip-link" href="#contenido" data-i18n="core.skipToContent">Ir al contenido</a>
+
+  <header data-suite-header
+          data-suite-logo="../assets/icons/icon.svg"
+          data-suite-byline
+          data-suite-portal="https://apptonomia.uk/"></header>
+
+  <div class="suite-chrome-activity" data-suite-activity>
+    <a href="../" class="back-link" data-i18n="core.back">Menú de {{DISPLAY_ES}}</a>
+    <h1 data-i18n="hub.title">Grupo de actividades</h1>
+  </div>
+
+  <main id="contenido" class="suite-body">
+    <p class="instruction" data-i18n="hub.instruction">Elige qué quieres practicar.</p>
+
+    <nav class="stack-list" aria-label="Actividades">
+      <!-- One link per activity of the group: <a class="btn" href="../<slug>/">Name</a>. -->
+    </nav>
+  </main>
+
+  <footer data-suite-footer
+          data-suite-base="../"
+          data-suite-contact="{{SUPPORT_EMAIL}}"></footer>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../strings.es.js"></script>
+  <script src="../strings.en.js"></script>
+  <script src="../js/suite-chrome.js"></script>
+  <script src="../js/locale-picker-config.js" defer></script>
+  <script src="../js/locale-picker.js" defer></script>
+  <script src="../js/sw-register.js"></script>
+</body>
+</html>

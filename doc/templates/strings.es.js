@@ -27,6 +27,10 @@ if (window.App.i18n) {
       instruction: 'Lee la pregunta y elige una respuesta.',
       hintLabel: 'Pista:'
     },
+    hub: {
+      title: 'Grupo de actividades',
+      instruction: 'Elige qué quieres practicar.'
+    },
     feedback: {
       success: '¡Muy bien!',
       encourage: 'Casi. ¡Inténtalo otra vez!'

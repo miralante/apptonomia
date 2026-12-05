@@ -26,6 +26,10 @@ if (window.App.i18n) {
       instruction: 'Read the question and choose an answer.',
       hintLabel: 'Hint:'
     },
+    hub: {
+      title: 'Activity group',
+      instruction: 'Choose what you want to practise.'
+    },
     feedback: {
       success: 'Well done!',
       encourage: 'Almost. Try again!'
