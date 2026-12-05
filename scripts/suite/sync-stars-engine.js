@@ -18,10 +18,11 @@ const crypto = require('crypto');
 const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
 const CANONICAL = path.join(__dirname, 'stars-engine.js');
 
-// Apps that show a star counter. ludia, okeymoney and apptonomia have none.
+// Apps that show a star counter. ludia and apptonomia have none.
 const TARGETS = [
   { app: 'calculia', dest: 'assets/js/stars-engine.js' },
   { app: 'memofun', dest: 'assets/js/stars-engine.js' },
+  { app: 'okeymoney', dest: 'assets/js/stars-engine.js' },
   { app: 'routime', dest: 'assets/js/stars-engine.js' },
   { app: 'sinonimia', dest: 'js/stars-engine.js' },
   { app: 'teclatlon', dest: 'assets/js/stars-engine.js' },
