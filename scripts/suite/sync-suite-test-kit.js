@@ -107,7 +107,10 @@ const APPS = [
   {
     app: 'teclatlon',
     name: 'Teclatlon',
-    css: ['/assets/css/componentes.css', '/assets/css/locale-picker.css'],
+    // components.css is the file the app ships (and the one that defines
+    // .back-link). The 404 used to name componentes.css, which does not
+    // exist in teclatlon, so the page came out without the app's styles.
+    css: ['/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/register-sw.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/icono.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
@@ -149,7 +152,7 @@ function render404(spec) {
     .replace('{{HEADER_ATTRS}}', spec.header)
     .replace('{{FOOTER_ATTRS}}', spec.footer)
     .replace('{{HEADING}}', 'Página no encontrada')
-    .replace('{{MESSAGE}}', `La ruta que has visitado no existe. La página principal de ${spec.name} sigue disponible.`)
+    .replace('{{MESSAGE}}', 'La dirección que has abierto no existe o ya no está disponible.')
     .replace('{{HOME}}', '/')
     .replace('{{BACK_LABEL}}', spec.back)
     .replace('{{SCRIPTS}}', scripts);
