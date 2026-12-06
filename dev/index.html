@@ -258,7 +258,12 @@
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../assets/css/locale-picker.css">
 </head>
-<body data-suite-kind="info">
+<!-- This page is a mirror of the public portal: the same landing page with every
+     sibling card linked. It declares itself as a home page (it IS that landing
+     page, with the greeting under the brand) and it opts into the body blocks,
+     so the shared markup check keeps it in the same shape as the public page it
+     mirrors. -->
+<body data-suite-kind="home" data-suite-blocks>
 
 <a class="skip-link" href="#contenido" data-i18n="core.skipToContent">Ir al contenido</a>
 
@@ -269,6 +274,7 @@
 </header>
 
 <main id="contenido" class="suite-body">
+  <div data-suite-block="catalogue">
   <div class="suite" aria-label="Suite de proyectos">
 
     <!-- Dev-only mirror of the public portal: all sibling cards are links here.
@@ -364,6 +370,7 @@
       <span class="suite-domain">ludia.apptonomia.uk</span>
     </a>
 
+  </div>
   </div>
 </main>
 
