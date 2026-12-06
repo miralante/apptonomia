@@ -43,14 +43,6 @@
   function locale() { return App.i18n.locale(); }
   function bank() { return (window.ACTIVITY_DATA && ACTIVITY_DATA[locale()]) || ACTIVITY_DATA.es; }
 
-  function shuffle(list) {
-    var copy = list.slice();
-    for (var i = copy.length - 1; i > 0; i -= 1) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
-    }
-    return copy;
-  }
 
   /* ---- stars: kept on this device, under the app's prefix ---- */
   function readStars() {
@@ -70,7 +62,7 @@
 
   /* A new round: the items are drawn again, the first one is shown. */
   function start() {
-    items = shuffle(bank()).slice(0, ROUND_SIZE);
+    items = App.shuffle.draw(bank(), ROUND_SIZE);
     idx = 0;
     render();
   }
@@ -89,7 +81,7 @@
     el.hint.textContent = '';
     el.btnNext.classList.add('hidden');
 
-    shuffle(current.options.map(function (text, index) {
+    App.shuffle.options(current.options.map(function (text, index) {
       return { text: text, index: index };
     })).forEach(function (op) {
       var btn = document.createElement('button');

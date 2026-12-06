@@ -47,10 +47,11 @@ enteros y bloques marcados que tienen una fuente canónica.
 | **recall-card** (una pregunta, la respuesta oculta hasta pedirla; ← y → o deslizar; `App.utils.recallCard`) | `scripts/suite/recall-card.css` (bloque marcado) y `scripts/suite/recall-card.js` (archivo entero) | solo la plantilla (`assets/css/suite-base.css`, `js/recall-card.js`); las apps hermanas aún no son destino | `scripts/suite/sync-suite-blocks.js` (CSS) y `scripts/suite/sync-whole-files.js` (JS) |
 | **stars-engine** (`window.MiralanteStars`) | `scripts/suite/stars-engine.js` (fichero entero) | `assets/js/stars-engine.js` (sinonimia: `js/stars-engine.js`). Destinos: calculia, memofun, routime, sinonimia, teclatlon, la plantilla | `scripts/suite/sync-stars-engine.js` |
 | **achievements-engine** (`window.ApptonomiaAchievements`) | `scripts/suite/achievements-engine.js` (fichero entero) | `assets/js/achievements-engine.js`. Destinos: calculia, okeymoney, memofun, routime, teclatlon, la plantilla | `scripts/suite/sync-achievements-engine.js` |
+| **shuffle-engine** (`App.shuffle`: el único barajado de la suite, para las preguntas de una ronda, las opciones de una pregunta y el sorteo de una batería; `keepOrder` es la única excepción) | `scripts/suite/shuffle-engine.js` (fichero entero) | `assets/js/shuffle-engine.js` (calculia, que lo carga antes de su motor de test). Destinos: calculia, la plantilla (`js/shuffle-engine.js`); las demás apps aún no son destino | `scripts/suite/sync-whole-files.js` |
 
 Hay dos tipos de copia:
 
-- **Fichero entero** (suite-chrome.js, stars-engine.js, achievements-engine.js): el
+- **Fichero entero** (suite-chrome.js, stars-engine.js, achievements-engine.js, shuffle-engine.js): el
   fichero de la app es el canónico. La sincronización lo crea si falta.
 - **Bloque marcado** (answer-round, reward-screen, celebrate, suite-chrome.css): solo
   el texto entre `/* suite:<nombre>:begin` y `/* suite:<nombre>:end */` pertenece al

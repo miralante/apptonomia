@@ -47,10 +47,11 @@ blocks with a canonical source are compared.
 | **recall-card** (one question, the answer hidden until revealed; ← and → or swipe; `App.utils.recallCard`) | `scripts/suite/recall-card.css` (marked block) and `scripts/suite/recall-card.js` (whole file) | the template only (`assets/css/suite-base.css`, `js/recall-card.js`); sibling apps are not targets yet | `scripts/suite/sync-suite-blocks.js` (CSS) and `scripts/suite/sync-whole-files.js` (JS) |
 | **stars-engine** (`window.MiralanteStars`) | `scripts/suite/stars-engine.js` (whole file) | `assets/js/stars-engine.js` (sinonimia: `js/stars-engine.js`). Targets: calculia, memofun, routime, sinonimia, teclatlon, the scaffold | `scripts/suite/sync-stars-engine.js` |
 | **achievements-engine** (`window.ApptonomiaAchievements`) | `scripts/suite/achievements-engine.js` (whole file) | `assets/js/achievements-engine.js`. Targets: calculia, okeymoney, memofun, routime, teclatlon, the scaffold | `scripts/suite/sync-achievements-engine.js` |
+| **shuffle-engine** (`App.shuffle`: the one shuffle of the suite, for the questions of a round, the options of a question and the draw of a battery; `keepOrder` is the only opt-out) | `scripts/suite/shuffle-engine.js` (whole file) | `assets/js/shuffle-engine.js` (calculia, which loads it before its test engine). Targets: calculia, the scaffold (`js/shuffle-engine.js`); the other apps are not targets yet | `scripts/suite/sync-whole-files.js` |
 
 Two kinds of copy exist:
 
-- **Whole file** (suite-chrome.js, stars-engine.js, achievements-engine.js): the
+- **Whole file** (suite-chrome.js, stars-engine.js, achievements-engine.js, shuffle-engine.js): the
   app's file is the canonical file. The sync creates it when it is missing.
 - **Marked block** (answer-round, reward-screen, celebrate, suite-chrome.css):
   only the text between `/* suite:<name>:begin` and `/* suite:<name>:end */` is

@@ -28,6 +28,14 @@ const SUITE_DIR = __dirname;
 // starts from (doc/templates/), so it carries every whole-file script.
 const FILES = [
   {
+    // The one shuffle of the suite (App.shuffle): questions and options of every test.
+    canonical: 'shuffle-engine.js',
+    targets: [
+      { app: 'calculia', dest: 'assets/js/shuffle-engine.js' },
+      { app: 'apptonomia/doc/templates', dest: 'js/shuffle-engine.js' }
+    ]
+  },
+  {
     canonical: 'carousel.js',
     targets: [
       { app: 'calculia', dest: 'assets/js/carousel.js' },
