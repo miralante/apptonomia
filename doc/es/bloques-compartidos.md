@@ -57,6 +57,30 @@ Hay dos tipos de copia:
   bloque. El resto del fichero es de la app. Un bloque que falta se inserta (en JS,
   antes del último `})();` del IIFE; en CSS, al final del fichero).
 
+## Bloques del body
+
+Cada tipo de página tiene su body hecho de bloques con nombre, en un orden fijo. Un
+bloque es un hijo directo de `<main class="suite-body">` marcado con
+`data-suite-block="<nombre>"`. La página se acoge con `data-suite-blocks` en `<body>`:
+`suite-markup.js` (`BODY_BLOCKS`) comprueba que tiene exactamente esos bloques y en ese
+orden. Sin el atributo no se comprueba, así que cada app adopta la estructura página a
+página.
+
+| Tipo (`data-suite-kind`) | Bloques, en orden |
+|---|---|
+| home | `catalogue` |
+| info | `content` |
+| error (404) | `message`, `way-out` |
+| celebration | `achievement` |
+
+El hub queda fuera hasta definir su estructura. Ya llevan los bloques la plantilla, las
+páginas generadas (404 y celebración), y las portadas y las páginas de sobre y legal de
+las seis apps de la suite.
+
+El bloque envuelve el contenido de `<main>`. Las clases de maquetado que tenía `<main>`
+(`stack`, `modulos`, `modules`, `stack-list`) pasan al bloque, y `<main>` queda solo con
+`suite-body`: así el espaciado y el margen de los hijos no cambian.
+
 ## Estructura de scripts
 
 Todas las apps de la suite organizan `scripts/` igual, de modo que un script

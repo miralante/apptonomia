@@ -16,7 +16,7 @@
   <!-- Navigation tree (doc/en/navigation-flow.md): home, hub, activity. The achievement
        screen is a state of the activity's page, and «A por más» returns to its entry point. -->
 </head>
-<body data-suite-kind="home">
+<body data-suite-kind="home" data-suite-blocks>
   <a class="skip-link" href="#content" data-i18n="core.skipToContent">Ir al contenido</a>
 
   <!-- Shared header and footer of the suite (js/suite-chrome.js). The star counter
@@ -32,6 +32,7 @@
   </div>
 
   <main id="content" class="suite-body">
+    <div data-suite-block="catalogue">
     <!-- The app's own content goes here. An activity page links up to its hub with
          the back link inside its data-suite-activity block. The achievement screen
          replaces this content inside <main>. -->
@@ -49,6 +50,7 @@
          «Entendido» runs clearResponse, so the response and the hint leave together. -->
     <p data-i18n="home.intro"></p>
     <p><a class="btn" href="activity/" data-i18n="home.start">Empezar</a></p>
+    </div>
   </main>
 
   <footer data-suite-footer

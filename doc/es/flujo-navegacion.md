@@ -60,6 +60,11 @@ compartida de cada app:
 - Una página con logro tiene un `<main>`, así que la recompensa tiene dónde mostrarse.
 - Toda página por debajo de la portada tiene enlace de volver en su cabecera, para que
   la persona pueda subir al hub.
+- La pantalla de logro tiene dos formas independientes, comprobadas por
+  `scripts/checks/suite-markup.js`: la página de celebración (`celebration/`, tipo
+  `celebration`, con el mismo papel que la 404) y la actividad de celebración (flujo
+  `celebration`: una actividad cuya página es la pantalla de logro, sin barra de progreso).
+  Toda app tiene la página de celebración; la plantilla tiene las dos.
 
 ## Relacionado
 

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{DISPLAY_ES}}</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.json">
+  <!-- Load order: suite vocabulary, the app's brand, the app's components (same as the home). -->
+  <link rel="stylesheet" href="../assets/css/suite-base.css">
+  <link rel="stylesheet" href="../assets/css/brand.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/locale-picker.css">
+</head>
+<!-- Celebration activity (data-suite-flow="celebration"): an activity whose page is the
+     achievement screen. It has no sequence, so no progress bar. The achievement screen is
+     the same #app-celebration the shared celebrate block shows; here it is the page's own
+     content. The checks are in scripts/checks/suite-markup.js (FLOWS) and tests/smoke.spec.js. -->
+<body data-suite-kind="activity" data-suite-flow="celebration">
+  <a class="skip-link" href="#content" data-i18n="core.skipToContent">Ir al contenido</a>
+
+  <!-- Shared header and footer, as on the home. The back link to the hub sits inside
+       data-suite-activity (the suite's activity block). -->
+  <header data-suite-header
+          data-suite-logo="../assets/icons/icon.svg"
+          data-suite-byline
+          data-suite-portal="https://apptonomia.uk/"></header>
+
+  <div class="suite-chrome-activity" data-suite-activity>
+    <a href="../" class="back-link" data-i18n="core.back">Menú de {{DISPLAY_ES}}</a>
+    <h1>¡Ronda completada!</h1>
+  </div>
+
+  <main id="content" class="suite-body">
+    <p class="instruction">Has terminado la ronda. Pulsa «A por más» para seguir.</p>
+
+    <div id="app-celebration" class="celebration screen-body" role="region" aria-labelledby="app-celebration-message">
+      <div class="emoji" aria-hidden="true">⭐</div>
+      <p class="message" id="app-celebration-message">¡Ronda completada!</p>
+      <p class="goal hidden"></p>
+      <p><a class="btn celebration-more" href="../">A por más</a></p>
+    </div>
+  </main>
+
+  <footer data-suite-footer
+          data-suite-base="../"
+          data-suite-contact="{{SUPPORT_EMAIL}}"></footer>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../strings.es.js"></script>
+  <script src="../strings.en.js"></script>
+  <script src="../js/suite-chrome.js"></script>
+  <script src="../js/locale-picker-config.js" defer></script>
+  <script src="../js/locale-picker.js" defer></script>
+  <script src="../js/sw-register.js"></script>
+</body>
+</html>

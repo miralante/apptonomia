@@ -60,6 +60,11 @@ stylesheet by `scripts/suite/sync-suite-blocks.js`:
 - A page with an achievement has a `<main>`, so the reward has a place to appear.
 - Every page below the home has a back link in its header, so the person can go up
   to the hub.
+- The achievement screen has two standalone forms, both checked by
+  `scripts/checks/suite-markup.js`: the celebration page (`celebration/`, kind
+  `celebration`, the same role as the 404 page) and the celebration activity (flow
+  `celebration`: an activity whose page is the achievement screen, with no progress bar).
+  Every app has the celebration page; the template has both.
 
 ## Related
 

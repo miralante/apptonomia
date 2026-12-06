@@ -31,13 +31,17 @@
   <meta name="robots" content="noindex">
 {{CSS_LINKS}}
 </head>
-<body data-suite-kind="error">
+<body data-suite-kind="error" data-suite-blocks>
   <header data-suite-header{{HEADER_ATTRS}}></header>
 
   <main id="contenido" class="suite-body">
-    <h1>{{HEADING}}</h1>
-    <p>{{MESSAGE}}</p>
-    <p><a href="{{HOME}}">{{BACK_LABEL}}</a></p>
+    <div data-suite-block="message">
+      <h1>{{HEADING}}</h1>
+      <p>{{MESSAGE}}</p>
+    </div>
+    <div data-suite-block="way-out">
+      <p><a href="{{HOME}}">{{BACK_LABEL}}</a></p>
+    </div>
   </main>
 
   <footer data-suite-footer{{FOOTER_ATTRS}}></footer>

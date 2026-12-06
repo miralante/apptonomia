@@ -1,0 +1,45 @@
+<!--
+  Celebration page — canonical source: apptonomia/scripts/suite/celebration-page.html.
+  Rendered into every app as celebration/index.html by apptonomia/scripts/suite/sync-suite-test-kit.js.
+  Never edit a copy by hand: the placeholders below are filled with each app's own
+  name, styles, scripts and footer base.
+
+  This comment is NOT part of the rendered page: the renderer keeps only what
+  comes after the doctype. The page is the standalone form of the achievement
+  screen (#app-celebration, styled by the shared celebrate block), so it is a page
+  kind of its own, as 404 is (data-suite-kind="celebration"; suite-markup.js checks it).
+
+  1. EVERY path is root-absolute, as on the 404 page: the page can be reached at the
+     URL that was asked for, and a relative path would not resolve there.
+  2. NO timer and NO redirect: the reader stays on the screen until they press the
+     button, the same rule as the achievement screen of an activity.
+  3. NO inline styles and no app-specific classes: the page wears the app's own
+     stylesheets, through the shared celebration classes.
+-->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{MESSAGE}} — {{APP_NAME}}</title>
+  <meta name="robots" content="noindex">
+{{CSS_LINKS}}
+</head>
+<body data-suite-kind="celebration" data-suite-blocks>
+  <div data-suite-header{{HEADER_ATTRS}}></div>
+
+  <main id="contenido" class="suite-body">
+    <div data-suite-block="achievement">
+      <div id="app-celebration" class="celebration screen-body" role="region" aria-labelledby="app-celebration-message">
+        <div class="emoji" aria-hidden="true">⭐</div>
+        <h1 class="message" id="app-celebration-message">{{MESSAGE}}</h1>
+        <p class="goal hidden"></p>
+        <p><a class="btn celebration-more" href="{{HOME}}">A por más</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer data-suite-footer{{FOOTER_ATTRS}}></footer>
+{{SCRIPTS}}
+</body>
+</html>

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/css/locale-picker.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-suite-kind="info">
+<body data-suite-kind="info" data-suite-blocks>
   <a class="skip-link" href="#contenido" data-i18n="core.skipToContent">Ir al contenido</a>
   <div data-suite-header
           data-suite-logo="../assets/icons/icon.svg"
@@ -23,9 +23,11 @@
   </div>
 
   <main id="contenido" class="suite-body about">
-    <section class="page-card about-intro">
-      <p data-i18n="about.body"></p>
-    </section>
+    <div data-suite-block="content">
+      <section class="page-card about-intro">
+        <p data-i18n="about.body"></p>
+      </section>
+    </div>
   </main>
 
   <footer data-suite-footer

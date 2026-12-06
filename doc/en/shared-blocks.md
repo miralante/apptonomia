@@ -57,6 +57,29 @@ Two kinds of copy exist:
   owned by the block. The rest of the file belongs to the app. A missing block
   is inserted (JS: before the IIFE's last `})();`; CSS: at the end of the file).
 
+## Body blocks
+
+Each kind of page has its body made of named blocks, in a fixed order. A block is a
+direct child of `<main class="suite-body">` marked `data-suite-block="<name>"`. A page
+opts in with `data-suite-blocks` on `<body>`: `suite-markup.js` (`BODY_BLOCKS`) checks
+that it has exactly those blocks, in that order. A page without the attribute is not
+checked, so each app adopts the structure page by page.
+
+| Kind (`data-suite-kind`) | Blocks, in order |
+|---|---|
+| home | `catalogue` |
+| info | `content` |
+| error (404) | `message`, `way-out` |
+| celebration | `achievement` |
+
+The hub is left out until its structure is defined. The template, the generated pages
+(404 and celebration), and the home and about/legal pages of the six suite apps already
+carry the blocks.
+
+The block wraps the content of `<main>`. The layout classes `<main>` had (`stack`,
+`modulos`, `modules`, `stack-list`) move to the block, and `<main>` keeps only
+`suite-body`, so the spacing and the margin of the children do not change.
+
 ## Scripts layout
 
 Every app of the suite organises `scripts/` the same way, so a script that

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="../assets/css/locale-picker.css">
 </head>
-<body data-suite-kind="info">
+<body data-suite-kind="info" data-suite-blocks>
   <div class="container legal">
     <div data-suite-header data-suite-mark="🌿" data-suite-name="Apptonomia"></div>
     <div class="suite-chrome-activity" data-suite-activity>
@@ -30,7 +30,8 @@
       </nav>
     </div>
 
-    <main class="suite-body stack">
+    <main class="suite-body">
+    <div data-suite-block="content" class="stack">
 
       <section id="responsable" class="card">
         <h2 data-i18n="legal.responsibleTitle">Quién trata tus datos</h2>
@@ -65,7 +66,8 @@
         <p><span data-i18n="legal.contactP3a">Para preguntas sobre esta página, abre un issue en el </span><a href="https://github.com/miralante/apptonomia" data-i18n="legal.contactP3Link">repositorio de GitHub</a><span data-i18n="legal.contactP3b">.</span></p>
       </section>
 
-    </main>
+        </div>
+  </main>
 
     <footer class="footer-legal" data-suite-footer data-suite-base="../" data-suite-portal="https://apptonomia.uk/"></footer>
   </div>

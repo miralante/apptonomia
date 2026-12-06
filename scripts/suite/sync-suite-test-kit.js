@@ -8,6 +8,7 @@
 //   tests-playwright.js-> <app>/tests/playwright.js       (whole file, copied as is)
 //   smoke.spec.js      -> <app>/tests/smoke.spec.js       (whole file, copied as is)
 //   404-page.html      -> <app>/404.html                  (rendered with the app's values)
+//   celebration-page.html -> <app>/celebration/index.html (rendered with the app's values)
 //
 // The 404 page is rendered, not copied: every app has its own stylesheets,
 // its own scripts and its own name, and those live in the table below.
@@ -146,16 +147,57 @@ function render404(spec) {
     const defer = /suite-chrome\.js$|locale-picker\.js$/.test(src) ? ' defer' : '';
     return `  <script src="${src}"${defer}></script>`;
   }).join('\n');
+  const shell = shellAttrs(spec);
   return body
     .replace('{{APP_NAME}}', spec.name)
     .replace('{{CSS_LINKS}}', css)
-    .replace('{{HEADER_ATTRS}}', spec.header)
-    .replace('{{FOOTER_ATTRS}}', spec.footer)
+    .replace('{{HEADER_ATTRS}}', shell.header)
+    .replace('{{FOOTER_ATTRS}}', shell.footer)
     .replace('{{HEADING}}', 'Página no encontrada')
     .replace('{{MESSAGE}}', 'La dirección que has abierto no existe o ya no está disponible.')
     .replace('{{HOME}}', '/')
     .replace('{{BACK_LABEL}}', spec.back)
     .replace('{{SCRIPTS}}', scripts);
+}
+
+/* The attribute set on a mount tag: added when the tag does not carry it yet. */
+function withAttr(attrs, name, value) {
+  return new RegExp('\\b' + name + '\\b').test(attrs) ? attrs : `${attrs} ${name}="${value}"`;
+}
+
+/* The attributes the shared shell asks of every non-home page (404 and celebration): the portal
+   on the header and the contact on the footer. The template writes its placeholder, the apps
+   the suite address. */
+function shellAttrs(spec) {
+  const contact = spec.app.startsWith('apptonomia/doc/templates') ? '{{SUPPORT_EMAIL}}' : 'hello@apptonomia.uk';
+  return {
+    header: withAttr(spec.header, 'data-suite-portal', PORTAL),
+    footer: withAttr(spec.footer, 'data-suite-contact', contact),
+  };
+}
+
+/* The celebration page of one app (celebration/index.html), rendered from the canonical page
+   the same way as the 404. Its footer sits one folder down, so its base is "../". */
+function renderCelebration(spec) {
+  const canonical = readOr(path.join(SUITE_DIR, 'celebration-page.html'));
+  const body = canonical.slice(canonical.indexOf('<!doctype html>'));
+  const css = spec.css.map((href) => `  <link rel="stylesheet" href="${href}">`).join('\n');
+  const scripts = spec.scripts.map((src) => {
+    const defer = /suite-chrome\.js$|locale-picker\.js$/.test(src) ? ' defer' : '';
+    return `  <script src="${src}"${defer}></script>`;
+  }).join('\n');
+  const message = '¡Ronda completada!';
+  const shell = shellAttrs(spec);
+  const header = shell.header;
+  const footer = shell.footer.split('data-suite-base="/"').join('data-suite-base="../"');
+  return body
+    .split('{{APP_NAME}}').join(spec.name)
+    .split('{{MESSAGE}}').join(message)
+    .split('{{CSS_LINKS}}').join(css)
+    .split('{{HEADER_ATTRS}}').join(header)
+    .split('{{FOOTER_ATTRS}}').join(footer)
+    .split('{{HOME}}').join('/')
+    .split('{{SCRIPTS}}').join(scripts);
 }
 
 /* The files this script owns in every app: the copied ones and the rendered one. */
@@ -215,6 +257,24 @@ function main() {
         console.log(`${current === null ? 'created ' : 'updated '} ${target.rel}`);
       } else {
         console.log(`${current === null ? 'missing ' : 'drift   '} ${target.rel}`);
+      }
+    }
+
+    /* The celebration page: rendered with this app's values, as the 404 is. */
+    const celebrationRel = path.join(spec.app, 'celebration', 'index.html');
+    const celebrationDest = path.join(SUITE_ROOT, celebrationRel);
+    const celebrationExpected = renderCelebration(spec);
+    const celebrationCurrent = readOr(celebrationDest);
+    if (celebrationCurrent === celebrationExpected) {
+      console.log(`ok       ${celebrationRel}  [celebration]`);
+    } else {
+      drift += 1;
+      if (doApply) {
+        fs.mkdirSync(path.dirname(celebrationDest), { recursive: true });
+        fs.writeFileSync(celebrationDest, celebrationExpected, 'utf8');
+        console.log(`${celebrationCurrent === null ? 'created ' : 'updated '} ${celebrationRel}  [celebration]`);
+      } else {
+        console.log(`${celebrationCurrent === null ? 'missing ' : 'drift   '} ${celebrationRel}  [celebration]`);
       }
     }
 
