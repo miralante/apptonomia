@@ -129,9 +129,17 @@ if (IS_PWA) {
       listed.add(rel(file));
       if (!fs.existsSync(file)) report.failures.push(`sw.js: FILES lists ${entry}, which is not on disk`);
     }
+    /* What .assetsignore keeps off the deploy is not shipped, so it needs no cache entry.
+       Literal entries only (a path or a folder); the glob entries are not matched here. */
+    const published = fs.existsSync(path.join(ROOT, '.assetsignore'))
+      ? fs.readFileSync(path.join(ROOT, '.assetsignore'), 'utf8').split(/\r?\n/)
+        .map((l) => l.trim()).filter((l) => l && !l.startsWith('#') && !l.includes('*'))
+        .map((l) => l.replace(/^\//, '').replace(/\/$/, ''))
+      : [];
+    const ignoredByDeploy = (name) => published.some((entry) => name === entry || name.startsWith(entry + '/'));
     for (const file of shippedFiles) {
       const name = rel(file);
-      if (!SHIPPED_EXT.test(name) || NOT_PRECACHED.has(name)) continue;
+      if (!SHIPPED_EXT.test(name) || NOT_PRECACHED.has(name) || ignoredByDeploy(name)) continue;
       report.checks++;
       if (!listed.has(name)) report.failures.push(`sw.js: ${name} is shipped but not in FILES (offline it would be missing)`);
     }

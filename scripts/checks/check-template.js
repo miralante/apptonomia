@@ -47,6 +47,7 @@ try {
   ok = run('scripts/checks/i18n.js', process.execPath, ['scripts/checks/i18n.js', '--html']) && ok;
   ok = run('scripts/checks/smoke-sw.js', process.execPath, ['scripts/checks/smoke-sw.js']) && ok;
   ok = run('scripts/checks/suite-markup.js', process.execPath, ['scripts/checks/suite-markup.js']) && ok;
+  ok = run('scripts/checks/check-config.js', process.execPath, ['scripts/checks/check-config.js']) && ok;
   ok = run('scripts/checks/scan-secrets.js', process.execPath, ['scripts/checks/scan-secrets.js']) && ok;
   if (ui) ok = run('playwright test', 'playwright', ['test']) && ok;
 } catch (e) {

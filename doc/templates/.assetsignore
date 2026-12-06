@@ -26,3 +26,4 @@ playwright.config.js
 **/*.pem
 **/*.key
 **/credentials.json
+app.config.json

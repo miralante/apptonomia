@@ -205,8 +205,14 @@ function targetsOf(app) {
   const targets = [
     { rel: path.join(app, 'scripts', 'dev', 'serve.js'), canonical: 'serve.js' },
     { rel: path.join(app, 'tests', 'playwright.js'), canonical: 'tests-playwright.js' },
-    { rel: path.join(app, 'tests', 'smoke.spec.js'), canonical: 'smoke.spec.js' }
+    { rel: path.join(app, 'tests', 'smoke.spec.js'), canonical: 'smoke.spec.js' },
+    { rel: path.join(app, 'tests', 'config.spec.js'), canonical: 'config.spec.js' }
   ];
+  /* The portal has no scripts/checks/check-common.js of its own, so its checker
+     (which requires it) stays out of the portal; it is checked by scripts/checks/check.js. */
+  if (app !== 'apptonomia') {
+    targets.push({ rel: path.join(app, 'scripts', 'checks', 'check-config.js'), canonical: 'check-config.js' });
+  }
   const spec = APPS.find((entry) => entry.app === app);
   if (spec) {
     const pickerScript = spec.scripts.find((src) => /locale-picker\.js$/.test(src));

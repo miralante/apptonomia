@@ -1,0 +1,55 @@
+{
+  "name": "{{DISPLAY_ES}}",
+  "domain": "{{SLUG}}.apptonomia.uk",
+  "title": "{{DISPLAY_ES}} — Aplicación de la suite Apptonomia",
+  "description": "{{DISPLAY_ES}} es una aplicación web gratuita y sin registro de la suite Apptonomia. Funciona en el navegador y no envía datos a ningún servidor.",
+  "keywords": "{{SLUG}}, apptonomia, aplicación gratuita, sin registro",
+  "author": "Apptonomia",
+  "ogSiteName": "Apptonomia",
+  "ogDescription": "{{DISPLAY_ES}}: aplicación web gratuita y sin registro de la suite Apptonomia.",
+  "twitterDescription": "{{DISPLAY_ES}}: gratuita y sin registro.",
+  "ogImageAlt": "{{DISPLAY_ES}}: aplicación de la suite Apptonomia",
+  "ogAccent": "#005A9C",
+  "ogAccentInk": "#FFFFFF",
+  "ogTagline": "{{DISPLAY_ES}}",
+  "themeColor": "#FFFFFF",
+  "colorScheme": "light",
+  "ogImageAsset": "og-image.svg",
+  "iconAsset": "assets/icons/icon.svg",
+  "manifest": "manifest.json",
+  "hasItemList": false,
+  "dcCreator": "{{DISPLAY_ES}} (parte de la suite Apptonomia)",
+  "dcSubject": "Aplicación web gratuita de la suite Apptonomia. Sin registro, sin cuentas y sin envío de datos.",
+  "dcRights": "GNU AGPL v3.0 (código). El contenido propio de la aplicación tiene licencia CC BY 4.0.",
+  "dcType": "InteractiveResource",
+  "supportEmail": "{{SUPPORT_EMAIL}}",
+  "faq": [
+    {
+      "question": "¿Qué es {{DISPLAY_ES}}?",
+      "answer": "{{DISPLAY_ES}} es una aplicación web gratuita y sin registro de la suite Apptonomia."
+    },
+    {
+      "question": "¿Cómo se guarda mi progreso?",
+      "answer": "En el almacenamiento local del navegador de este dispositivo. No se envía a ningún servidor."
+    },
+    {
+      "question": "¿Necesita conexión a internet?",
+      "answer": "Solo para la primera visita. Después la aplicación guarda sus archivos en caché y sigue funcionando sin conexión."
+    }
+  ],
+  "llmsTitle": "{{DISPLAY_ES}} — aplicación web gratuita",
+  "llmsSummary": "Aplicación web gratuita y sin registro de la suite Apptonomia: {{DISPLAY_ES}}.",
+  "llmsWhatItIs": [
+    "Una aplicación web gratuita y sin registro, de la suite Apptonomia.",
+    "Funciona en el navegador, sin instalar nada, y puede usarse sin conexión tras la primera visita.",
+    "Sin cuentas, sin telemetría y con el progreso guardado en el navegador de quien la usa."
+  ],
+  "llmsWhatItIsNot": [
+    "No es una red social ni una plataforma de cuentas: no hay inicio de sesión.",
+    "No envía contenido a un backend: solo hay archivos estáticos."
+  ],
+  "llmsResources": [
+    { "name": "Portal Apptonomia", "url": "https://apptonomia.uk/", "description": "Página de inicio de la suite." }
+  ],
+  "llmsLicense": "GNU AGPL v3.0 (código). El contenido propio de la aplicación tiene licencia CC BY 4.0."
+}
