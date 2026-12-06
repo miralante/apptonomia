@@ -100,8 +100,8 @@ const APPS = [
     name: 'Sinonimia',
     css: ['/css/styles.css', '/css/locale-picker.css'],
     scripts: ['/js/sw-register.js', '/js/suite-chrome.js', '/js/locale-picker-config.js', '/js/locale-picker.js'],
-    header: ' data-suite-logo="/img/logo.svg" data-suite-byline',
-    footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
+    header: ` data-suite-logo="/img/logo.svg" data-suite-byline data-suite-portal="${PORTAL}"`,
+    footer: ` data-suite-base="/" data-suite-portal="${PORTAL}" data-suite-contact="hello@apptonomia.uk"`,
     back: 'Volver a Sinonimia'
   },
   {
