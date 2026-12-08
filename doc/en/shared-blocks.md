@@ -58,10 +58,10 @@ Two kinds of copy exist:
   owned by the block. The rest of the file belongs to the app. A missing block
   is inserted (JS: before the IIFE's last `})();`; CSS: at the end of the file).
 
-## Body blocks
+## Main blocks
 
-Each kind of page has its body made of named blocks, in a fixed order. A block is a
-direct child of `<main class="suite-body">` marked `data-suite-block="<name>"`. A page
+Each kind of page has its `main` made of named blocks, in a fixed order. A block is a
+direct child of `<main class="suite-main">` marked `data-suite-block="<name>"`. A page
 opts in with `data-suite-blocks` on `<body>`: `suite-markup.js` (`BODY_BLOCKS`) checks
 that it has exactly those blocks, in that order. A page without the attribute is not
 checked, so each app adopts the structure page by page.
@@ -79,7 +79,7 @@ carry the blocks.
 
 The block wraps the content of `<main>`. The layout classes `<main>` had (`stack`,
 `modulos`, `modules`, `stack-list`) move to the block, and `<main>` keeps only
-`suite-body`, so the spacing and the margin of the children do not change.
+`suite-main`, so the spacing and the margin of the children do not change.
 
 ## Scripts layout
 
@@ -143,14 +143,19 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   the picker in the control block the page already had.
 - **Subtitle.** A second line under the title row names the **subactivity** on
   screen (such as "Factorial" inside a tool). The app calls
-  `App.suiteChrome.setSubtitle(name)`, or `setSubtitle('')` at the top level; the
+  `App.suiteChrome.setSubtitle(name, icon)`, or `setSubtitle('')` at the top level; the
   template creates the line on demand and hides it while it is empty, so a page with
-  no subactivity shows none. Pass markup with `setSubtitle(markup, true)` only for an
-  app's own trusted icon; a name is always text. The name never goes in the body.
+  no subactivity shows none. Icon and name sit on one line; the icon may be
+  the app's own trusted markup, and a name is always text. The name never goes in `main`.
 - **Menu button.** Every header that is not a home page (no `data-suite-heading`)
   shows a `← Menu` button, teclatlon's top-bar button, that links to the app root
   (the footer's `data-suite-base`). It is drawn by the template and styled in
   `suite-chrome.css`, so a page never writes it.
+- **Skip link.** The template adds it as the first element of every page that has the
+  shared header and a `<main>`. It stays hidden until the keyboard focuses it, and it
+  moves the focus to the content without changing the page address. A page that writes
+  its own (`.skip-link`) keeps it and gets no second one. The default text is
+  `core.chrome.skip`, in es and en.
 - **Colour.** The menu button (and the subpage back link and title) are painted
   with the app's own colour: the brand slot the app declares — `--accent` — and
   the ink on it — `--color-on-accent`. Both names are English, like the rest of
@@ -212,6 +217,15 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   `suite-markup.js` (markup) and the smoke (at run time) check that there is one and
   that it is `#progressBar`.
 
+- **Instruction.** It also sits outside `main`: header, progress bar, instruction,
+  `main` and footer. The template moves the `.instruction` written as a direct child
+  of `<main>` and every element marked `data-suite-instruction` (a screen's). A moved one
+  follows the place it came from: it is hidden with it. Any other `.instruction` in `main`
+  is content and stays where it is. In activities and hubs, `npm run lint:markup` fails when an
+  `.instruction` written inside a screen lacks the mark; the ones the code generates are not
+  checked. teclatlon does not use the mark: it takes each screen's instruction to the header
+  with its own code (`js/core.js`).
+
 ## Adding an app
 
 1. Get the maintainer's approval for the rollout. The rule for cross-project
@@ -250,3 +264,11 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   sync scripts as part of the bootstrap.
 - [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) — the suite compliance
   checklist.
+
+## Header title and subtitle
+
+Both follow one template: an icon, then the name.
+
+- **Title.** Every activity block declares its icon: `<div class="suite-chrome-activity" data-suite-activity data-suite-icon="⚖️">`, with the heading inside. Use the icon of the activity's menu card. A single-page app calls `App.suiteChrome.setTitle(name, icon)`.
+- **Subtitle.** `App.suiteChrome.setSubtitle(name, icon)`, or `setSubtitle('')` at the top level. Icon and name sit on one line. The icon is a short text or the app's own markup (it starts with `<`).
+- **Checks.** `suite-markup.js` fails on an activity block without `data-suite-icon`; the shared smoke fails on a rendered header with no title, no icon, or a subtitle on two lines.

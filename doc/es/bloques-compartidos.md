@@ -58,10 +58,10 @@ Hay dos tipos de copia:
   bloque. El resto del fichero es de la app. Un bloque que falta se inserta (en JS,
   antes del último `})();` del IIFE; en CSS, al final del fichero).
 
-## Bloques del body
+## Bloques del main
 
-Cada tipo de página tiene su body hecho de bloques con nombre, en un orden fijo. Un
-bloque es un hijo directo de `<main class="suite-body">` marcado con
+Cada tipo de página tiene su `main` hecho de bloques con nombre, en un orden fijo. Un
+bloque es un hijo directo de `<main class="suite-main">` marcado con
 `data-suite-block="<nombre>"`. La página se acoge con `data-suite-blocks` en `<body>`:
 `suite-markup.js` (`BODY_BLOCKS`) comprueba que tiene exactamente esos bloques y en ese
 orden. Sin el atributo no se comprueba, así que cada app adopta la estructura página a
@@ -80,7 +80,7 @@ las seis apps de la suite.
 
 El bloque envuelve el contenido de `<main>`. Las clases de maquetado que tenía `<main>`
 (`stack`, `modulos`, `modules`, `stack-list`) pasan al bloque, y `<main>` queda solo con
-`suite-body`: así el espaciado y el margen de los hijos no cambian.
+`suite-main`: así el espaciado y el margen de los hijos no cambian.
 
 ## Estructura de scripts
 
@@ -146,15 +146,20 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   solo dibuja el selector en el bloque de controles que ya tenía la página.
 - **Subtítulo.** Una segunda línea bajo la fila del título nombra la **subactividad**
   en pantalla (como "Factorial" dentro de una herramienta). La app llama a
-  `App.suiteChrome.setSubtitle(nombre)`, o `setSubtitle('')` en el nivel superior; la
+  `App.suiteChrome.setSubtitle(nombre, icono)`, o `setSubtitle('')` en el nivel superior; la
   plantilla crea la línea al hacer falta y la oculta mientras esté vacía, así que una
-  página sin subactividad no muestra ninguna. Se pasa marcado con
-  `setSubtitle(marcado, true)` solo para un icono propio de la app; un nombre es siempre
-  texto. El nombre nunca va en el cuerpo.
+  página sin subactividad no muestra ninguna. Icono y nombre van en una sola línea; el icono puede ser
+  marcado propio de la app y el nombre es siempre texto.
+  El nombre nunca va en `main`.
 - **Botón de menú.** Toda cabecera que no es una página de inicio (sin `data-suite-heading`)
   muestra un botón `← Menú`, el de la barra superior de teclatlon, que enlaza a la raíz
   de la app (el `data-suite-base` del pie). Lo dibuja la plantilla y lo da estilo
   `suite-chrome.css`, así que ninguna página lo escribe.
+- **Enlace para saltar al contenido.** La plantilla lo añade como primer elemento de toda
+  página con cabecera compartida y `<main>`. Está oculto hasta que recibe el foco del
+  teclado y lleva el foco al contenido sin cambiar la dirección de la página. Una página
+  que escribe el suyo (`.skip-link`) lo conserva y no recibe otro. El texto base es
+  `core.chrome.skip`, en es y en.
 - **Color.** El botón de menú (y el "Volver" y el título de una subpágina) se pintan
   con el color de la app: el slot de marca que declara —`--accent`— y la tinta
   sobre ese color —`--color-on-accent`—. Los dos nombres van en inglés, como
@@ -218,6 +223,15 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   la otra: por eso `suite-markup.js` (marcado) y el smoke (en ejecución) comprueban
   que hay una sola y que es `#progressBar`.
 
+- **Instrucción.** También va fuera de `main`: cabecera, barra de progreso, instrucción,
+  `main` y pie. La plantilla mueve la `.instruction` escrita como hijo directo de
+  `<main>` y todo elemento marcado `data-suite-instruction` (la de una pantalla). La que se
+  mueve sigue al sitio del que sale: se oculta con él. Cualquier otra `.instruction` del
+  `main` es contenido y se queda donde está. En actividades y grupos, `npm run lint:markup` falla
+  si una `.instruction` escrita dentro de una pantalla no lleva la marca; las que genera el
+  código no se comprueban. teclatlon no usa la marca: lleva la instrucción de cada pantalla a
+  la cabecera con su propio código (`js/core.js`).
+
 ## Añadir una app
 
 1. Pide la aprobación del responsable del despliegue. La regla para cambios entre
@@ -255,3 +269,11 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   scripts de sincronización como parte del arranque.
 - [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) — la lista de cumplimiento de la
   suite.
+
+## Título y subtítulo de la cabecera
+
+Los dos siguen una misma plantilla: un icono y después el nombre.
+
+- **Título.** Cada bloque de actividad declara su icono: `<div class="suite-chrome-activity" data-suite-activity data-suite-icon="⚖️">`, con el encabezado dentro. Usa el icono de la tarjeta de la actividad en el menú. Una app de una sola página llama a `App.suiteChrome.setTitle(nombre, icono)`.
+- **Subtítulo.** `App.suiteChrome.setSubtitle(nombre, icono)`, o `setSubtitle('')` en el nivel superior. Icono y nombre van en una sola línea. El icono es un texto corto o marcado propio de la app (empieza por `<`).
+- **Comprobaciones.** `suite-markup.js` falla si un bloque de actividad no tiene `data-suite-icon`; el smoke compartido falla si una cabecera dibujada no tiene título, no tiene icono o el subtítulo ocupa dos líneas.

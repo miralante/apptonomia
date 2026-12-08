@@ -23,13 +23,17 @@
           data-suite-byline
           data-suite-portal="https://apptonomia.uk/"></header>
 
-  <div class="suite-chrome-activity" data-suite-activity>
+  <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🎯">
     <a href="../" class="back-link" data-i18n="core.back">Menú de {{DISPLAY_ES}}</a>
     <h1 data-i18n="activity.title">Actividad de ejemplo</h1>
   </div>
   <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
-  <main id="content" class="suite-body">
+  <main id="content" class="suite-main">
+    <!-- The instruction: written here, as a direct child of <main>, and moved by the shared
+         header between the header and the body. In an activity with several screens, each
+         screen writes its own and marks it, so that it is moved too and hidden with it:
+         <p class="instruction" data-suite-instruction>…</p> -->
     <p class="instruction" data-i18n="activity.instruction">Lee la pregunta y elige una respuesta.</p>
 
     <div class="progress-bar" id="progressBar" data-suite-progress>

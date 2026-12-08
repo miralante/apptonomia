@@ -7,7 +7,7 @@
    The four zones of a screen: header (suite-chrome), instruction (.instruction),
    body (this class) and footer (suite-chrome). The body is the screen's own section:
    its cards, then its action buttons as the last row. It sits inside the page's
-   .suite-body, which sets the width and the gutters of the whole page.
+   .suite-main, which sets the width and the gutters of the whole page.
 
    This block sets the layout only (a column at full width). The gap between the
    cards comes from the app's own .stack, which each app already defines, so the
