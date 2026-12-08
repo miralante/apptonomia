@@ -20,6 +20,7 @@
    ========================================================================== */
 window.LocalePickerConfig = {
   storageKey: 'apptonomia:locale',
+  storagePrefix: 'apptonomia:',
   settingsStorageKey: 'apptonomia:locale:accessibility',
   /* El idioma vive DENTRO del cajón del ⚙️, no al lado en la cabecera. En
      esta portada el ⚙️ es toda la configuración, así que el desplegable

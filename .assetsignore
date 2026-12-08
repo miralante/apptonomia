@@ -45,3 +45,4 @@ playwright.config.js
 **/*.key
 **/credentials.json
 **/service-account*.json
+app.config.json
