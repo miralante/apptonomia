@@ -79,6 +79,17 @@
 .legal .steps p { margin: 0; }
 .legal .list { margin: 0; padding-left: 24px; display: grid; gap: 8px; }
 
+/* Enlace a la portada de la app (al pie, junto al bloque compartido) -------- */
+.legal .back-to-cover { margin: 0; text-align: center; }
+.legal .back-to-cover a {
+  display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box;
+  min-height: 44px; padding: 6px 16px;
+  border-radius: var(--about-radius); background: var(--about-surface);
+  border: 2px solid var(--about-border); color: var(--about-text);
+  font-size: var(--about-small); font-weight: 700; text-decoration: none;
+}
+.legal .back-to-cover a:hover, .legal .back-to-cover a:focus-visible { border-color: var(--about-focus); }
+
 /* Footer -------------------------------------------------------------------- */
 .legal .footer-about {
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--about-space);

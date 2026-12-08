@@ -12,17 +12,17 @@
   <link rel="stylesheet" href="../assets/css/locale-picker.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-suite-kind="info" data-suite-blocks>
+<body class="legal" data-suite-kind="info" data-suite-blocks>
   <a class="skip-link" href="#contenido" data-i18n="core.skipToContent">Ir al contenido</a>
   <div data-suite-header
           data-suite-logo="../assets/icons/icon.svg"
           data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
   <div class="suite-chrome-activity" data-suite-activity>
-    <a class="back-link" href="../">Menú de Teclatlon</a>
+    <a class="back-link" href="../" data-i18n="core.back">Menú de {{DISPLAY_ES}}</a>
     <h1 data-i18n="legal.title"></h1>
   </div>
 
-  <main id="contenido" class="suite-body legal">
+  <main id="contenido" class="suite-body">
     <div data-suite-block="content">
       <section class="page-card about-intro">
         <p data-i18n="legal.body"></p>
@@ -32,9 +32,15 @@
     </div>
   </main>
 
-  <footer data-suite-footer
-          data-suite-base="../"
-          data-suite-contact="{{SUPPORT_EMAIL}}"></footer>
+  <!-- The shared footer of the suite: the page's only <footer>, with the contact.
+       The page's own link back to the cover sits NEXT TO the mount, inside a
+       plain <div> (legal/styles.css paints .footer-about and .back-to-cover). -->
+  <div class="footer-about">
+    <p class="back-to-cover"><a href="../" data-i18n="core.back">Menú de {{DISPLAY_ES}}</a></p>
+    <footer data-suite-footer
+            data-suite-base="../"
+            data-suite-contact="{{SUPPORT_EMAIL}}"></footer>
+  </div>
 
   <script src="../js/i18n.js"></script>
   <script src="../strings.es.js"></script>

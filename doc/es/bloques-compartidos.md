@@ -167,11 +167,19 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   las cards, los dibujos) y nunca se pintan en un control. Por eso una
   actividad no declara color de botón propio: lo hereda del color de marca, y
   así ninguna página mezcla el azul de otra cosa con el color de su app.
-- **Pie.** Enlaza al portal, a `about/` y a `legal/`. `data-suite-base` indica la ruta relativa a la raíz de la app;
-  `data-suite-contact` añade un enlace mailto.
+- **Pie.** Es el mismo bloque en todas las páginas de todas las apps: enlaza a `about/`,
+  a `legal/` y al contacto. El montaje es un elemento `<footer>` —el único `<footer>` de
+  la página— y lleva `data-suite-base` (la ruta relativa a la raíz de la app) y
+  `data-suite-contact` (la dirección que se ve como enlace `mailto:`). El contenido propio
+  de la página (el enlace de vuelta a la portada, los créditos de ARASAAC, el botón de
+  borrar el progreso) va **al lado** del montaje, dentro de un `<div>`: un `<footer>`
+  dentro de otro `<footer>` no es HTML válido, y una página con dos `<footer>` enseña
+  dos pies distintos. `suite-markup.js` comprueba estas reglas en **todas** las páginas
+  de **todas** las apps —también en las de actividad y en las que están exentas del
+  shell—, así que un pie que se salga del estándar sale en rojo en la puerta.
 - **Textos.** La cabecera necesita una sola cadena, `core.chrome.appName`, en los
-  ficheros de idioma de la app. Las etiquetas del pie (`core.chrome.portal`, `about`,
-  `legal`, `settings`) tienen textos base en es y en, así que una app no necesita
+  ficheros de idioma de la app. Las etiquetas del pie (`core.chrome.about`,
+  `core.chrome.legal`) tienen textos base en es y en, así que una app no necesita
   cadenas para ellas. La app puede redactarlas por su cuenta; su valor gana al base.
   Las etiquetas del pie llevan `data-suite-label`, no `data-i18n`: la pasada de
   traducción de cada app reescribe todo nodo `data-i18n` para el que no tiene clave

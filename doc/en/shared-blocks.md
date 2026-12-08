@@ -164,11 +164,18 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   drawings) and never paint a control. That is why an activity does not
   declare a button colour of its own: it inherits the brand colour, and no
   page mixes another app's blue with the colour of its own app.
-- **Footer.** Links to the portal, `about/` and `legal/`. `data-suite-base` sets the relative path to
-  the app root; `data-suite-contact` adds a mailto link.
+- **Footer.** The same block in every page of every app: it links to `about/`, to `legal/`
+  and to the contact. The mount is a `<footer>` element — the page's only `<footer>` — and
+  it carries `data-suite-base` (the relative path to the app root) and `data-suite-contact`
+  (the address shown as a `mailto:` link). The page's own content (the link back to the
+  cover, the ARASAAC credits, the "clear my progress" button) goes **next to** the mount,
+  inside a plain `<div>`: a `<footer>` inside another `<footer>` is not valid HTML, and a
+  page with two `<footer>` elements shows two different footers. `suite-markup.js` checks
+  these rules in **every** page of **every** app — activity pages and the apps exempt from
+  the shell included — so a footer that leaves the standard fails the gate.
 - **Labels.** The header needs one string, `core.chrome.appName`, in the app's
-  locale files. The footer labels (`core.chrome.portal`, `about`, `legal`,
-  `settings`) have built-in es and en defaults, so an app needs no strings for them.
+  locale files. The footer labels (`core.chrome.about`, `core.chrome.legal`) have built-in
+  es and en defaults, so an app needs no strings for them.
   An app may still word them itself; its value wins over the default. The footer
   labels carry `data-suite-label`, not `data-i18n`: an app's own translation pass
   rewrites every `data-i18n` node it has no key for (calculia does), so the labels
