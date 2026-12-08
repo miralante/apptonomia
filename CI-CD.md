@@ -124,7 +124,7 @@ Ejecútalas cuando el cambio afecte esa función:
 
 | Proyecto | Cómo se despliega (guía operativa por app) |
 |---|---|
-| [Apptonomia](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) | GitHub Actions ejecuta `cloudflare/wrangler-action@v3` en un push a `main`, después de los checks requeridos. Usa `CLOUDFLARE_API_TOKEN` del entorno `production`. |
+| [Apptonomia](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
 | [Calculia](https://github.com/miralante/calculia/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
 | [Ludia](https://github.com/miralante/ludia/blob/main/CI-CD.md) | Despliegue manual con Wrangler después de que CI pase. Workers Builds no está conectado; usa Wrangler `4.129.1`. |
 | [Memofun](https://github.com/miralante/memofun/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
@@ -165,7 +165,7 @@ lo indique.
 
 ## Cloudflare deployment profile — Apptonomia
 
-> **Deploy:** GitHub Actions runs `cloudflare/wrangler-action@v3` on pushes to `main` after the required validation jobs pass. The deploy job uses `CLOUDFLARE_API_TOKEN` from the `production` environment; Cloudflare Git connector is not the deployment path. The Cloudflare dashboard is the source of truth for project settings. This is a Worker with static assets, not classic Pages. Live at <https://apptonomia.uk>.
+> **Deploy:** Workers Builds, through the Cloudflare Git connector, publishes pushes to `main`. The GitHub workflow validates and does not deploy. The Cloudflare dashboard is the source of truth for project settings. This is a Worker with static assets, not classic Pages. Live at <https://apptonomia.uk>.
 
 ## Configuration
 
@@ -176,11 +176,11 @@ lo indique.
 | Framework preset | None |
 | Build command | (empty) |
 | Output / root | `.` / repository root |
-| GitHub workflow | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — validation on pushes and pull requests, then a Wrangler deploy to production on pushes to `main` after required checks pass |
+| GitHub workflow | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — validation on pushes and pull requests; it does not deploy |
 
-`wrangler.toml` is the deploy configuration: it pins the Worker name, serves `[assets] directory = "."` without a `main` script, and sets `not_found_handling = "404-page"`. Keep it; do not convert this project to classic Pages (`pages_build_output_dir` or `wrangler pages deploy`). The GitHub Actions deploy runs Wrangler against this file; Cloudflare Workers Builds does not deploy this project.
+`wrangler.toml` is the deploy configuration: it pins the Worker name, serves `[assets] directory = "."` without a `main` script, and sets `not_found_handling = "404-page"`. Keep it; do not convert this project to classic Pages (`pages_build_output_dir` or `wrangler pages deploy`). Cloudflare Workers Builds runs Wrangler against this file.
 
-`_headers` applies security and cache headers at deploy time; no dashboard rules are needed. The app needs no runtime environment variables. The GitHub deploy job does require `CLOUDFLARE_API_TOKEN`, stored in the GitHub `production` environment. `package.json` defines the suite gate scripts. No `_redirects` or `functions/`.
+`_headers` applies security and cache headers at deploy time; no dashboard rules are needed. The app needs no runtime environment variables. Deploying needs no GitHub secret. `package.json` defines the suite gate scripts. No `_redirects` or `functions/`.
 
 ## Routing and Workers.dev
 
@@ -194,11 +194,9 @@ No service worker: this is a landing page, not an installable PWA. `_headers` se
 
 ## Deploy, rollback, and domains
 
-Push to `main` to run validation and the gated production deploy in GitHub Actions. The deploy job uses the `CLOUDFLARE_API_TOKEN` secret in the GitHub `production` environment. For a manual deployment or preview, authenticate with `npx wrangler login`, then run `npx wrangler deploy --dry-run` and `npx wrangler deploy` (Wrangler reads `wrangler.toml`). To retry or roll back, open **Workers & Pages → apptonomia → Deployments** and select a prior successful version.
+Push to `main`: Workers Builds, through the Cloudflare Git connector, publishes pushes to `main`, in parallel with the GitHub validation, so a red check does not stop the publication. For a manual deployment or preview, authenticate with `npx wrangler login`, then run `npx wrangler deploy --dry-run` and `npx wrangler deploy` (Wrangler reads `wrangler.toml`). To retry or roll back, open **Workers & Pages → apptonomia → Deployments** and select a prior successful version.
 
 To add a custom domain, use **Workers & Pages → `apptonomia` → Custom domains → Set up a custom domain**. Cloudflare configures DNS for a zone in the account; otherwise follow the wizard's DNS instructions. Current setup: `apptonomia.uk` is the apex custom domain; its DNS is in the same Cloudflare account.
-
-Create or rotate the Cloudflare API token in Cloudflare, then update `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment. Production deployment authenticates with this token; it does not use Cloudflare Git connector OAuth.
 
 ## Project-specific notes
 

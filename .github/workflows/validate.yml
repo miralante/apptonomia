@@ -1,8 +1,8 @@
 # CI gate for the Apptonomia portal. Pull requests and pushes to main
 # run structural, markup, forbidden-terms, secrets, template and browser
 # checks. The cache-bump check exits successfully because this portal has
-# no service worker. On pushes to main, the deploy job publishes to
-# Cloudflare Workers after its required validation jobs pass. See
+# no service worker. This workflow does not deploy: Cloudflare Workers
+# Builds (Git connector) publishes every push to main. See
 # CI-CD.md for the suite-wide test matrix and release procedure.
 #
 # The `secrets-scan` job is intentionally best-effort: it uses plain
@@ -151,29 +151,6 @@ jobs:
 
       - name: Run Playwright UI suite
         run: npm run test:ui
-
-  deploy:
-    name: deploy to Cloudflare Workers
-    # Only deploy on push to main (not on pull requests).
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    needs: [check, forbidden-terms, cache-bump, secrets-scan, playwright]
-    environment: production
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Deploy to Cloudflare Workers
-        uses: cloudflare/wrangler-action@v3
-        env:
-          # The action installs wrangler with npx. In a non-interactive
-          # runner npm refuses to install a package it has not got cached
-          # ("no YES option"), and the action fell back to wrangler 3.
-          # NPM_CONFIG_YES lets npx install the pinned version itself.
-          NPM_CONFIG_YES: 'true'
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          wranglerVersion: '4'
 
   suite-drift:
     name: Shared suite components and scaffold match canonical sources
