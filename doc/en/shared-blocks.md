@@ -201,9 +201,16 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   It never goes back through the browser history, so it always lands one level up, even
   when the reader opened the page in a new tab. `suite-markup.js` checks that the target
   exists and lists the activity.
-- **Progress bar.** An activity's progress bar carries `data-suite-progress` and is moved
-  right under the header, before `<main>`. It follows the screen it sat in (its
-  `<section>`): hidden and shown with that screen. It is moved, not copied.
+- **Progress bar.** An activity has **one single progress bar**, the suite's one:
+  `#progressBar`. It carries `data-suite-progress` and is moved right under the
+  header, before `<main>`. It is moved, not copied. The row of the bar follows the
+  screen that is on: the one that says it has a bar (`data-suite-bar`). A page with
+  one screen needs no mark: the row follows the screen the bar sat in (its
+  `<section>`), hidden and shown with that screen. An activity with several screens
+  that need a bar marks them, and the bar is shown with the one that is on. Two bars
+  in a page would show both at once, one on top of the other: that is why
+  `suite-markup.js` (markup) and the smoke (at run time) check that there is one and
+  that it is `#progressBar`.
 
 ## Adding an app
 

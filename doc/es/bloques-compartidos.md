@@ -207,9 +207,16 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   nivel padre, su `href`. Nunca vuelve por el historial del navegador: siempre lleva un
   nivel arriba, aunque la página se abriera en una pestaña nueva. `suite-markup.js`
   comprueba que el destino existe y que lista la actividad.
-- **Barra de progreso.** Una barra de progreso de actividad lleva `data-suite-progress` y
-  se mueve justo debajo de la cabecera, antes de `<main>`. Sigue a la pantalla en la que
-  estaba (su `<section>`): se oculta y se muestra con ella. Se mueve, no se copia.
+- **Barra de progreso.** Una actividad tiene **una sola barra de progreso**, la de la
+  suite: `#progressBar`. Lleva `data-suite-progress` y se mueve justo debajo de la
+  cabecera, antes de `<main>`. Se mueve, no se copia. La fila de la barra sigue a la
+  pantalla que está en pantalla: la que dice que tiene barra (`data-suite-bar`). Una
+  página con una sola pantalla no necesita la marca: la fila sigue a la pantalla en la
+  que estaba la barra (su `<section>`), se oculta y se muestra con ella. Una actividad
+  con varias pantallas que necesitan barra las marca, y la barra se muestra con la que
+  está en pantalla. Dos barras en una página se verían las dos a la vez, una encima de
+  la otra: por eso `suite-markup.js` (marcado) y el smoke (en ejecución) comprueban
+  que hay una sola y que es `#progressBar`.
 
 ## Añadir una app
 
