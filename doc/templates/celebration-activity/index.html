@@ -20,17 +20,19 @@
 <body data-suite-kind="activity" data-suite-flow="celebration">
   <a class="skip-link" href="#content" data-i18n="core.skipToContent">Ir al contenido</a>
 
-  <!-- Shared header and footer, as on the home. The back link to the hub sits inside
-       data-suite-activity (the suite's activity block). -->
-  <header data-suite-header
-          data-suite-logo="../assets/icons/icon.svg"
-          data-suite-byline
-          data-suite-portal="https://apptonomia.uk/"></header>
+  <!-- The shared header is one <header>: the mount, and beside it the activity block (the
+       back link to the hub and the title). The component moves the block into the header row. -->
+  <header>
+    <div data-suite-header
+         data-suite-logo="../assets/icons/icon.svg"
+         data-suite-byline
+         data-suite-portal="https://apptonomia.uk/"></div>
 
-  <div class="suite-chrome-activity" data-suite-activity data-suite-icon="⭐">
-    <a href="../" class="back-link" data-i18n="core.back">Menú de {{DISPLAY_ES}}</a>
-    <h1>¡Ronda completada!</h1>
-  </div>
+    <div class="suite-chrome-activity" data-suite-activity data-suite-icon="⭐">
+      <a href="../" class="back-link" data-i18n="core.back">Menú de {{DISPLAY_ES}}</a>
+      <h1>¡Ronda completada!</h1>
+    </div>
+  </header>
 
   <main id="content" class="suite-main">
     <p class="instruction">Has terminado la ronda. Pulsa «A por más» para seguir.</p>
