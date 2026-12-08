@@ -144,6 +144,13 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   el ⚙️ con su cajón de idioma, tema, tamaño de letra y alto contraste. Las páginas cuyo
   propio marcado ya nombra la app usan `data-suite-brand="off"`, de modo que el montaje
   solo dibuja el selector en el bloque de controles que ya tenía la página.
+- **Subtítulo.** Una segunda línea bajo la fila del título nombra la **subactividad**
+  en pantalla (como "Factorial" dentro de una herramienta). La app llama a
+  `App.suiteChrome.setSubtitle(nombre)`, o `setSubtitle('')` en el nivel superior; la
+  plantilla crea la línea al hacer falta y la oculta mientras esté vacía, así que una
+  página sin subactividad no muestra ninguna. Se pasa marcado con
+  `setSubtitle(marcado, true)` solo para un icono propio de la app; un nombre es siempre
+  texto. El nombre nunca va en el cuerpo.
 - **Botón de menú.** Toda cabecera que no es una página de inicio (sin `data-suite-heading`)
   muestra un botón `← Menú`, el de la barra superior de teclatlon, que enlaza a la raíz
   de la app (el `data-suite-base` del pie). Lo dibuja la plantilla y lo da estilo

@@ -141,6 +141,12 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   is the ⚙️ drawer with language, theme, text size and high contrast. Pages whose own
   markup already names the app use `data-suite-brand="off"`, so the mount draws only
   the picker in the control block the page already had.
+- **Subtitle.** A second line under the title row names the **subactivity** on
+  screen (such as "Factorial" inside a tool). The app calls
+  `App.suiteChrome.setSubtitle(name)`, or `setSubtitle('')` at the top level; the
+  template creates the line on demand and hides it while it is empty, so a page with
+  no subactivity shows none. Pass markup with `setSubtitle(markup, true)` only for an
+  app's own trusted icon; a name is always text. The name never goes in the body.
 - **Menu button.** Every header that is not a home page (no `data-suite-heading`)
   shows a `← Menu` button, teclatlon's top-bar button, that links to the app root
   (the footer's `data-suite-base`). It is drawn by the template and styled in
