@@ -62,10 +62,9 @@ Hay dos tipos de copia:
 
 Cada tipo de página tiene su `main` hecho de bloques con nombre, en un orden fijo. Un
 bloque es un hijo directo de `<main class="suite-main">` marcado con
-`data-suite-block="<nombre>"`. La página se acoge con `data-suite-blocks` en `<body>`:
-`suite-markup.js` (`BODY_BLOCKS`) comprueba que tiene exactamente esos bloques y en ese
-orden. Sin el atributo no se comprueba, así que cada app adopta la estructura página a
-página.
+`data-suite-block="<nombre>"`. Toda página de un tipo que tiene bloques declara
+`data-suite-blocks` en `<body>`, y `suite-markup.js` (`BODY_BLOCKS`) comprueba que tiene
+exactamente esos bloques y en ese orden. Sin el atributo, el check falla.
 
 | Tipo (`data-suite-kind`) | Bloques, en orden |
 |---|---|

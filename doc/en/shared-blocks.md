@@ -61,10 +61,10 @@ Two kinds of copy exist:
 ## Main blocks
 
 Each kind of page has its `main` made of named blocks, in a fixed order. A block is a
-direct child of `<main class="suite-main">` marked `data-suite-block="<name>"`. A page
-opts in with `data-suite-blocks` on `<body>`: `suite-markup.js` (`BODY_BLOCKS`) checks
-that it has exactly those blocks, in that order. A page without the attribute is not
-checked, so each app adopts the structure page by page.
+direct child of `<main class="suite-main">` marked `data-suite-block="<name>"`. Every page
+of a kind that has blocks declares `data-suite-blocks` on `<body>`, and `suite-markup.js`
+(`BODY_BLOCKS`) checks that it has exactly those blocks, in that order. Without the
+attribute, the check fails.
 
 | Kind (`data-suite-kind`) | Blocks, in order |
 |---|---|
