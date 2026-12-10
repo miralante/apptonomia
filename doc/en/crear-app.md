@@ -67,7 +67,7 @@ Before touching files, write these decisions down in a one-pager
 | **Domain** | `<slug>.apptonomia.uk` | Other siblings' `wrangler.toml` |
 | **Shape** | multi-activity catalogue / single-purpose app / deck-driven | See §2.1 below |
 | **PWA or not** | Yes if it ships activities the visitor revisits; no if it's a one-shot tool | Each sibling's `manifest.json` presence |
-| **Layout** | Three-level (shared core + per-activity + landing) or single-file | See §2.2 below |
+| **Layout** | Three-level (shared core + per-activity + landing), single-file, or deck-driven with hubs | See §2.2 below |
 | **Shared core** | Reuse `assets/js/{utils,i18n,tts,storage,feedback}.js` from Apptonomia (port and trim), or write your own | See §5 below |
 
 ### 2.1 Shape
@@ -93,10 +93,22 @@ Before touching files, write these decisions down in a one-pager
   folder per activity) + root `index.html` (landing).
 - **Single-file**: `index.html` + `app.js` + `data.js` +
   `strings.<locale>.js` + `styles.css` at the repo root.
+- **Deck-driven with hubs**: `decks/` (one JSON per deck, plus a
+  `decks/manifest.json`), root `index.html` as the hub that groups
+  decks by level (course, subject, topic) read from that manifest,
+  and one folder per study mode under `tools/<mode>/`, each playing
+  any deck. A deck never gets its own folder: it is data, not code.
+  Example: Memofun.
 
 The three-level layout is the suite default for catalogues > 3
 activities. Single-file is appropriate for Sinonimia-style
 dictionaries or Teclatlon-style trainers.
+
+Use the deck-driven layout when the content is a large set of data
+(decks) and the activities are the modes that play it. A catalogue
+of activities with its own code keeps the three-level layout, even
+when it has group hubs: in Calculia the hubs are folders with code,
+not data.
 
 ---
 

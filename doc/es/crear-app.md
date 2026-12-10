@@ -67,7 +67,7 @@ escritos):
 | **Dominio** | `<slug>.apptonomia.uk` | `wrangler.toml` de los demás hermanos |
 | **Forma** | catálogo multi-actividad / app de propósito único / basado en barajas | Ver §2.1 abajo |
 | **PWA o no** | Sí si envía actividades que la persona visita de nuevo; no si es una herramienta de un solo uso | Presencia del `manifest.json` en cada hermano |
-| **Disposición** | Tres niveles (núcleo compartido + por-actividad + portal) o fichero único | Ver §2.2 abajo |
+| **Disposición** | Tres niveles (núcleo compartido + por-actividad + portal), fichero único o basado en barajas con hubs | Ver §2.2 abajo |
 | **Núcleo compartido** | Reusar `assets/js/{utils,i18n,tts,storage,feedback}.js` de Apptonomia (portar y recortar), o escribir el tuyo | Ver §5 abajo |
 
 ### 2.1 Forma
@@ -93,10 +93,22 @@ escritos):
   (una carpeta por actividad) + `index.html` raíz (portal).
 - **Fichero único**: `index.html` + `app.js` + `data.js` +
   `strings.<locale>.js` + `styles.css` en la raíz del repo.
+- **Basado en barajas con hubs**: `decks/` (un JSON por baraja, más
+  un `decks/manifest.json`), `index.html` raíz como hub que agrupa
+  las barajas por nivel (curso, asignatura, tema) leído de ese
+  manifiesto, y una carpeta por modo de estudio en `tools/<modo>/`,
+  cada una reproduciendo cualquier baraja. Una baraja nunca tiene
+  carpeta propia: son datos, no código. Ejemplo: Memofun.
 
 La disposición de tres niveles es el valor por defecto de la suite
 para catálogos > 3 actividades. El fichero único es apropiado para
 diccionarios estilo Sinonimia o entrenadores estilo Teclatlon.
+
+Usa la disposición basada en barajas cuando el contenido es un
+conjunto grande de datos (barajas) y las actividades son los modos
+que lo reproducen. Un catálogo de actividades con código propio
+mantiene la disposición de tres niveles, aunque tenga hubs de
+grupo: en Calculia los hubs son carpetas con código, no datos.
 
 ---
 
