@@ -10,19 +10,15 @@
 //   - a header mount (data-suite-header) and a footer mount (data-suite-footer);
 //   - the shared script suite-chrome.js and the locale picker are loaded;
 //   - no data-pie-app (the old footer component);
-//   - in an activity, the .instruction is written inside <main> (the header moves it out
-//     of the body), and one inside a screen carries data-suite-instruction; an instruction
-//     written outside <main> is not moved, so it is reported; a hub has its instruction in
-//     the body;
+//   - the instruction (.instruction) of a home, hub or activity page sits in its own block
+//     (data-suite-instruction-block) before <main>; a screen's instruction is marked
+//     data-suite-instruction and stays in its screen; a hub has its instruction in the block;
 //   - the order of the components is the same on every page: the skip link, the header,
 //     the body (<main>), the flow block, the footer;
 //   - every page that is not a home page declares ONE empty flow block (data-suite-flow-block,
 //     a <div>) between <main> and the footer: the shared header fills it with the "← Menú"
 //     button and moves into it the buttons the screen marks (data-suite-flow-button, which
 //     must sit inside <main>). A home page is the menu itself and declares none;
-//   - the achievement screen (a celebration page, or a celebration activity with
-//     data-suite-flow="celebration") has NEITHER a flow block NOR a progress bar, and its
-//     button is not a flow button: it stays in <main> (achievementProblems);
 //   - a <main>, which the skip link leads to; a skip link of the page's own is the
 //     only one and its target exists;
 //   - a subpage names its level above on its flow block (data-suite-up), and the header
@@ -433,7 +429,7 @@ const BODY_BLOCKS = {
   home: ['catalogue'],
   hub: ['catalogue'],
   info: ['content'],
-  error: ['message', 'way-out'],
+  error: ['message'],
   celebration: ['achievement'],
 };
 
@@ -551,18 +547,28 @@ function skipLinkProblems(html) {
   return out;
 }
 
-/* In an activity or a hub the instruction sits outside the body. The shared header moves
-   the one written as a direct child of <main> and the ones marked data-suite-instruction,
-   so an .instruction deeper in <main> without the mark stays inside the body. Pages of
-   other kinds are not read: an app of one page may place its instructions itself. */
+/* THE INSTRUCTION. The line that tells the reader what to do (.instruction) has its own block,
+   data-suite-instruction-block, written BEFORE <main>: outside the body, as a sibling of <main>.
+   Only home, hub and activity pages carry that block; the other kinds may not.
+   - a hub has its instruction in that block (mandatory: a hub is a menu that says what to choose);
+   - a home or an activity page keeps its page instruction in that block (optional); a page
+     instruction written in the body (<main>) is reported;
+   - inside an activity's screen (a <section> of <main>) the instruction is the screen's: it
+     stays in the screen, marked data-suite-instruction, and the shared chrome moves it to the
+     instruction row when that screen shows;
+   - an .instruction outside that block and outside <main> is reported.
+   Read from the markup, without comments and scripts. */
 function instructionProblems(html, kind) {
-  if (kind !== 'activity' && kind !== 'hub') return [];
   const markup = html.replace(/<script\b[\s\S]*?<\/script>|<svg\b[\s\S]*?<\/svg>/g, '');
-  /* A data-suite-block container (the catalogue of a hub) is not a screen: an instruction directly
-     inside it is the body's own, so the block is a transparent level. Its stack entry is "block:<tag>". */
-  const name = (entry) => (entry.startsWith('block:') ? entry.slice(6) : entry);
+  const name = (entry) => entry.replace(/^instr:/, '');
   const stack = [];
-  let unmarked = 0;
+  let blocks = 0;
+  let blockInBody = 0;
+  let blockInstructions = 0;
+  let pageInBody = 0;
+  let hubInBody = 0;
+  let unmarkedScreen = 0;
+  let outside = 0;
   for (const m of markup.matchAll(/<(\/?)([a-zA-Z][\w-]*)\b([^>]*)>/g)) {
     const tag = m[2].toLowerCase();
     if (m[1]) {
@@ -571,40 +577,38 @@ function instructionProblems(html, kind) {
       if (open !== -1) stack.length = open;
       continue;
     }
-    const top = stack[stack.length - 1];
-    const inScreen = stack.some((e) => name(e) === 'main') && top !== 'main' && !(top && top.startsWith('block:'));
-    if (/\bclass="(?:[^"]*\s)?instruction(?:\s[^"]*)?"/.test(m[3]) && inScreen &&
-        !/\bdata-suite-instruction\b/.test(m[3])) unmarked += 1;
-    if (!VOID_TAGS.has(tag) && !/\/\s*$/.test(m[3])) {
-      stack.push(/\bdata-suite-block="/.test(m[3]) ? 'block:' + tag : tag);
+    const mainAt = stack.findIndex((e) => name(e) === 'main');
+    const inMain = mainAt !== -1;
+    const inBlock = stack.some((e) => e.startsWith('instr:'));
+    const inScreen = inMain && stack.slice(mainAt + 1).some((e) => name(e) === 'section');
+    const isBlock = /\bdata-suite-instruction-block\b/.test(m[3]);
+    if (isBlock) {
+      blocks += 1;
+      if (inMain) blockInBody += 1;
     }
-  }
-  return unmarked ? [unmarked + ' instruction(s) inside a screen without data-suite-instruction: they stay in the body'] : [];
-}
-
-/* An activity's instruction is moved out of the body by the shared header only when it is
-   written inside <main> (as a direct child, or, inside a screen, marked data-suite-instruction).
-   An .instruction written outside <main> is not moved, so it does not sit where the header
-   expects it: it is reported. Instructions that the code draws at run time are not written in
-   the page, so they are not counted here (the smoke checks them in the browser). */
-function activityInstructionProblems(html, kind) {
-  if (kind !== 'activity') return [];
-  const markup = html.replace(/<script\b[\s\S]*?<\/script>|<svg\b[\s\S]*?<\/svg>/g, '');
-  const stack = [];
-  let outside = 0;
-  for (const m of markup.matchAll(/<(\/?)([a-zA-Z][\w-]*)\b([^>]*)>/g)) {
-    const tag = m[2].toLowerCase();
-    if (m[1]) {
-      const open = stack.lastIndexOf(tag);
-      if (open !== -1) stack.length = open;
-      continue;
+    if (/\bclass="(?:[^"]*\s)?instruction(?:\s[^"]*)?"/.test(m[3])) {
+      const marked = /\bdata-suite-instruction\b/.test(m[3]);
+      if (inBlock) blockInstructions += 1;
+      else if (inMain) {
+        if (kind === 'hub') hubInBody += 1;
+        else if (!inScreen) pageInBody += 1;
+        else if (!marked && kind !== 'home') unmarkedScreen += 1; // teclatlon's home does not use the mark
+      } else outside += 1;
     }
-    if (/\bclass="(?:[^"]*\s)?instruction(?:\s[^"]*)?"/.test(m[3]) && !stack.includes('main')) outside += 1;
-    if (!VOID_TAGS.has(tag) && !/\/\s*$/.test(m[3])) stack.push(tag);
+    if (!VOID_TAGS.has(tag) && !/\/\s*$/.test(m[3])) stack.push((isBlock ? 'instr:' : '') + tag);
   }
-  return outside
-    ? [outside + ' instruction(s) written outside <main>: the shared header moves only the ones inside it, so write the instruction as a direct child of <main>']
-    : [];
+  const out = [];
+  if (kind !== 'home' && kind !== 'hub' && kind !== 'activity') {
+    if (blocks) out.push('the instruction block (data-suite-instruction-block) is only for home, hub and activity pages: this ' + kind + ' page has one');
+    return out;
+  }
+  if (blockInBody) out.push('the instruction block (data-suite-instruction-block) is inside <main>: write it before <main>, outside the body');
+  if (pageInBody) out.push(pageInBody + ' page instruction(s) in the body (<main>): write them in the instruction block (data-suite-instruction-block) before <main>');
+  if (hubInBody) out.push(hubInBody + ' hub instruction(s) in the body (<main>): a hub writes its instruction in the instruction block (data-suite-instruction-block) before <main>');
+  if (outside) out.push(outside + ' instruction(s) outside <main> and outside the instruction block: write them in that block');
+  if (unmarkedScreen) out.push(unmarkedScreen + ' instruction(s) inside a screen without data-suite-instruction: they stay in the body');
+  if (kind === 'hub' && !blockInstructions) out.push('a hub has no instruction in its instruction block (data-suite-instruction-block): a hub has one');
+  return out;
 }
 
 /* THE ORDER OF THE PAGE. Every page of the suite has its components in the same order: the
@@ -688,10 +692,8 @@ function singlePageProblems(clean, kind) {
    <div data-suite-flow-block></div>. The shared header fills it with the "← Menú" button and moves
    into it the buttons the screen marks (data-suite-flow-button). A home page is the menu itself, so
    it has no flow block. Read from the markup, without comments and scripts. */
-function flowBlockProblems(clean, kind, footerMount, appName, achievement) {
+function flowBlockProblems(clean, kind, footerMount, appName) {
   if (!footerMount || !KINDS.includes(kind)) return [];
-  /* The achievement screen has no flow block: achievementProblems says so. */
-  if (achievement) return [];
   const mounts = clean.match(/<[a-z]+\b[^>]*\bdata-suite-flow-block\b[^>]*>/g) || [];
   if (kind === 'home' && declaresScreens(clean)) {
     /* A single-page app: its home is also the menu of its own activities, which are screens of
@@ -727,20 +729,6 @@ function flowButtonProblems(clean) {
   return [];
 }
 
-/* THE ACHIEVEMENT SCREEN has NEITHER a flow block NOR a progress bar. It is the end of the way:
-   a celebration page (kind celebration) and a celebration activity (flow celebration) are that
-   screen, so they draw no menu row above the footer and no bar under the header. Its button
-   ("A por más") is a plain button in <main>, not a flow button that the header would move.
-   Read from the markup, without comments and scripts. */
-function achievementProblems(clean, kind, flow) {
-  if (kind !== 'celebration' && flow !== 'celebration') return [];
-  const out = [];
-  if (/\bdata-suite-flow-block\b/.test(clean)) out.push('the achievement screen has a flow block (data-suite-flow-block): it has none, the screen is the end of the way');
-  if (/\bdata-suite-flow-button\b/.test(clean)) out.push('the achievement screen marks a flow button (data-suite-flow-button): its button stays in <main>');
-  if (/\bdata-suite-progress\b/.test(clean)) out.push('the achievement screen has a progress bar (data-suite-progress): it has none');
-  return out;
-}
-
 /* Returns the list of problems of one page, empty when it conforms. `isActivity(slug, folder)`
    tells whether the app lists the folder `slug` somewhere outside `folder` itself. */
 function pageProblems(file, appRoot, appName, isActivity = () => false) {
@@ -765,9 +753,11 @@ function pageProblems(file, appRoot, appName, isActivity = () => false) {
   if (flow === 'celebration' && !CELEBRATION_SCREEN.test(html)) {
     out.push('an activity with the celebration flow has no achievement screen (#app-celebration in <main>)');
   }
-  /* A hub is a menu: its instruction is in the body, and it has no progress bar (a menu is
+  if (flow === 'celebration' && /data-suite-progress/.test(html)) {
+    out.push('an activity with the celebration flow has a progress bar (data-suite-progress); it has none');
+  }
+  /* A hub is a menu: its instruction is in its own block, and it has no progress bar (a menu is
      not a sequence). The runtime check of the smoke reads the same two facts. */
-  if (kind === 'hub' && !/class="instruction"/.test(html)) out.push('a hub has no instruction (class="instruction") in its body');
   if (kind === 'hub' && /data-suite-progress/.test(html)) out.push('a hub has a progress bar (data-suite-progress); a hub has none');
   /* A page has ONE progress bar, and it is the suite's bar: #progressBar. Two bars in
      a page show two bars under the header, one on top of the other. The runtime check
@@ -780,8 +770,6 @@ function pageProblems(file, appRoot, appName, isActivity = () => false) {
   /* From here on the page is read without its comments: a comment that talks about
      a block is not a block. */
   const clean = stripComments(html);
-  const achievement = kind === 'celebration' || flow === 'celebration';
-  out.push(...achievementProblems(clean, kind, flow));
   /* An activity page needs the activity block: the shared header draws the activity
      of the page in the middle of its row, and without the block the header shows
      the brand and nothing else — the activity a reader came for is nowhere on the
@@ -807,9 +795,8 @@ function pageProblems(file, appRoot, appName, isActivity = () => false) {
   out.push(...skipLinkProblems(clean));
   out.push(...mainIdProblems(clean, kind));
   out.push(...instructionProblems(clean, kind));
-  out.push(...activityInstructionProblems(clean, kind));
   out.push(...pageOrderProblems(clean));
-  out.push(...flowBlockProblems(clean, kind, footerMount, appName, achievement));
+  out.push(...flowBlockProblems(clean, kind, footerMount, appName));
   out.push(...singlePageProblems(clean, kind));
   out.push(...flowButtonProblems(clean));
   out.push(...shellProblems(clean, kind, appName));
