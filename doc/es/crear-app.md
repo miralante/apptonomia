@@ -74,7 +74,7 @@ escritos):
 
 - **Catálogo multi-actividad** — un portal que lista N actividades,
   cada una con su propia carpeta (`tools/<slug>/`). Ejemplo: Routime (69 actividades),
-  Calculia (15), Apptonomia (variable).
+  Calculia (15).
 - **App de propósito único** — una app, una pantalla, pero varios
   modos de práctica declarados en `data.js`. Ejemplo: Teclatlon.
 - **App de estado compartido único** — una app, una pantalla, un

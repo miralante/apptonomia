@@ -33,7 +33,7 @@ a whole.
 
 | Project | What it ships | Shape |
 |---|---|---|
-| `apptonomia/` | Occupational-therapy activity suite (the original flagship) | multi-activity catalogue |
+| `apptonomia/` | Home of the suite: public landing and template catalogue, no product of its own | metaproject root (no activities) |
 | `calculia/` | Math & logical-reasoning practice | multi-activity catalogue |
 | `memofun/` | Card-based study/recall trainer | deck-driven |
 | `okeymoney/` | Personal-finance & everyday-autonomy trainer | single shared-state app |

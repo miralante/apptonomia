@@ -33,7 +33,7 @@ No envía un producto propio — su alcance es la suite en conjunto.
 
 | Proyecto | Qué envía | Forma |
 |---|---|---|
-| `apptonomia/` | Suite de actividades de terapia ocupacional (el flagship original) | catálogo multi-actividad |
+| `apptonomia/` | Portal de la suite y catálogo de plantillas, sin producto propio | raíz del metaproyecto (sin actividades) |
 | `calculia/` | Práctica de matemáticas y razonamiento lógico | catálogo multi-actividad |
 | `memofun/` | Entrenador de estudio/recuerdo basado en tarjetas | basado en barajas |
 | `okeymoney/` | Entrenador de finanzas personales y autonomía cotidiana | app de estado compartido único |

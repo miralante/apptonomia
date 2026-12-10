@@ -74,8 +74,7 @@ Before touching files, write these decisions down in a one-pager
 
 - **Multi-activity catalogue** — a landing that lists N activities,
   each with its own folder (`tools/<slug>/`).
-  Example: Routime (69 activities), Calculia (15), Apptonomia
-  (variable).
+  Example: Routime (69 activities), Calculia (15).
 - **Single-purpose app** — one app, one screen, but several practice
   modes declared in `data.js`. Example: Teclatlon.
 - **Single shared-state app** — one app, one screen, one shared

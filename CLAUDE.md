@@ -124,7 +124,7 @@ Every project listed below has its own `CLAUDE.md`, its own `sw.js`
 
 | Project | What it ships | Shape | Language policy | Source of truth |
 |---|---|---|---|---|
-| `apptonomia/` | Occupational-therapy activity suite (flagship) | multi-activity catalogue | es/en | [doc/en/SPEC.md](doc/en/SPEC.md) |
+| `apptonomia/` | Home of the suite: public landing and template catalogue, no product of its own | metaproject root (no activities) | es/en | [doc/en/SPEC.md](doc/en/SPEC.md) |
 | `calculia/` | Math & logical-reasoning practice | multi-activity catalogue | es/en | [doc/en/SPEC.md](../calculia/doc/en/SPEC.md) |
 | `memofun/` | Card-based study/recall trainer | deck-driven (no fixed activity count) | UI es/en, decks language-agnostic | [doc/en/SPEC.md](../memofun/doc/en/SPEC.md) |
 | `okeymoney/` | Personal-finance & everyday-autonomy trainer | single shared-state app | es/en | [doc/en/SPEC.md](../okeymoney/doc/en/SPEC.md) |
