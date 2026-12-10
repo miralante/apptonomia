@@ -16,7 +16,7 @@
 <!-- A hub is a menu of activities: it has the instruction (what to choose) and no progress
      bar. Its links lead to the activities, one per card. The kind is checked by
      scripts/checks/suite-markup.js and by the smoke. -->
-<body data-suite-kind="hub">
+<body data-suite-kind="hub" data-suite-blocks>
   <a class="skip-link" href="#content" data-i18n="core.skipToContent">Ir al contenido</a>
 
   <header>
@@ -28,14 +28,17 @@
     <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🗂️">
       <h1 data-i18n="hub.title">Grupo de actividades</h1>
     </div>
+    <span class="stars" data-suite-stars id="stars">0 ⭐</span>
   </header>
 
   <main id="content" class="suite-main">
-    <p class="instruction" data-i18n="hub.instruction">Elige qué quieres practicar.</p>
+    <div data-suite-block="catalogue">
+      <p class="instruction" data-i18n="hub.instruction">Elige qué quieres practicar.</p>
 
-    <nav class="stack-list" aria-label="Actividades">
-      <!-- One link per activity of the group: <a class="btn" href="../<slug>/">Name</a>. -->
-    </nav>
+      <nav class="stack-list" aria-label="Actividades">
+        <!-- One link per activity of the group: <a class="btn" href="../<slug>/">Name</a>. -->
+      </nav>
+    </div>
   </main>
 
   <div data-suite-flow-block data-suite-up="../"></div>

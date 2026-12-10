@@ -145,7 +145,7 @@ function readOr(file) {
    after the doctype reaches the reader. */
 function render404(spec) {
   const canonical = readOr(path.join(SUITE_DIR, '404-page.html'));
-  const body = canonical.slice(canonical.indexOf('<!doctype html>'));
+  const body = withStars(canonical.slice(canonical.indexOf('<!doctype html>')), spec);
   const css = spec.css.map((href) => `  <link rel="stylesheet" href="${href}">`).join('\n');
   const scripts = spec.scripts.map((src) => {
     const defer = /suite-chrome\.js$|locale-picker\.js$/.test(src) ? ' defer' : '';
@@ -162,6 +162,17 @@ function render404(spec) {
     .replace('{{HOME}}', '/')
     .replace('{{BACK_LABEL}}', spec.back)
     .replace('{{SCRIPTS}}', scripts);
+}
+
+/* The apps with no star counter (the same list as the markup check's STARS_EXEMPT_APPS). Their
+   404 and celebration pages drop the counter line; every other app keeps it. */
+const STARS_EXEMPT = ['apptonomia', 'ludia', 'sinonimia'];
+
+/* The canonical pages carry the counter as the line "{{STARS}}" inside <header>. An app that has
+   a counter gets the span there; an exempt app loses the whole line. */
+function withStars(body, spec) {
+  if (STARS_EXEMPT.includes(spec.app)) return body.replace(/^[ \t]*\{\{STARS\}\}\r?\n/m, '');
+  return body.replace('{{STARS}}', '<span class="stars" data-suite-stars id="stars">0 ⭐</span>');
 }
 
 /* The attribute set on a mount tag: added when the tag does not carry it yet. */
@@ -184,7 +195,7 @@ function shellAttrs(spec) {
    the same way as the 404. Its footer sits one folder down, so its base is "../". */
 function renderCelebration(spec) {
   const canonical = readOr(path.join(SUITE_DIR, 'celebration-page.html'));
-  const body = canonical.slice(canonical.indexOf('<!doctype html>'));
+  const body = withStars(canonical.slice(canonical.indexOf('<!doctype html>')), spec);
   const css = spec.css.map((href) => `  <link rel="stylesheet" href="${href}">`).join('\n');
   const scripts = spec.scripts.map((src) => {
     const defer = /suite-chrome\.js$|locale-picker\.js$/.test(src) ? ' defer' : '';
