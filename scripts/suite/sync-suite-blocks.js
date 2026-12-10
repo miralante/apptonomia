@@ -36,6 +36,11 @@ const path = require('path');
 const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
 const SUITE_DIR = path.join(__dirname);
 
+// Apps whose suite-base.css (the template) already carries the achievement-screen CSS.
+// For these, celebrate.css is NOT copied into the app's stylesheet. Keep in step with
+// TARGETS in sync-suite-base.js: an app that adopts the template goes in both lists.
+const TEMPLATE_OWNS_CELEBRATE = ['memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
+
 // Apps that carry the blocks, with the shared files each one holds.
 const APPS = [
   { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
@@ -45,7 +50,7 @@ const APPS = [
   { app: 'teclatlon', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
   // sinonimia has no answer round or reward screen: it carries only the achievement
   // screen (celebrate), for the sentence star. Its own i18n, so no other block.
-  { app: 'sinonimia', js: 'js/feedback.js', css: 'css/styles.css', only: ['buttons', 'celebrate'] },
+  { app: 'sinonimia', js: 'js/feedback.js', css: 'assets/css/styles.css', only: ['buttons', 'celebrate'] },
   // The scaffold for new apps: its JS carries every block; its stylesheet only the
   // achievement screen (celebrate), the one component a new app starts with.
   { app: 'apptonomia/doc/templates', js: 'js/feedback.js', css: null },
@@ -124,6 +129,9 @@ function main() {
       const target = targetFor(app, block);
       if (!target) continue; // this target has no file of that kind
       if (app.only && !app.only.includes(block.name)) continue;
+      // The template's suite-base.css owns the achievement-screen styles for every app
+      // that adopts it: they are not copied into the app's own stylesheet (one definition).
+      if (block.name === 'celebrate' && block.kind === 'css' && TEMPLATE_OWNS_CELEBRATE.includes(app.app)) continue;
       const rel = path.join(app.app, target);
       const dest = path.join(SUITE_ROOT, app.app, target);
       const label = `${block.name} (${block.kind})`;

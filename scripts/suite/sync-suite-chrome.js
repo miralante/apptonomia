@@ -40,7 +40,7 @@ const TARGETS = [
   { app: 'teclatlon', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
   { app: 'ludia', js: 'assets/js/suite-chrome.js', css: 'assets/css/styles.css' },
   { app: 'apptonomia', js: 'js/suite-chrome.js', css: 'css/styles.css' },
-  { app: 'sinonimia', js: 'js/suite-chrome.js', css: 'css/styles.css' }
+  { app: 'sinonimia', js: 'js/suite-chrome.js', css: 'assets/css/styles.css' }
 ];
 
 function beginMarker() { return '/* suite:' + NAME + ':begin'; }
