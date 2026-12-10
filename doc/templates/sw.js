@@ -22,7 +22,7 @@
  * traffic is the app's own files.
  */
 
-var VERSION = '{{SLUG}}-v18';
+var VERSION = '{{SLUG}}-v19';
 var FILES = [
   './',
   './celebration/',
@@ -34,6 +34,7 @@ var FILES = [
   './strings.en.js',
   './assets/css/suite-base.css',
   './assets/css/brand.css',
+  './assets/css/components.css',
   './assets/css/styles.css',
   './assets/css/locale-picker.css',
   './assets/fonts/atkinson-hyperlegible-400.woff2',
