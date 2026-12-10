@@ -127,7 +127,7 @@ const APPS = [
        is created, and fails if one is left empty. */
     app: 'apptonomia/doc/templates',
     name: '{{DISPLAY_ES}}',
-    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/styles.css', '/assets/css/locale-picker.css'],
+    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/components.css', '/assets/css/styles.css', '/assets/css/locale-picker.css'],
     scripts: ['/js/i18n.js', '/strings.es.js', '/strings.en.js', '/js/suite-chrome.js',
       '/js/locale-picker-config.js', '/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/icons/icon.svg" data-suite-byline data-suite-name="{{DISPLAY_ES}}"',

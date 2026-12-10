@@ -10,6 +10,7 @@
   <!-- Load order: suite vocabulary, the app's brand, the app's components (same as the home). -->
   <link rel="stylesheet" href="../assets/css/suite-base.css">
   <link rel="stylesheet" href="../assets/css/brand.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/locale-picker.css">
 </head>
@@ -31,12 +32,15 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
   </header>
 
-  <main id="content" class="suite-main">
-    <!-- The instruction: written here, as a direct child of <main>, and moved by the shared
-         header between the header and the body. In an activity with several screens, each
-         screen writes its own and marks it, so that it is moved too and hidden with it:
-         <p class="instruction" data-suite-instruction>…</p> -->
+  <!-- The instruction: its own block, written before <main> (outside the body). In an activity
+       with several screens, each screen writes its own inside its <section> and marks it
+       (data-suite-instruction): the shared header moves that one into the instruction row when
+       the screen shows, and hides it with the screen. -->
+  <div class="suite-chrome-instruction" data-suite-instruction-block>
     <p class="instruction" data-i18n="activity.instruction">Lee la pregunta y elige una respuesta.</p>
+  </div>
+
+  <main id="content" class="suite-main">
 
     <div class="progress-bar" id="progressBar" data-suite-progress>
       <div class="progress-fill" id="progressFill"></div>

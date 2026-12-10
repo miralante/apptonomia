@@ -10,6 +10,7 @@
   <!-- Load order: suite vocabulary, the app's brand, the app's components (same as the home). -->
   <link rel="stylesheet" href="../assets/css/suite-base.css">
   <link rel="stylesheet" href="../assets/css/brand.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/locale-picker.css">
 </head>
@@ -31,9 +32,12 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
   </header>
 
+  <div class="suite-chrome-instruction" data-suite-instruction-block>
+    <p class="instruction" data-i18n="hub.instruction">Elige qué quieres practicar.</p>
+  </div>
+
   <main id="content" class="suite-main">
     <div data-suite-block="catalogue">
-      <p class="instruction" data-i18n="hub.instruction">Elige qué quieres practicar.</p>
 
       <nav class="stack-list" aria-label="Actividades">
         <!-- One link per activity of the group: <a class="btn" href="../<slug>/">Name</a>. -->
