@@ -220,9 +220,7 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   `locale-picker.js`), y falla si queda la marca antigua `data-pie-app`. Una página que
   no puede llevarlos se lista en `AUDIT_EXEMPT` con su motivo.
 
-- **Enlace de volver.** El enlace `.back-link` de una subpágina es un enlace normal a su
-  nivel padre, su `href`. Nunca vuelve por el historial del navegador: siempre lleva un
-  nivel arriba, aunque la página se abriera en una pestaña nueva. `suite-markup.js`
+- **Nivel superior.** Una subpágina nombra su nivel padre en su bloque de flujo, `data-suite-up="../"`; la cabecera no tiene enlace de volver. El menú es un enlace normal a ese nivel. Nunca vuelve por el historial del navegador: siempre lleva un nivel arriba, aunque la página se abriera en una pestaña nueva. `suite-markup.js`
   comprueba que el destino existe y que lista la actividad.
 - **Barra de progreso.** Una actividad tiene **una sola barra de progreso**, la de la
   suite: `#progressBar`. Lleva `data-suite-progress` y se mueve justo debajo de la

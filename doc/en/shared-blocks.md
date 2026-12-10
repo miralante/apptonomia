@@ -135,7 +135,7 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
 - **Mounts.** Every page mounts the shared header with `data-suite-header` and the
   shared footer with `data-suite-footer`. A mount that already has children is
   skipped. The page's own content is not part of the block: it sits next to the
-  mount, inside the same `<header>` or `<footer>` (the tool's back link, title and
+  mount, inside the same `<header>` or `<footer>` (the tool's title and
   stars; teclatlon's "clear my progress" button; sinonimia's ARASAAC credits).
 - **Header.** Draws the brand (`core.chrome.appName`) and the locale picker, which
   is the ⚙️ drawer with language, theme, text size and high contrast. Pages whose own
@@ -150,7 +150,7 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
 - **Flow block.** Every page that is not a home page declares one empty
   `<div data-suite-flow-block></div>` between `<main>` and the footer. The header fills
   it with the `← Menu` button (teclatlon's top-bar button, first in the row), which links
-  one level up: the activity's back link, or the footer's `data-suite-base`. The screen's
+  one level up: the flow block's `data-suite-up` (the page names its level above), or the footer's `data-suite-base`. The screen's
   own next and "more" buttons, marked `data-suite-flow-button` inside `<main>`, are moved
   into the same row after the menu button. They keep their ids and listeners, and they are
   hidden with the screen they came from. The header draws no menu button, and a home page
@@ -216,7 +216,7 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   and fails on the old `data-pie-app` marker. A page that cannot carry them is listed
   in `AUDIT_EXEMPT` with its reason.
 
-- **Back link.** A subpage's `.back-link` is a plain link to its parent level, its `href`.
+- **Level above.** A subpage names its parent level on its flow block, `data-suite-up="../"`; the header has no back link. The menu is a plain link to that level.
   It never goes back through the browser history, so it always lands one level up, even
   when the reader opened the page in a new tab. `suite-markup.js` checks that the target
   exists and lists the activity.
@@ -257,8 +257,8 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   credits and the offline controls, next to the footer mount.
 - **teclatlon `index.html`** keeps its "clear my progress" button next to the footer
   mount, and its header mount sits in its own tool header.
-- **Tool pages** (`tools/`): the shared header mount comes first; the back link,
-  the title and the star counter stay in the tool's own `tool-header`, which is a
+- **Tool pages** (`tools/`): the shared header mount comes first; the title and
+  the star counter stay in the tool's own `tool-header`, which is a
   function of the activity.
 - **`doc/templates/index.html`** is an example of the markup. Its i18n
   core is the app's own.
