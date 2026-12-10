@@ -6,6 +6,7 @@
 //
 //   carousel.js     -> calculia assets/js/carousel.js, the template js/carousel.js
 //   recall-card.js  -> memofun assets/js/recall-card.js, the template js/recall-card.js
+//   check-suite-css.js -> scripts/checks/check-suite-css.js of every suite app
 //
 // The marked blocks (CSS, and the JS blocks of feedback.js) are synced by sync-suite-blocks.js.
 //
@@ -40,6 +41,19 @@ const FILES = [
     targets: [
       { app: 'calculia', dest: 'assets/js/carousel.js' },
       { app: 'apptonomia/doc/templates', dest: 'js/carousel.js' }
+    ]
+  },
+  {
+    // The stylesheet organisation check. Each app runs its copy in its own lint.
+    canonical: 'check-suite-css.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/check-suite-css.js' },
+      { app: 'memofun', dest: 'scripts/checks/check-suite-css.js' },
+      { app: 'routime', dest: 'scripts/checks/check-suite-css.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/check-suite-css.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/check-suite-css.js' },
+      { app: 'ludia', dest: 'scripts/checks/check-suite-css.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/check-suite-css.js' }
     ]
   },
   {
