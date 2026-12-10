@@ -23,10 +23,10 @@ const CHROME = {
   apptonomia: ['js/suite-chrome.js', 'css/styles.css'],
   calculia: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
   ludia: ['assets/js/suite-chrome.js', 'assets/css/styles.css'],
-  memofun: ['assets/js/suite-chrome.js', 'assets/css/componentes.css'],
-  okeymoney: ['assets/js/suite-chrome.js', 'assets/css/componentes.css'],
+  memofun: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
+  okeymoney: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
   routime: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
-  sinonimia: ['js/suite-chrome.js', 'css/styles.css'],
+  sinonimia: ['js/suite-chrome.js', 'assets/css/styles.css'],
   teclatlon: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
   template: ['js/suite-chrome.js', 'assets/css/styles.css'],
 };
@@ -34,22 +34,22 @@ const CHROME = {
 // The rest of the canonical, synchronized suite kit, by app.
 const PROJECTS = {
   apptonomia: { testKit: true, markup: true, i18n: true },
-  calculia: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
-  ludia: { testKit: true, markup: true, common: true, i18n: true },
+  calculia: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
+  ludia: { testKit: true, markup: true, common: true, i18n: true, suiteBase: true },
   memofun: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
-  okeymoney: { testKit: true, markup: true, common: true, i18n: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
-  routime: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
-  sinonimia: { testKit: true, markup: true, common: true, i18n: true, stars: true, feedback: ['celebrate'] },
-  teclatlon: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'] },
+  okeymoney: { testKit: true, markup: true, common: true, i18n: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
+  routime: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
+  sinonimia: { testKit: true, markup: true, common: true, i18n: true, stars: true, feedback: ['celebrate'], suiteBase: true },
+  teclatlon: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
   template: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'celebrate'] },
 };
 
 const FEEDBACK = {
   calculia: ['assets/js/feedback.js', 'assets/css/components.css'],
-  memofun: ['assets/js/feedback.js', 'assets/css/componentes.css'],
-  okeymoney: ['assets/js/feedback.js', 'assets/css/componentes.css'],
+  memofun: ['assets/js/feedback.js', 'assets/css/components.css'],
+  okeymoney: ['assets/js/feedback.js', 'assets/css/components.css'],
   routime: ['assets/js/feedback.js', 'assets/css/components.css'],
-  sinonimia: ['js/feedback.js', 'css/styles.css'],
+  sinonimia: ['js/feedback.js', 'assets/css/styles.css'],
   teclatlon: ['assets/js/feedback.js', 'assets/css/components.css'],
   template: ['js/feedback.js', 'assets/css/suite-base.css'],
 };
@@ -188,6 +188,8 @@ function check(root, project) {
       // The template's answer-round CSS is held in its suite-base scaffold;
       // Sinonimia keeps only the celebrate CSS block in its own stylesheet.
       if (project === 'template' && name === 'reward-screen') continue;
+      // Adopters take answer-round and celebrate CSS from their suite-base.css copy (checked above).
+      if (config.suiteBase && (name === 'answer-round' || name === 'celebrate')) continue;
       compareBlock(root, css, name, `${file}.css`, problems);
     }
   }
