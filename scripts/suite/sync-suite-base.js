@@ -25,7 +25,7 @@ const CANONICAL = path.join(SUITE_ROOT, 'apptonomia', 'doc', 'templates', 'asset
 const DEST = 'assets/css/suite-base.css';
 
 // Apps that have adopted the template. Add an app here when it adopts it.
-const TARGETS = ['memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
+const TARGETS = ['calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
 
 function readOr(file) {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;

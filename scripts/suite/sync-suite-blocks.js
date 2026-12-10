@@ -36,10 +36,12 @@ const path = require('path');
 const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
 const SUITE_DIR = path.join(__dirname);
 
-// Apps whose suite-base.css (the template) already carries the achievement-screen CSS.
-// For these, celebrate.css is NOT copied into the app's stylesheet. Keep in step with
-// TARGETS in sync-suite-base.js: an app that adopts the template goes in both lists.
-const TEMPLATE_OWNS_CELEBRATE = ['memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
+// Apps whose suite-base.css (the template) already carries the stylesheet blocks below.
+// For these apps the block's CSS is NOT copied into the app's own stylesheet: the template
+// is the single definition. Keep in step with TARGETS in sync-suite-base.js: an app that
+// adopts the template goes in both lists.
+const TEMPLATE_OWNS = ['calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
+const TEMPLATE_BLOCKS = ['celebrate', 'answer-round', 'carousel', 'recall-card'];
 
 // Apps that carry the blocks, with the shared files each one holds.
 const APPS = [
@@ -131,7 +133,7 @@ function main() {
       if (app.only && !app.only.includes(block.name)) continue;
       // The template's suite-base.css owns the achievement-screen styles for every app
       // that adopts it: they are not copied into the app's own stylesheet (one definition).
-      if (block.name === 'celebrate' && block.kind === 'css' && TEMPLATE_OWNS_CELEBRATE.includes(app.app)) continue;
+      if (block.kind === 'css' && TEMPLATE_BLOCKS.includes(block.name) && TEMPLATE_OWNS.includes(app.app)) continue;
       const rel = path.join(app.app, target);
       const dest = path.join(SUITE_ROOT, app.app, target);
       const label = `${block.name} (${block.kind})`;
