@@ -10,13 +10,16 @@
   <!-- Load order: suite vocabulary, the app's brand, the app's components (same as the home). -->
   <link rel="stylesheet" href="../assets/css/suite-base.css">
   <link rel="stylesheet" href="../assets/css/brand.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/locale-picker.css">
 </head>
 <!-- Celebration activity (data-suite-flow="celebration"): an activity whose page is the
-     achievement screen. It has no sequence, so no progress bar. The achievement screen is
-     the same #app-celebration the shared celebrate block shows; here it is the page's own
-     content. The checks are in scripts/checks/suite-markup.js (FLOWS) and tests/smoke.spec.js. -->
+     achievement screen. It has no sequence, so no progress bar, and the achievement screen
+     has no flow block either (no menu row above the footer): its button leads on by itself.
+     The achievement screen is the same #app-celebration the shared celebrate block shows;
+     here it is the page's own content. The checks are in scripts/checks/suite-markup.js
+     (achievementProblems) and tests/smoke.spec.js. -->
 <body data-suite-kind="activity" data-suite-flow="celebration">
   <a class="skip-link" href="#content" data-i18n="core.skipToContent">Ir al contenido</a>
 
@@ -31,6 +34,7 @@
     <div class="suite-chrome-activity" data-suite-activity data-suite-icon="⭐">
       <h1>¡Ronda completada!</h1>
     </div>
+    <span class="stars" data-suite-stars id="stars">0 ⭐</span>
   </header>
 
   <main id="content" class="suite-main">
@@ -40,11 +44,10 @@
       <div class="emoji" aria-hidden="true">⭐</div>
       <p class="message" id="app-celebration-message">¡Ronda completada!</p>
       <p class="goal hidden"></p>
-      <p><a class="btn celebration-more" href="../" data-suite-flow-button>A por más</a></p>
+      <p><a class="btn celebration-more" href="../">A por más</a></p>
     </div>
   </main>
 
-  <div data-suite-flow-block data-suite-up="../"></div>
   <footer data-suite-footer
           data-suite-base="../"
           data-suite-contact="{{SUPPORT_EMAIL}}"></footer>

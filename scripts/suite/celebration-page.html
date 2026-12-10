@@ -15,6 +15,9 @@
      button, the same rule as the achievement screen of an activity.
   3. NO inline styles and no app-specific classes: the page wears the app's own
      stylesheets, through the shared celebration classes.
+  4. NO flow block and NO progress bar: the achievement screen is the end of the way,
+     so the page has no menu row above the footer and no bar under the header. Its
+     button leads on by itself (it is not a data-suite-flow-button).
 -->
 <!doctype html>
 <html lang="es">
@@ -37,12 +40,11 @@
         <div class="emoji" aria-hidden="true">⭐</div>
         <h1 class="message" id="app-celebration-message">{{MESSAGE}}</h1>
         <p class="goal hidden"></p>
-        <p><a class="btn celebration-more" href="{{HOME}}" data-suite-flow-button>A por más</a></p>
+        <p><a class="btn celebration-more" href="{{HOME}}">A por más</a></p>
       </div>
     </div>
   </main>
 
-  <div data-suite-flow-block></div>
   <footer data-suite-footer{{FOOTER_ATTRS}}></footer>
 {{SCRIPTS}}
 </body>

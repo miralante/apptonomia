@@ -160,7 +160,7 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   de flujo (es el propio menú). `suite-markup.js` comprueba el bloque en toda página que no es
   de inicio; `smoke.spec.js` lo comprueba en ejecución. Una página escrita sin el montaje sigue
   teniendo su menú, porque la cabecera crea el bloque encima del pie, pero el check falla hasta
-  que el montaje está en el marcado.
+  que el montaje está en el marcado. La pantalla de logros no lleva bloque de flujo: ni la página de celebración (`celebration/`) ni la actividad de celebración (`data-suite-flow="celebration"`) lo declaran, y la cabecera no lo crea para ellas. Su botón «A por más» es un botón normal dentro de `<main>`, no un `data-suite-flow-button`. Mientras se muestra el logro dentro de una actividad, `celebrate.css` oculta la fila de flujo.
 - **Enlace para saltar al contenido.** La plantilla lo añade como primer elemento de toda
   página con cabecera compartida y `<main>`. Está oculto hasta que recibe el foco del
   teclado y lleva el foco al contenido sin cambiar la dirección de la página. Una página
@@ -231,7 +231,7 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   con varias pantallas que necesitan barra las marca, y la barra se muestra con la que
   está en pantalla. Dos barras en una página se verían las dos a la vez, una encima de
   la otra: por eso `suite-markup.js` (marcado) y el smoke (en ejecución) comprueban
-  que hay una sola y que es `#progressBar`.
+  que hay una sola y que es `#progressBar`. La pantalla de logros no lleva barra de progreso: ni la página de celebración ni la actividad de celebración la tienen, y `suite-markup.js` y el smoke lo comprueban. Mientras se muestra el logro, `celebrate.css` oculta también la fila de la barra.
 
 - **Instrucción.** También va fuera de `main`: cabecera, barra de progreso, instrucción,
   `main` y pie. La plantilla mueve la `.instruction` escrita como hijo directo de

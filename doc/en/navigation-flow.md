@@ -64,7 +64,9 @@ stylesheet by `scripts/suite/sync-suite-blocks.js`:
   `scripts/checks/suite-markup.js`: the celebration page (`celebration/`, kind
   `celebration`, the same role as the 404 page) and the celebration activity (flow
   `celebration`: an activity whose page is the achievement screen, with no progress bar).
-  Every app has the celebration page; the template has both.
+  Every app has the celebration page; the template has both. Neither form has a flow
+  block or a progress bar: the achievement screen is the end of the way, and its "A por más"
+  button is a plain button inside `<main>`.
 
 ## Related
 

@@ -157,7 +157,7 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   has no flow block (it is the menu itself). `suite-markup.js` checks the block on every
   non-home page; `smoke.spec.js` checks it at run time. A page written without the mount
   still gets its menu, since the header makes the block above the footer, but the check
-  fails until the mount is in the markup.
+  fails until the mount is in the markup. The achievement screen has no flow block: neither the celebration page (`celebration/`) nor the celebration activity (`data-suite-flow="celebration"`) declares one, and the header does not make one for them. Its "A por más" button is a plain button inside `<main>`, not a `data-suite-flow-button`. While an achievement shows inside an activity, `celebrate.css` hides the flow row.
 - **Skip link.** The template adds it as the first element of every page that has the
   shared header and a `<main>`. It stays hidden until the keyboard focuses it, and it
   moves the focus to the content without changing the page address. A page that writes
@@ -229,7 +229,7 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   that need a bar marks them, and the bar is shown with the one that is on. Two bars
   in a page would show both at once, one on top of the other: that is why
   `suite-markup.js` (markup) and the smoke (at run time) check that there is one and
-  that it is `#progressBar`.
+  that it is `#progressBar`. The achievement screen has no progress bar: neither the celebration page nor the celebration activity has one, and `suite-markup.js` and the smoke check it. While an achievement shows, `celebrate.css` hides the bar row too.
 
 - **Instruction.** It also sits outside `main`: header, progress bar, instruction,
   `main` and footer. The template moves the `.instruction` written as a direct child
