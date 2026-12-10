@@ -303,6 +303,28 @@ Keep each app's navigation and settings. The portal shows its name once,
 with its tagline below. Sinonimia retains its own header. Each app owns its
 styles and cache version; no runtime imports from a sibling are needed.
 
+### 6.4 Header title, logo and card
+
+The landing card of an activity (or of a group hub) names it, and its page's header
+says the same:
+
+- the page's title (h1) is the card's name;
+- the logo the header draws is the card's picto. The header draws, in this order: the
+  picture or emoji of the title's slot, the emoji the h1 text starts with, then
+  `data-suite-icon`.
+
+A page under a group hub (its h1 carries `data-hub-subtitle`) takes its title from its hub,
+not from its own card. The app checks that page's subtitle with its own test.
+
+The rule is enforced by two canonical files, which every app carries as a copy (never edit a
+copy by hand):
+
+- `scripts/checks/suite-markup.js`, in every app's `npm run lint:markup`: the card's picto
+  against the logo the header draws;
+- `scripts/browser/header-test.js`, from `scripts/suite/suite-header-test.js`: the card's name
+  and picto against the title and the logo the browser draws. Run it with
+  `node scripts/browser/header-test.js` in the app.
+
 ## 7. GEO, AEO and LLMO (search-, answer-engine- and LLM-visibility)
 
 Classic SEO (titles, descriptions, Open Graph, Twitter Card,

@@ -5,6 +5,7 @@
 // in scripts/suite/ and copied, byte for byte and between its own markers, into
 // each app:
 //
+//   buttons.js        -> assets/js/feedback.js           (App.buttons.create: the one way scripts make a button)
 //   answer-round.js   -> assets/js/feedback.js           (right / wrong answer, hint, acknowledgement button)
 //   reward-screen.js  -> assets/js/feedback.js           (closing screen: stars and summary)
 //   celebrate.js      -> assets/js/feedback.js           (achievement screen)
@@ -37,14 +38,14 @@ const SUITE_DIR = path.join(__dirname);
 
 // Apps that carry the blocks, with the shared files each one holds.
 const APPS = [
-  { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
-  { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/componentes.css', only: ['answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
-  { app: 'okeymoney', js: 'assets/js/feedback.js', css: 'assets/css/componentes.css', only: ['answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
-  { app: 'routime', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
-  { app: 'teclatlon', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
+  { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
+  { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/componentes.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
+  { app: 'okeymoney', js: 'assets/js/feedback.js', css: 'assets/css/componentes.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
+  { app: 'routime', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
+  { app: 'teclatlon', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
   // sinonimia has no answer round or reward screen: it carries only the achievement
   // screen (celebrate), for the sentence star. Its own i18n, so no other block.
-  { app: 'sinonimia', js: 'js/feedback.js', css: 'css/styles.css', only: ['celebrate'] },
+  { app: 'sinonimia', js: 'js/feedback.js', css: 'css/styles.css', only: ['buttons', 'celebrate'] },
   // The scaffold for new apps: its JS carries every block; its stylesheet only the
   // achievement screen (celebrate), the one component a new app starts with.
   { app: 'apptonomia/doc/templates', js: 'js/feedback.js', css: null },
@@ -53,6 +54,7 @@ const APPS = [
 
 // Canonical block files and the kind of file they are copied into.
 const BLOCKS = [
+  { name: 'buttons', canonical: 'buttons.js', kind: 'js' },
   { name: 'answer-round', canonical: 'answer-round.js', kind: 'js' },
   { name: 'reward-screen', canonical: 'reward-screen.js', kind: 'js' },
   { name: 'celebrate', canonical: 'celebrate.js', kind: 'js' },

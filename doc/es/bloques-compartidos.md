@@ -150,16 +150,29 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   página sin subactividad no muestra ninguna. Icono y nombre van en una sola línea; el icono puede ser
   marcado propio de la app y el nombre es siempre texto.
   El nombre nunca va en `main`.
-- **Botón de menú.** Toda cabecera que no es una página de inicio (sin `data-suite-heading`)
-  muestra un botón `← Menú`, el de la barra superior de teclatlon, que enlaza a la raíz
-  de la app (el `data-suite-base` del pie). Lo dibuja la plantilla y lo da estilo
-  `suite-chrome.css`, así que ninguna página lo escribe.
+- **Bloque de flujo.** Toda página que no es de inicio declara un `<div data-suite-flow-block></div>`
+  vacío entre `<main>` y el pie. La cabecera lo llena con el botón `← Menú` (el de la barra
+  superior de teclatlon, el primero de la fila), que enlaza un nivel arriba: el "Volver" de la
+  actividad o el `data-suite-base` del pie. Los botones de siguiente y de "a por más" de la
+  pantalla, marcados `data-suite-flow-button` dentro de `<main>`, se mueven a la misma fila,
+  después del menú. Conservan sus ids y sus escuchas, y se ocultan con la pantalla de la que
+  salieron. La cabecera no dibuja ningún botón de menú, y una página de inicio no tiene bloque
+  de flujo (es el propio menú). `suite-markup.js` comprueba el bloque en toda página que no es
+  de inicio; `smoke.spec.js` lo comprueba en ejecución. Una página escrita sin el montaje sigue
+  teniendo su menú, porque la cabecera crea el bloque encima del pie, pero el check falla hasta
+  que el montaje está en el marcado.
 - **Enlace para saltar al contenido.** La plantilla lo añade como primer elemento de toda
   página con cabecera compartida y `<main>`. Está oculto hasta que recibe el foco del
   teclado y lleva el foco al contenido sin cambiar la dirección de la página. Una página
   que escribe el suyo (`.skip-link`) lo conserva y no recibe otro. El texto base es
   `core.chrome.skip`, en es y en.
-- **Color.** El botón de menú (y el "Volver" y el título de una subpágina) se pintan
+- **Branding de los botones.** Todo botón de la suite es el `.btn` de la app: el `.btn` de la
+  plantilla pinta el fondo con `var(--accent)` y el texto con `var(--color-on-accent)`, y la
+  hoja de estilos de cada app declara los dos tokens. El botón de menú del bloque de flujo toma
+  su aspecto de ahí; el chrome compartido no le da ninguno. El contrato lo comprueba
+  `suite-branding.js` en toda página, con `npm run lint:markup`: los tokens de marca, la regla
+  `.btn`, la clase `btn` en los botones de flujo y ninguna regla de menú en el bloque compartido.
+- **Color.** El botón de menú del bloque de flujo (y el título de una subpágina) se pintan
   con el color de la app: el slot de marca que declara —`--accent`— y la tinta
   sobre ese color —`--color-on-accent`—. Los dos nombres van en inglés, como
   todo el código: un token de la paleta de la app se nombra en inglés, no en

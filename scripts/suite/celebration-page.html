@@ -26,19 +26,22 @@
 {{CSS_LINKS}}
 </head>
 <body data-suite-kind="celebration" data-suite-blocks>
-  <div data-suite-header{{HEADER_ATTRS}}></div>
+  <header>
+    <div data-suite-header{{HEADER_ATTRS}}></div>
+  </header>
 
-  <main id="contenido" class="suite-main">
+  <main id="content" class="suite-main">
     <div data-suite-block="achievement">
       <div id="app-celebration" class="celebration screen-body" role="region" aria-labelledby="app-celebration-message">
         <div class="emoji" aria-hidden="true">⭐</div>
         <h1 class="message" id="app-celebration-message">{{MESSAGE}}</h1>
         <p class="goal hidden"></p>
-        <p><a class="btn celebration-more" href="{{HOME}}">A por más</a></p>
+        <p><a class="btn celebration-more" href="{{HOME}}" data-suite-flow-button>A por más</a></p>
       </div>
     </div>
   </main>
 
+  <div data-suite-flow-block></div>
   <footer data-suite-footer{{FOOTER_ATTRS}}></footer>
 {{SCRIPTS}}
 </body>

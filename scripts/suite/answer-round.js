@@ -84,9 +84,7 @@
     hiddenItems.forEach(function (b) { b.classList.add('hidden'); });
     var button = zone.querySelector('.btn-got-it');
     if (!button) {
-      button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'btn btn-got-it';
+      button = App.buttons.create('btn btn-got-it');
       zone.appendChild(button);
     }
     button.textContent = understoodLabel();

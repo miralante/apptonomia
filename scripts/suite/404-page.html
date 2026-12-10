@@ -32,9 +32,11 @@
 {{CSS_LINKS}}
 </head>
 <body data-suite-kind="error" data-suite-blocks>
-  <header data-suite-header{{HEADER_ATTRS}}></header>
+  <header>
+    <div data-suite-header{{HEADER_ATTRS}}></div>
+  </header>
 
-  <main id="contenido" class="suite-main">
+  <main id="content" class="suite-main">
     <div data-suite-block="message">
       <h1>{{HEADING}}</h1>
       <p>{{MESSAGE}}</p>
@@ -44,6 +46,7 @@
     </div>
   </main>
 
+  <div data-suite-flow-block></div>
   <footer data-suite-footer{{FOOTER_ATTRS}}></footer>
 {{SCRIPTS}}
 </body>

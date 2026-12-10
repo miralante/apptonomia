@@ -319,6 +319,28 @@ con el texto de presentación debajo. Sinonimia conserva su cabecera.
 Cada app mantiene sus estilos y versión de caché sin importar archivos de
 otra aplicación durante la ejecución.
 
+### 6.4 Título, logo y tarjeta de la cabecera
+
+La tarjeta de portada de una actividad (o de un hub de grupo) la nombra, y la cabecera de
+su página dice lo mismo:
+
+- el título de la página (h1) es el nombre de la tarjeta;
+- el logo que pinta la cabecera es el pictograma de la tarjeta. La cabecera pinta, en este
+  orden: la imagen o el emoji de la ranura del título, el emoji con que empieza el texto del
+  h1, y después `data-suite-icon`.
+
+Una página que cuelga de un hub de grupo (su h1 lleva `data-hub-subtitle`) toma el título de
+su hub, no de su propia tarjeta. La app comprueba el subtítulo de esa página con su propio test.
+
+La regla se hace cumplir con dos archivos canónicos, que cada app tiene como copia (nunca se
+edita una copia a mano):
+
+- `scripts/checks/suite-markup.js`, en `npm run lint:markup` de cada app: el pictograma de la
+  tarjeta contra el logo que pinta la cabecera;
+- `scripts/browser/header-test.js`, a partir de `scripts/suite/suite-header-test.js`: el nombre
+  y el pictograma de la tarjeta contra el título y el logo que pinta el navegador. Se ejecuta
+  con `node scripts/browser/header-test.js` en la app.
+
 ## 7. GEO, AEO y LLMO (presencia en buscadores, answer engines y LLMs)
 
 SEO clásico (títulos, descripciones, Open Graph, Twitter Card,

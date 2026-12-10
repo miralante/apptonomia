@@ -147,16 +147,30 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   template creates the line on demand and hides it while it is empty, so a page with
   no subactivity shows none. Icon and name sit on one line; the icon may be
   the app's own trusted markup, and a name is always text. The name never goes in `main`.
-- **Menu button.** Every header that is not a home page (no `data-suite-heading`)
-  shows a `← Menu` button, teclatlon's top-bar button, that links to the app root
-  (the footer's `data-suite-base`). It is drawn by the template and styled in
-  `suite-chrome.css`, so a page never writes it.
+- **Flow block.** Every page that is not a home page declares one empty
+  `<div data-suite-flow-block></div>` between `<main>` and the footer. The header fills
+  it with the `← Menu` button (teclatlon's top-bar button, first in the row), which links
+  one level up: the activity's back link, or the footer's `data-suite-base`. The screen's
+  own next and "more" buttons, marked `data-suite-flow-button` inside `<main>`, are moved
+  into the same row after the menu button. They keep their ids and listeners, and they are
+  hidden with the screen they came from. The header draws no menu button, and a home page
+  has no flow block (it is the menu itself). `suite-markup.js` checks the block on every
+  non-home page; `smoke.spec.js` checks it at run time. A page written without the mount
+  still gets its menu, since the header makes the block above the footer, but the check
+  fails until the mount is in the markup.
 - **Skip link.** The template adds it as the first element of every page that has the
   shared header and a `<main>`. It stays hidden until the keyboard focuses it, and it
   moves the focus to the content without changing the page address. A page that writes
   its own (`.skip-link`) keeps it and gets no second one. The default text is
   `core.chrome.skip`, in es and en.
-- **Colour.** The menu button (and the subpage back link and title) are painted
+- **Branding of the buttons.** Every suite button is the app's `.btn`: the template's
+  `.btn` paints the background with `var(--accent)` and the text with
+  `var(--color-on-accent)`, and each app's stylesheet declares both tokens. The menu button
+  of the flow block takes its look from there; the shared chrome gives it none. The
+  contract is checked on every page by `suite-branding.js`, run by `npm run lint:markup`:
+  the brand tokens, the `.btn` rule, the class `btn` on the flow buttons, and no menu rule
+  in the shared block.
+- **Colour.** The flow block's menu button (and the subpage title) are painted
   with the app's own colour: the brand slot the app declares — `--accent` — and
   the ink on it — `--color-on-accent`. Both names are English, like the rest of
   the code: a token of the app's palette is named in English, not in Spanish.

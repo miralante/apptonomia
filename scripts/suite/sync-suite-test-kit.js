@@ -77,7 +77,9 @@ const APPS = [
   {
     app: 'okeymoney',
     name: 'Okeymoney',
-    css: ['/assets/css/componentes.css', '/assets/css/locale-picker.css'],
+    // tokens.css carries the app's brand colour and its ink (--accent, --color-on-accent): the
+    // menu button of the flow block is the app's .btn, and it needs them on every page.
+    css: ['/assets/css/tokens.css', '/assets/css/componentes.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/icono-euro.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
@@ -111,7 +113,9 @@ const APPS = [
     // components.css is the file the app ships (and the one that defines
     // .back-link). The 404 used to name componentes.css, which does not
     // exist in teclatlon, so the page came out without the app's styles.
-    css: ['/assets/css/components.css', '/assets/css/locale-picker.css'],
+    // tokens.css carries the app's brand colour and its ink (--accent, --color-on-accent): the
+    // menu button of the flow block is the app's .btn, and it needs them on every page.
+    css: ['/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/register-sw.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/icono.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,

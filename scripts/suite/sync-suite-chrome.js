@@ -138,6 +138,8 @@ function main() {
   }
 
   drift += syncMarkupCheck(doApply);
+  drift += syncBrandingCheck(doApply);
+  drift += syncHeaderTest(doApply);
   if (!doApply && drift > 0) {
     console.log(`\n${drift} copy(ies) differ from scripts/suite/. Run with --apply.`);
     process.exitCode = 1;
@@ -177,6 +179,62 @@ function syncMarkupCheck(doApply) {
       console.log(`${current === null ? 'created ' : 'updated '} ${rel}  [suite-markup (check)]`);
     } else {
       console.log(`${current === null ? 'missing ' : 'drift   '} ${rel}  [suite-markup (check)]`);
+    }
+  }
+  return drift;
+}
+
+/* The branding check (scripts/suite/suite-branding.js) is copied the same way, to each app's
+   scripts/checks/suite-branding.js. Returns the drifted copies. */
+const BRANDING_CHECK = path.join('scripts', 'checks', 'suite-branding.js');
+function syncBrandingCheck(doApply) {
+  const expected = fs.readFileSync(path.join(SUITE_DIR, 'suite-branding.js'), 'utf8');
+  let drift = 0;
+  const wanted = onlyFilter();
+  for (const app of AUDIT_APPS) {
+    if (!wanted(app)) continue;
+    const rel = path.join(app, BRANDING_CHECK);
+    const dest = path.join(SUITE_ROOT, rel);
+    const current = readOr(dest);
+    if (current === expected) {
+      console.log(`ok       ${rel}  [suite-branding (check)]`);
+      continue;
+    }
+    drift += 1;
+    if (doApply) {
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, expected, 'utf8');
+      console.log(`${current === null ? 'created ' : 'updated '} ${rel}  [suite-branding (check)]`);
+    } else {
+      console.log(`${current === null ? 'missing ' : 'drift   '} ${rel}  [suite-branding (check)]`);
+    }
+  }
+  return drift;
+}
+
+/* The header test of the suite (scripts/suite/suite-header-test.js) is copied to each app's
+   scripts/browser/header-test.js, the same way as the markup check. Returns the drifted copies. */
+const HEADER_TEST = path.join('scripts', 'browser', 'header-test.js');
+function syncHeaderTest(doApply) {
+  const expected = fs.readFileSync(path.join(SUITE_DIR, 'suite-header-test.js'), 'utf8');
+  let drift = 0;
+  const wanted = onlyFilter();
+  for (const app of AUDIT_APPS) {
+    if (!wanted(app)) continue;
+    const rel = path.join(app, HEADER_TEST);
+    const dest = path.join(SUITE_ROOT, rel);
+    const current = readOr(dest);
+    if (current === expected) {
+      console.log(`ok       ${rel}  [suite-header (test)]`);
+      continue;
+    }
+    drift += 1;
+    if (doApply) {
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, expected, 'utf8');
+      console.log(`${current === null ? 'created ' : 'updated '} ${rel}  [suite-header (test)]`);
+    } else {
+      console.log(`${current === null ? 'missing ' : 'drift   '} ${rel}  [suite-header (test)]`);
     }
   }
   return drift;
