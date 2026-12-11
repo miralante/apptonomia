@@ -63,7 +63,7 @@ compartida de cada app:
 - La pantalla de logro tiene dos formas independientes, comprobadas por
   `scripts/checks/suite-markup.js`: la página de celebración (`celebration/`, tipo
   `celebration`, con el mismo papel que la 404) y la actividad de celebración (flujo
-  `celebration`: una actividad cuya página es la pantalla de logro, sin barra de progreso).
+  `celebration`: una actividad cuya página es la pantalla de logro, con la barra de progreso prohibida).
   Toda app tiene la página de celebración; la plantilla tiene las dos. Ninguna de las dos
   formas lleva bloque de flujo ni barra de progreso: la pantalla de logro es el final del
   camino, y su botón «A por más» es un botón normal dentro de `<main>`.

@@ -70,7 +70,7 @@ exactamente esos bloques y en ese orden. Sin el atributo, el check falla.
 |---|---|
 | home | `catalogue` |
 | info | `content` |
-| error (404) | `message`, `way-out` |
+| error (404) | `message` |
 | celebration | `achievement` |
 
 El hub queda fuera hasta definir su estructura. Ya llevan los bloques la plantilla, las
@@ -231,16 +231,18 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   con varias pantallas que necesitan barra las marca, y la barra se muestra con la que
   está en pantalla. Dos barras en una página se verían las dos a la vez, una encima de
   la otra: por eso `suite-markup.js` (marcado) y el smoke (en ejecución) comprueban
-  que hay una sola y que es `#progressBar`. La pantalla de logros no lleva barra de progreso: ni la página de celebración ni la actividad de celebración la tienen, y `suite-markup.js` y el smoke lo comprueban. Mientras se muestra el logro, `celebrate.css` oculta también la fila de la barra.
+  que hay una sola y que es `#progressBar`. En la pantalla de logros la barra de progreso está prohibida: ni la página de celebración ni la actividad de celebración pueden llevarla, y `suite-markup.js` y el smoke lo comprueban. Mientras se muestra el logro, `celebrate.css` oculta también la fila de la barra.
 
-- **Instrucción.** También va fuera de `main`: cabecera, barra de progreso, instrucción,
-  `main` y pie. La plantilla mueve la `.instruction` escrita como hijo directo de
-  `<main>` y todo elemento marcado `data-suite-instruction` (la de una pantalla). La que se
-  mueve sigue al sitio del que sale: se oculta con él. Cualquier otra `.instruction` del
-  `main` es contenido y se queda donde está. En actividades y grupos, `npm run lint:markup` falla
-  si una `.instruction` escrita dentro de una pantalla no lleva la marca; las que genera el
-  código no se comprueban. teclatlon no usa la marca: lleva la instrucción de cada pantalla a
-  la cabecera con su propio código (`js/core.js`).
+- **Instrucción.** Va en su propio bloque, `<div data-suite-instruction-block>` (con la clase
+  `suite-chrome-instruction`), escrito **antes de `<main>`**: cabecera, barra de progreso,
+  bloque de instrucción, `main` y pie. Pueden llevarlo las páginas de inicio, de grupo (hub) y
+  de actividad; el hub lo lleva siempre. Ninguna instrucción de página va dentro de `main`:
+  `suite-markup.js` lo falla. En una actividad, la instrucción de cada pantalla se queda dentro
+  de su `<section>`, marcada `data-suite-instruction`: la cabecera la mueve a la fila de
+  instrucción cuando esa pantalla se muestra, y se oculta con ella. Un bloque de instrucción en
+  una página de información, de error o de celebración está prohibido. teclatlon no usa la
+  marca de pantalla: lleva la instrucción de cada pantalla a la cabecera con su propio código
+  (`js/core.js`).
 
 ## Añadir una app
 

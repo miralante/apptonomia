@@ -70,7 +70,7 @@ attribute, the check fails.
 |---|---|
 | home | `catalogue` |
 | info | `content` |
-| error (404) | `message`, `way-out` |
+| error (404) | `message` |
 | celebration | `achievement` |
 
 The hub is left out until its structure is defined. The template, the generated pages
@@ -229,16 +229,17 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   that need a bar marks them, and the bar is shown with the one that is on. Two bars
   in a page would show both at once, one on top of the other: that is why
   `suite-markup.js` (markup) and the smoke (at run time) check that there is one and
-  that it is `#progressBar`. The achievement screen has no progress bar: neither the celebration page nor the celebration activity has one, and `suite-markup.js` and the smoke check it. While an achievement shows, `celebrate.css` hides the bar row too.
+  that it is `#progressBar`. The achievement screen forbids a progress bar: neither the celebration page nor the celebration activity has one, and `suite-markup.js` and the smoke check it. While an achievement shows, `celebrate.css` hides the bar row too.
 
-- **Instruction.** It also sits outside `main`: header, progress bar, instruction,
-  `main` and footer. The template moves the `.instruction` written as a direct child
-  of `<main>` and every element marked `data-suite-instruction` (a screen's). A moved one
-  follows the place it came from: it is hidden with it. Any other `.instruction` in `main`
-  is content and stays where it is. In activities and hubs, `npm run lint:markup` fails when an
-  `.instruction` written inside a screen lacks the mark; the ones the code generates are not
-  checked. teclatlon does not use the mark: it takes each screen's instruction to the header
-  with its own code (`js/core.js`).
+- **Instruction.** It has its own block, `<div data-suite-instruction-block>` (with the class
+  `suite-chrome-instruction`), written **before `<main>`**: header, progress bar, instruction
+  block, `main` and footer. Home, hub and activity pages may carry it; a hub always carries
+  it. No page instruction goes inside `main`: `suite-markup.js` fails it. In an activity, each
+  screen's instruction stays inside its `<section>`, marked `data-suite-instruction`: the
+  header moves it into the instruction row when that screen shows, and it is hidden with the
+  screen. An instruction block on an info, error or celebration page is forbidden. teclatlon
+  does not use the screen mark: it takes each screen's instruction to the header with its own
+  code (`js/core.js`).
 
 ## Adding an app
 
