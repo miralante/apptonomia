@@ -5,7 +5,7 @@
       "lint:suite": "node scripts/suite/lint-suite-sync.js",
     "lint:markup": "node scripts/checks/suite-markup.js && node scripts/checks/suite-branding.js",
     "test:ui": "playwright test",
-    "test:contrast": "powershell -ExecutionPolicy Bypass -File ..\\contrast\\check-contrast.ps1"
+    "suite:contrast": "node scripts/suite/contrast/measure.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0"

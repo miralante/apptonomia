@@ -476,6 +476,24 @@ Rules of that job:
   and `npx playwright install --with-deps chromium`), never as a project
   dependency.
 
+### Playwright in the suite
+
+Three layers, each with one owner:
+
+| Layer | Where it lives | Owner | Reaches the apps |
+|---|---|---|---|
+| Kit: `playwright.config.js`, `tests/playwright.js`, `tests/smoke.spec.js`, `scripts/dev/serve.js` | `doc/templates/` and `scripts/suite/` | The template | Copied by `sync-suite-test-kit.js`, and only the files in its table |
+| App specs (`tests/*.spec.js` other than the smoke) | each app | The app | Never written by the template or the sync |
+| Suite tools (contrast measurement, diagnostics) | `scripts/suite/contrast/` | The template | Not copied: run from the template against any sibling folder |
+
+Rules:
+
+- `sync-suite-test-kit.js` writes only the files listed in its table. Its `--check` mode reports drift without writing anything. An app's own specs are outside its reach.
+- An app in development may not declare Playwright yet. CI installs it on the fly as described above, so the app can join the suite without the dependency.
+- Per-app contrast checks stay where they are (teclatlon `tests/contrast-check.spec.js`, calculia `scripts/browser/probe-temas-contraste.js`). The suite tool does not replace them.
+- `npm run suite:contrast` is a tool, not a gate: it measures a served app by hand (`scripts/suite/contrast/README.md`). Gates are the `test:*` scripts that CI calls.
+- A script or workflow that points outside its repo breaks silently when the folder moves. Before moving or deleting anything in the suite root, search the `package.json` scripts, the workflows and the docs of every app for references to it.
+
 The `lint`, `lint:markup` and `test:ui` gates are mandatory: every
 sibling must define them, and CI must run them on each PR and push to the
 production branch. Before pushing, run `npm run lint`,

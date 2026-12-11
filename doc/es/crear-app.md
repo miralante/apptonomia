@@ -490,6 +490,24 @@ Reglas de este job:
   y `npx playwright install --with-deps chromium`), nunca como
   dependencia del proyecto.
 
+### Playwright en la suite
+
+Tres capas, cada una con un dueño:
+
+| Capa | Dónde vive | Dueño | Llega a las apps |
+|---|---|---|---|
+| Kit: `playwright.config.js`, `tests/playwright.js`, `tests/smoke.spec.js`, `scripts/dev/serve.js` | `doc/templates/` y `scripts/suite/` | La plantilla | Copiada por `sync-suite-test-kit.js`, y sólo los archivos de su tabla |
+| Specs de la app (`tests/*.spec.js` distintos del smoke) | cada app | La app | Nunca las escribe la plantilla ni el sync |
+| Herramientas de la suite (medición de contraste, diagnósticos) | `scripts/suite/contrast/` | La plantilla | No se copian: se ejecutan desde la plantilla contra cualquier carpeta hermana |
+
+Reglas:
+
+- `sync-suite-test-kit.js` escribe sólo los archivos listados en su tabla. Su modo `--check` informa de la deriva sin escribir nada. Las specs propias de una app quedan fuera de su alcance.
+- Una app en desarrollo puede no declarar Playwright todavía. CI lo instala al vuelo como se describe arriba, así que la app puede entrar en la suite sin la dependencia.
+- Los checks de contraste de cada app se quedan donde están (teclatlon `tests/contrast-check.spec.js`, calculia `scripts/browser/probe-temas-contraste.js`). La herramienta de la suite no los reemplaza.
+- `npm run suite:contrast` es una herramienta, no un gate: mide una app servida a mano (`scripts/suite/contrast/README.md`). Los gates son los scripts `test:*` que llama CI.
+- Un script o workflow que apunta fuera de su repo se rompe en silencio si la carpeta se mueve. Antes de mover o borrar algo en la raíz de la suite, busca referencias en los scripts de `package.json`, en los workflows y en los docs de cada app.
+
 Los gates `lint`, `lint:markup` y `test:ui` son obligatorios: cada
 hermano debe definirlos y la CI debe ejecutarlos en cada PR y push a
 la rama de producción. Antes de hacer push, ejecuta `npm run lint`,

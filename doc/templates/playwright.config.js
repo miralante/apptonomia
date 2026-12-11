@@ -1,5 +1,6 @@
-// Playwright runs from the machine-wide install (see CLAUDE.md, "Shared
-// Playwright installation"): no project dependency. CI installs it on the fly.
+// Playwright is never a runtime dependency (doc/en/crear-app.md, "Playwright in the
+// suite"): the app declares @playwright/test in devDependencies only if it needs a
+// reproducible runner; otherwise CI installs it with --no-save. The shim below loads it.
 'use strict';
 
 const { defineConfig, devices } = require('./tests/playwright.js');
