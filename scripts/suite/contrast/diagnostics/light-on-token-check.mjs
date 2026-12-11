@@ -7,13 +7,13 @@
    queda claro sobre claro. Ningun check de sintaxis lo ve; solo se
    detecta midiendo el color computado.
 
-   Uso: node contrast/fixed-light-on-token.mjs <proyecto> */
+   Uso: node scripts/suite/contrast/diagnostics/light-on-token-check.mjs <proyecto> */
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.argv[2];
 if (!root) {
-  console.error('Uso: node fixed-light-on-token.mjs <proyecto>');
+  console.error('Uso: node scripts/suite/contrast/diagnostics/light-on-token-check.mjs <proyecto>');
   process.exit(2);
 }
 

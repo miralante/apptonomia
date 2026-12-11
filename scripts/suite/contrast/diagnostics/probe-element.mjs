@@ -2,7 +2,7 @@
    y su fondo: clases, valores calculados y las reglas que los fijan.
    Cuando la medicion reporta un ratio raro, esto dice si el fondo es
    transparente (y por tanto se ve el canvas) o un color de verdad.
-   Uso: node contrast/probe-element.mjs <url> <tema> "<texto>" */
+   Uso: node scripts/suite/contrast/diagnostics/probe-element.mjs <url> <tema> "<texto>" */
 import { chromium } from '@playwright/test';
 
 const [url, theme, needle] = process.argv.slice(2);

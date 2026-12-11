@@ -4,7 +4,7 @@
    diga. Imprime la linea donde el nivel baja de 0 y la que lo deja
    distinto de 0 al final.
 
-   Uso: node contrast/find-css-brace.mjs <fichero.css> [...] */
+   Uso: node scripts/suite/contrast/diagnostics/find-css-brace.mjs <fichero.css> [...] */
 import fs from 'node:fs';
 
 let bad = 0;

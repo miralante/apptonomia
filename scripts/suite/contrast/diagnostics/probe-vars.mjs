@@ -1,7 +1,7 @@
 /* Sonda: imprime el valor COMPUTADO de varios custom properties y el
    fondo real del body, para un tema dado. Cuando la medicion dice que un
    token vale X y el CSS dice Y, esta es la que zanja la duda.
-   Uso: node contrast/probe-vars.mjs <url> <attrHtml> <token> [token...] */
+   Uso: node scripts/suite/contrast/diagnostics/probe-vars.mjs <url> <attrHtml> <token> [token...] */
 import { chromium } from '@playwright/test';
 
 const url = process.argv[2];

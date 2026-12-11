@@ -2,7 +2,7 @@
    rompe la herencia. `--lidia-hero-glow` valia #000 en <html> pero el
    gradiente de <body> salia con el color claro: o la propiedad no llega
    a body, o hay otra regla que la define.
-   Uso: node contrast/probe-var-inherit.mjs <url> <tema> <token> */
+   Uso: node scripts/suite/contrast/diagnostics/probe-var-inherit.mjs <url> <tema> <token> */
 import { chromium } from '@playwright/test';
 
 const [url, theme, token] = process.argv.slice(2);

@@ -7,13 +7,13 @@
    sitios, y --color-texto-secundario caia a un gris #666 ilegible en
    oscuro.
 
-   Uso: node contrast/orphan-tokens.mjs <proyecto> */
+   Uso: node scripts/suite/contrast/diagnostics/orphan-tokens.mjs <proyecto> */
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.argv[2];
 if (!root) {
-  console.error('Uso: node orphan-tokens.mjs <proyecto>');
+  console.error('Uso: node scripts/suite/contrast/diagnostics/orphan-tokens.mjs <proyecto>');
   process.exit(2);
 }
 

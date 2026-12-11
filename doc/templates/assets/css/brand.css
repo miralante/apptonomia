@@ -1,5 +1,5 @@
 /* {{DISPLAY_EN}} — brand colours. Loads AFTER suite-base.css and only fills its
-   brand slots. Check every pair with ../contrast/check-contrast.ps1 (WCAG AAA
+   brand slots. Check every pair with the suite contrast tool (apptonomia: npm run suite:contrast, WCAG AAA
    for body text) before changing them.
 
    --accent is the app's own colour and --color-on-accent the ink on it. The
