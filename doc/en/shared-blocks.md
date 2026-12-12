@@ -163,6 +163,12 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   moves the focus to the content without changing the page address. A page that writes
   its own (`.skip-link`) keeps it and gets no second one. The default text is
   `core.chrome.skip`, in es and en.
+- **Size of the buttons.** Every suite button (`.btn`, including the "← Menu" of the flow row and
+  the screen's buttons marked `data-suite-flow-button`) has the same geometry in every app: minimum
+  height and width 48px, padding 12px 24px, 3px border, text 18px scaled by the reader's
+  text-size preference (`--escala-texto`). The rule is the template's `suite-base.css`, copied
+  whole into each app; no app's tokens change it. The app sets only the colours (`--accent`,
+  `--color-on-accent` in `brand.css`), and its own states (hover, focus, disabled) and variants.
 - **Branding of the buttons.** Every suite button is the app's `.btn`: the template's
   `.btn` paints the background with `var(--accent)` and the text with
   `var(--color-on-accent)`, and each app's stylesheet declares both tokens. The menu button
@@ -285,5 +291,5 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
 Both follow one template: an icon, then the name.
 
 - **Title.** Every activity block declares its icon: `<div class="suite-chrome-activity" data-suite-activity data-suite-icon="⚖️">`, with the heading inside. Use the icon of the activity's menu card. A single-page app calls `App.suiteChrome.setTitle(name, icon)`.
-- **Subtitle.** `App.suiteChrome.setSubtitle(name, icon)`, or `setSubtitle('')` at the top level. Icon and name sit on one line. The icon is a short text or the app's own markup (it starts with `<`).
+- **Subtitle.** Declared in the page's HTML, like the title: `<p class="suite-chrome-subtitle" data-suite-subtitle><span class="suite-chrome-subtitle-text">Name</span></p>` (add `hidden` on a page that has none). Icon and name sit on one line. The page's text is in its locale strings. Only a subtitle that changes while the page is open is set from JS, with `App.suiteChrome.setSubtitle(name, icon)` (or `setSubtitle('')` to hide it); it uses the element the page already declares, and builds one only when the page has none.
 - **Checks.** `suite-markup.js` fails on an activity block without `data-suite-icon`; the shared smoke fails on a rendered header with no title, no icon, or a subtitle on two lines.

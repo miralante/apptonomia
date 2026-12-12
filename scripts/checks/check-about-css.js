@@ -53,7 +53,7 @@ for (const [app, folder] of PAGES) {
   for (const m of html.matchAll(/class="([^"]*)"/g)) m[1].split(/\s+/).forEach(c => c && classes.add(c));
   const bad = [...classes].filter(c => LEGACY.includes(c));
   if (bad.length) { problems++; console.log(`✗ ${app}/about/index.html legacy classes: ${bad.join(', ')}`); }
-  if (/data-hue=/.test(html)) { problems++; console.log(`✗ ${app}/about/index.html uses data-hue (use style="--acento: …")`); }
+  if (/data-hue=/.test(html)) { problems++; console.log(`✗ ${app}/about/index.html uses data-hue (use style="--accent: …")`); }
 }
 
 if (problems === 0) console.log('✓ about/ stylesheets and class names match the suite template');

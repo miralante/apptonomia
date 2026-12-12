@@ -111,7 +111,7 @@ const APPS = [
     app: 'teclatlon',
     name: 'Teclatlon',
     // components.css is the file the app ships (and the one that defines
-    // .back-link). The 404 used to name componentes.css, which does not
+    // the shared components). The 404 used to name componentes.css, which does not
     // exist in teclatlon, so the page came out without the app's styles.
     // tokens.css carries the app's brand colour and its ink (--accent, --color-on-accent): the
     // menu button of the flow block is the app's .btn, and it needs them on every page.

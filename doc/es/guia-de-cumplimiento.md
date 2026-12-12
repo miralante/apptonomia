@@ -277,7 +277,7 @@ El portal usa las mismas dos tipografías auto-alojadas que el resto
 de la suite — **Atkinson Hyperlegible** (pesos 400 y 700) y
 **Nunito** (variable, 400–900) — empaquetadas como `.woff2` bajo
 `assets/fonts/` y expuestas a través de la propiedad personalizada
-`--font` en `css/styles.css`. Sin CDN, sin `@import` desde
+`--font-text` en `css/styles.css`. Sin CDN, sin `@import` desde
 `fonts.googleapis.com`.
 
 Apptonomia no envía `sw.js`, así que no hay `VERSION` que bumpear
@@ -287,9 +287,9 @@ portal.
 
 ### 6.1 Detalle de implementación
 
-`css/styles.css` declara la propiedad personalizada `--font`
+`css/styles.css` declara la propiedad personalizada `--font-text`
 apuntando a los `.woff2` locales; cada selector que quiera la
-tipografía del cuerpo usa `font-family: var(--font)`. Las dos
+tipografía del cuerpo usa `font-family: var(--font-text)`. Las dos
 fuentes se empaquetan una sola vez bajo `assets/fonts/` y nunca
 se referencian desde un CDN.
 

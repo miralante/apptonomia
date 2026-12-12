@@ -166,10 +166,17 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   teclado y lleva el foco al contenido sin cambiar la dirección de la página. Una página
   que escribe el suyo (`.skip-link`) lo conserva y no recibe otro. El texto base es
   `core.chrome.skip`, en es y en.
+- **Tamaño de los botones.** Todo botón de la suite (`.btn`, incluido el «← Menú» de la fila de
+  flujo y los botones de la pantalla marcados `data-suite-flow-button`) tiene la misma geometría
+  en todas las apps: alto y ancho mínimos de 48px, padding 12px 24px, borde de 3px y texto de
+  18px escalado por la preferencia de tamaño de texto del lector (`--escala-texto`). La regla
+  está en la plantilla, `suite-base.css`, que se copia entera a cada app; ningún token de app la
+  cambia. La app solo pone los colores (`--accent`, `--color-on-accent` en `brand.css`) y sus
+  propios estados (hover, foco, deshabilitado) y variantes.
 - **Branding de los botones.** Todo botón de la suite es el `.btn` de la app: el `.btn` de la
   plantilla pinta el fondo con `var(--accent)` y el texto con `var(--color-on-accent)`, y la
   hoja de estilos de cada app declara los dos tokens. El botón de menú del bloque de flujo toma
-  su aspecto de ahí; el chrome compartido no le da ninguno. El contrato lo comprueba
+  su aspecto de ahí; el chrome compartido no le da ninguno (ni fondo, ni borde, ni color). El contrato lo comprueba
   `suite-branding.js` en toda página, con `npm run lint:markup`: los tokens de marca, la regla
   `.btn`, la clase `btn` en los botones de flujo y ninguna regla de menú en el bloque compartido.
 - **Color.** El botón de menú del bloque de flujo (y el título de una subpágina) se pintan
@@ -287,5 +294,5 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
 Los dos siguen una misma plantilla: un icono y después el nombre.
 
 - **Título.** Cada bloque de actividad declara su icono: `<div class="suite-chrome-activity" data-suite-activity data-suite-icon="⚖️">`, con el encabezado dentro. Usa el icono de la tarjeta de la actividad en el menú. Una app de una sola página llama a `App.suiteChrome.setTitle(nombre, icono)`.
-- **Subtítulo.** `App.suiteChrome.setSubtitle(nombre, icono)`, o `setSubtitle('')` en el nivel superior. Icono y nombre van en una sola línea. El icono es un texto corto o marcado propio de la app (empieza por `<`).
+- **Subtítulo.** Se declara en el HTML de la página, igual que el título: `<p class="suite-chrome-subtitle" data-suite-subtitle><span class="suite-chrome-subtitle-text">Nombre</span></p>` (con `hidden` en una página que no lo tenga). Icono y nombre van en una sola línea. El texto de la página está en sus cadenas de idioma. Solo se cambia desde JS, con `App.suiteChrome.setSubtitle(nombre, icono)` (o `setSubtitle('')` para ocultarlo), cuando el subtítulo cambia mientras la página está abierta; usa el elemento que la página ya declara, y solo crea uno si la página no tiene ninguno.
 - **Comprobaciones.** `suite-markup.js` falla si un bloque de actividad no tiene `data-suite-icon`; el smoke compartido falla si una cabecera dibujada no tiene título, no tiene icono o el subtítulo ocupa dos líneas.

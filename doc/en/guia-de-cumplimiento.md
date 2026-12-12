@@ -266,7 +266,7 @@ per app.
 The landing uses the same two self-hosted typefaces as the rest of
 the suite — **Atkinson Hyperlegible** (weights 400 and 700) and
 **Nunito** (variable, 400–900) — bundled as `.woff2` files under
-`assets/fonts/` and exposed through the `--font` custom property in
+`assets/fonts/` and exposed through the `--font-text` custom property in
 `css/styles.css`. No CDN, no `@import` from `fonts.googleapis.com`.
 
 Apptonomia does not ship a `sw.js`, so there is no `VERSION` to
@@ -275,9 +275,9 @@ bump when these files change; the Cloudflare cache policy
 
 ### 6.1 Implementation detail
 
-`css/styles.css` declares the `--font` custom property pointing at
+`css/styles.css` declares the `--font-text` custom property pointing at
 the local `.woff2` files; every selector that wants the body font
-uses `font-family: var(--font)`. The two fonts are bundled once
+uses `font-family: var(--font-text)`. The two fonts are bundled once
 under `assets/fonts/` and never referenced from a CDN.
 
 ### 6.2 Adding a new font

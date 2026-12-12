@@ -9,7 +9,7 @@
    - Self-hosted fonts (Atkinson Hyperlegible + Nunito) resueltos desde
      /css/styles.css (cargado por deck/index.html).
    - Tokens del portal reutilizados donde aplican (--color-*, --accent,
-     --font, --space, --radius).
+     --font-text, --space, --radius).
    - WCAG AA mínimo, AAA en contraste donde es factible.
    ========================================================================== */
 
@@ -37,7 +37,7 @@
   background: var(--deck-bg);
   color: var(--deck-on-dark);
   min-height: 100vh;
-  font-family: var(--font, system-ui, sans-serif);
+  font-family: var(--font-text, system-ui, sans-serif);
 }
 
 /* En el portal el body tiene fondo crema. Aquí lo anulamos. */

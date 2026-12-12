@@ -1,4 +1,4 @@
-/* Busca texto claro FIJO (white / #fff / --texto-primario) puesto encima
+/* Busca texto claro FIJO (white / #fff / --color-text) puesto encima
    de un fondo solido que viene de un token de color.
 
    Por que existe: es el fallo que mas veces sale en la suite. El token de
@@ -22,8 +22,8 @@ const SKIP = new Set([
   'doc', 'docs', 'ingest', 'download', '.claude', 'tools-out',
 ]);
 
-// Solo el color CLARO LITERAL. `var(--color-texto)` o
-// `var(--texto-primario)` son conscientes del tema y su pareja con la
+// Solo el color CLARO LITERAL. `var(--color-text)` o
+// `var(--color-text)` son conscientes del tema y su pareja con la
 // superficie: no son el fallo que buscamos. Lo peligroso es el blanco
 // hardcodeado, que no se mueve con el fondo.
 const LIGHT = /color\s*:\s*(#fff\b|#ffffff\b|white\b)/i;

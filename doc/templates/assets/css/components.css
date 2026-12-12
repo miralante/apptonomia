@@ -72,12 +72,12 @@
   gap: 8px;
   min-height: 180px;
   padding: 16px;
-  border: 3px solid var(--color-border, var(--color-borde, #C9CED3));
-  border-radius: var(--radius, var(--radio, 12px));
-  background: var(--color-surface, var(--color-superficie, #FFFFFF));
-  color: var(--color-text, var(--color-texto, #1A1A2E));
+  border: 3px solid var(--color-border, #C9CED3);
+  border-radius: var(--radius, 12px);
+  background: var(--color-surface, #FFFFFF);
+  color: var(--color-text, #1A1A2E);
   font: inherit;
-  font-size: var(--texto-grande, 1.5rem);
+  font-size: var(--text-large, 1.5rem);
   font-weight: 800;
   text-align: center;
   text-decoration: none;
@@ -94,22 +94,22 @@
 .btn-activity .detail-card {
   font-weight: 400;
   font-size: var(--texto-base, 1.25rem);
-  color: var(--color-text-soft, var(--color-texto-suave, #4A4A5A));
+  color: var(--color-text-soft, #4A4A5A);
 }
 .card-menu { width: 100%; min-width: 0; }
 .card-menu .card-menu {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 2px solid var(--color-border, var(--color-borde, #C9CED3));
+  border-top: 2px solid var(--color-border, #C9CED3);
 }
 .card-menu-title {
   margin: 0 0 8px;
   text-align: center;
-  font-size: var(--texto-grande, 1.5rem);
+  font-size: var(--text-large, 1.5rem);
   font-weight: 800;
 }
 .card-menu[data-level="2"] > .card-menu-title { font-size: var(--texto-base, 1.25rem); }
 .card-menu[data-level="3"] > .card-menu-title,
 .card-menu[data-level="4"] > .card-menu-title,
-.card-menu[data-level="5"] > .card-menu-title { font-size: var(--texto-pequeno, 1rem); font-weight: 700; }
+.card-menu[data-level="5"] > .card-menu-title { font-size: var(--text-small, 1rem); font-weight: 700; }
 /* suite:screen-menu:end */
