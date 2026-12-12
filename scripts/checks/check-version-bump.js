@@ -104,8 +104,7 @@ if (!isGitRepo) {
    This gate fails if a page links to a ".html" URL, or if sw.js can store a
    followed redirect (cache.addAll, or a cache.put without deRedirect).
 
-   Fix links with: node ../scripts/one-off/fix-html-links.js --apply
-   Prove the gate with: node ../scripts/one-off/test-check-sw-redirects.js
+   Fix links by hand: point each .html link at its extensionless URL (e.g. /about, not /about.html)
    ------------------------------------------------------------------- */
 (function () {
   const suiteTool = require('path').join(__dirname, '..', '..', 'scripts', 'check-sw-redirects.js');
@@ -133,7 +132,7 @@ if (!isGitRepo) {
     console.log(String(out).trim());
   } catch (e) {
     console.error(String(e.stdout || e.message).trim());
-    console.error('  Fix links with: node ../scripts/one-off/fix-html-links.js --apply');
+    console.error('  Fix links by hand: point each .html link at its extensionless URL (e.g. /about, not /about.html)');
     process.exitCode = 1;
   }
 })();
