@@ -29,6 +29,48 @@ const SUITE_DIR = __dirname;
 // starts from (doc/templates/), so it carries every whole-file script.
 const FILES = [
   {
+    // The sw.js VERSION gate: the live version (origin/main) decides the number of a change, so
+    // parallel sessions never publish the same number and a version never goes back under it.
+    canonical: 'check-version-bump.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/check-version-bump.js' },
+      { app: 'memofun', dest: 'scripts/checks/check-version-bump.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/check-version-bump.js' },
+      { app: 'routime', dest: 'scripts/checks/check-version-bump.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/check-version-bump.js' },
+      { app: 'ludia', dest: 'scripts/checks/check-version-bump.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/check-version-bump.js' },
+      { app: 'apptonomia', dest: 'scripts/checks/check-version-bump.js' },
+      { app: 'apptonomia/doc/templates', dest: 'scripts/checks/check-version-bump.js' }
+    ]
+  },
+  {
+    // Git hooks of the VERSION gate: pre-commit aligns sw.js, pre-push verifies it. sinonimia keeps
+    // its own hooks (LFS, ingest) and gets the two lines by hand, so it is not a target here.
+    canonical: 'git-hooks/pre-commit',
+    targets: [
+      { app: 'calculia', dest: '.githooks/pre-commit' },
+      { app: 'memofun', dest: '.githooks/pre-commit' },
+      { app: 'okeymoney', dest: '.githooks/pre-commit' },
+      { app: 'routime', dest: '.githooks/pre-commit' },
+      { app: 'teclatlon', dest: '.githooks/pre-commit' },
+      { app: 'ludia', dest: '.githooks/pre-commit' },
+      { app: 'apptonomia/doc/templates', dest: '.githooks/pre-commit' }
+    ]
+  },
+  {
+    canonical: 'git-hooks/pre-push',
+    targets: [
+      { app: 'calculia', dest: '.githooks/pre-push' },
+      { app: 'memofun', dest: '.githooks/pre-push' },
+      { app: 'okeymoney', dest: '.githooks/pre-push' },
+      { app: 'routime', dest: '.githooks/pre-push' },
+      { app: 'teclatlon', dest: '.githooks/pre-push' },
+      { app: 'ludia', dest: '.githooks/pre-push' },
+      { app: 'apptonomia/doc/templates', dest: '.githooks/pre-push' }
+    ]
+  },
+  {
     // The one shuffle of the suite (App.shuffle): questions and options of every test.
     canonical: 'shuffle-engine.js',
     targets: [
