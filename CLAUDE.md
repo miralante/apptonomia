@@ -129,9 +129,9 @@ Every project listed below has its own `CLAUDE.md`, its own `sw.js`
 | `memofun/` | Card-based study/recall trainer | deck-driven (no fixed activity count) | UI es/en, decks language-agnostic | [doc/en/SPEC.md](../memofun/doc/en/SPEC.md) |
 | `okeymoney/` | Personal-finance & everyday-autonomy trainer | single shared-state app | es/en | [doc/en/SPEC.md](../okeymoney/doc/en/SPEC.md) |
 | `sinonimia/` | Plain-language dictionary | single-page app | es/en | [doc/en/SPEC.md](../sinonimia/doc/en/SPEC.md) |
-| `teclatlon/` | Touch-typing trainer (physical keyboard only) | single-activity app | es/en | [doc/en/SPEC.md](../teclatlon/doc/en/SPEC.md) |
+| `teclatlon/` | Touch-typing trainer (physical keyboard only) | single-purpose app | es/en | [doc/en/SPEC.md](../teclatlon/doc/en/SPEC.md) |
 | `routime/` | Life-skills & routines activity suite | multi-activity catalogue | es/en | [doc/en/SPEC.md](../routime/doc/en/SPEC.md) |
-| `ludia/` | Extensible catalogue of eight games with rules, exercises and matches (formerly Enroca) | multi-game catalogue | es/en | [doc/en/spec.md](../ludia/doc/en/spec.md) |
+| `ludia/` | Extensible catalogue of eight games with rules, exercises and matches (formerly Enroca) | multi-activity catalogue | es/en | [doc/en/spec.md](../ludia/doc/en/spec.md) |
 
 > When the user says "the project", "este proyecto", "el repo"
 > without naming one, ask which one before editing. Each sibling has

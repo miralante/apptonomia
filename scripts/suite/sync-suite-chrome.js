@@ -140,6 +140,8 @@ function main() {
   drift += syncMarkupCheck(doApply);
   drift += syncBrandingCheck(doApply);
   drift += syncHeaderTest(doApply);
+  // The manifests follow the copies: regenerate them after an apply, so no sync leaves one behind.
+  if (doApply && require('./write-suite-manifest.js').writeAll({ apply: true }) > 0) process.exitCode = 1;
   if (!doApply && drift > 0) {
     console.log(`\n${drift} copy(ies) differ from scripts/suite/. Run with --apply.`);
     process.exitCode = 1;

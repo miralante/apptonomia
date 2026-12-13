@@ -4,8 +4,9 @@
 //   npm run lint:suite          (from apptonomia; prints one line per check)
 //
 // It runs, in check mode (nothing is changed):
-//   - the four sync scripts: sync-suite-base, sync-suite-blocks, sync-suite-chrome,
-//     sync-whole-files;
+//   - every sync script (base, blocks, chrome, whole files, test kit, crawler, check-common,
+//     stars and achievements engines), so a canonical change that was not synced is reported;
+//   - write-suite-manifest: the manifests match the canonical sources;
 //   - check-suite-css --suite: the two sync lists name the same adopters;
 //   - check-drift for each suite app: its shared blocks, base stylesheet and 404 match the canon.
 //
@@ -20,7 +21,12 @@ const { spawnSync } = require('child_process');
 const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
 const APPS = ['calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
 
-const SYNC = ['sync-suite-base.js', 'sync-suite-blocks.js', 'sync-suite-chrome.js', 'sync-whole-files.js'];
+const SYNC = [
+  'sync-suite-base.js', 'sync-suite-blocks.js', 'sync-suite-chrome.js', 'sync-whole-files.js',
+  'sync-suite-test-kit.js', 'sync-suite-crawler.js', 'sync-check-common.js', 'sync-stars-engine.js', 'sync-achievements-engine.js',
+  // The manifests: after every sync they must match the canonical sources (the sync scripts write them).
+  'write-suite-manifest.js',
+];
 
 function run(label, script, args) {
   const res = spawnSync(process.execPath, [path.join(__dirname, script), ...args], { encoding: 'utf8' });

@@ -7,6 +7,8 @@
 //   serve.js           -> <app>/scripts/dev/serve.js         (whole file, copied as is)
 //   tests-playwright.js-> <app>/tests/playwright.js       (whole file, copied as is)
 //   smoke.spec.js      -> <app>/tests/smoke.spec.js       (whole file, copied as is)
+//   header-problems.js -> <app>/tests/header-problems.js  (the header rule, shared by the two specs)
+//   shape-smoke.spec.js -> <app>/tests/shape-smoke.spec.js (the contract of the app's shape)
 //   404-page.html      -> <app>/404.html                  (rendered with the app's values)
 //   celebration-page.html -> <app>/celebration/index.html (rendered with the app's values)
 //
@@ -103,7 +105,7 @@ const APPS = [
     name: 'Sinonimia',
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/styles.css', '/assets/css/locale-picker.css'],
     scripts: ['/js/sw-register.js', '/js/suite-chrome.js', '/js/locale-picker-config.js', '/js/locale-picker.js'],
-    header: ` data-suite-logo="/img/logo.svg" data-suite-byline data-suite-portal="${PORTAL}"`,
+    header: ` data-suite-logo="/img/logo.svg" data-suite-name="Sinonimia" data-suite-byline data-suite-portal="${PORTAL}"`,
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}" data-suite-contact="hello@apptonomia.uk"`,
     back: 'Volver a Sinonimia'
   },
@@ -221,6 +223,8 @@ function targetsOf(app) {
     { rel: path.join(app, 'scripts', 'dev', 'serve.js'), canonical: 'serve.js' },
     { rel: path.join(app, 'tests', 'playwright.js'), canonical: 'tests-playwright.js' },
     { rel: path.join(app, 'tests', 'smoke.spec.js'), canonical: 'smoke.spec.js' },
+    { rel: path.join(app, 'tests', 'header-problems.js'), canonical: 'header-problems.js' },
+    { rel: path.join(app, 'tests', 'shape-smoke.spec.js'), canonical: 'shape-smoke.spec.js' },
     { rel: path.join(app, 'tests', 'config.spec.js'), canonical: 'config.spec.js' }
   ];
   /* The portal has no scripts/checks/check-common.js of its own, so its checker
@@ -318,6 +322,8 @@ function main() {
     }
   }
 
+  // The manifests follow the copies: regenerate them after an apply, so no sync leaves one behind.
+  if (doApply && require('./write-suite-manifest.js').writeAll({ apply: true }) > 0) process.exitCode = 1;
   if (!doApply && drift > 0) {
     console.log(`\n${drift} file(s) differ from scripts/suite/. Run with --apply.`);
     process.exitCode = 1;

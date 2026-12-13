@@ -57,6 +57,33 @@ const FILES = [
     ]
   },
   {
+    // The shape check. Each app runs its copy in its own lint: the shape it declares must match its files.
+    canonical: 'check-shape.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/check-shape.js' },
+      { app: 'memofun', dest: 'scripts/checks/check-shape.js' },
+      { app: 'routime', dest: 'scripts/checks/check-shape.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/check-shape.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/check-shape.js' },
+      { app: 'ludia', dest: 'scripts/checks/check-shape.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/check-shape.js' }
+    ]
+  },
+  {
+        // The shared-copies check. It reads scripts/checks/suite-sync.json (written by
+    // write-suite-manifest.js) and fails on any hand edit of a copy. Each app runs it in its own lint.
+    canonical: 'check-suite-sync.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/check-suite-sync.js' },
+      { app: 'memofun', dest: 'scripts/checks/check-suite-sync.js' },
+      { app: 'routime', dest: 'scripts/checks/check-suite-sync.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/check-suite-sync.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/check-suite-sync.js' },
+      { app: 'ludia', dest: 'scripts/checks/check-suite-sync.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/check-suite-sync.js' }
+    ]
+  },
+  {
     canonical: 'recall-card.js',
     targets: [
       { app: 'memofun', dest: 'assets/js/recall-card.js' },
@@ -105,6 +132,8 @@ function main() {
     }
   }
 
+  // The manifests follow the copies: regenerate them after an apply, so no sync leaves one behind.
+  if (apply && require('./write-suite-manifest.js').writeAll({ apply: true }) > 0) process.exitCode = 1;
   if (!apply && drift > 0) {
     console.log(`\n${drift} copy(ies) differ from their canonical file in scripts/suite/. Run with --apply.`);
     process.exitCode = 1;

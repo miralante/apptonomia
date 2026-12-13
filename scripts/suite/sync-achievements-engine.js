@@ -68,6 +68,8 @@ function main() {
     }
   }
 
+  // The manifests follow the copies: regenerate them after an apply, so no sync leaves one behind.
+  if (apply && require('./write-suite-manifest.js').writeAll({ apply: true }) > 0) process.exitCode = 1;
   if (!apply && drift > 0) {
     console.log(`\n${drift} copy(ies) differ from ${path.relative(SUITE_ROOT, CANONICAL)}. Run with --apply.`);
     process.exitCode = 1;
