@@ -37,7 +37,7 @@
       var value = t(key);
       if (value) nodes[i].textContent = value;
     }
-    var injected = document.querySelectorAll('footer[data-pie-app] [data-i18n]');
+    var injected = document.querySelectorAll('footer[data-footer-app] [data-i18n]');
     for (var n = 0; n < injected.length; n++) {
       var k = injected[n].getAttribute('data-i18n');
       var v = t(k);
@@ -86,25 +86,25 @@
   /* ---------------------------------------------------------------
     * Shared footer injector (apptonomia is a static landing; the
     * core is intentionally minimal — no assets/js/utils.js — so
-    * inyectarPie lives next to App.i18n rather than in a separate
-    * utils module. Fills any <footer data-pie-app>...</footer>
+    * injectFooter lives next to App.i18n rather than in a separate
+    * utils module. Fills any <footer data-footer-app>...</footer>
     * marker with the canonical one-link "back to portal" footer
     * used by about/ and legal/. Idempotent: a footer that already
     * has child elements is skipped.
     * --------------------------------------------------------------- */
 
   function injectFooter() {
-    var pies = document.querySelectorAll('footer[data-pie-app]');
-    for (var i = 0; i < pies.length; i++) {
-      var pie = pies[i];
-      if (pie.childNodes && pie.childNodes.length > 0) continue;
-      var i18nKey = pie.getAttribute('data-pie-key') || 'about.footerPortal';
-      var extraClass = pie.getAttribute('data-pie-class');
-      if (extraClass) pie.className = (pie.className ? pie.className + ' ' : '') + extraClass;
-      pie.innerHTML = '<a class="btn btn-secondary-alt" href="../index.html" data-i18n="' + i18nKey + '"></a>';
+    var footers = document.querySelectorAll('footer[data-footer-app]');
+    for (var i = 0; i < footers.length; i++) {
+      var footer = footers[i];
+      if (footer.childNodes && footer.childNodes.length > 0) continue;
+      var i18nKey = footer.getAttribute('data-footer-key') || 'about.footerPortal';
+      var extraClass = footer.getAttribute('data-footer-class');
+      if (extraClass) footer.className = (footer.className ? footer.className + ' ' : '') + extraClass;
+      footer.innerHTML = '<a class="btn btn-secondary-alt" href="../index.html" data-i18n="' + i18nKey + '"></a>';
       /* Re-apply the active locale's text to the freshly inserted node. */
       var t = App.i18n.t;
-      var a = pie.querySelector('[data-i18n]');
+      var a = footer.querySelector('[data-i18n]');
       if (a) {
         var value = t(i18nKey);
         if (value) a.textContent = value;
