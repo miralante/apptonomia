@@ -112,6 +112,20 @@ const FILES = [
     ]
   },
   {
+    // The achievement check. Each app runs its copy in its own lint: the achievement screen
+    // (celebrate) carries the short congratulation only, never the explanation.
+    canonical: 'check-achievement.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/check-achievement.js' },
+      { app: 'memofun', dest: 'scripts/checks/check-achievement.js' },
+      { app: 'routime', dest: 'scripts/checks/check-achievement.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/check-achievement.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/check-achievement.js' },
+      { app: 'ludia', dest: 'scripts/checks/check-achievement.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/check-achievement.js' }
+    ]
+  },
+  {
         // The shared-copies check. It reads scripts/checks/suite-sync.json (written by
     // write-suite-manifest.js) and fails on any hand edit of a copy. Each app runs it in its own lint.
     canonical: 'check-suite-sync.js',
