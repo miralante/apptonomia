@@ -154,8 +154,10 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   vacío entre `<main>` y el pie. La cabecera lo llena con el botón `← Menú` (el de la barra
   superior de teclatlon, el primero de la fila), que enlaza un nivel arriba: el "Volver" de la
   actividad o el `data-suite-base` del pie. Los botones de siguiente y de "a por más" de la
-  pantalla, marcados `data-suite-flow-button` dentro de `<main>`, se mueven a la misma fila,
-  después del menú. Conservan sus ids y sus escuchas, y se ocultan con la pantalla de la que
+  pantalla, y los botones de etapa (empezar a practicar, ejemplos de la vida real, empezar
+  otra vez), marcados `data-suite-flow-button` dentro de `<main>`, se mueven a la misma fila,
+  después del menú. La comprobación (`suite-markup.js`) solo acepta esos botones en el bloque
+  de flujo; un botón de la actividad (repetir, borrar, la respuesta) se queda en `<main>`. Conservan sus ids y sus escuchas, y se ocultan con la pantalla de la que
   salieron. La cabecera no dibuja ningún botón de menú, y una página de inicio no tiene bloque
   de flujo (es el propio menú). `suite-markup.js` comprueba el bloque en toda página que no es
   de inicio; `smoke.spec.js` lo comprueba en ejecución. Una página escrita sin el montaje sigue

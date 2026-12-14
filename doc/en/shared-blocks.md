@@ -151,8 +151,10 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   `<div data-suite-flow-block></div>` between `<main>` and the footer. The header fills
   it with the `← Menu` button (teclatlon's top-bar button, first in the row), which links
   one level up: the flow block's `data-suite-up` (the page names its level above), or the footer's `data-suite-base`. The screen's
-  own next and "more" buttons, marked `data-suite-flow-button` inside `<main>`, are moved
-  into the same row after the menu button. They keep their ids and listeners, and they are
+  own next and "more" buttons, and the stage buttons (start of practice, real-life examples,
+  restart), marked `data-suite-flow-button` inside `<main>`, are moved into the same row after
+  the menu button. The check (`suite-markup.js`) accepts only those buttons in the flow block;
+  an activity button (repeat, clear, the answer) stays in `<main>`. They keep their ids and listeners, and they are
   hidden with the screen they came from. The header draws no menu button, and a home page
   has no flow block (it is the menu itself). `suite-markup.js` checks the block on every
   non-home page; `smoke.spec.js` checks it at run time. A page written without the mount
