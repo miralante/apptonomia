@@ -22,7 +22,7 @@
  * traffic is the app's own files.
  */
 
-var VERSION = '{{SLUG}}-v25';
+var VERSION = '{{SLUG}}-v26';
 var FILES = [
   './',
   './celebration/',
