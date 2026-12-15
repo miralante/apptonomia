@@ -46,6 +46,13 @@ const TEMPLATE_BLOCKS = ['celebrate', 'answer-round', 'carousel', 'recall-card']
 
 // Apps that carry the blocks, with the shared files each one holds.
 const APPS = [
+  // The shared i18n engine lives in assets/js/i18n.js (not feedback.js): its own entries, so the
+  // block lands in that file. Apps still on their own copy are added here when they are converted.
+  { app: 'calculia', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'memofun', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'okeymoney', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'routime', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'apptonomia/doc/templates', js: 'js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
   { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
   { app: 'okeymoney', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
@@ -58,7 +65,7 @@ const APPS = [
   { app: 'sinonimia', js: 'js/feedback.js', css: 'assets/css/styles.css', only: ['buttons', 'celebrate'] },
   // The scaffold for new apps: its JS carries every block; its stylesheet only the
   // achievement screen (celebrate), the one component a new app starts with.
-  { app: 'apptonomia/doc/templates', js: 'js/feedback.js', css: null },
+  { app: 'apptonomia/doc/templates', js: 'js/feedback.js', css: null, only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate'] },
   { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['celebrate', 'answer-round', 'carousel', 'recall-card'] },
   // The scaffold's shared components, as the apps carry them in components.css: the screen
   // body and menu, and the closing screen's styles. Not in TEMPLATE_BLOCKS: an app keeps its own copy.
@@ -67,6 +74,7 @@ const APPS = [
 
 // Canonical block files and the kind of file they are copied into.
 const BLOCKS = [
+  { name: 'i18n-core', canonical: 'i18n-core.js', kind: 'js' },
   { name: 'buttons', canonical: 'buttons.js', kind: 'js' },
   { name: 'feedback-messages', canonical: 'feedback-messages.js', kind: 'js' },
   { name: 'answer-round', canonical: 'answer-round.js', kind: 'js' },

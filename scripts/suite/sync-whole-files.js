@@ -145,6 +145,21 @@ const FILES = [
       { app: 'memofun', dest: 'assets/js/recall-card.js' },
       { app: 'apptonomia/doc/templates', dest: 'js/recall-card.js' }
     ]
+  },
+  {
+    // The suite i18n contract (strings.<locale>.js pairs). Every app had its own identical copy,
+    // so a fix to the checker reached only the app it was made in.
+    canonical: 'check-i18n.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/i18n.js' },
+      { app: 'memofun', dest: 'scripts/checks/i18n.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/i18n.js' },
+      { app: 'routime', dest: 'scripts/checks/i18n.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/i18n.js' },
+      { app: 'ludia', dest: 'scripts/checks/i18n.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/i18n.js' },
+      { app: 'apptonomia/doc/templates', dest: 'scripts/checks/i18n.js' }
+    ]
   }
 ];
 
