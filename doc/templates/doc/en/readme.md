@@ -40,8 +40,8 @@ site-data controls).
 
 ### ✅ In two languages
 
-- 🇪🇸 **Español** (default)
-- 🇬🇧 **English** (can be changed from the menu)
+- 🇬🇧 **English** (default)
+- 🇪🇸 **Español** (can be changed from the menu)
 
 ---
 

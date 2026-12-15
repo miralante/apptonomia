@@ -121,7 +121,7 @@ usarla sin conexión, y empieza. Sin cuentas, sin telemetría.
 short bullet points about what it actually does>.
 
 - 🎯 **<Característica 1>** — <one-sentence description>.
-- 🌐 **Bilingüe** — español (por defecto) e inglés.
+- 🌐 **Bilingüe** — inglés (por defecto) y español.
 - 🪶 **Cero dependencias en tiempo de ejecución** — HTML/CSS/JS
   puros, sin build.
 - 🔒 **Privacidad por defecto** — sin cuentas, sin cookies, sin

@@ -292,7 +292,7 @@ serving the old version after a deploy". Full contract:
 ### B.2 Language policy
 
 - **UI**: multilingual. Default locales are **Spanish (`es`)** and
-  **English (`en`)**; `es` is the default and fallback when a key is
+  **English (`en`)**; `en` is the default and fallback when a key is
   missing or the detected locale is unsupported.
 - **Technical code**: **always English** — variables, functions,
   identifiers, comments, and commit messages. UI text lives in

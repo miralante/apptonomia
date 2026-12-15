@@ -120,7 +120,7 @@ use, and start. No accounts, no telemetry.
 short bullet points about what it actually does>.
 
 - 🎯 **<Feature 1>** — <one-sentence description>.
-- 🌐 **Bilingual** — Spanish (default) and English.
+- 🌐 **Bilingual** — English (default) and Spanish.
 - 🪶 **Zero runtime dependencies** — pure HTML/CSS/JS, no build.
 - 🔒 **Privacy by default** — no accounts, no cookies, no
   analytics: all data lives in `localStorage` on the user's device.
