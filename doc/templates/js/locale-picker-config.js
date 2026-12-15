@@ -13,6 +13,6 @@ window.LocalePickerConfig = {
   soundStorageKey: '{{SLUG}}:sounds',
   path: null,
   requiredLocales: ['es', 'en'],
-  defaultLocale: 'es',
+  defaultLocale: 'en',
   soundSettings: false
 };

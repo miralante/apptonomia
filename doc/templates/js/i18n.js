@@ -8,8 +8,8 @@
    nested table of English keys. Lookups use dotted keys ('home.title').
 
    Active locale: ?lang= in the URL (persisted), then the saved choice under
-   STORAGE_KEY, then the browser language, then DEFAULT_LOCALE. Spanish is the
-   source of truth and the fallback for a missing key (CLAUDE.md §B.2).
+   STORAGE_KEY, then the browser language, then DEFAULT_LOCALE. English is the
+   default and the fallback for a missing key.
 
    A missing key returns '' (never the raw key, which would show up as
    "home.title" in the page) and warns in the console.
@@ -25,7 +25,7 @@
   window.App = window.App || {};
 
   var STORAGE_KEY = "{{SLUG}}:locale";
-  var DEFAULT_LOCALE = "es";
+  var DEFAULT_LOCALE = "en";
   var TITLE_SUFFIX = " | {{DISPLAY_EN}}";
   var TEXT_FIELDS = {
     title: 1, text: 1, notice: 1, safeNotice: 1,
