@@ -6,6 +6,7 @@
 // each app:
 //
 //   buttons.js        -> assets/js/feedback.js           (App.buttons.create: the one way scripts make a button)
+//   feedback-messages.js -> assets/js/feedback.js        (the praise «¡Muy bien!» 👍 and the encouragement «Casi…» 👀)
 //   answer-round.js   -> assets/js/feedback.js           (right / wrong answer, hint, acknowledgement button)
 //   reward-screen.js  -> assets/js/feedback.js           (closing screen: stars and summary)
 //   celebrate.js      -> assets/js/feedback.js           (achievement screen)
@@ -45,10 +46,12 @@ const TEMPLATE_BLOCKS = ['celebrate', 'answer-round', 'carousel', 'recall-card']
 
 // Apps that carry the blocks, with the shared files each one holds.
 const APPS = [
-  { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
-  { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
-  { app: 'okeymoney', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
-  { app: 'routime', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
+  { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
+  { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
+  { app: 'okeymoney', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
+  { app: 'routime', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
+  // teclatlon keeps its own success and encouragement: its praise takes the stereo pan and its
+  // encouragement a forced sound, so its signature differs from the shared block.
   { app: 'teclatlon', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
   // sinonimia has no answer round or reward screen: it carries only the achievement
   // screen (celebrate), for the sentence star. Its own i18n, so no other block.
@@ -65,6 +68,7 @@ const APPS = [
 // Canonical block files and the kind of file they are copied into.
 const BLOCKS = [
   { name: 'buttons', canonical: 'buttons.js', kind: 'js' },
+  { name: 'feedback-messages', canonical: 'feedback-messages.js', kind: 'js' },
   { name: 'answer-round', canonical: 'answer-round.js', kind: 'js' },
   { name: 'reward-screen', canonical: 'reward-screen.js', kind: 'js' },
   { name: 'celebrate', canonical: 'celebrate.js', kind: 'js' },
