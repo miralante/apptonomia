@@ -88,6 +88,9 @@ Before touching files, write these decisions down in a one-pager
 
 The shape is declared as "shape" in each app's app.config.json. scripts/checks/check-shape.js (in every app's lint) fails when it is missing, unknown, or when its files do not match the shape. A deck-driven app also runs tests/shape-smoke.spec.js, which walks home, course, subject, topic and deck, and checks the header of a deck on every topic (scripts/suite/shape-smoke.spec.js).
 
+Which components, pages and tests each type carries, and where they are declared, is in
+[`app-types.md`](app-types.md).
+
 ### 2.2 Layout
 
 - **Three-level**: `assets/` (shared core) + `tools/<slug>/` (one

@@ -29,17 +29,18 @@ hosts two things in one repo:
 It does not ship a product of its own — its scope is the suite as
 a whole.
 
-### 1.1 The seven siblings
+### 1.1 The eight siblings
 
 | Project | What it ships | Shape |
 |---|---|---|
 | `apptonomia/` | Home of the suite: public landing and template catalogue, no product of its own | metaproject root (no activities) |
 | `calculia/` | Math & logical-reasoning practice | multi-activity catalogue |
 | `memofun/` | Card-based study/recall trainer | deck-driven |
-| `okeymoney/` | Personal-finance & everyday-autonomy trainer | single shared-state app |
+| `okeymoney/` | Personal-finance & everyday-autonomy trainer | shared-state app |
 | `sinonimia/` | Plain-language dictionary | single-page app |
-| `teclatlon/` | Touch-typing trainer (physical keyboard only) | single-activity app |
+| `teclatlon/` | Touch-typing trainer (physical keyboard only) | single-purpose app |
 | `routime/` | Life-skills & routines activity suite | multi-activity catalogue |
+| `ludia/` | Extensible catalogue of eight games with rules, exercises and matches (formerly Enroca) | multi-activity catalogue |
 
 Each sibling has its own repo, its own domain, its own
 `CLAUDE.md` and its own `doc/<lang>/` tree.

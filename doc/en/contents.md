@@ -26,6 +26,7 @@ or [`indice.md`](../es/indice.md) (Spanish).
 | B.1 | [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) — suite compliance checklist (UNE 153101, WCAG AAA, public-facing wording, no telemetry, settings / data-reset, landing typography, cache contract) | Everyone |
 | B.2 | [`crear-app.md`](crear-app.md) — recipe for adding a new sibling | Developers of new apps |
 | B.3 | [`activities.md`](activities.md) — what the metaproject ships (six cards + plumbing + templates) | New contributors |
+| B.4 | [`app-types.md`](app-types.md) — components by app type (type × component matrix, page and test contracts) | Developers of any sibling |
 
 ## Block C — File templates
 

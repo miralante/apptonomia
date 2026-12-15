@@ -47,11 +47,14 @@ const TEMPLATE_BLOCKS = ['celebrate', 'answer-round', 'carousel', 'recall-card']
 // Apps that carry the blocks, with the shared files each one holds.
 const APPS = [
   // The shared i18n engine lives in assets/js/i18n.js (not feedback.js): its own entries, so the
-  // block lands in that file. Apps still on their own copy are added here when they are converted.
+  // block lands in that file. Each app keeps only its constants and its strings above the block.
   { app: 'calculia', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'memofun', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'okeymoney', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'routime', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'teclatlon', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'sinonimia', js: 'js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'ludia', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'apptonomia/doc/templates', js: 'js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
   { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },

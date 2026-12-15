@@ -1,19 +1,21 @@
 # Single-page app contract
 
-A **single-page app** keeps its whole product in one `index.html`. Its
-activities are not separate pages: they are **screens** of the home page, and
-the app moves between them with its own script. Sinonimia (dictionary and word
-game), Teclatlon (touch-typing trainer) and Okeymoney (ledger wizard) are
-single-page apps. Catalogues of independent activities (Calculia, Routime,
-Ludia) use one page per activity and do not follow this contract.
+A **one-page app** keeps its whole product in one `index.html`. It is one of three
+shapes (see [app-types.md](app-types.md)): `single-page` (Sinonimia, dictionary and
+word game), `single-purpose` (Teclatlon, touch-typing trainer) or `shared-state`
+(Okeymoney, ledger wizard). Its activities are not separate pages: they are
+**screens** of the home page, and the app moves between them with its own script.
+This contract covers those three shapes. Catalogues of independent activities
+(`multi-activity`: Calculia, Routime, Ludia) and the `deck-driven` app (Memofun) use
+one page per activity and do not follow this contract.
 
-This page is the one contract for every single-page app. The shared chrome
+This page is the one contract for every one-page app. The shared chrome
 (`suite-chrome.js`, [shared-blocks.md](shared-blocks.md)) already draws the
 header, the activity title, the progress bar, the instruction and the "← Menú"
 button. The contract says how the page marks its screens so that the chrome and
 the checks can follow them, and which script names every app uses.
 
-> 🌐 **Other language:** Spanish mirror pending (`doc/es/app-una-pagina.md`).
+> 🌐 **Other language:** [`app-una-pagina.md`](../es/app-una-pagina.md).
 
 ## 1. Markup
 

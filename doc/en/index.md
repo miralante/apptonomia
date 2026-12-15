@@ -100,6 +100,7 @@ How to contribute and other repository-root documents (`CLAUDE.md`,
 | **Suite compliance checklist** (UNE 153101, WCAG AAA, public-facing wording, no telemetry, settings/data-reset, landing typography, cache contract) | [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) |
 | **Canonical suite pedagogical guide** (learning design, hints, reinforcement and responsible gamification) | [`creating-elements-guide.md`](creating-elements-guide.md) |
 | **Add a new sibling to the suite** (recipe + file templates) | [`crear-app.md`](crear-app.md) + [`templates/`](templates/) |
+| **Find out which components each app type carries** (type × component matrix, page and test contracts) | [`app-types.md`](app-types.md) |
 | Deploy the landing or any of the seven apps of the suite | [`../../CI-CD.md`](../../CI-CD.md) |
 | Contribute to this repo | [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) |
 | Browse the metaproject landing | [apptonomia.uk](https://apptonomia.uk) |

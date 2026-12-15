@@ -87,6 +87,9 @@ escritos):
   diccionario); la app es una experiencia de búsqueda/exploración.
   Ejemplo: Sinonimia.
 
+Qué componentes, páginas y pruebas lleva cada tipo, y dónde se declaran, está en
+[`tipos-de-app.md`](tipos-de-app.md).
+
 ### 2.2 Disposición
 
 - **Tres niveles**: `assets/` (núcleo compartido) + `tools/<slug>/`

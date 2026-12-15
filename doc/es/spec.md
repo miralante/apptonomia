@@ -29,7 +29,7 @@ Aloja dos cosas en un solo repo:
 
 No envía un producto propio — su alcance es la suite en conjunto.
 
-### 1.1 Los siete hermanos
+### 1.1 Los ocho hermanos
 
 | Proyecto | Qué envía | Forma |
 |---|---|---|
@@ -38,8 +38,9 @@ No envía un producto propio — su alcance es la suite en conjunto.
 | `memofun/` | Entrenador de estudio/recuerdo basado en tarjetas | basado en barajas |
 | `okeymoney/` | Entrenador de finanzas personales y autonomía cotidiana | app de estado compartido único |
 | `sinonimia/` | Diccionario en lenguaje llano | single-page app |
-| `teclatlon/` | Entrenador de mecanografía táctil (solo teclado físico) | app de actividad única |
+| `teclatlon/` | Entrenador de mecanografía táctil (solo teclado físico) | app de propósito único |
 | `routime/` | Suite de actividades de habilidades para la vida diaria | catálogo multi-actividad |
+| `ludia/` | Catálogo extensible de ocho juegos con reglas visuales, ejercicios y partidas (antes Enroca) | catálogo multi-actividad |
 
 Cada hermano tiene su propio repo, su propio dominio, su propio
 `CLAUDE.md` y su propio árbol `doc/<lang>/`.
