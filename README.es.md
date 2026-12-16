@@ -121,18 +121,13 @@ Ejecuta `npm run lint` antes de subir cambios. CI hace más comprobaciones: marc
 
 ## ☁️ Despliegue
 
-La landing es un Worker estático con static assets en Cloudflare. Workers Builds,
-mediante el Git connector de Cloudflare, publica cada push a `main`; el workflow de
-GitHub solo valida. Guía completa y rollback: [`CI-CD.md`](CI-CD.md). Configuración:
-[`doc/es/tecnico.md`](doc/es/tecnico.md) §5.
+Este proyecto es un sitio totalmente estático (HTML/CSS/JS, sin necesidad de paso de build para ejecutarlo), por lo que se publica directamente en **[Cloudflare Workers (static assets)](https://developers.cloudflare.com/workers/static-assets/)** mediante su integración nativa con GitHub. Las cabeceras de seguridad HTTP están en [`_headers`](_headers) y los metadatos del proyecto en [`wrangler.toml`](wrangler.toml). Consulta [`CI-CD.md`](CI-CD.md) para el runbook completo (rebuild, rollback, dominio propio, rotación de credenciales).
 
 ---
 
 ## 🛡️ Seguridad
 
-El sitio es totalmente del lado del cliente: sin backend, sin base de datos y sin
-telemetría. Para reportar una sospecha de problema de forma privada, consulta
-[`SECURITY.es.md`](SECURITY.es.md).
+Este proyecto es un sitio estático puramente del lado del cliente: sin backend, sin base de datos, sin telemetría y sin runtime de terceros. El modelo de amenaza es, esencialmente, «lo que una página maliciosa sin conexión podría hacer sobre el mismo origen», algo que el navegador ya aísla. Consulta [`SECURITY.es.md`](SECURITY.es.md) (o [`SECURITY.md`](SECURITY.md)) para saber cómo reportar de forma privada un posible problema.
 
 ---
 
@@ -144,17 +139,13 @@ GNU AGPL v3.0 — ver [`LICENSE`](LICENSE).
 
 ## 🤝 Contribuir
 
-Issues y pull requests son bienvenidos. Consulta [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md)
-(en inglés: [`CONTRIBUTING.md`](CONTRIBUTING.md)). Todas las personas participantes
-deben seguir el [`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md).
+Las issues y las pull requests son bienvenidas. Consulta [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) para el flujo de trabajo (y [`CONTRIBUTING.md`](CONTRIBUTING.md) para la versión en inglés). Se espera que todas las personas participantes sigan [`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md).
 
 ---
 
 ## 🧹 Mantenimiento
 
-El índice `graphify-out-meta/` se reconstruye con
-`node scripts/sync-graphify-skill.js update --apply`. El resto de scripts de apoyo
-está listado en [`doc/es/tecnico.md`](doc/es/tecnico.md) §7.
+`node_modules` y los artefactos de compilación están ignorados por git y nunca se suben al repositorio. Para limpiar la caché PWA local durante el desarrollo, desregistra el service worker desde DevTools (`Application → Service workers → Unregister`) y borra los datos del sitio.
 
 ---
 
