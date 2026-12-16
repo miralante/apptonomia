@@ -83,24 +83,14 @@ especificación se vuelven responsabilidades.
 ---
 
 ## 👥 Audiencia y roles
-{{DISPLAY_ES}} está pensada para una **persona tipo** —
-<una frase corta que describa a la audiencia en lenguaje no
-clínico y no técnico>. La especificación real del producto
-vive en [`doc/es/spec.md`](doc/es/spec.md); este README evita
-a propósito cualquier etiqueta clínica para que la descripción
-pública se mantenga genérica.
 
-El proyecto reconoce tres roles alrededor de la app, cada uno
-con su propio punto de entrada:
+{{DISPLAY_ES}} está pensada para el usuario/persona tipo: {{AUDIENCE_TEXT_ES}} Los tres roles están definidos una sola vez, en [`doc/es/roles.md`](doc/es/roles.md). Para este repositorio:
 
-| Rol | Quién es | Por dónde empieza |
-|---|---|---|
-| 👤 **Persona usuaria** | Usa la app en el día a día | La propia app |
-| ❤️ **Apoyo** | Familia, terapeuta, docente | [`doc/es/equipo.md`](doc/es/equipo.md) |
-| 💻 **Construcción** | Desarrollador/a o agente IA | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
-
-Descripción completa de los roles:
-[`doc/es/roles.md`](doc/es/roles.md).
+| Rol | Qué hace aquí |
+|---|---|
+| 👤 **Persona usuaria** | {{END_USER_HERE_ES}} |
+| ❤️ **Apoyo** | {{SUPPORT_HERE_ES}} |
+| 💻 **Construcción** | {{BUILD_HERE_ES}} |
 
 ---
 

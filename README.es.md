@@ -51,15 +51,13 @@ Los principios en los que se apoyan estos objetivos están en
 
 ## 👥 Audiencia y roles
 
-Los tres roles (persona usuaria, apoyo y construcción) están definidos una sola
-vez en [`doc/es/roles.md`](doc/es/roles.md), igual en todos los proyectos. Para
-este repositorio:
+Apptonomia está pensada para el usuario/persona tipo: quien quiera encontrar rápido una app de la suite, sin cuenta ni instalación. Los tres roles están definidos una sola vez, en [`doc/es/roles.md`](doc/es/roles.md). Para este repositorio:
 
 | Rol | Qué hace aquí |
 |---|---|
 | 👤 **Persona usuaria** | Abre la landing y elige una app. No hace falta leer nada más. |
-| ❤️ **Apoyo / familia** | Ayuda a la persona usuaria a elegir y abrir una app de la suite. |
-| 💻 **Construcción / desarrollador/a** | Mantiene la landing, la documentación común y las herramientas de la suite. Empieza por [`CLAUDE.md`](CLAUDE.md). |
+| ❤️ **Apoyo** | Ayuda a la persona usuaria a elegir y abrir una app de la suite. |
+| 💻 **Construcción** | Mantiene la landing, la documentación común y las herramientas de la suite. Empieza por [`CLAUDE.md`](CLAUDE.md). |
 
 ---
 

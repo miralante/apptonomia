@@ -52,9 +52,7 @@ Each goal is backed by a section of [`doc/en/spec.md`](doc/en/spec.md) §2.
 
 ## 👥 Audience & roles
 
-The three roles (end user, support, build) are defined once in
-[`doc/en/roles.md`](doc/en/roles.md), the same in every project. For this
-repository:
+Apptonomia is designed for the **typical user profile** (usuario/persona tipo): anyone who wants to find a suite app quickly, with no account and no install. The three roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
 
 | Role | What they do here |
 |---|---|
