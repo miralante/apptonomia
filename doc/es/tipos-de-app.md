@@ -97,6 +97,9 @@ verdad sobre qué copia recibe cada app. Esta tabla debe coincidir con ella.
 
 ### 4.1 Páginas
 
+Estructura completa de cada página (tipos, orden de los componentes, anatomía de una
+actividad, inventario por app): [`estructura-de-pagina.md`](estructura-de-pagina.md).
+
 Toda página lleva `data-suite-kind` en `<body>`. `suite-markup.js` comprueba que los
 bloques del `<main>` coincidan con `BODY_BLOCKS`:
 

@@ -104,6 +104,7 @@ Cómo contribuir y otros documentos de la raíz del repositorio
 | **Guía pedagógica canónica de la suite** (diseño de actividades, pistas, refuerzo y gamificación responsable) | [`guia-crear-elementos.md`](guia-crear-elementos.md) |
 | **Añadir un nuevo hermano a la suite** (receta + plantillas de archivos) | [`crear-app.md`](crear-app.md) + [`templates/`](templates/) |
 | **Saber qué componentes lleva cada tipo de app** (matriz tipo × componente, contratos de página y de pruebas) | [`tipos-de-app.md`](tipos-de-app.md) |
+| **Saber cómo se compone una página** (tipos de página, orden de los componentes, bloques, anatomía de una actividad) | [`estructura-de-pagina.md`](estructura-de-pagina.md) |
 | Desplegar la página o cualquiera de las siete apps de la suite | [`../../CI-CD.md`](../../CI-CD.md) |
 | Contribuir a este repositorio | [`../../CONTRIBUTING.es.md`](../../CONTRIBUTING.es.md) |
 | Visitar la página del metaproyecto | [apptonomia.uk](https://apptonomia.uk) |

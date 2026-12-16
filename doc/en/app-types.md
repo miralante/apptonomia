@@ -97,6 +97,9 @@ for which copy each app receives. This table must match it.
 
 ### 4.1 Pages
 
+The full structure of each page (kinds, order of the components, anatomy of an activity, inventory
+by app): [`page-structure.md`](page-structure.md).
+
 Every page carries `data-suite-kind` on `<body>`. `suite-markup.js` checks that the blocks
 in `<main>` match `BODY_BLOCKS`:
 

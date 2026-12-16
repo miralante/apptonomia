@@ -101,6 +101,7 @@ How to contribute and other repository-root documents (`CLAUDE.md`,
 | **Canonical suite pedagogical guide** (learning design, hints, reinforcement and responsible gamification) | [`creating-elements-guide.md`](creating-elements-guide.md) |
 | **Add a new sibling to the suite** (recipe + file templates) | [`crear-app.md`](crear-app.md) + [`templates/`](templates/) |
 | **Find out which components each app type carries** (type × component matrix, page and test contracts) | [`app-types.md`](app-types.md) |
+| **Find out how a page is put together** (page kinds, order of the components, body blocks, anatomy of an activity) | [`page-structure.md`](page-structure.md) |
 | Deploy the landing or any of the seven apps of the suite | [`../../CI-CD.md`](../../CI-CD.md) |
 | Contribute to this repo | [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) |
 | Browse the metaproject landing | [apptonomia.uk](https://apptonomia.uk) |
