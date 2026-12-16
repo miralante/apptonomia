@@ -149,6 +149,35 @@ ask` del metaproyecto es la forma orquestada de consultar esos
 grafos desde la raíz del metaproyecto sin hacer `cd` al
 hermano.
 
+#### Consultar un hermano desde el metaproyecto
+
+Desde `apptonomia/`, sin hacer `cd` a la carpeta del hermano:
+
+```
+node scripts/sync-graphify-skill.js ask <slug> "<pregunta>"
+node scripts/sync-graphify-skill.js ask <slug> "<concepto>" --type explain
+node scripts/sync-graphify-skill.js ask <slug> "<pregunta>" --budget 800 --raw
+node scripts/sync-graphify-skill.js ask --refresh-if-stale <slug> "<pregunta>"
+```
+
+Dentro del hermano también existe la vía manual: `cd <proyecto>`, `graphify query "<pregunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<concepto>"`.
+
+`ask` valida que `<slug>` sea uno de los siete hermanos, resuelve `<hermano>/graphify-out/graph.json` (o `--graph <ruta>`), fija el directorio de trabajo en el hermano para que se respeten `.graphifyignore` y el resto de valores por defecto, y ejecuta `python -m graphify query "<pregunta>"` heredando stdout y stderr. Propaga el código de salida de graphify, así que una respuesta con error sigue apareciendo como comando fallido.
+
+#### Flags de actualización
+
+- `--refresh-if-stale`: ejecuta `graphify update .` en el hermano solo si su grafo está desactualizado. Es la opción recomendada para agentes.
+- `--refresh`: reconstruye siempre, aunque el grafo esté al día. Úsalo tras un cambio que no sea de git (archivos generados, un ajuste de `.gitignore`).
+- `--refresh-force` y `--refresh-if-stale-force`: pasan `--force` a `graphify update .` y saltan la guarda que impide sobrescribir un grafo más grande con uno más pequeño. Úsalos solo cuando el corpus haya encogido de verdad. Sin `-force`, la reconstrucción falla con `new graph has N nodes but existing graph.json has M` y la consulta usa el grafo antiguo.
+
+Estos flags solo tocan `graphify-out/` del hermano. El meta-grafo de `graphify-out-meta/` no se regenera aquí; ejecuta `node scripts/sync-graphify-skill.js update --apply` por separado cuando haga falta.
+
+#### Cuándo usar cada vía
+
+- Una pregunta sobre un hermano concreto (una actividad, una función, la estructura de archivos) → `ask <slug>` desde apptonomia, nunca el meta-grafo, que tiene un nodo por proyecto. Si `graphify-out/graph.json` existe, el script pasa directo a `graphify query`.
+- Una comparación entre proyectos → el meta-grafo en `graphify-out-meta/graph.json`.
+- `graphify path "<A>" "<B>"` y `--type path_query` necesitan dos etiquetas, que `ask` no acepta. Ejecútalos desde dentro del hermano.
+
 ---
 
 ## 4. i18n
@@ -254,7 +283,37 @@ No hay `npm test` en este repo. El chequeo estructural es
 El script `check-forbidden-terms.js` escanea el árbol del portal
 en busca de términos clínicos que no deben aparecer en
 superficies públicas (ver la [`../../CLAUDE.md`](../../CLAUDE.md)
-§B.4 para la regla).
+§B.3 para la regla).
+
+### 6.1 Ejecutar la comprobación en cada proyecto
+
+Cada hermano expone su comprobación estructural bajo el mismo nombre de script
+de npm, así que el comando no depende de la carpeta en la que estés:
+
+```
+cd ../apptonomia && npm run lint
+cd ../calculia   && npm run lint
+cd ../ludia      && npm run lint
+cd ../memofun    && npm run lint
+cd ../okeymoney  && npm run lint
+cd ../routime    && npm run lint
+cd ../sinonimia  && npm run lint
+cd ../teclatlon  && npm run lint
+```
+
+En apptonomia, `npm run lint` ejecuta `node scripts/checks/i18n.js --html`, después
+`check.js` y después `lint:markup`. La CI de cada app ejecuta el mismo comando
+(`.github/workflows/validate.yml`).
+
+`npm run lint:suite`, ejecutado desde apptonomia, lanza
+`scripts/suite/lint-suite-sync.js` sobre los siete hermanos. Imprime una línea por
+comprobación y devuelve un código de salida distinto de cero ante cualquier
+diferencia. Es la vista local entre repositorios; no sustituye a la CI de cada app,
+porque cada app es su propio repositorio git.
+
+Sinonimia es, con mucho, la app más lenta. Comprueba la sintaxis de unos 3.000
+fragmentos del diccionario y después los carga todos en memoria, lo que tarda
+mucho más en una carpeta sincronizada con OneDrive que en la CI de Linux.
 
 ---
 

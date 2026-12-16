@@ -29,7 +29,7 @@ hosts two things in one repo:
 It does not ship a product of its own — its scope is the suite as
 a whole.
 
-### 1.1 The eight siblings
+### 1.1 The seven siblings and the root
 
 | Project | What it ships | Shape |
 |---|---|---|
@@ -40,7 +40,7 @@ a whole.
 | `sinonimia/` | Plain-language dictionary | single-page app |
 | `teclatlon/` | Touch-typing trainer (physical keyboard only) | single-purpose app |
 | `routime/` | Life-skills & routines activity suite | multi-activity catalogue |
-| `ludia/` | Extensible catalogue of eight games with rules, exercises and matches (formerly Enroca) | multi-activity catalogue |
+| `ludia/` | Extensible catalogue of eight games with rules, exercises and matches | multi-activity catalogue |
 
 Each sibling has its own repo, its own domain, its own
 `CLAUDE.md` and its own `doc/<lang>/` tree.
@@ -74,10 +74,14 @@ two language bundles. No backend, no database, no telemetry, no
 third-party runtime, no accounts, no cookies, no analytics.
 Everything runs in the browser.
 
-### 2.4 Public-facing wording: "usuario/a tipo" euphemism
+### 2.4 Public-facing wording: "usuario/persona tipo" euphemism
+
+**Interface rule (for agents and people):** the end user has an intellectual disability. The words "discapacidad intelectual" and "intellectual disability" must not appear in any text the user can see or hear: UI, `strings.*.js`, `about/` and `legal/` pages, settings, error messages, visible titles and metadata, alt text, text-to-speech and activity content. Those surfaces use only the euphemism "usuario/persona tipo". Apply this whenever product is created or changed; internal documentation uses the real term.
+
+**Product orientation:** the product is built for people with intellectual disability. Every decision on content, navigation, reading and accessibility is first judged by whether that person can understand and use it autonomously.
 
 The suite's real objective lives in internal documentation; the
-landing uses **"usuario/a tipo"** in any copy that describes the
+landing uses **"usuario/persona tipo"** in any copy that describes the
 audience. The full rule — including where each term is and is not
 allowed — is in
 [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) §3.
@@ -240,7 +244,7 @@ for the full runbook.
 - [`crear-app.md`](crear-app.md) — recipe for adding a new
   sibling, including the file templates under
   [`templates/`](../templates/).
-- [`tecnico.md`](tecnico.md) — how the metaproject plumbing
+- [`technical.md`](technical.md) — how the metaproject plumbing
   works under the hood.
 - Each sibling's `doc/<lang>/spec.md` for per-sibling product
   definitions.

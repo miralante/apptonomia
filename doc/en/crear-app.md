@@ -440,6 +440,10 @@ new sibling means adding its card there. Files to touch in the
 5. **`doc/en/index.md` + `doc/es/indice.md`** — add a "where to
    start" entry that points to the new sibling's own `CLAUDE.md`
    and `README.md`.
+6. **The suite table in each sibling README (EN and ES)** — add the new
+   row to "The Miralante suite" in the seven existing READMEs. Each repo is
+   its own PR, so this step cannot ride in the registration PR; track it as
+   a follow-up.
 
 All five changes ride in the same PR; do not split them across
 siblings (the metaproject rule "Edits to a sibling are scoped to

@@ -143,6 +143,101 @@ metaproject's `scripts/sync-graphify-skill.js ask` is the
 orchestrated way to query those graphs from the metaproject root
 without `cd`-ing into the sibling.
 
+#### Querying a sibling from apptonomia
+
+For any codebase question about a single project, prefer the
+per-project graph before reading source files. Two ways to invoke
+it:
+
+**From inside the sibling (the manual path — what each sibling's
+own `CLAUDE.md` says):**
+
+```
+cd <project>
+graphify query "<question>"
+graphify path "<A>" "<B>"
+graphify explain "<concept>"
+```
+
+**From apptonomia (the orchestrated path — what the metaproject
+root does on behalf of any agent working here):**
+
+```
+# Default: query the sibling's deep graph from apptonomia, no `cd` needed.
+node scripts/sync-graphify-skill.js ask <slug> "<question>"
+
+# Equivalent to graphify explain on that sibling's graph.
+node scripts/sync-graphify-skill.js ask <slug> "<concept>" --type explain
+
+# Cap output tokens or switch to DFS traversal.
+node scripts/sync-graphify-skill.js ask <slug> "<question>" --budget 800 --raw
+
+# Refresh the sibling's graph before answering (auto-rebuild only when stale).
+# Recommended when the sibling code has changed since its last build.
+node scripts/sync-graphify-skill.js ask --refresh-if-stale <slug> "<question>"
+```
+
+`ask` validates that `<slug>` is one of the seven siblings, resolves
+`<sibling>/graphify-out/graph.json` (or `--graph <path>` if you
+pass it explicitly), sets cwd to the sibling so `.graphifyignore`
+and other defaults still apply, then runs
+`python -m graphify query "<question>"` inheriting stdout/stderr.
+It propagates graphify's exit code, so a non-zero answer still
+surfaces as a failed command.
+
+#### Refresh flags
+
+The per-project graph is built by `graphify update .` and stays on
+disk until rebuilt. By default `ask` will answer whatever the
+current graph says; if the sibling's `HEAD` has moved past the
+commit recorded in `graphify-out/GRAPH_REPORT.md`, the script
+prints a one-line warning (`NOTE: graph is COMMITS-SINCE-BUILD`)
+and proceeds. To avoid stale answers without a manual `update
+--apply`, two flags are available:
+
+- `--refresh-if-stale` — run `graphify update .` in the sibling
+  first, but only when its graph is actually stale. Silently skips
+  when fresh. **This is the recommended flag for agents** — combine
+  it with every `ask` so the answer reflects the latest code.
+- `--refresh` — always rebuild, even when the graph is fresh. Use
+  after a non-git change (e.g. generated files, a `gitignore`
+  tweak) or to force a clean baseline.
+- `--refresh-force` and `--refresh-if-stale-force` — variants of
+  the above that pass `--force` through to `graphify update .`,
+  overriding graphify's safety guard that refuses to overwrite a
+  smaller graph with an older (larger) one. Use when the corpus
+  has legitimately shrunk (entries/files deleted) and the new
+  size is known to be correct. Without `-force`, those rebuilds
+  fail with the warning `new graph has N nodes but existing
+  graph.json has M` and the script falls back to the stale graph
+  for the query.
+
+Both flags only touch the sibling's `graphify-out/`; the
+meta-graph at `graphify-out-meta/` is **not** regenerated here. Run
+`node scripts/sync-graphify-skill.js update --apply` separately
+when the meta-graph needs an update (e.g. after several siblings
+have been refreshed).
+
+#### Which path to use
+
+- A question **about a specific sibling** (`calculia`'s Wallet
+  keypad, `memofun`'s `App.decks`, `routime`'s
+  `tools/differences`, etc.) → **always use `ask <slug>` from
+  apptonomia**, never the meta-graph. The meta-graph is one node
+  per project; it can't tell you anything about a specific
+  activity inside a project. The skill's "Fast path — existing
+  graph" rule applies here too: if
+  `<sibling>/graphify-out/graph.json` exists, the script jumps
+  straight to `graphify query` and skips re-extraction.
+- A **cross-project comparison** ("which siblings share the X
+  community?", "how does `apptonomia` relate to `calculia`?") →
+  use the meta-graph at
+  [graphify-out-meta/graph.json](../../graphify-out-meta/graph.json) (or
+  `graphify-out-meta/graph.html` for the visual).
+- `graphify path "<A>" "<B>"` and `graphify --type path_query`
+  need two positional labels, which `ask` doesn't take — run
+  those from inside the sibling instead.
+
 ---
 
 ## 4. i18n
@@ -246,7 +341,37 @@ There is no `npm test` in this repo. The structural check is
 
 The `check-forbidden-terms.js` script scans the landing tree for
 clinical terms that should not appear on public surfaces (see
-[`../../CLAUDE.md`](../../CLAUDE.md) §B.4 for the rule).
+[`../../CLAUDE.md`](../../CLAUDE.md) §B.3 for the rule).
+
+### 6.1 Running the gate in every project
+
+Each sibling exposes its structural gate under the same npm script name, so
+the command does not depend on which folder you are in:
+
+```
+cd ../apptonomia && npm run lint
+cd ../calculia   && npm run lint
+cd ../ludia      && npm run lint
+cd ../memofun    && npm run lint
+cd ../okeymoney  && npm run lint
+cd ../routime    && npm run lint
+cd ../sinonimia  && npm run lint
+cd ../teclatlon  && npm run lint
+```
+
+In apptonomia, `npm run lint` runs `node scripts/checks/i18n.js --html`, then
+`check.js`, then `lint:markup`. Each app's CI runs the same command
+(`.github/workflows/validate.yml`).
+
+`npm run lint:suite`, run from apptonomia, executes
+`scripts/suite/lint-suite-sync.js` over the seven siblings. It prints one line
+per check and exits non-zero on any difference. It is the local, cross-repo
+view; it does not replace the per-app CI, because every app is its own git
+repository.
+
+Sinonimia is by far the slowest app. It syntax-checks about 3,000 dictionary
+shards and then loads them all into memory, which takes much longer on a
+OneDrive-synced folder than in CI on Linux.
 
 ---
 

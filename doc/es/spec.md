@@ -29,7 +29,7 @@ Aloja dos cosas en un solo repo:
 
 No envía un producto propio — su alcance es la suite en conjunto.
 
-### 1.1 Los ocho hermanos
+### 1.1 Los siete hermanos y la raíz
 
 | Proyecto | Qué envía | Forma |
 |---|---|---|
@@ -40,7 +40,7 @@ No envía un producto propio — su alcance es la suite en conjunto.
 | `sinonimia/` | Diccionario en lenguaje llano | single-page app |
 | `teclatlon/` | Entrenador de mecanografía táctil (solo teclado físico) | app de propósito único |
 | `routime/` | Suite de actividades de habilidades para la vida diaria | catálogo multi-actividad |
-| `ludia/` | Catálogo extensible de ocho juegos con reglas visuales, ejercicios y partidas (antes Enroca) | catálogo multi-actividad |
+| `ludia/` | Catálogo extensible de ocho juegos con reglas visuales, ejercicios y partidas | catálogo multi-actividad |
 
 Cada hermano tiene su propio repo, su propio dominio, su propio
 `CLAUDE.md` y su propio árbol `doc/<lang>/`.
@@ -75,10 +75,14 @@ arranque de i18n y dos paquetes de idioma. Sin backend, sin base
 de datos, sin telemetría, sin runtime de terceros, sin cuentas,
 sin cookies, sin analítica. Todo funciona en el navegador.
 
-### 2.4 Lenguaje público: eufemismo "usuario/a tipo"
+### 2.4 Lenguaje público: eufemismo "usuario/persona tipo"
+
+**Regla de interfaz (para agentes y personas):** la persona usuaria tiene discapacidad intelectual. Las palabras «discapacidad intelectual» y «discapacitado/a intelectual» no pueden aparecer en ningún texto que ella pueda ver u oír: interfaz, `strings.*.js`, páginas `about/` y `legal/`, ajustes, mensajes de error, títulos y metadatos visibles, texto alternativo, lectura en voz alta ni contenido de las actividades. En esas superficies se usa solo el eufemismo «usuario/persona tipo». Esta regla se cumple al crear o cambiar producto; la documentación interna sí usa «discapacidad intelectual».
+
+**Orientación del producto:** el producto se construye para personas con discapacidad intelectual. Cada decisión sobre contenido, navegación, lectura y accesibilidad se evalúa primero según si esa persona la entiende y la puede usar de forma autónoma.
 
 El objetivo real de la suite vive en la documentación interna; el
-portal usa **"usuario/a tipo"** en cualquier copy que describa al
+portal usa **"usuario/persona tipo"** en cualquier copy que describa al
 público. La regla completa — incluyendo dónde se admite y dónde
 no cada término — está en
 [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) §3.

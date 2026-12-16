@@ -452,6 +452,10 @@ en el repo `apptonomia/`:
 5. **`doc/en/index.md` + `doc/es/indice.md`** — añade una entrada
    "por dónde empezar" que apunte al `CLAUDE.md` y `README.md`
    propios del nuevo hermano.
+6. **La tabla de la suite en el README de cada hermano (EN y ES)** — añade la
+   fila nueva a "La suite Miralante" en los siete READMEs existentes. Cada repo
+   tiene su propio PR, así que este paso no puede ir en el PR de registro; se
+   deja como seguimiento.
 
 Los cinco cambios viajan en el mismo PR; no los repartas entre
 hermanos (la regla del metaproyecto "Las ediciones a un hermano
