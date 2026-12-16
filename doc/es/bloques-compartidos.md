@@ -164,6 +164,8 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   de inicio; `smoke.spec.js` lo comprueba en ejecución. Una página escrita sin el montaje sigue
   teniendo su menú, porque la cabecera crea el bloque encima del pie, pero el check falla hasta
   que el montaje está en el marcado. La pantalla de logros no lleva bloque de flujo: ni la página de celebración (`celebration/`) ni la actividad de celebración (`data-suite-flow="celebration"`) lo declaran, y la cabecera no lo crea para ellas. Su botón «A por más» es un botón normal dentro de `<main>`, no un `data-suite-flow-button`. Mientras se muestra el logro dentro de una actividad, `celebrate.css` oculta la fila de flujo.
+- **Botón de nivel anterior.** El «← Chats» de una actividad digital (`backChats`) lleva un nivel arriba, así que es navegación y no un botón de la actividad: márcalo `data-suite-flow-button` dentro de `<main>` y el bloque de flujo lo toma. La comprobación lo rechaza si está en `<main>` sin esa marca.
+- **Dónde van los botones.** Los botones de una pantalla se escriben dentro de `<main>`. En el marcado no puede haber ningún `<button>` antes de `<main>` ni después de `</main>`: la cabecera, el pie y el bloque de flujo dibujan sus propios botones desde los scripts compartidos. La comprobación (`suite-markup.js`) rechaza cualquier otro. Una página que lo incumple falla la comprobación, así que su botón se mueve dentro de `<main>` antes de copiar la comprobación a esa app.
 - **Enlace para saltar al contenido.** La plantilla lo añade como primer elemento de toda
   página con cabecera compartida y `<main>`. Está oculto hasta que recibe el foco del
   teclado y lleva el foco al contenido sin cambiar la dirección de la página. Una página

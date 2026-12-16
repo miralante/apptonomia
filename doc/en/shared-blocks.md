@@ -161,6 +161,8 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   non-home page; `smoke.spec.js` checks it at run time. A page written without the mount
   still gets its menu, since the header makes the block above the footer, but the check
   fails until the mount is in the markup. The achievement screen has no flow block: neither the celebration page (`celebration/`) nor the celebration activity (`data-suite-flow="celebration"`) declares one, and the header does not make one for them. Its "A por más" button is a plain button inside `<main>`, not a `data-suite-flow-button`. While an achievement shows inside an activity, `celebrate.css` hides the flow row.
+- **Level-back button.** The "← Chats" of a digital activity (`backChats`) takes the screen one level up, so it is navigation, not an activity button: mark it `data-suite-flow-button` inside `<main>` and the flow block takes it. The check fails it when it is in `<main>` without that mark.
+- **Where buttons go.** A screen's buttons are written inside `<main>`. The markup has no `<button>` before `<main>` or after `</main>`: the header, the footer and the flow block draw their own buttons from the shared scripts. The check (`suite-markup.js`) fails any other button there. A page that breaks this fails the check, so its button moves inside `<main>` before the check is copied to that app.
 - **Skip link.** The template adds it as the first element of every page that has the
   shared header and a `<main>`. It stays hidden until the keyboard focuses it, and it
   moves the focus to the content without changing the page address. A page that writes
