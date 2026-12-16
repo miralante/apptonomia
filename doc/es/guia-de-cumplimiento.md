@@ -16,7 +16,7 @@ puntero autoritativo.
 
 1. [Lectura fácil siempre (UNE 153101)](#1-lectura-fácil-siempre-une-153101)
 2. [WCAG AA mínimo, AAA siempre que sea posible](#2-wcag-aa-mínimo-aaa-siempre-que-sea-posible)
-3. [Lenguaje público: eufemismo "usuario/a tipo"](#3-lenguaje-público-eufemismo-usuarioa-tipo)
+3. [Lenguaje público: eufemismo "usuario/persona tipo"](#3-lenguaje-público-eufemismo-usuarioa-tipo)
 4. [Sin telemetría, sin cuentas, sin almacenamiento remoto](#4-sin-telemetría-sin-cuentas-sin-almacenamiento-remoto)
 5. [Patrón de ajustes / borrado de datos](#5-patrón-de-ajustes--borrado-de-datos)
 6. [Tipografía del portal](#6-tipografía-del-portal)
@@ -97,7 +97,7 @@ proyecto se desactualicen.
 
 ---
 
-## 3. Lenguaje público: eufemismo "usuario/a tipo"
+## 3. Lenguaje público: eufemismo "usuario/persona tipo"
 
 La suite envía productos cuyo objetivo real es el apoyo de
 terapia ocupacional a personas con discapacidad intelectual, pero
@@ -115,7 +115,7 @@ la documentación interna.
   metaproyecto, READMEs que cualquiera pueda leer sin
   autenticación, charlas públicas, copy de redes sociales, notas
   de prensa y material de marketing.
-- **"Usuario/a tipo"** (plural "usuarios/as tipo") es el eufemismo
+- **"Usuario/persona tipo"** (plural "usuarios/personas tipo") es el eufemismo
   aceptado para el público en las superficies públicas. Se usa
   como marcador genérico de perfil, no como etiqueta para ninguna
   persona real.
@@ -127,7 +127,7 @@ la documentación interna.
   - **No** aplica a la UI de las apps en sí: la "Regla
     obligatoria: cero menciones en el producto que ve la persona
     usuaria" (ver `spec.md` §4 de cada hermano) sigue
-    prohibiendo **cualquier** mención, incluido "usuario/a tipo",
+    prohibiendo **cualquier** mención, incluido "usuario/persona tipo",
     en `index.html`, `app.js`, `strings.<locale>.js`,
     `js/i18n.js`, `about/privacidad.html` y cualquier otra
     superficie de usuario. El eufemismo es para el mundo
@@ -143,7 +143,7 @@ la documentación interna.
 Presentar el objetivo real del proyecto en docs de mantenimiento
 es útil y necesario para quien mantiene y contribuye a la suite.
 Presentarlo en marketing o en el portal no es necesario ni
-respetuoso con el público — "usuario/a tipo" permite al material
+respetuoso con el público — "usuario/persona tipo" permite al material
 público describir para qué son las apps (cuál es el perfil
 habitual) sin nombrar públicamente a un grupo clínico.
 
@@ -161,8 +161,7 @@ copia de seguridad remota.
   (o cualquier host estático equivalente).
 - **Los datos de la persona usuaria viven solo en su navegador**
   (`localStorage` para estado, opcionalmente IndexedDB para datos
-  más grandes). Puede borrarlos en cualquier momento desde la ruta
-  de **Ajustes** dentro de la app o desde los controles de datos
+  más grandes). Puede borrarlos en cualquier momento desde el cajón del ⚙️ dentro de la app o desde los controles de datos
   del sitio del navegador.
 - **Ningún `fetch` a hosts externos en tiempo de ejecución.** La
   página puede cargar assets estáticos del mismo origen; no debe
@@ -211,8 +210,8 @@ contribuye no lo reinvente por app.
 
    | Proyecto | Prefijo | Evidencia |
    |---|---|---|
-   | `routime` | `routime:` | canónico, ver [`../../../routime/settings/app.js`](../../../routime/settings/app.js) |
-   | `calculia` | `calculia:` | [`../../../calculia/settings/app.js`](../../../calculia/settings/app.js) |
+   | `routime` | `routime:` | canónico, ver [`../../../routime/assets/js/storage.js`](../../../routime/assets/js/storage.js) |
+   | `calculia` | `calculia:` | [`../../../calculia/assets/js/storage.js`](../../../calculia/assets/js/storage.js) |
    | `memofun` | *TBD — claves vistas: `prefs.cursoFijado` (sin prefijo de proyecto)* | necesita auditoría clave por clave |
    | `okeymoney` | `okeymoney:` (libro contable compartido `okeymoney:data`) | [`../../../okeymoney/app.js`](../../../okeymoney/app.js) |
    | `sinonimia` | `sinonimia-` (con guion) — vista: `sinonimia-idioma` | `sinonimia/js/bootstrap-i18n.js:43` |
@@ -262,7 +261,7 @@ contribuye no lo reinvente por app.
 ### 5.3 Dónde aplicar este patrón
 
 - Nuevo hermano: copia la tabla de la convención, elige un prefijo,
-  añade una ruta oculta `settings/` o un botón en el menú
+  añade el cajón del ⚙️ o un botón en el menú
   principal, y referencia esta sección.
 - Hermano existente sin ruta de reset: abre un PR por proyecto que
   lea el `CLAUDE.md` del hermano, siga sus reglas, y aterrice la UI
@@ -537,18 +536,11 @@ difieren. Un bump que no aterriza es silencioso: las personas
 usuarias finales siguen viendo los archivos antiguos en caché hasta
 que el SW se desregistra.
 
-- **SWs cache-first** (Calculia, Memofun, Okeymoney, Routime,
-  Sinonimia): el bump importa **tanto online como offline** (su
-  `fetch` devuelve la respuesta en caché antes de intentar la
-  red).
-- **SWs network-first** (Teclatlon): el bump solo afecta offline,
-  pero mantenemos la misma regla en todos los hermanos para
-  homogeneizar la directiva y evitar razonamiento caso por caso en
-  CI.
+- **Todos los hermanos son network-first** (Calculia, Ludia, Memofun, Okeymoney, Routime, Sinonimia, Teclatlon): la copia del servidor gana mientras hay red, y la caché responde solo cuando la red no está disponible. El bump importa para la copia offline y para la reinstalación, que ocurre solo cuando cambia `VERSION`; por eso la misma regla vale en todos los hermanos y CI puede exigirla sin razonamiento caso por caso.
 
 El coste de bumpear es un entero; el coste de no bumpear es "la
 persona usuaria piensa que el arreglo no llegó". Bumpea con
-generosidad, no con保守. Ver el `CI-CD.md` de cada hermano
+generosidad, no con cautela. Ver el `CI-CD.md` de cada hermano
 para el contrato de despliegue por app.
 
 ### 7.2 La regla, en una línea
@@ -598,7 +590,6 @@ para andamios de archivo para copiar y pegar.
 | `.claude/skills/graphify/` | sí | Fuente del knowledge graph por proyecto (sincronizada desde `~/.claude/skills/graphify/`). |
 | `.graphifyignore` | sí | Exclusiones por proyecto para el skill graphify. |
 | `graphify-out/` | sí (regenerado) | Artefacto de build (gitignored). |
-| `settings/` | recomendado (PWA) | Ruta oculta de reset, ver §5. |
 | `_redirects` | opcional | Redirecciones estáticas o dinámicas (límite por archivo de Cloudflare: 2 100). |
 
 ### 9.1 Sección opcional `## 🙏 Créditos` en `README.md`
@@ -642,6 +633,37 @@ lugar para la licencia propia del proyecto (GNU AGPL v3.0, o CC BY-SA para
 contenido de algunos hermanos); `## 🙏 Créditos` es para las
 piezas de terceros.
 
+### 9.2 Esquema del README
+
+Todos los hermanos y el metaproyecto usan el mismo orden de secciones H2 en
+`README.md` y `README.es.md`. La plantilla es
+[`templates/README.es.md`](../templates/README.es.md)
+(en inglés: [`templates/README.md`](../templates/README.md)). Los títulos y los
+emojis de sección son fijos para que las secciones coincidan en toda la suite;
+el texto de cada una es propio del proyecto.
+
+| # | Sección H2 (título en español) | Obligatoria | Notas |
+|---|---|---|---|
+| – | Título, enlace de idioma, insignias, enlaces rápidos (App, Repositorio, Ejecutar en local) | sí | Cabecera. La URL en vivo va en la cita de idioma y en los enlaces rápidos; no hay sección "Pruébalo en vivo" propia. |
+| 1 | `## 📖 Acerca de` | sí | |
+| 2 | `## 🎯 Objetivos` | sí | |
+| 3 | `## 👥 Audiencia y roles` | sí | Aquí va la tabla de roles. |
+| 4 | `## ✨ Características` | sí | |
+| 5 | `## 📚 Documentación del proyecto (bilingüe)` | sí | Conserva su subsección `### 📄 Otros documentos del repo`. |
+| 6 | `## 🛠️ Añadir o ampliar contenido` | sí | |
+| 7 | `## ✅ Validar cambios` | sí | |
+| 8 | `## ☁️ Despliegue` | sí | |
+| 9 | `## 🛡️ Seguridad` | sí | |
+| 10 | `## 📄 Licencia` | sí | |
+| 11 | `## 🤝 Contribuir` | sí | |
+| 12 | `## 🧹 Mantenimiento` | sí | |
+| 13 | `## 🙏 Créditos` | opcional | Solo cuando aplica §9.1. |
+| 14 | Extras propios del proyecto | opcional | Después de Créditos, antes de la sección de la suite. |
+| 15 | `## 🌐 La suite Miralante — proyectos del grupo` | sí | Siempre la última. |
+
+El `README.md` (inglés) sigue el mismo orden con los títulos ingleses de la
+plantilla. Una sección que no aplica se elimina, nunca se renombra.
+
 ---
 
 ## 10. Auto-verificación de cumplimiento antes de abrir un PR
@@ -652,7 +674,7 @@ fila apunta al doc que explica la regla.
 | # | Auto-check | Dónde mirar |
 |---|---|---|
 | 1 | No he añadido ningún término clínico (p. ej. "discapacidad intelectual") a una superficie pública (README, portal, charlas, copy de redes). | §3 arriba |
-| 2 | No he añadido el término "usuario/a tipo" a la UI de usuario de ninguna app. | §3 arriba + cada `spec.md` §4 |
+| 2 | No he añadido el término "usuario/persona tipo" a la UI de usuario de ninguna app. | §3 arriba + cada `spec.md` §4 |
 | 3 | Cada cadena de UI que he tocado existe en **ambos** `strings.es.js` y `strings.en.js`. | cada `spec.md` + `scripts/checks/check.js` (gate de paridad es/en) |
 | 4 | Mi copy de UI sigue UNE 153101 (frases cortas, una idea por pantalla, vocabulario cotidiano). | §1 arriba + cada `spec.md` §3 |
 | 5 | No he añadido ninguna llamada a runtime de terceros (`fetch` a una API externa, Google Fonts, beacon de analítica). | §4 arriba |
@@ -701,9 +723,7 @@ to simplify your task; integrate them or explain the conflict").
 
 ### 11.2 La regla del bump de `VERSION`
 
-La estrategia cache-first del service-worker hace que una
-persona visitante recurrente no vea un cambio de código hasta
-que se incrementa `VERSION` en `sw.js`. El job `cache-bump` en
+Como cada service worker responde desde la caché cuando no hay red y solo se reinstala cuando cambia `sw.js`, una persona visitante recurrente que está sin red, o cuyo worker no se reinstaló, sigue viendo el código antiguo hasta que se incrementa `VERSION` en `sw.js`. El job `cache-bump` en
 `.github/workflows/validate.yml` falla el PR si un archivo en
 `ARCHIVOS` / `FILES` cambió en el diff pero `VERSION` no. El
 gate local equivalente es `scripts/checks/check-version-bump.js`.

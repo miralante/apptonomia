@@ -16,7 +16,7 @@ authoritative pointer.
 
 1. [Easy-read always (UNE 153101)](#1-easy-read-always-une-153101)
 2. [WCAG AA minimum, AAA whenever possible](#2-wcag-aa-minimum-aaa-whenever-possible)
-3. [Public-facing wording: "usuario/a tipo"](#3-public-facing-wording-usuarioa-tipo-euphemism)
+3. [Public-facing wording: "usuario/persona tipo"](#3-public-facing-wording-usuarioa-tipo-euphemism)
 4. [No telemetry, no accounts, no remote storage](#4-no-telemetry-no-accounts-no-remote-storage)
 5. [Settings / data-reset pattern](#5-settings--data-reset-pattern)
 6. [Landing typography](#6-landing-typography)
@@ -95,7 +95,7 @@ going out of sync.
 
 ---
 
-## 3. Public-facing wording: "usuario/a tipo" euphemism
+## 3. Public-facing wording: "usuario/persona tipo" euphemism
 
 The suite ships products whose real objective is
 occupational-therapy support for people with intellectual disability,
@@ -113,7 +113,7 @@ internal documentation.
   surfaces, the metaproject landing, READMEs that anyone can read
   without authentication, public talks, social media copy, press
   notes, and marketing material.
-- **"Usuario/a tipo"** (plural "usuarios/as tipo") is the accepted
+- **"Usuario/persona tipo"** (plural "usuarios/personas tipo") is the accepted
   euphemism for the audience in public-facing surfaces. It is used
   as a generic profile marker, not as a label for any real person.
   - Applies to `README.md` / `README.es.md`, the public landing
@@ -140,7 +140,7 @@ internal documentation.
 Presenting the project's real objective in maintainer docs is
 useful and necessary for whoever maintains and contributes to the
 suite. Presenting it in marketing or landing surfaces is neither
-necessary nor respectful of the audience — "usuario/a tipo" lets
+necessary nor respectful of the audience — "usuario/persona tipo" lets
 public material describe what the apps are for (who the typical
 profile is) without publicly naming a clinical group.
 
@@ -157,7 +157,7 @@ accounts, no cookies, no analytics, no remote backup.
   equivalent static host).
 - **User data lives only in the visitor's browser** (`localStorage`
   for state, optionally IndexedDB for larger data). The visitor can
-  wipe it at any time via the in-app **Settings** route or the
+  wipe it at any time via the in-app **gear drawer** or the
   browser's site-data controls.
 - **No `fetch` to external hosts at runtime.** The page may load
   static assets from the same origin; it must not call a third
@@ -204,8 +204,8 @@ per app.
 
    | Project | Prefix | Evidence |
    |---|---|---|
-   | `routime` | `routime:` | canonical, see [`../../../routime/settings/app.js`](../../../routime/settings/app.js) |
-   | `calculia` | `calculia:` | [`../../../calculia/settings/app.js`](../../../calculia/settings/app.js) |
+   | `routime` | `routime:` | canonical, see [`../../../routime/assets/js/storage.js`](../../../routime/assets/js/storage.js) |
+   | `calculia` | `calculia:` | [`../../../calculia/assets/js/storage.js`](../../../calculia/assets/js/storage.js) |
    | `memofun` | *TBD — keys seen: `prefs.cursoFijado` (no project prefix)* | needs per-key audit |
    | `okeymoney` | `okeymoney:` (single shared ledger `okeymoney:data`) | [`../../../okeymoney/app.js`](../../../okeymoney/app.js) |
    | `sinonimia` | `sinonimia-` (hyphen) — seen: `sinonimia-idioma` | `sinonimia/js/bootstrap-i18n.js:43` |
@@ -252,7 +252,7 @@ per app.
 ### 5.3 Where to apply this pattern
 
 - New sibling: copy the convention table, pick a prefix, add a
-  hidden `settings/` route or a main-menu button, and reference
+  gear drawer or a main-menu button, and reference
   this section.
 - Existing sibling that lacks a reset path: open a per-project PR
   that reads the sibling's own `CLAUDE.md`, follows its rules, and
@@ -519,13 +519,7 @@ against the active cache name and only re-fetches + activates when
 they differ. A bump that doesn't land is silent: end users keep
 seeing the old cached files until the SW unregisters.
 
-- **Cache-first SWs** (Calculia, Memofun, Okeymoney, Routime,
-  Sinonimia): the bump matters in **both online and offline**
-  (their `fetch` returns the cached response before trying the
-  network).
-- **Network-first SWs** (Teclatlon): the bump only affects offline
-  — but the same rule is kept in all siblings to keep the directive
-  homogeneous and avoid case-by-case reasoning in CI.
+- **All siblings are network-first** (Calculia, Ludia, Memofun, Okeymoney, Routime, Sinonimia, Teclatlon): the server copy wins while online, and the cache answers only when the network is unreachable. The bump matters for the offline copy and for the re-install, which happens only when `VERSION` changes, so the same rule holds in every sibling and CI can enforce it without per-project reasoning.
 
 The cost of bumping is one integer; the cost of not bumping is
 "the user thinks the fix didn't land". Bump liberally rather than
@@ -579,7 +573,6 @@ copy-paste file scaffolds.
 | `.claude/skills/graphify/` | yes | Per-project knowledge-graph source (synced from `~/.claude/skills/graphify/`). |
 | `.graphifyignore` | yes | Per-project exclusions for the graphify skill. |
 | `graphify-out/` | yes (regenerated) | Build artifact (gitignored). |
-| `settings/` | recommended (PWA) | Hidden reset route, see §5. |
 | `llms.txt` | yes | Markdown file at the project root so LLM crawlers can summarise the project correctly (see §7.3). |
 | `_redirects` | optional | Static or dynamic redirects (Cloudflare's per-file limit: 2 100). |
 
@@ -622,6 +615,36 @@ ARASAAC's permission. The `## 📄 License` section is the right
 place for the project's own licence (GNU AGPL v3.0, or CC BY-SA for some
 sibling content); `## 🙏 Credits` is for the third-party bits.
 
+### 9.2 README outline
+
+Every sibling and the metaproject use the same H2 order in `README.md` and
+`README.es.md`. The scaffold is [`templates/README.md`](../templates/README.md)
+(Spanish: [`templates/README.es.md`](../templates/README.es.md)). Section titles
+and emoji are fixed so the sections line up across the suite; the text inside
+each one is project-specific.
+
+| # | H2 section (English title) | Required | Notes |
+|---|---|---|---|
+| – | Title, language link, badges, quick links (App, Repository, Run locally) | yes | Preamble. The live URL goes in the language blockquote and quick links; there is no separate "Try it live" section. |
+| 1 | `## 📖 About` | yes | |
+| 2 | `## 🎯 Goals` | yes | |
+| 3 | `## 👥 Audience & roles` | yes | Roles table lives here. |
+| 4 | `## ✨ Features` | yes | |
+| 5 | `## 📚 Project documentation (bilingual)` | yes | Keeps its `### 📄 Other repo documents` subsection. |
+| 6 | `## 🛠️ Adding or expanding content` | yes | |
+| 7 | `## ✅ Validating changes` | yes | |
+| 8 | `## ☁️ Deploying` | yes | |
+| 9 | `## 🛡️ Security` | yes | |
+| 10 | `## 📄 License` | yes | |
+| 11 | `## 🤝 Contributing` | yes | |
+| 12 | `## 🧹 Housekeeping` | yes | |
+| 13 | `## 🙏 Credits` | optional | Only when §9.1 applies. |
+| 14 | Project-specific extras | optional | Placed after Credits, before the suite section. |
+| 15 | `## 🌐 The Miralante suite — projects in the suite` | yes | Always last. |
+
+Titles in `README.es.md` follow the same order with the Spanish titles in the
+template. A section that does not apply is removed, never renamed.
+
 ---
 
 ## 10. Compliance self-check before opening a PR
@@ -632,7 +655,7 @@ points at the doc that explains the rule.
 | # | Self-check | Where to look |
 |---|---|---|
 | 1 | I have not added any clinical term (e.g. "discapacidad intelectual") to a public surface (README, landing, talks, social copy). | §3 above |
-| 2 | I have not added the term "usuario/a tipo" to the user-facing UI of any app. | §3 above + each `spec.md` §4 |
+| 2 | I have not added the term "usuario/persona tipo" to the user-facing UI of any app. | §3 above + each `spec.md` §4 |
 | 3 | Every UI string I touched exists in **both** `strings.es.js` and `strings.en.js`. | each `spec.md` + `scripts/checks/check.js` (es/en parity gate) |
 | 4 | My UI copy follows UNE 153101 (short sentences, one idea per screen, everyday vocabulary). | §1 above + each `spec.md` §3 |
 | 5 | I have not added any third-party runtime call (`fetch` to an external API, Google Fonts, an analytics beacon). | §4 above |
@@ -681,9 +704,7 @@ to simplify your task; integrate them or explain the conflict").
 
 ### 11.2 The bump-VERSION rule
 
-The service-worker's cache-first strategy means a returning
-visitor will not see a code change until `VERSION` in `sw.js` is
-incremented. The `cache-bump` job in `.github/workflows/validate.yml`
+Because each service worker answers from the cache when offline and re-installs only when `sw.js` changes, a returning visitor who is offline, or whose worker did not re-install, keeps seeing the old code until `VERSION` in `sw.js` is incremented. The `cache-bump` job in `.github/workflows/validate.yml`
 fails the PR if a file in `ARCHIVOS` / `FILES` changed in the
 diff but `VERSION` did not. The corresponding local gate is
 `scripts/checks/check-version-bump.js`.
@@ -795,7 +816,7 @@ sessions see the rationale, not just the state.
 - [`crear-app.md`](crear-app.md) — full recipe for adding a new app
   to the suite, including the file templates under
   [`templates/`](../templates/).
-- [`tecnico.md`](tecnico.md) — how the metaproject plumbing works
+- [`technical.md`](technical.md) — how the metaproject plumbing works
   (`scripts/sync-graphify-skill.js`, `scripts/checks/check.js`, the
   meta-graph).
 - [`i18n.md`](i18n.md) — how to add a new language to the Apptonomia
