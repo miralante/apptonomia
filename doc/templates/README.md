@@ -33,319 +33,152 @@ device.
 
 ## 📖 About
 
-<One paragraph (3–5 sentences) describing what {{DISPLAY_EN}}
-is, who it is for, and what makes it different from other
-approaches to the same problem. Anchor the description in the
-concrete experience of using the app, not in marketing claims:
-
-- State the **purpose** in plain language — what the app lets a
-  person do that they could not do (or could not do as easily)
-  before.
-- Name the **shape** of the app — single-purpose vs. catalogue,
-  one screen vs. many, PWA vs. plain page.
-- Mention the **suite** it belongs to, with a forward link to
-  the [🌐 Miralante suite](#-the-miralante-suite--projects-in-the-group)
-  table below.
-- Close with the **non-negotiable product principles** that the
-  project always honours (no accounts, no telemetry, accessible
-  by default, easy-read content, etc.).
-
-Use the project's own [`doc/en/spec.md`](doc/en/spec.md) as the
-source of truth for product decisions — never rephrase them in
-this README in a way that could drift from the spec.
+<!-- Guidance: one paragraph (3–5 sentences): the purpose in plain language, the shape of the app, and the non-negotiable principles. doc/en/spec.md is the source of truth. -->
+{{ABOUT_TEXT}} {{DISPLAY_EN}} is part of the **Miralante** suite; see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite) below.
 
 ---
+
 
 ## 🎯 Goals
 
-<Bulleted list of the 3–5 concrete goals {{DISPLAY_EN}} is built
-to achieve. Each goal must be:**
+<!-- Guidance: 3–5 concrete, verifiable, user-facing goals. -->
+- 🎯 **{{GOAL_1}}** — {{GOAL_1_DETAIL}}.
+- 🌐 **{{GOAL_2}}** — {{GOAL_2_DETAIL}}.
+- 🔒 **{{GOAL_3}}** — {{GOAL_3_DETAIL}}.
 
-- **Specific** — something the app either does or doesn't do,
-  not a vague aspiration.
-- **Verifiable** — you can point at a screen, a flow or a file
-  in this repo that proves it.
-- **User-facing** — phrased from the point of view of the
-  person using the app, not the developer maintaining it.
-
-Examples of good goal wording:
-
-- "A new user can complete their first activity in under one
-  minute, with no tutorial."
-- "Every screen works on a 320 px-wide phone with no horizontal
-  scroll."
-- "Progress survives a reload, an offline session and a tab
-  close, with no account."
-
-Cross-check each goal against [`doc/en/spec.md`](doc/en/spec.md) —
-if a goal is not in the spec, either add it to the spec or drop
-it from this list. Goals that drift from the spec become
-liabilities.
+Each goal is backed by a section of [`doc/en/{{SPEC}}`](doc/en/{{SPEC}}).
 
 ---
+
 
 ## 👥 Audience & roles
 
-{{DISPLAY_EN}} is designed for a **typical user profile** —
-<one short sentence describing the audience in non-clinical,
-non-technical language>. The real product specification lives
-in [`doc/en/spec.md`](doc/en/spec.md); this README deliberately
-avoids any clinical label so the public description stays
-generic.
+{{DISPLAY_EN}} is designed for the **typical user profile** ({{PROFILE_TERM}}): {{AUDIENCE_TEXT}} The three roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
 
-The project recognises three roles around the app, each with its
-own entry point:
-
-| Role | Who they are | Where they look first |
-|---|---|---|
-| 👤 **End user** | Uses the app day-to-day | The app itself |
-| ❤️ **Support** | Family, therapist, teacher | [`doc/en/team.md`](doc/en/team.md) |
-| 💻 **Build** | Developer or AI agent | [`doc/en/technical.md`](doc/en/technical.md) |
-
-Full role description: [`doc/en/roles.md`](doc/en/roles.md).
+| Role | What they do here |
+|---|---|
+| 👤 **End user** | {{END_USER_HERE}} |
+| ❤️ **Support** | {{SUPPORT_HERE}} |
+| 💻 **Build** | {{BUILD_HERE}} |
 
 ---
 
-## 🚀 Try it live
-
-{{DISPLAY_EN}} is deployed at **[{{DOMAIN}}](https://{{DOMAIN}})** —
-open it in a browser, install it to the home screen for offline
-use, and start. No accounts, no telemetry.
-
----
 
 ## ✨ Features
 
-{{DISPLAY_EN}} is **<one-line shape description>**: <two-to-five
-short bullet points about what it actually does>.
+<!-- Guidance: 3–6 bullets, each a concrete thing the app does. -->
+- 🎯 **{{FEATURE_1}}** — {{FEATURE_1_DETAIL}}.
+- 🌐 **{{FEATURE_2}}** — {{FEATURE_2_DETAIL}}.
+- 🔒 **{{FEATURE_3}}** — {{FEATURE_3_DETAIL}}.
 
-- 🎯 **<Feature 1>** — <one-sentence description>.
-- 🌐 **Bilingual** — English (default) and Spanish.
-- 🪶 **Zero runtime dependencies** — pure HTML/CSS/JS, no build.
-- 🔒 **Privacy by default** — no accounts, no cookies, no
-  analytics: all data lives in `localStorage` on the user's device.
-- 📦 **Offline-capable PWA** — installable, works without internet.
-- 🖐️ **Accessibility** — large hit areas, high contrast, plain
-  language, full keyboard navigation, `prefers-reduced-motion`.
+How the app is built: [`doc/en/technical.md`](doc/en/technical.md).
 
 ---
 
-##  Project documentation (bilingual)
 
-All project documentation lives in the `doc/` folder:
+## 📚 Project documentation (bilingual)
 
-| Language | Entry point |
+Start from this index and open the document that answers your question.
+
+| I want to… | Read |
 |---|---|
-| 🇬🇧 English (this file) | [`doc/en/index.md`](doc/en/index.md) |
-| 🇪🇸 Español | [`doc/es/indice.md`](doc/es/indice.md) |
+| {{WANT_1}} | [`doc/en/{{DOC_1}}`](doc/en/{{DOC_1}}) |
+| {{WANT_2}} | [`doc/en/{{DOC_2}}`](doc/en/{{DOC_2}}) |
+| {{WANT_3}} | [`doc/en/{{DOC_3}}`](doc/en/{{DOC_3}}) |
 
-By role and profile, the most relevant docs are:
-
-| I am… | Start here |
-|---|---|
-| 👤 End user or family member | [`doc/en/readme.md`](doc/en/readme.md) |
-| ❤️ Therapist, family, or support professional | [`doc/en/team.md`](doc/en/team.md) |
-| 🤔 I want to understand what {{DISPLAY_EN}} is and why | [`doc/en/spec.md`](doc/en/spec.md) |
-| 💻 Developer | [`doc/en/technical.md`](doc/en/technical.md) |
+The Spanish version of every document is in `doc/es/` (index: [`doc/es/{{ES_INDEX}}`](doc/es/{{ES_INDEX}})).
 
 ### 📄 Other repo documents
 
 | Document | Audience |
 |---|---|
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Anyone who wants to contribute |
-| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor covenant (Contributor Covenant 2.1) |
-| `CLAUDE.md` | AI agents: operational workflow, coordination and approvals |
-| [`CI-CD.md`](CI-CD.md) | Canonical Cloudflare Workers deploy guide |
-| Project history | Lives in `git log`; no external roadmap is maintained |
-| `doc/en/i18n.md` / `doc/es/i18n.md` | Details of the ES/EN multilanguage system |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor Covenant 2.1 |
+| [`SECURITY.md`](SECURITY.md) | How to report a security issue privately |
+| [`CLAUDE.md`](CLAUDE.md) | AI agents: operational workflow and approvals |
 
 ---
+
+---
+
 
 ## 🛠️ Adding or expanding content
 
-<If the sibling has a catalogue: describe the catalogue parity
-rule that ties tools/<slug>/ on disk, the cards in
-index.html, the rows in settings/index.html, and the
-ARCHIVOS list in sw.js.>
-
-To add a new activity:
-
-1. Create `tools/<slug>/` with the six canonical files (use an
-   existing activity as a template).
-2. Register the activity: add its card to `index.html` (+
-   both `strings.<locale>.js` keys), and its six files to `sw.js`'s `ARCHIVOS`.
-3. Bump `VERSION` in `sw.js` (e.g. `{{SLUG}}-vN` → `{{SLUG}}-vN+1`).
-4. Read `doc/en/creating-elements-guide.md` first — didactic,
-   gamification, persuasion and neuromarketing techniques for our
-   audience; if a guide rule conflicts with `technical.md`,
-   `technical.md` wins.
-
-<If the sibling has no catalogue (single-purpose), drop this
-section entirely.>
+<!-- Guidance: one paragraph: where a new item lives, what files it needs, how it is registered, and the creation guide to read first. -->
+{{ADDING_PARAGRAPH}}
 
 ---
+
 
 ## ✅ Validating changes
 
-Before every push, these required checks must pass:
-
 ```bash
-npm run lint
-npm run lint:markup
-npm run test:ui
+{{GATE_COMMANDS}}
 ```
 
-| Command | What it checks |
-|---|---|
-| `npm run lint` | Structural checks (`scripts/checks/check.js`): JS syntax, canonical file anatomy, `sw.js` ↔ disk parity, es/en key parity, catalog-parity lock |
-| `npm run lint:markup` | The shared header/footer of every page (`scripts/checks/suite-markup.js`) |
-| `npm run test:ui` | The Playwright specs in `tests/`, in real Chromium |
-
-No `npm install` is needed for the structural checks — they only use Node's
-standard library.
-
-If the sibling is a PWA, also run:
-
-```bash
-npm run test:sw
-node scripts/checks/check-version-bump.js
-```
-
-`npm run test:sw` checks that every precached file loads and that the 404
-page does not redirect; `check-version-bump.js` confirms that any
-cached-file change came with a `VERSION` bump in `sw.js` (the cache-bump
-gate).
-
-`npm run test:ui` must run the app's Playwright suite and is also a
-required CI gate. Do not push if a required check fails, is missing, or cannot
-be run.
-
-To serve the app the way Cloudflare does — and the way the tests do — run
-`npm run serve` and open http://127.0.0.1:8080/. The 404 page is served at
-the URL that was asked for and never redirects.
-
-Playwright is **not** a project dependency: locally it comes from the
-machine-wide install, in CI it is installed on the fly. The crawler gate
-(`test:crawl`, `node scripts/browser/ui-smoke.js`) exists only in the apps that ship
-that file.
+{{VALIDATING_PARAGRAPH}}
 
 ---
+
 
 ## ☁️ Deploying
 
-{{DISPLAY_EN}} is a fully static site (HTML/CSS/JS, no build
-step), so it ships directly to **[Cloudflare Workers (static
-assets)](https://developers.cloudflare.com/workers/static-assets/)**
-through its built-in GitHub integration. The HTTP security
-headers live in [`_headers`](_headers), and the project metadata
-in [`wrangler.toml`](wrangler.toml). See
-[`CI-CD.md`](CI-CD.md) for the full runbook (rebuild,
-rollback, custom domain, credential rotation).
-
-Pull requests automatically get a preview URL on
-`{{SLUG}}-<branch>.<account-subdomain>.workers.dev` — no extra
-workflow is needed.
+This project is a fully static site (HTML/CSS/JS, no build step needed to run it), so it ships directly to **[Cloudflare Workers (static assets)](https://developers.cloudflare.com/workers/static-assets/)** through its built-in GitHub integration. The HTTP security headers live in [`_headers`](_headers), and the project metadata in [`wrangler.toml`](wrangler.toml). See [`CI-CD.md`](CI-CD.md) for the full runbook (rebuild, rollback, custom domain, credential rotation).
 
 ---
+
 
 ## 🛡️ Security
 
-{{DISPLAY_EN}} is a fully client-side static site: no backend,
-no database, no telemetry, no third-party runtime. The threat
-model is essentially "what a hostile offline page could do to
-the same origin", which the browser already sandboxes. See
-[`SECURITY.md`](SECURITY.md) (or [`SECURITY.es.md`](SECURITY.es.md))
-for how to report a suspected issue privately.
+This project is a fully client-side static site: no backend, no database, no telemetry, no third-party runtime. The threat model is essentially "what a hostile offline page could do to the same origin", which the browser already sandboxes. See [`SECURITY.md`](SECURITY.md) (or [`SECURITY.es.md`](SECURITY.es.md)) for how to report a suspected issue privately.
 
 ---
 
-## 📄 License
 
+## 📄 License
 GNU AGPL v3.0 — see [`LICENSE`](LICENSE).
 
 ---
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. See
-[`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow (and
-[`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) for the Spanish
-version). All participants are expected to follow
-[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+Issues and pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow (and [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) for the Spanish version). All participants are expected to follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ---
 
+
+
+## 🧹 Housekeeping
+
+`node_modules` and build artifacts are git-ignored and never committed. To clear the local PWA cache during development, unregister the service worker from DevTools (`Application → Service workers → Unregister`) and clear site data.
+
+---
+
+
+## 🙏 Credits
 <!--
-  ┌─────────────────────────────────────────────────────────────────┐
-  │ OPTIONAL `## 🙏 Credits` SECTION — read before keeping/removing │
-  └─────────────────────────────────────────────────────────────────┘
-
-  Include this section ONLY when {{DISPLAY_EN}} ships third-party
-  content under a copyright whose attribution must be preserved
-  on the public surface (e.g. ARASAAC pictograms, official
-  curricula, third-party glossaries). When you keep it, the
-  attribution MUST match the requirements of the third-party
-  licence (CC BY-SA, CC BY-NC-SA, etc.).
-
-  When {{DISPLAY_EN}} only ships code and original UI copy, REMOVE
-  this whole block (the section heading, the example bullets below,
-  and the trailing `---`). There is nothing to credit and the
-  section becomes filler.
-
-  Canonical rule + per-sibling inventory:
-  [`../../doc/en/guia-de-cumplimiento.md` §9.1](../../doc/en/guia-de-cumplimiento.md#91-optional--credits-section-in-readmemd)
-
-  Example pattern A (curated content under CC BY-SA — Memofun):
-
-  ## 🙏 Credits
-
-  Memofun's "no AI in the product" rule is inherited from
-  Apptonomia's `SPEC.md`. Deck content is written directly by the
-  AI coding agent working on this repository — see `CLAUDE.md`
-  §"Generating deck content" for the rules, and
-  [`doc/en/spec.md`](doc/en/spec.md) §2.5 for the tone and
-  easy-read requirements.
-
-  The `decks/curriculum/` library is built from the Spanish
-  curricula of the Comunidad de Madrid and the English National
-  Curriculum (DfE), plus the vocational Entry Level / BTEC Level 2
-  routes.
-
-  Example pattern B (pictograms under CC BY-NC-SA — Sinonimia):
-
-  ## 🙏 Credits
-
-  Definitions and examples are based on public "plain language"
-  glossaries from government and court bodies (IVAP, Red de
-  Lenguaje Claro) and on medical glossaries written for patients.
-
-  The pictograms in `img/` are from
-  [ARASAAC](https://arasaac.org) (author Sergio Palao, owned by the
-  Government of Aragón) under a CC BY-NC-SA licence. If you add a
-  new pictogram from ARASAAC, keep that licence and the footer
-  attribution — they can't be used commercially without ARASAAC's
-  permission.
+  OPTIONAL `## 🙏 Credits` SECTION. Keep it only when the app ships third-party
+  content whose licence needs visible attribution (guia-de-cumplimiento §9.1).
+  Otherwise remove the heading, this comment, its body and the trailing rule.
 -->
 
+Third-party material bundled with or loaded by this app is listed here.
+
+{{CREDITS}}
+
 ---
 
-## 🌐 The Miralante suite — projects in the group
+## 🌐 The Miralante suite — projects in the suite
 
-{{DISPLAY_EN}} is one of **seven apps** in the **Miralante** suite,
-sharing the same author, the same accessibility-first / no-backend
-philosophy and the same deploy story.
+This app is one of **seven apps** in the **Miralante** suite. Apptonomia is the portal that introduces the suite; the apps are peers, each with its own repository.
 
 | Project | What it is | Repository |
 |---|---|---|
-| **Apptonomia** *(portal — landing only, no app)* | Landing page that introduces the Miralante suite | [github.com/{{GIT_ORG}}/apptonomia](https://github.com/{{GIT_ORG}}/apptonomia) |
-| Calculia | Math and logical reasoning | [github.com/{{GIT_ORG}}/calculia](https://github.com/{{GIT_ORG}}/calculia) |
-| Ludia | Adapted games with rules, exercises and matches | [github.com/{{GIT_ORG}}/ludia](https://github.com/{{GIT_ORG}}/ludia) |
-| Memofun | Flashcards built around meaningful learning | [github.com/{{GIT_ORG}}/memofun](https://github.com/{{GIT_ORG}}/memofun) |
-| Okeymoney | Personal finance and everyday autonomy | [github.com/{{GIT_ORG}}/okeymoney](https://github.com/{{GIT_ORG}}/okeymoney) |
-| Routime | Activities for routines and daily-life skills | [github.com/{{GIT_ORG}}/routime](https://github.com/{{GIT_ORG}}/routime) |
-| Sinonimia | Easy-read dictionary | [github.com/{{GIT_ORG}}/sinonimia](https://github.com/{{GIT_ORG}}/sinonimia) |
-| Teclatlon | Touch-typing with a physical keyboard | [github.com/{{GIT_ORG}}/teclatlon](https://github.com/{{GIT_ORG}}/teclatlon) |
-| **{{DISPLAY_EN}}** *(this project)* | **<one-sentence description>** | [github.com/{{GIT_ORG}}/{{REPO}}](https://github.com/{{GIT_ORG}}/{{REPO}}) |
-
-The metaproject CI/CD guide contains the suite-wide matrix; each
-sibling has its own `CI-CD.md` deployment runbook and links back here.
+| **Apptonomia** *(portal — landing only, no app)* | Landing page that introduces the Miralante suite | [github.com/miralante/apptonomia](https://github.com/miralante/apptonomia) |
+| [Calculia](https://calculia.apptonomia.uk/) | Math and logical reasoning | [github.com/miralante/calculia](https://github.com/miralante/calculia) |
+| [Ludia](https://ludia.apptonomia.uk/) | Adapted games with rules, exercises and matches | [github.com/miralante/ludia](https://github.com/miralante/ludia) |
+| [Memofun](https://memofun.apptonomia.uk/) | Flashcards built around meaningful learning | [github.com/miralante/memofun](https://github.com/miralante/memofun) |
+| [Okeymoney](https://okeymoney.apptonomia.uk/) | Personal finance and everyday autonomy | [github.com/miralante/okeymoney](https://github.com/miralante/okeymoney) |
+| [Routime](https://routime.apptonomia.uk/) | Activities for routines and daily-life skills | [github.com/miralante/routime](https://github.com/miralante/routime) |
+| [Sinonimia](https://sinonimia.apptonomia.uk/) | Easy-read dictionary | [github.com/miralante/sinonimia](https://github.com/miralante/sinonimia) |
+| [Teclatlon](https://teclatlon.apptonomia.uk/) | Touch-typing with a physical keyboard | [github.com/miralante/teclatlon](https://github.com/miralante/teclatlon) |

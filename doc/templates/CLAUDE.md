@@ -1,5 +1,41 @@
 # CLAUDE.md — AI agent workflow
 
+## File index
+
+This file has the same structure in every app of the suite. Sections marked
+*fixed* keep their title, number and order, so an agent finds the same rule in
+the same place everywhere. Only the product slots (About this project, the A.1 source table, What this is, Commands and Architecture) and the last section, **Project-specific rules**, hold this app's own content. Every other section has the same text in every app of the suite.
+
+| Order | Section | Kind |
+|---|---|---|
+| 1 | CI/CD and browser tests | fixed |
+| 2 | About this project | product slot: identity in one sentence, pointers to SPEC and technical |
+| 3 | Other projects in the Apptonomia suite | fixed |
+| 4 | Responsive design contract | fixed |
+| 5 | Shared components: one definition (suite-wide) | fixed |
+| 6 | Block A — Workflow: A.1 canonical sources, Scripts layout (suite-wide), A.2 mandatory workflow, A.3 external operations, A.4 out of scope, A.5 after every change; the A.1 table is a product slot | fixed |
+| 7 | Block B — Suite-wide policies: B.1 to B.7 | fixed; the app adds only its own rules |
+| 8 | Project-specific rules | app only, always last |
+
+This file is the operational handbook for AI agents working in this
+repository. It is intentionally short and stable; anything that grows
+beyond a short rule belongs in the canonical sources listed in §A.1.
+
+The document is split in two blocks:
+
+- **Block A — Workflow** (§A.1 … §A.5): rules that govern *how* an
+  agent edits this repo (canonical sources, mandatory workflow,
+  external/destructive operations, scope of the file, triggers after every change).
+- **Block B — Suite-wide policies** (§B.1 … §B.7): inherited rules
+  from the Miralante metaproject that also apply here (service worker
+  cache, language policy, accessibility pointer to `spec.md`,
+  graphify, GEO/AEO/LLMO).
+
+If two sections disagree, the more specific one wins: per-project
+rules in Block A override the suite-wide rules in Block B for the
+project at hand, and a rule about a specific topic wins over a
+general one on the same block.
+
 ## CI/CD and browser tests
 
 Use this repository's configured test commands. See the
@@ -15,38 +51,31 @@ design language.
 
 ## Other projects in the Apptonomia suite
 
-This project is one of seven siblings. The rest of the suite (paths
-relative to this folder, all under `Miralante/`):
+This project is one of seven siblings. The rest of the suite (paths relative to this folder, all under `Miralante/`):
 
 - **Apptonomia** — the metaproject root and the public landing at https://apptonomia.uk/, linking out to each sibling app. Folder: [`../apptonomia/`](../apptonomia/) · CLAUDE.md: [`../apptonomia/CLAUDE.md`](../apptonomia/CLAUDE.md)
 - **Calculia** — math and logical reasoning with short, visual activities. Folder: [`../calculia/`](../calculia/) · CLAUDE.md: [`../calculia/CLAUDE.md`](../calculia/CLAUDE.md)
+- **Ludia** — an extensible catalogue of eight games with rules, exercises and matches. Folder: [`../ludia/`](../ludia/) · CLAUDE.md: [`../ludia/CLAUDE.md`](../ludia/CLAUDE.md)
 - **Memofun** — study flashcards for autonomous review, one idea per card. Folder: [`../memofun/`](../memofun/) · CLAUDE.md: [`../memofun/CLAUDE.md`](../memofun/CLAUDE.md)
 - **Okeymoney** — personal finance and everyday financial autonomy, with a personal-finance simulator. Folder: [`../okeymoney/`](../okeymoney/) · CLAUDE.md: [`../okeymoney/CLAUDE.md`](../okeymoney/CLAUDE.md)
+- **Routime** — everyday activities to train mind and daily-life skills between sessions. Folder: [`../routime/`](../routime/) · CLAUDE.md: [`../routime/CLAUDE.md`](../routime/CLAUDE.md)
 - **Sinonimia** — easy-read dictionary of difficult words, with synonyms and ARASAAC pictograms. Folder: [`../sinonimia/`](../sinonimia/) · CLAUDE.md: [`../sinonimia/CLAUDE.md`](../sinonimia/CLAUDE.md)
 - **Teclatlon** — touch typing on the physical computer keyboard, finger by finger. Folder: [`../teclatlon/`](../teclatlon/) · CLAUDE.md: [`../teclatlon/CLAUDE.md`](../teclatlon/CLAUDE.md)
-- **Routime** — everyday activities to train mind and daily-life skills between sessions. Folder: [`../routime/`](../routime/) · CLAUDE.md: [`../routime/CLAUDE.md`](../routime/CLAUDE.md)
-- **{{DISPLAY_EN}}** *(this project)* — **<one-sentence description of this sibling>**.
 
-This file is the operational handbook for AI agents working in this
-repository. It is intentionally short and stable; anything that grows
-beyond a short rule belongs in the canonical sources listed in §A.1.
+## Responsive design contract
 
-The document is split in two blocks:
+Follow the Apptonomia suite standard: real mobile viewport, fluid container
+padding, no horizontal overflow, and flexible grids that collapse to one
+column when cards no longer have comfortable reading width. Controls must
+fit the viewport, preserve usable touch targets, and avoid fixed heights or
+large empty vertical zones. Check 320px, 375px, 768px and desktop before
+shipping a layout change.
 
-- **Block A — Workflow** (§A.1 … §A.4): rules that govern *how* an
-  agent edits this repo (canonical sources, mandatory workflow,
-  external/destructive operations, scope of the file).
-- **Block B — Suite-wide policies** (§B.1 … §B.5): inherited rules
-  from the Miralante metaproject that also apply here (service worker
-  cache, language policy, accessibility pointer to `spec.md`,
-  graphify, GEO/AEO/LLMO).
+## Shared components: one definition (suite-wide)
 
-If two sections disagree, the more specific one wins: per-project
-rules in Block A override the suite-wide rules in Block B for the
-project at hand, and a rule about a specific topic wins over a
-general one on the same block.
-
----
+The rule is defined once in [the Shared components section of the Apptonomia CLAUDE.md](../apptonomia/CLAUDE.md#shared-components-one-definition-suite-wide):
+a component used by two pages is defined once, in the app's shared stylesheet, and never copied into a page's own stylesheet.
+Each app names its own shared stylesheet, if it has one, in its Project-specific rules.
 
 ## Block A — Workflow
 
@@ -61,23 +90,11 @@ location.
 |---|---|
 | Product, audience, accessibility rules, non-negotiable principles | [`doc/en/spec.md`](doc/en/spec.md) ↔ [`doc/es/spec.md`](doc/es/spec.md) |
 | Project roles (user, support, build) and who reads what first | [`doc/en/roles.md`](doc/en/roles.md) ↔ [`doc/es/roles.md`](doc/es/roles.md) |
-| Architecture, structure, activity anatomy, APIs, contracts, tests, deploy | [`doc/en/technical.md`](doc/en/technical.md) ↔ [`doc/es/tecnico.md`](doc/es/tecnico.md) |
-| Internationalization | [`doc/en/i18n.md`](doc/en/i18n.md) ↔ [`doc/es/i18n.md`](doc/es/i18n.md) |
-| Activity catalog | [`doc/en/activities.md`](doc/en/activities.md) ↔ [`doc/es/actividades.md`](doc/es/actividades.md) |
-| Coverage and therapeutic guidance | [`doc/en/team.md`](doc/en/team.md) ↔ [`doc/es/equipo.md`](doc/es/equipo.md) |
-| Roadmap and closed product decisions | Git only: every PR leaves a message; reconstruct with `git log`. |
+| Architecture, structure, APIs, tests, deploy | [`doc/en/technical.md`](doc/en/technical.md) ↔ [`doc/es/tecnico.md`](doc/es/tecnico.md) |
+| Internationalization | [`doc/en/I18N.md`](doc/en/I18N.md) ↔ [`doc/es/I18N.md`](doc/es/I18N.md) |
 | Human contribution flow | [`CONTRIBUTING.md`](CONTRIBUTING.md) ↔ [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) |
+| Cloudflare deploy and CI | [`CI-CD.md`](CI-CD.md) |
 | AI agent operational flow | `CLAUDE.md` (this file) |
-| Cloudflare deploy / cache contract (network-first vs cache-first SW) | [`CI-CD.md`](CI-CD.md) |
-| Contents / TOC | [`doc/en/contents.md`](doc/en/contents.md) ↔ [`doc/es/contenidos.md`](doc/es/contenidos.md) |
-| Doc index | [`doc/en/index.md`](doc/en/index.md) ↔ [`doc/es/indice.md`](doc/es/indice.md) |
-| Quick guide | [`doc/en/quick-guide.md`](doc/en/quick-guide.md) ↔ [`doc/es/guia-rapida.md`](doc/es/guia-rapida.md) |
-
-> Note: the template lists only the docs that exist as files at
-> `doc/<lang>/` in the sibling repo. Memofun adds three deck-creation
-> guides (`ai-creating-decks-guide.md`, `internal-creating-decks-guide.md`,
-> `chat-ai-creating-decks-guide.md` and their Spanish mirrors) — those
-> are project-specific, not part of the cross-project pattern.
 
 #### What this is
 
@@ -94,78 +111,18 @@ it is the source of truth, not this file.
 
 ## Scripts layout (suite-wide)
 
-Every app of the suite organises `scripts/` the same way, so a script that
-lives in one app can be found in the same place in the others:
-
-| Folder | What lives there |
-|---|---|
-| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
-| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
-| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
-| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
-| `scripts/dev/` | local servers, git hooks and housekeeping |
-| `scripts/one-off/` | one-shot scripts, kept for the record |
-
-The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
-`npm run test:sw`, `npm run test:sw-redirects`, `npm run test:offline`);
-the folder only says what kind of script it is. `scripts/ingest/` (the content
-pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
-kit in apptonomia) are app-specific.
-
-The root of `scripts/` is not a dumping ground: it holds only the entry
-points that run other scripts. Apptonomia keeps one there
-(`apptonomia/scripts/sync-graphify-skill.js`, the CLI that drives `graphify update` and
-the meta-graph builder); in every other app the root is empty. Everything
-else belongs to a folder.
-
-The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
-apps by `apptonomia/scripts/suite/sync-suite-test-kit.js`, `apptonomia/scripts/suite/sync-check-common.js` and
-`apptonomia/scripts/suite/sync-suite-crawler.js`. Edit the canonical file and run the sync;
-never edit a copy by hand.
+The layout of `scripts/` is defined once, in the [Scripts layout section of the Apptonomia CLAUDE.md](../apptonomia/CLAUDE.md#scripts-layout-suite-wide):
+the standard folders, the npm script names, what may stay at the root of `scripts/`, and how the canonical kit is synced.
+Change that section, not a copy here.
 
 #### Commands
 
-There is no build step and no runtime dependency — it's plain
-HTML/CSS/JS served as static files. `package.json` only names the
-commands; it has no dependencies (Playwright is the machine-wide
-install, never a project dependency).
+<!-- Guidance: one intro paragraph (is there a build step, what runs the app), then one list item per command the app offers, with what it checks. Put the full validation and deploy flow in CI-CD.md, not here. -->
+{{BUILD_SENTENCE}}
 
-- **Preview**: `npm run serve` (or `node scripts/dev/serve.js`), then open
-  http://127.0.0.1:8080/. This is the canonical test server of the suite:
-  it replicates Cloudflare Pages (CSP from `_headers`, folder → index.html,
-  `404.html` with a 404 status). The 404 page is served at the URL that
-  was asked for and never redirects — its links are root-absolute.
-- **Structural checks**: `npm run lint` (`scripts/checks/check.js`) — JS syntax,
-  es/en key parity, the `data-i18n` keys of every page, `sw.js` ↔ disk
-  parity both ways, `.assetsignore`, and leftover bootstrap placeholders.
-  Read the script before changing the file layout — it encodes the
-  invariants that layout relies on.
-- **Shared markup**: `npm run lint:markup`
-  (`scripts/checks/suite-markup.js`) — the header/footer of every page.
-- **Browser tests**: `npm run test:ui` — the Playwright specs in `tests/`,
-  in real Chromium. `tests/smoke.spec.js` is the canonical smoke (home +
-  settings drawer with the language row, no horizontal scroll at 320 px,
-  404 with its status); the app's own flows go in `tests/app.spec.js`.
-- **Service-worker smoke**: `npm run test:sw` (`scripts/checks/smoke-sw.js`) —
-  every `FILES` entry of `sw.js` must load, or the install fails for
-  every reader; it also checks that `404.html` does not redirect.
-- **Crawler** (optional): if the app adopts the suite crawler
-  (`scripts/browser/ui-smoke.js`), declare the gate
-  `"test:crawl": "node scripts/browser/ui-smoke.js"`. Until the app ships that
-  file there is no `test:crawl` gate — a gate pointing at a missing
-  file is worse than no gate.
-
-**The gate names are the contract of the suite, not the technology
-behind them.** `test:ui` is always the Playwright suite and `test:crawl`
-is always the crawler; the old name `test:playwright` does not exist.
-
-CI (`.github/workflows/validate.yml`) runs `npm run lint`,
-`npm run lint:markup`, `node scripts/checks/check-version-bump.js`,
-`node scripts/checks/scan-secrets.js`, `npm run test:sw` and
-`npm run test:ui`. The same workflow runs on pull requests and pushes to
-the production branch. Do not push if a required gate fails, is missing, or
-could not be run. See [`CI-CD.md`](CI-CD.md) for the complete validation and
-Cloudflare deployment flow.
+- **Preview**: {{PREVIEW_COMMAND}} — {{PREVIEW_DESCRIPTION}}.
+- **Validate**: {{VALIDATE_COMMAND}} — {{VALIDATE_DESCRIPTION}}.
+- **Tests**: {{TEST_COMMANDS}} — {{TEST_DESCRIPTION}}.
 
 #### Architecture
 
@@ -214,7 +171,7 @@ belongs to the in-flight work before adding new changes.
 
 #### A.2.3 Before finishing
 
-1. Always run `npm run lint` (and `npm run lint:markup`).
+1. Always run `npm run lint` (and `npm run lint:markup`). The full list of triggers is in §A.5.1.
 2. If this project ships a service worker (see §B.1): bump `VERSION`
    in `sw.js` whenever a cached file changes, and add any new file to
    `FILES`. Run `node scripts/checks/check-version-bump.js` to verify the
@@ -233,7 +190,7 @@ belongs to the in-flight work before adding new changes.
 
 - A deploy (even to a temporary Cloudflare Pages preview) is a
   network operation: request explicit approval before running it.
-  Commands are in `technical.md` §12.5.
+  Deploy commands are in the project's technical guide.
 - Never publish, push, or open/close external resources without an
   explicit request or authorization.
 - Never delete or revert changes from the user or another session to
@@ -248,6 +205,48 @@ history lives in Git; `CLAUDE.md` must stay brief, operational,
 and stable.
 
 ---
+**Size and placement.** This file holds what an agent must know on every task: the project's identity, its commands, its non-negotiable rules and pointers to the canonical sources. A procedure, a content ruleset or a reference table longer than about 40 lines does not belong here. It moves to the project's technical or internal guide, in both languages, and this file keeps a pointer plus only the rules that must be seen before every action (for example a hard prohibition). Review the file when a section grows past that size.
+
+### A.5 After every change: triggers and development practices
+
+Every change, however small, runs the triggers that match it before it is
+reported as done. Report only the checks you actually ran (§A.2.3).
+
+#### A.5.1 Triggers
+
+| If the change… | Then, before reporting it done |
+|---|---|
+| touches any source file | run `npm run lint` and the tests that cover that file; read the diff once more |
+| changes a file listed in `sw.js` `FILES`, or adds one | bump `VERSION`, add the new shipped file to `FILES`, run `node scripts/checks/check-version-bump.js` (§B.1) |
+| changes user-visible text | change every supported locale in the same change and run the i18n check (§B.2); keep the easy-read and public-wording rules (§B.3) |
+| changes behaviour, a rule or the data format | update the canonical doc first (SPEC or technical, both languages), then the code; never write the rule into this file |
+| adds, moves or renames a file, folder or script | update the links that point to it and the Scripts layout if a script moved |
+| changes a shared file copied from elsewhere (engines, shared components, checks) | edit the canonical source and run its sync script; never edit the copy by hand |
+| changes the data a derived file is built from | rebuild the derived files with their script and run the manifest check |
+| changes dependencies or server config (`package.json`, `wrangler`, `_headers`, `_redirects`) | run the lint and ask before any deploy (§A.3) |
+| is documentation only | check the links; no code gate is needed |
+
+#### A.5.2 Development practices
+
+- **Naming.** Identifiers, comments and commit messages are in English
+  (§B.2). Files and folders are lowercase kebab-case. A translated mirror keeps
+  the stem of its canonical file (the pairs are listed in §A.1). Name things for
+  what they are, not for the task that created them.
+- **Commits.** Commit only when the user asks. Group the changes into coherent
+  commits: one feature, one fix, one documentation update or one dependency
+  bump each. Do not mix unrelated changes. A generated file goes in the same
+  commit as the source change that produced it. Write the subject in the
+  imperative, up to 72 characters, and explain the why in the body when it is
+  not obvious.
+- **Scope.** Keep each change minimal and on target. No refactors or
+  reformatting in code the task does not touch.
+- **Gates.** Never skip a hook or a gate (`--no-verify`, a disabled check). If a
+  gate fails, fix the cause or report it; do not work around it.
+- **Parallel work.** Read a file again before editing it, reconcile with any
+  change made since you read it, and never overwrite work that is not yours (§A.2).
+- **Secrets.** Never commit credentials, tokens or keys. Use environment
+  variables and check `.gitignore` before adding a file.
+- **Push and deploy.** Push and deploy only with explicit approval (§A.3).
 
 ## Block B — Suite-wide policies
 
@@ -260,10 +259,7 @@ and stable.
 
 ### B.1 Service worker cache
 
-This project ships a service worker. **Behavior**: `sw.js` is
-**network-first for page navigations** (a deploy reaches readers on
-their next visit) and **cache-first for every other file in
-`FILES`** (fast, and it works offline).
+This project ships a service worker. **Behavior**: `sw.js` is **network-first for every file in `FILES`** (a deploy reaches readers on their next visit). The cache answers only when the network is unreachable, so the app still works offline.
 
 **The cache is silent and persistent**. The developer sees a
 change on a hard refresh, but users with the PWA installed keep
@@ -278,8 +274,7 @@ new `VERSION` is a new cache filled from the network
 file** (i.e. anything in `FILES` / `ARCHIVOS`, or a new file that
 should be cached):
 
-- Edit `sw.js` and increment the `VERSION` literal (e.g.
-  `{{SLUG}}-vN` → `{{SLUG}}-vN+1`).
+- Edit `sw.js` and increment the `VERSION` literal (for example `app-v3` → `app-v4`).
 - Add any new file to `FILES` / `ARCHIVOS` at the same time.
 - Run `node scripts/checks/check-version-bump.js` to verify the bump is
   consistent with the changes.
@@ -291,31 +286,18 @@ serving the old version after a deploy". Full contract:
 
 ### B.2 Language policy
 
-- **UI**: multilingual. Default locales are **Spanish (`es`)** and
-  **English (`en`)**; `en` is the default and fallback when a key is
-  missing or the detected locale is unsupported.
-- **Technical code**: **always English** — variables, functions,
-  identifiers, comments, and commit messages. UI text lives in
-  `strings.<locale>.js`, but dictionary **keys** are code and must be
-  English.
-- **Product changes apply to all locales by default**: any change to
-  product content (UI strings, labels, copy, dates, activities,
-  catalog entries, documentation aimed at end users or support staff,
-  etc.) **must be applied to every supported locale** — at minimum
-  `es` and `en`. Spanish (`es`) is the source of truth when not
-  dictated otherwise; English (`en`) must keep parity. If a new locale
-  is added, the same change applies there too. Never ship a product
-  change that exists only in one language.
-- Full policy (App.i18n core, number/time formatting, landing
-  selector, recipe to add a locale):
-  [`doc/en/i18n.md`](doc/en/i18n.md) ↔
-  [`doc/es/i18n.md`](doc/es/i18n.md) and
-  [`doc/en/technical.md`](doc/en/technical.md) §6.
+- **Project language: English (`en`).** Code, identifiers, comments, commit messages and dictionary keys are in English. `en` is also the default UI language and the fallback when a key is missing or the detected locale is unsupported.
+- **Content language: Spanish (`es`).** Spanish is the source of truth for the content (copy, lessons, activities, didactic text). The English version exists because the project is multilingual, and it must keep parity with Spanish.
+- **UI**: multilingual. Every visible string must exist in both `es` and `en`; UI text lives in `strings.<locale>.js` (or the equivalent locale files) and is never hardcoded in `app.js` or `index.html`.
+- **Product changes apply to all locales by default**: any change to product content must be applied to every supported locale, at minimum `es` and `en`. Never ship a product change that exists only in one language.
+- Full policy (App.i18n core, number/time formatting, recipe to add a locale): [`doc/en/I18N.md`](doc/en/I18N.md) ↔ [`doc/es/I18N.md`](doc/es/I18N.md) and [`doc/en/technical.md`](doc/en/technical.md) §6.
 
-### B.3 Accessibility & public-facing wording (pointer)
+### B.3 Accessibility and public-facing wording
+
+**Interface rule (agents):** never write "discapacidad intelectual" or "intellectual disability" in anything the end user sees or hears: UI, strings, about and legal pages, voice, alt text, activity content. Use only the euphemism "usuario/persona tipo" there. The full term may appear in internal documents.
 
 The canonical source for UNE 153101 / easy-read, WCAG AA + AAA
-baseline, and the public-facing "persona tipo" euphemism is
+baseline, and the public-facing "usuario/persona tipo" euphemism is
 [`doc/en/spec.md`](doc/en/spec.md) §3.3 / §3.4 / §3.6 / §5 (mirror
 [`doc/es/spec.md`](doc/es/spec.md)). Per `§A.1`, those are the
 authoritative documents for product, audience and accessibility
@@ -347,52 +329,52 @@ community structure, and cross-file relationships.
 This project follows the suite-wide GEO/AEO/LLMO layers defined in
 [`../apptonomia/doc/en/guia-de-cumplimiento.md` §7](../apptonomia/doc/en/guia-de-cumplimiento.md#7-geo-aeo-and-llmo-search--answer-engine--and-llm-visibility)
 ↔ [`../apptonomia/doc/es/guia-de-cumplimiento.md` §7](../apptonomia/doc/es/guia-de-cumplimiento.md#7-geo-aeo-y-llmo-presencia-en-buscadores-answer-engines-y-llms)
-and summarised in [`../apptonomia/CLAUDE.md` §B.6](../apptonomia/CLAUDE.md#b6-geo-aeo-and-llmo-search--answer-engine--and-llm-visibility):
+and summarised in [`../apptonomia/CLAUDE.md` §B.5](../apptonomia/CLAUDE.md#b5-geo-aeo-and-llmo-search--answer-engine--and-llm-visibility):
 
-- **GEO** — six `<meta name="DC.*">` rendered by `scripts/build/build-head.js`
+- **GEO** — six `<meta name="DC.*">` rendered by `apptonomia/scripts/build/build-head.js`
   from `app.config.json > dc*` (geography-agnostic, Dublin Core).
 - **AEO** — `FAQPage` JSON-LD injected into the existing `@graph` by
-  `scripts/build/build-head.js`, with 3–5 `{question, answer}` pairs sourced
+  `apptonomia/scripts/build/build-head.js`, with 3–5 `{question, answer}` pairs sourced
   from `app.config.json > faq[]`. No visible FAQ block on the landing.
 - **LLMO** — `/llms.txt` at the project root, linked from `<head>`
   via `<link rel="alternate" type="text/markdown">`, generated by
-  `scripts/build/build-llms-txt.js` from `app.config.json > llms*`. Plus a
+  `apptonomia/scripts/build/build-llms-txt.js` from `app.config.json > llms*`. Plus a
   known-AI-crawler allowlist (GPTBot, ClaudeBot, CCBot, Google-Extended,
   Applebot-Extended, PerplexityBot, anthropic-ai, cohere-ai, Claude-Web)
   in `robots.txt`.
 
-When the app adopts `app.config.json` + `scripts/build/build-head.js`, add
+When the app adopts `app.config.json` + `apptonomia/scripts/build/build-head.js`, add
 the four gates (Dublin Core count, `FAQPage` node, `llms.txt`
 existence, AI-crawler UA list) to `scripts/checks/check.js`: the scaffold's
 check.js does not carry them yet, because a new app has no SEO head. The
 canonical source for the policy is the metaproject's guide §7.
 
-### B.6 Estrellas (motor común)
+### B.6 Stars (shared engine)
 
-Si la app muestra estrellas, usa `js/stars-engine.js` (`window.ApptonomiaStars`):
-logros cada 10 y el objetivo “a por” es el siguiente múltiplo de 5. No copies la lógica;
-el fichero es idéntico en todas las apps y lo mantiene el metaproyecto
-(`apptonomia/scripts/suite/sync-stars-engine.js`). Pon las frases en `strings.<locale>.js`
-(`stars.reached`, `stars.goal`) y muestra la línea con `ApptonomiaStars.goal(el, total, strings)`.
-`js/app.js` llama a `ApptonomiaStars.useStorageKey('{{SLUG}}:stars:last')` para que
-el cajón del ⚙️ borre también ese dato.
-Añade la clase `.stars-goal` (display block, un poco más pequeña) en la hoja compartida.
-La pantalla de logro (`App.feedback.celebrate`) pone como felicitación la frase
-`core.starEarned` («¡Has ganado una estrella!»): defínela en `strings.<locale>.js`
-y el bloque compartido la escribirá por ti, sustituyendo al «¡Has terminado!»
-genérico; si la activity tiene su propio mensaje, este se queda detrás.
+If the app shows stars, use the shared engine `assets/js/stars-engine.js` (`window.ApptonomiaStars`). Its rules are the same in every app: an achievement at every multiple of 10, and the next goal is the nearest multiple of 5 above the total. Do not copy the logic. The file is identical in every app and the metaproject maintains it: `node apptonomia/scripts/suite/sync-stars-engine.js --apply`.
 
-### B.7 Recompensas (política común)
+Keep the phrases in the app's locale strings and render the goal line with `ApptonomiaStars.goal(el, total, strings)`. Where the app keeps its last celebrated total, pass that storage key to `ApptonomiaStars.useStorageKey(key)` so the ⚙️ drawer's reset clears it too. Add a `.stars-goal` class (display block, slightly smaller) to the app's shared stylesheet.
 
-Toda app de la suite sigue la misma política general de recompensas;
-solo cambian sus particularidades (qué se premia y con qué hitos). La
-política completa está en `apptonomia/doc/es/spec.md` §2.6. En resumen:
+The achievement screen uses the phrase `core.starEarned` ("You earned a star!") as its congratulation. Define it in the locale strings.
 
-- Estrellas por actividad completada; nunca se restan (motor `js/stars-engine.js`, B.6).
-- Logros = hitos calculados del progreso guardado, con catálogo propio de la app.
-- Sin presión: nada de rachas de días, cronómetros, plazos, vidas ni pérdidas.
-- Sin comparación entre personas.
-- Un logro nuevo se anuncia una sola vez, al terminar la actividad, con un aviso neutro. No hay página para perseguirlos ni aparecen en "Sobre la app".
-- Se guardan solo en el dispositivo, con la fecha de la primera vez.
-- Motor común: `js/achievements-engine.js` (`window.ApptonomiaAchievements`), copia idéntica del canónico `apptonomia/scripts/suite/achievements-engine.js`. Las reglas van en `js/achievements-catalog.js`, y los textos en `strings.<locale>.js` (`achievementNew`, `achievement<Id>`, `achievement<Id>Desc`).
-- Mantén las copias con `node apptonomia/scripts/suite/sync-achievements-engine.js --apply`.
+### B.7 Rewards (common policy)
+
+If the app gives rewards, it follows this policy. An app without rewards says so in its Project-specific rules.
+
+Every app follows the same general rewards policy; only what is rewarded and the milestones differ. The full policy is in [`apptonomia/doc/en/spec.md` §2.6](../apptonomia/doc/en/spec.md#26-rewards-one-common-policy-per-app-particularities). In short:
+
+- Stars for completed activities. Stars are never subtracted (engine, B.6).
+- Achievements are milestones calculated from saved progress, from the app's own catalogue passed to `ApptonomiaAchievements.create`.
+- No pressure: no timers, day streaks, deadlines, lives or losses.
+- No comparison between people.
+- A new achievement is announced once, when the activity ends, with a neutral notice. There is no page to chase them.
+- Saved only on the device, with the date of the first time.
+- Shared engine: `assets/js/achievements-engine.js` (`window.ApptonomiaAchievements`), a byte-identical copy of `apptonomia/scripts/suite/achievements-engine.js`. Keep the copies in sync with `node apptonomia/scripts/suite/sync-achievements-engine.js --apply`.
+
+## Project-specific rules
+
+<!-- Optional: if the app has canonical documents beyond the seven A.1 rows, list them in a
+     "### Other canonical sources (this app)" table at the start of this section. -->
+
+<!-- App only. Rules that only this app has. Keep them short: a long procedure or
+ruleset moves to the technical or internal guide, in both languages (§A.4). -->

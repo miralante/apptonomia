@@ -32,7 +32,6 @@ propio dispositivo.
 ---
 
 ## 📖 Acerca de
-
 <Un párrafo (3–5 frases) que describa qué es {{DISPLAY_ES}},
 para quién es y qué la diferencia de otros enfoques para el
 mismo problema. Ancla la descripción en la experiencia concreta
@@ -57,7 +56,6 @@ README de forma que pueda divergir de la especificación.
 ---
 
 ## 🎯 Objetivos
-
 <Lista con 3–5 objetivos concretos que {{DISPLAY_ES}} busca
 cumplir. Cada objetivo debe ser:**
 
@@ -85,7 +83,6 @@ especificación se vuelven responsabilidades.
 ---
 
 ## 👥 Audiencia y roles
-
 {{DISPLAY_ES}} está pensada para una **persona tipo** —
 <una frase corta que describa a la audiencia en lenguaje no
 clínico y no técnico>. La especificación real del producto
@@ -107,16 +104,7 @@ Descripción completa de los roles:
 
 ---
 
-## 🚀 Pruébalo en vivo
-
-{{DISPLAY_ES}} está desplegada en **[{{DOMAIN}}](https://{{DOMAIN}})** —
-ábrela en un navegador, instálala en la pantalla de inicio para
-usarla sin conexión, y empieza. Sin cuentas, sin telemetría.
-
----
-
 ## ✨ Características
-
 {{DISPLAY_ES}} es **<one-line shape description>**: <two-to-five
 short bullet points about what it actually does>.
 
@@ -134,8 +122,7 @@ short bullet points about what it actually does>.
 
 ---
 
-##  Documentación
-
+## 📚 Documentación del proyecto (bilingüe)
 Toda la documentación del proyecto está en la carpeta `doc/`:
 
 | Idioma | Punto de entrada |
@@ -166,7 +153,6 @@ Según tu rol y perfil, te interesa una u otra documentación:
 ---
 
 ## 🛠️ Añadir o ampliar contenido
-
 <If the sibling has a catalogue: describe the catalogue parity
 rule that ties tools/<slug>/ on disk, the cards in
 index.html, the rows in settings/index.html, and the
@@ -192,7 +178,6 @@ sección.>
 ---
 
 ## ✅ Validar cambios
-
 Antes de cada push, estas comprobaciones obligatorias deben pasar:
 
 ```bash
@@ -238,7 +223,6 @@ que traen ese fichero.
 ---
 
 ## ☁️ Despliegue
-
 {{DISPLAY_ES}} es un sitio totalmente estático (HTML/CSS/JS, sin
 paso de build), por lo que se envía directamente a
 **[Cloudflare Workers (static
@@ -257,7 +241,6 @@ falta ningún workflow extra.
 ---
 
 ## 🛡️ Seguridad
-
 {{DISPLAY_ES}} es un sitio estático puramente del lado del cliente:
 sin backend, sin base de datos, sin telemetría, sin runtime de
 terceros. El modelo de amenaza es esencialmente "lo que una página
@@ -269,13 +252,11 @@ vulnerabilidad de forma privada.
 ---
 
 ## 📄 Licencia
-
 GNU AGPL v3.0 — ver [`LICENSE`](LICENSE).
 
 ---
 
 ## 🤝 Contribuir
-
 Issues y pull requests son bienvenidos. Ver
 [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) para el flujo de trabajo
 (y [`CONTRIBUTING.md`](CONTRIBUTING.md) para la versión en inglés).
@@ -338,8 +319,19 @@ Todas las personas participantes deben seguir
 
 ---
 
-## 🌐 La suite Miralante — proyectos del grupo
+## 🧹 Mantenimiento
+Este repositorio no tiene `node_modules` ni artefactos de compilación. Para limpiar la caché PWA local durante el desarrollo, desregistra el service worker desde las DevTools (`Application → Service workers → Unregister`) y borra los datos del sitio.
 
+---
+
+## 🙏 Créditos
+<!-- Opcional: mantén esta sección solo si algún contenido de terceros necesita atribución visible (guia-de-cumplimiento §9.1). -->
+
+{{CREDITS}}
+
+---
+
+## 🌐 La suite Miralante — proyectos del grupo
 {{DISPLAY_ES}} es una de las **siete apps** de la suite
 **Miralante**, que comparten autor, la misma filosofía de
 accesibilidad sin backend, y la misma historia de despliegue.

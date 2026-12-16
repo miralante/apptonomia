@@ -74,7 +74,7 @@ doc/templates/
 │   ├── css/locale-picker.css
 │   ├── fonts/                 ← Atkinson Hyperlegible, Nunito (OFL)
 │   └── icons/icon.svg         ← placeholder logo / PWA icon
-├── sw.js / manifest.json      ← PWA: network-first pages, cache-first files
+├── sw.js / manifest.json      ← PWA: network-first, cache as offline fallback
 ├── _headers / wrangler.toml / .assetsignore   ← Cloudflare
 ├── package.json               ← commands only, no dependencies
 │                                 (lint, lint:markup, serve, test:sw, test:ui)
