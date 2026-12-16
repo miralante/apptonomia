@@ -162,5 +162,8 @@ jobs:
       - name: Compare all shared suite components in Apptonomia
         run: node scripts/suite/check-drift.js --app . --project apptonomia
 
+      - name: Check the shared README sections against the template
+        run: node scripts/suite/readme-sections.js --check --app . --app-id apptonomia
+
       - name: Compare all shared suite components in the app template
         run: node scripts/suite/check-drift.js --app doc/templates --project template

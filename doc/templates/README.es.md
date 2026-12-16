@@ -213,47 +213,32 @@ que traen ese fichero.
 ---
 
 ## ☁️ Despliegue
-{{DISPLAY_ES}} es un sitio totalmente estático (HTML/CSS/JS, sin
-paso de build), por lo que se envía directamente a
-**[Cloudflare Workers (static
-assets)](https://developers.cloudflare.com/workers/static-assets/)**
-a través de su integración integrada con GitHub. Las cabeceras de
-seguridad HTTP viven en [`_headers`](_headers), y los metadatos
-del proyecto en [`wrangler.toml`](wrangler.toml). Ver
-[`CI-CD.md`](CI-CD.md) para el runbook completo
-(rebuild, rollback, dominio personalizado, rotación de
-credenciales).
 
-Los pull requests obtienen automáticamente una URL de preview en
-`{{SLUG}}-<branch>.<account-subdomain>.workers.dev` — no hace
-falta ningún workflow extra.
+Este proyecto es un sitio totalmente estático (HTML/CSS/JS, sin necesidad de paso de build para ejecutarlo), por lo que se publica directamente en **[Cloudflare Workers (static assets)](https://developers.cloudflare.com/workers/static-assets/)** mediante su integración nativa con GitHub. Las cabeceras de seguridad HTTP están en [`_headers`](_headers) y los metadatos del proyecto en [`wrangler.toml`](wrangler.toml). Consulta [`CI-CD.md`](CI-CD.md) para el runbook completo (rebuild, rollback, dominio propio, rotación de credenciales).
 
 ---
+
 
 ## 🛡️ Seguridad
-{{DISPLAY_ES}} es un sitio estático puramente del lado del cliente:
-sin backend, sin base de datos, sin telemetría, sin runtime de
-terceros. El modelo de amenaza es esencialmente "lo que una página
-maliciosa offline podría hacer sobre el mismo origen", algo que el
-navegador ya aísla. Ver [`SECURITY.es.md`](SECURITY.es.md) (o
-[`SECURITY.md`](SECURITY.md)) para cómo reportar una posible
-vulnerabilidad de forma privada.
+
+Este proyecto es un sitio estático puramente del lado del cliente: sin backend, sin base de datos, sin telemetría y sin runtime de terceros. El modelo de amenaza es, esencialmente, «lo que una página maliciosa sin conexión podría hacer sobre el mismo origen», algo que el navegador ya aísla. Consulta [`SECURITY.es.md`](SECURITY.es.md) (o [`SECURITY.md`](SECURITY.md)) para saber cómo reportar de forma privada un posible problema.
 
 ---
 
+
 ## 📄 Licencia
+
 GNU AGPL v3.0 — ver [`LICENSE`](LICENSE).
 
 ---
 
+
 ## 🤝 Contribuir
-Issues y pull requests son bienvenidos. Ver
-[`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) para el flujo de trabajo
-(y [`CONTRIBUTING.md`](CONTRIBUTING.md) para la versión en inglés).
-Todas las personas participantes deben seguir
-[`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md).
+
+Las issues y las pull requests son bienvenidas. Consulta [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) para el flujo de trabajo (y [`CONTRIBUTING.md`](CONTRIBUTING.md) para la versión en inglés). Se espera que todas las personas participantes sigan [`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md).
 
 ---
+
 
 <!--
   ┌─────────────────────────────────────────────────────────────────┐
@@ -310,9 +295,11 @@ Todas las personas participantes deben seguir
 ---
 
 ## 🧹 Mantenimiento
-Este repositorio no tiene `node_modules` ni artefactos de compilación. Para limpiar la caché PWA local durante el desarrollo, desregistra el service worker desde las DevTools (`Application → Service workers → Unregister`) y borra los datos del sitio.
+
+`node_modules` y los artefactos de compilación están ignorados por git y nunca se suben al repositorio. Para limpiar la caché PWA local durante el desarrollo, desregistra el service worker desde DevTools (`Application → Service workers → Unregister`) y borra los datos del sitio.
 
 ---
+
 
 ## 🙏 Créditos
 <!-- Opcional: mantén esta sección solo si algún contenido de terceros necesita atribución visible (guia-de-cumplimiento §9.1). -->
