@@ -1,4 +1,40 @@
-# CLAUDE.md — Miralante metaproject
+# CLAUDE.md — AI agent workflow
+
+## File index
+
+This file has the same structure in every app of the suite. Sections marked
+*fixed* keep their title, number and order, so an agent finds the same rule in
+the same place everywhere. Only the product slots (About this project, the A.1 source table, What this is, Commands and Architecture) and the last section, **Project-specific rules**, hold this app's own content. Every other section has the same text in every app of the suite.
+
+| Order | Section | Kind |
+|---|---|---|
+| 1 | CI/CD and browser tests | fixed |
+| 2 | About this project | product slot: the metaproject in one sentence |
+| 3 | Other projects in the Apptonomia suite | fixed; the seven siblings are listed in §A.1.1 |
+| 4 | Responsive design contract | fixed |
+| 5 | Shared components: one definition (suite-wide) | fixed |
+| 6 | Block A — Workflow: A.1 canonical sources, Scripts layout (suite-wide), A.2 mandatory workflow, A.3 external operations, A.4 out of scope, A.5 after every change; the A.1 table is a product slot | fixed |
+| 7 | Block B — Suite-wide policies: B.1 to B.7 | fixed; the app adds only its own rules |
+| 8 | Project-specific rules | app only, always last |
+
+This file is the operational handbook for AI agents working in this
+repository. It is intentionally short and stable; anything that grows
+beyond a short rule belongs in the canonical sources listed in §A.1.
+
+The document is split in two blocks:
+
+- **Block A — Workflow** (§A.1 … §A.5): rules that govern *how* an
+  agent edits the metaproject (canonical sources, mandatory workflow,
+  external/destructive operations, scope of the file, triggers after every change).
+- **Block B — Suite-wide policies** (§B.1 … §B.7): rules that govern
+  *what* the suite does (cache contract across siblings, language,
+  accessibility & public-facing wording, meta-graph, GEO/AEO/LLMO;
+  stars and rewards do not apply to the landing).
+
+If two sections disagree, the more specific one wins: per-project
+rules in Block A override the suite-wide rules in Block B for the
+project at hand, and a rule about a specific topic wins over a
+general one on the same block.
 
 ## CI/CD and browser tests
 
@@ -8,39 +44,13 @@ for the full test matrix, release steps, and Cloudflare deployment process.
 
 ## About this project
 
-Apptonomia is the **metaproject root** of the Miralante suite: it hosts the public landing at `https://apptonomia.uk/` (one card per sibling app linking out to its own domain) and the cross-project plumbing that ties the seven siblings together — the meta-graph at `graphify-out-meta/`, the cross-repo sync scripts, and this operational handbook. It does not ship a product of its own; its scope is the suite as a whole.
+Apptonomia is the **metaproject root** of the Miralante suite: it hosts the public landing at `https://apptonomia.uk/` and the cross-project plumbing (sync scripts, the meta-graph, this handbook). It ships no product of its own.
 
-For per-project guidance (Calculia, Ludia, Routime, Okeymoney, Sinonimia, Memofun, Teclatlon), read each sibling's own `CLAUDE.md`.
+## Other projects in the Apptonomia suite
 
-This file provides guidance to Claude Code (claude.ai/code) when working
-at the level of the **Miralante metaproject** — that is, when operating
-across the seven sibling projects under `Miralante/`, not inside one
-specific product. For per-project guidance, read each project's own
-`CLAUDE.md`.
+The seven siblings (Calculia, Ludia, Memofun, Okeymoney, Routime, Sinonimia, Teclatlon) are listed with their folders and CLAUDE.md files in §A.1.1. For per-project guidance, read each sibling's own `CLAUDE.md`; never auto-edit a sibling from here.
 
-> **Workspace double role (apptonomia only).** This `apptonomia/`
-> workspace plays two roles at once: (1) the **metaproject root** of
-> the Miralante suite — it carries the cross-project plumbing
-> (`scripts/sync-graphify-skill.js`, the `graphify-out-meta/` index,
-> this `CLAUDE.md`); and (2) the **public landing** at
-> `https://apptonomia.uk/` — `index.html` here is the portal page users
-> see first, with one card per sibling linking out to its own domain.
-> SEO metadata, Open Graph, JSON-LD `ItemList`, and the multilingual
-> landing copy (`js/strings.es.js`, `js/strings.en.js`) live alongside
-> the cross-project plumbing. Edits to this repo's landing
-> (`index.html`, `js/strings.*.js`, SEO meta, the JSON-LD suite list)
-> are in scope here, but they must not bleed into the siblings: the
-> landing links out to each sibling's domain, it doesn't ship their
-> code. If the user names a sibling project ("calculia", "memofun", …)
-> or the task is product-level inside a sibling, switch to that
-> sibling's own `CLAUDE.md` and treat edits as scoped to that sibling —
-> never auto-edit other siblings.
-
-This file is intentionally short and stable; anything that grows
-beyond a short rule belongs in the canonical sources listed in §A.1
-or in the sibling project's own `CLAUDE.md`.
-
-### Suite-wide responsive design contract
+## Responsive design contract
 
 Every suite page, including this landing and every new sibling, must use
 UTF-8 (`<meta charset="UTF-8">`) and the real viewport (`<meta name="viewport" content="width=device-width, initial-scale=1">`),
@@ -59,24 +69,9 @@ After deployment, verify the published asset URL and hard-reload or use a fresh 
 session before judging the visual result.
 Do not consider a local-only check sufficient.
 
-The document is split in two blocks:
-
-- **Block A — Workflow** (§A.1 … §A.4): rules that govern *how* an
-  agent edits the metaproject (canonical sources, mandatory workflow,
-  external/destructive operations, scope of the file).
-- **Block B — Suite-wide policies** (§B.1 … §B.6): rules that govern
-  *what* the suite does (cache contract across siblings, accessibility
-  & public-facing wording, meta-graph, settings/data-reset,
-  GEO/AEO/LLMO).
-
-If two sections disagree, the more specific one wins: per-project
-rules in Block A override the suite-wide rules in Block B for the
-project at hand, and a rule about a specific topic wins over a
-general one on the same block.
-
 ---
 
-### Shared components: one definition (suite-wide)
+## Shared components: one definition (suite-wide)
 
 A component that several pages or activities use is defined once, in the
 app's shared stylesheet, and never copied into a page's own stylesheet. A
@@ -109,8 +104,9 @@ location.
 | **Suite compliance checklist** (UNE 153101, WCAG AA with AAA where feasible, public-facing wording "usuario/persona tipo", settings/data-reset, landing typography) | [`doc/en/guia-de-cumplimiento.md`](doc/en/guia-de-cumplimiento.md) → [`doc/es/guia-de-cumplimiento.md`](doc/es/guia-de-cumplimiento.md) |
 | **Pedagogical guide for creating learning elements across the suite** | [`doc/en/creating-elements-guide.md`](doc/en/creating-elements-guide.md) ↔ [`doc/es/guia-crear-elementos.md`](doc/es/guia-crear-elementos.md) |
 | **Creating a new sibling** (required files, scripts, doc tree, sw.js cache contract) | [`doc/en/crear-app.md`](doc/en/crear-app.md) → [`doc/es/crear-app.md`](doc/es/crear-app.md) |
+| **Suite i18n standard** (multilingual code and documentation for every app: resolution, storage, strings, formats, recipe, deviations) | [`doc/en/i18n-standard.md`](doc/en/i18n-standard.md) ↔ [`doc/es/i18n-standard.md`](doc/es/i18n-standard.md); each app's concrete part is its own `doc/*/i18n.md` |
 | **File templates for new siblings** (CLAUDE.md, README.md, sw.js, scripts/checks/check.js, SECURITY, doc tree) | [`doc/templates/`](doc/templates/) |
-| Cross-project convention: settings/data-reset pattern | [`doc/en/guia-de-cumplimiento.md` §5](doc/en/guia-de-cumplimiento.md#5-settings--data-reset-pattern) ↔ [`doc/es/guia-de-cumplimiento.md` §5](doc/es/guia-de-cumplimiento.md#5-settings--data-reset-pattern) — also §B.6.1 below for the canonical reference (`crear-app.md` + `doc/templates/`) |
+| Cross-project convention: settings/data-reset pattern | [`doc/en/guia-de-cumplimiento.md` §5](doc/en/guia-de-cumplimiento.md#5-settings--data-reset-pattern) ↔ [`doc/es/guia-de-cumplimiento.md` §5](doc/es/guia-de-cumplimiento.md#5-settings--data-reset-pattern) — canonical reference in `crear-app.md` + `doc/templates/`, summarised under Project-specific rules |
 | Cross-project convention: landing typography | [`doc/en/guia-de-cumplimiento.md` §6](doc/en/guia-de-cumplimiento.md#6-landing-typography) → [`doc/es/guia-de-cumplimiento.md` §6](doc/es/guia-de-cumplimiento.md#6-tipografía-del-portal) |
 | Human contribution flow | [`CONTRIBUTING.md`](CONTRIBUTING.md) → [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) |
 | **Suite-wide security policy** (`SECURITY.md` / `SECURITY.es.md`) | [`doc/templates/SECURITY.md`](doc/templates/SECURITY.md) → [`doc/templates/SECURITY.es.md`](doc/templates/SECURITY.es.md); rendered into every sibling by [`scripts/one-off/write-security-md.js`](scripts/one-off/write-security-md.js) |
@@ -122,13 +118,13 @@ Each of the seven siblings has its own `CLAUDE.md`, its own `sw.js` and `manifes
 
 | Project | What it ships | Shape | Language policy | Source of truth |
 |---|---|---|---|---|
-| `apptonomia/` | Home of the suite: public landing and template catalogue, no product of its own | metaproject root (no activities) | es/en | [doc/en/SPEC.md](doc/en/spec.md) |
-| `calculia/` | Math & logical-reasoning practice | multi-activity catalogue | es/en | [doc/en/SPEC.md](../calculia/doc/en/SPEC.md) |
-| `memofun/` | Card-based study/recall trainer | deck-driven (no fixed activity count) | UI es/en, decks language-agnostic | [doc/en/SPEC.md](../memofun/doc/en/SPEC.md) |
-| `okeymoney/` | Personal-finance & everyday-autonomy trainer | single shared-state app | es/en | [doc/en/SPEC.md](../okeymoney/doc/en/SPEC.md) |
-| `sinonimia/` | Plain-language dictionary | single-page app | es/en | [doc/en/SPEC.md](../sinonimia/doc/en/SPEC.md) |
-| `teclatlon/` | Touch-typing trainer (physical keyboard only) | single-purpose app | es/en | [doc/en/SPEC.md](../teclatlon/doc/en/SPEC.md) |
-| `routime/` | Life-skills & routines activity suite | multi-activity catalogue | es/en | [doc/en/SPEC.md](../routime/doc/en/SPEC.md) |
+| `apptonomia/` | Home of the suite: public landing and template catalogue, no product of its own | metaproject root (no activities) | es/en | [doc/en/spec.md](doc/en/spec.md) |
+| `calculia/` | Math & logical-reasoning practice | multi-activity catalogue | es/en | [doc/en/spec.md](../calculia/doc/en/spec.md) |
+| `memofun/` | Card-based study/recall trainer | deck-driven (no fixed activity count) | UI es/en, decks language-agnostic | [doc/en/spec.md](../memofun/doc/en/spec.md) |
+| `okeymoney/` | Personal-finance & everyday-autonomy trainer | single shared-state app | es/en | [doc/en/spec.md](../okeymoney/doc/en/spec.md) |
+| `sinonimia/` | Plain-language dictionary | single-page app | es/en | [doc/en/spec.md](../sinonimia/doc/en/spec.md) |
+| `teclatlon/` | Touch-typing trainer (physical keyboard only) | single-purpose app | es/en | [doc/en/spec.md](../teclatlon/doc/en/spec.md) |
+| `routime/` | Life-skills & routines activity suite | multi-activity catalogue | es/en | [doc/en/spec.md](../routime/doc/en/spec.md) |
 | `ludia/` | Extensible catalogue of eight games with rules, exercises and matches | multi-activity catalogue | es/en | [doc/en/spec.md](../ludia/doc/en/spec.md) |
 
 > When the user says "the project", "este proyecto", "el repo"
@@ -253,6 +249,34 @@ suite-wide conventions shared across siblings. Detailed change history
 lives in Git; `CLAUDE.md` must stay brief, operational, and stable.
 **Size and placement.** This file holds what an agent must know on every task: the project's identity, its commands, its non-negotiable rules and pointers to the canonical sources. A procedure, a content ruleset or a reference table longer than about 40 lines does not belong here. It moves to the project's technical or internal guide, in both languages, and this file keeps a pointer plus only the rules that must be seen before every action (for example a hard prohibition). Review the file when a section grows past that size.
 
+### A.5 After every change: triggers and development practices
+
+Every change, however small, runs the triggers that match it before it is
+reported as done. Report only the checks you actually ran (§A.2.3).
+
+#### A.5.1 Triggers
+
+| If the change… | Then, before reporting it done |
+|---|---|
+| touches any script or source file of the metaproject | run `npm run lint:suite` from this folder and the checks that cover the file; read the diff once more |
+| changes the landing (`index.html`, `js/strings.*.js`, SEO meta, the JSON-LD suite list) | run `npm run lint`, `npm run lint:markup` and `npm run test:ui`; keep the locale parity (§B.2) |
+| changes a file of the canonical kit (`scripts/suite/`) or a file copied into the siblings | edit the canonical file and run its sync script; never edit a copy by hand |
+| changes behaviour, a rule or the data format | update the canonical doc first (SPEC or technical, both languages), then the code; never write the rule into this file |
+| adds, moves or renames a file, folder or script | update the links that point to it and the Scripts layout if a script moved |
+| changes a sibling's cached file (its `sw.js` `FILES`) | do it in that sibling's own change and bump its `VERSION` there (§B.1); never edit a sibling's `sw.js` from here |
+| changes dependencies or server config (`package.json`, `_headers`, `_redirects`, `wrangler`) | run the lint and ask before any deploy (§A.3) |
+| is documentation only | check the links; no code gate is needed |
+
+#### A.5.2 Development practices
+
+- **Naming.** Identifiers, comments and commit messages are in English (§B.2). Files and folders are lowercase kebab-case. A translated mirror keeps the stem of its canonical file (the pairs are listed in §A.1). Name things for what they are, not for the task that created them.
+- **Commits.** Commit only when the user asks. Group the changes into coherent commits: one feature, one fix, one documentation update or one dependency bump each. Do not mix unrelated changes. Write the subject in the imperative, up to 72 characters, and explain the why in the body when it is not obvious.
+- **Scope.** Keep each change minimal and on target. No refactors or reformatting in code the task does not touch.
+- **Gates.** Never skip a hook or a gate (`--no-verify`, a disabled check). If a gate fails, fix the cause or report it; do not work around it.
+- **Parallel work.** Read a file again before editing it, reconcile with any change made since you read it, and never overwrite work that is not yours (§A.2).
+- **Secrets.** Never commit credentials, tokens or keys. Use environment variables and check `.gitignore` before adding a file.
+- **Push and deploy.** Push and deploy only with explicit approval (§A.3).
+
 ---
 
 ## Block B — Suite-wide policies
@@ -279,7 +303,15 @@ that touches `<project>/.claude/skills/graphify/SKILL.md`), only the
 in bulk — and even then, only the graphify skill files, never the
 siblings' `sw.js`.
 
-### B.2 Accessibility & public-facing wording (pointer)
+### B.2 Language policy
+
+- **Project language: English (`en`).** Code, identifiers, comments, commit messages and dictionary keys are in English. `en` is the default UI language and the fallback when a key is missing.
+- **Content language: Spanish (`es`).** Spanish is the source of truth for the landing copy and the suite's documents; the English version must keep parity with it.
+- **UI**: multilingual. Every visible string exists in both `es` and `en`, lives in `js/strings.<locale>.js` and is never hardcoded in `index.html` or `app.js`.
+- **Product changes apply to all locales by default**: never ship a change that exists in one language only.
+- Full policy: [`doc/en/i18n.md`](doc/en/i18n.md) ↔ [`doc/es/i18n.md`](doc/es/i18n.md).
+
+### B.3 Accessibility and public-facing wording
 
 The canonical source for UNE 153101 (easy-read), WCAG AA minimum, with AAA where feasible,
 and the public-facing "usuario/persona tipo" euphemism is
@@ -291,21 +323,20 @@ Per-sibling `CLAUDE.md` files expose the same pointer against their
 own `doc/en/spec.md` (which mirrors the suite-wide rules at the
 product level).
 
-### B.3 Public-facing wording: "usuario/persona tipo" euphemism (pointer)
-
-**Interface rule (agents):** never write "discapacidad intelectual" or "intellectual disability" in anything the end user sees or hears (UI, `strings.*.js`, `about/`, `legal/`, voice, alt text, activity content). Use only the euphemism "usuario/persona tipo".
+**Public-facing wording (agents):** never write "discapacidad intelectual" or "intellectual disability" in anything the end user sees or hears (UI, `strings.*.js`, `about/`, `legal/`, voice, alt text, activity content). Use only the euphemism "usuario/persona tipo".
 
 The canonical source for the public-facing "usuario/persona tipo" euphemism is
 the same [`doc/en/guia-de-cumplimiento.md`](doc/en/guia-de-cumplimiento.md)
-§3 (mirror `doc/es/guia-de-cumplimiento.md` §3) that §B.2 already cites for the
+§3 (mirror `doc/es/guia-de-cumplimiento.md` §3) that the pointer above already cites for the
 rest of the accessibility + public-facing-wording rules. The full rationale
 (what is allowed in public surfaces, what is not, and why) lives in that
-guide; this pointer exists so that an agent looking at the metaproject
-`CLAUDE.md` sees the topic explicitly listed, not as a sub-clause of §B.2.
+guide; this rule is listed here so that an agent looking at the metaproject
+`CLAUDE.md` sees the topic explicitly.
 
 Per `§A.1`, that guide is the authoritative document for the suite-wide
 euphemism rule — `CLAUDE.md` does not duplicate it here. Per-sibling
-`CLAUDE.md` files mirror this as their own `B.3 Public-facing wording: usuario/persona tipo` (the Spanish mirror; same policy, same source of truth).
+`CLAUDE.md` files mirror this as their own `B.3` rule (the Spanish mirror; same policy, same source of truth).
+
 ### B.4 graphify (cross-project)
 
 Every project has a `graphify-out/` built by the `graphify` skill, installed per project and at user level (`~/.claude/skills/graphify/`). The cross-project index is [`graphify-out-meta/`](graphify-out-meta/graph.json). Structure, commands and refresh flags are in [technical.md §3](doc/en/technical.md) (mirror `doc/es/tecnico.md` §3).
@@ -348,15 +379,43 @@ existence, AI-crawler UA list) are enforced by `scripts/checks/check.js`
 in the metaproject and in every sibling that adopts them — see
 the cross-project table in §7.4 of either guide.
 
-### B.6 Settings / data-reset pattern (suite-wide)
+### B.6 Stars (shared engine)
+
+Not applicable to this app: the landing shows no stars. The siblings use the shared stars engine; their rules are in each sibling's own `CLAUDE.md` §B.6.
+
+### B.7 Rewards (common policy)
+
+Not applicable to this app: the landing gives no rewards. The suite's common rewards policy is in [`doc/en/spec.md`](doc/en/spec.md) §2.6 and applies to the siblings.
+
+The settings / data-reset pattern, which the siblings share, is documented under Project-specific rules.
+
+## Project-specific rules
+
+> **Workspace double role (apptonomia only).** This `apptonomia/`
+> workspace plays two roles at once: (1) the **metaproject root** of
+> the Miralante suite — it carries the cross-project plumbing
+> (`scripts/sync-graphify-skill.js`, the `graphify-out-meta/` index,
+> this `CLAUDE.md`); and (2) the **public landing** at
+> `https://apptonomia.uk/` — `index.html` here is the portal page users
+> see first, with one card per sibling linking out to its own domain.
+> SEO metadata, Open Graph, JSON-LD `ItemList`, and the multilingual
+> landing copy (`js/strings.es.js`, `js/strings.en.js`) live alongside
+> the cross-project plumbing. Edits to this repo's landing
+> (`index.html`, `js/strings.*.js`, SEO meta, the JSON-LD suite list)
+> are in scope here, but they must not bleed into the siblings: the
+> landing links out to each sibling's domain, it doesn't ship their
+> code. If the user names a sibling project ("calculia", "memofun", …)
+> or the task is product-level inside a sibling, switch to that
+> sibling's own `CLAUDE.md` and treat edits as scoped to that sibling —
+> never auto-edit other siblings.
+
+### Settings / data-reset pattern (suite-wide, documented here)
 
 Every PWA-shipping sibling exposes a way for the device's support
 person (family, teacher, therapist) to **see and clear what the
 local browser stores for that app**. The shape differs per project
 but the contract is the same, so contributors don't reinvent it per
 app.
-
-#### B.6.1 Canonical reference
 
 The canonical source for the settings / data-reset pattern is
 the metaproject's
@@ -370,6 +429,4 @@ two-step confirmation, the no-analytics / no-network rule, the
 "never `localStorage.clear()`" rule, and the i18n parity rule all
 live in the canonical documentation. New siblings are expected
 to follow the recipe; existing siblings are expected to converge
-towards it.
-
-Existing siblings reach the pattern from the header gear drawer, not from a separate settings page. Their details are in the recipe above; this section does not repeat them.
+towards it. Existing siblings reach the pattern from the header gear drawer, not from a separate settings page.
