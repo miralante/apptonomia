@@ -115,8 +115,10 @@ one app to another.
 5. **When they are shown.** A new achievement is announced once, when
    the activity that earns it is finished, with a neutral notice (text
    and icon; colour is never the only clue, and there is no error
-   sound). There is no page to chase them, and they do not appear on
-   informational pages such as "About the app".
+   sound). An app may also list its achievements on its "About the
+   app" page, as a read-only record that the person opens on purpose.
+   That list never asks for anything, never counts down, and never
+   pushes the person towards the next one.
 6. **Storage.** Only on the device (`localStorage`), keeping the date
    of the first time. Recalculating progress does not change that date.
 7. **Shared achievements engine.** `scripts/suite/achievements-engine.js`
