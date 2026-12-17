@@ -7,7 +7,9 @@
     "test:ui": "playwright test",
     "suite:contrast": "node scripts/suite/contrast/measure.mjs",
     "lint:readme": "node scripts/suite/readme-sections.js --check",
-    "lint:claude": "node scripts/suite/claude-sections.js --check"
+    "lint:claude": "node scripts/suite/claude-sections.js --check",
+    "lint:docs": "node scripts/suite/check-suite-docs.js",
+    "lint:i18n-doc": "node scripts/suite/check-suite-i18n-doc.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0"
