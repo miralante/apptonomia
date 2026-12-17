@@ -266,7 +266,7 @@ Las issues y las pull requests son bienvenidas. Consulta [`CONTRIBUTING.es.md`](
   ## 🙏 Créditos
 
   La regla "sin IA en el producto" de Memofun se hereda del
-  `SPEC.md` de Apptonomia. El contenido de las barajas lo escribe
+  `spec.md` de Apptonomia. El contenido de las barajas lo escribe
   directamente el agente de IA de programación que trabaja en este
   repositorio — ver `CLAUDE.md` §"Generating deck content" para
   las reglas, y [`doc/es/spec.md`](doc/es/spec.md) §2.5 para el

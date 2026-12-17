@@ -12,13 +12,13 @@
   "dir": "ltr",
   "icons": [
     {
-      "src": "./assets/icons/icon.svg",
+      "src": "./assets/img/logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./assets/icons/icon.svg",
+      "src": "./assets/img/logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"

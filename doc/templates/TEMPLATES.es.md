@@ -72,7 +72,7 @@ doc/templates/
 │   ├── css/styles.css         ← bloque suite-chrome sincronizado + reglas propias
 │   ├── css/locale-picker.css
 │   ├── fonts/                 ← Atkinson Hyperlegible, Nunito (OFL)
-│   └── icons/icon.svg         ← logo / icono PWA provisional
+│   └── img/logo.svg         ← logo / icono PWA provisional
 ├── sw.js / manifest.json      ← PWA: network-first, caché como respaldo offline
 ├── _headers / wrangler.toml / .assetsignore   ← Cloudflare
 ├── package.json               ← solo comandos, sin dependencias

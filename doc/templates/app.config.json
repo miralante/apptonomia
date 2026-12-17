@@ -15,7 +15,7 @@
   "themeColor": "#FFFFFF",
   "colorScheme": "light",
   "ogImageAsset": "og-image.svg",
-  "iconAsset": "assets/icons/icon.svg",
+  "iconAsset": "assets/img/logo.svg",
   "manifest": "manifest.json",
   "hasItemList": false,
   "dcCreator": "{{DISPLAY_ES}} (parte de la suite Apptonomia)",

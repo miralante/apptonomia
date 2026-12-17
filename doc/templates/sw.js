@@ -40,7 +40,7 @@ var FILES = [
   './assets/fonts/atkinson-hyperlegible-400.woff2',
   './assets/fonts/atkinson-hyperlegible-700.woff2',
   './assets/fonts/nunito-variable.woff2',
-  './assets/icons/icon.svg',
+  './assets/img/logo.svg',
   './js/i18n.js',
   './js/suite-chrome.js',
   './js/stars-engine.js',
