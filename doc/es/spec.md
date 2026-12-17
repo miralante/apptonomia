@@ -116,10 +116,8 @@ se premia y con qué hitos. La política no cambia de una app a otra.
 5. **Cuándo se muestran.** Un logro nuevo se anuncia una sola vez,
    al terminar la actividad que lo consigue, con un aviso neutro
    (texto e icono; el color nunca es la única pista, y no hay sonido
-   de error). Una app puede además listar sus logros en su página
-   "Sobre la app", como registro de solo lectura que la persona abre
-   por decisión propia. Esa lista nunca pide nada, no cuenta hacia
-   atrás y no empuja hacia el siguiente.
+   de error). No hay página para perseguirlos, y no aparecen en
+   páginas informativas como "Sobre la app".
 6. **Guardado.** Solo en el dispositivo (`localStorage`), con la fecha
    de la primera vez. Recalcular el progreso no cambia esa fecha.
 7. **Motor común de logros.** `scripts/suite/achievements-engine.js`
