@@ -333,7 +333,7 @@ There is no `npm test` in this repo. The structural check is
    limits.
 3. Verifies that `_headers` stays within Cloudflare's per-file
    limit of 100 header rules.
-4. Verifies that no shipped file exceeds 25 MB (Cloudflare Pages'
+4. Verifies that no shipped file exceeds 25 MB (Cloudflare's
    per-file limit).
 
 The `check-forbidden-terms.js` script scans the landing tree for

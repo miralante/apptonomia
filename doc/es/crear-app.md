@@ -219,7 +219,7 @@ tecnología que hay detrás:
 | `npm run test:crawl` | El crawler: recorre todas las rutas públicas y pulsa todos los controles | `scripts/browser/ui-smoke.js` | Opcional — solo si la app lo trae |
 | `npm run test:sw` | Smoke del service worker: cada entrada del precache carga y el 404 no redirige | `scripts/checks/smoke-sw.js` | Sí si la app es PWA |
 | `npm run test:sw-redirects` | Redirecciones 307 del service worker | `scripts/browser/check-sw-redirects.js` | No — solo si la app lo trae |
-| `npm run serve` | El servidor de test canónico: replica Cloudflare Pages (CSP de `_headers`, carpeta → `index.html`, `404.html` con estado 404) | `scripts/dev/serve.js` | De uso manual — la CI no la invoca |
+| `npm run serve` | El servidor de test canónico: replica Cloudflare (CSP de `_headers`, carpeta → `index.html`, `404.html` con estado 404) | `scripts/dev/serve.js` | De uso manual — la CI no la invoca |
 
 Reglas que no se rompen:
 
@@ -248,7 +248,7 @@ Reglas que no se rompen:
 - **El servidor de test canónico es `scripts/dev/serve.js`** (copia byte a
   byte de `apptonomia/scripts/suite/serve.js`, repartida por
   `apptonomia/scripts/suite/sync-suite-test-kit.js`). Replica el
-  comportamiento de Cloudflare Pages, y `playwright.config.js` lo
+  comportamiento de Cloudflare, y `playwright.config.js` lo
   levanta como `webServer`.
 - **El smoke canónico es `tests/smoke.spec.js`** (3 tests: home + cajón
   de ajustes con la fila de idioma, sin scroll horizontal a 320 px, y

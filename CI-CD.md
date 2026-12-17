@@ -126,10 +126,10 @@ Ejecútalas cuando el cambio afecte esa función:
 |---|---|
 | [Apptonomia](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
 | [Calculia](https://github.com/miralante/calculia/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
-| [Ludia](https://github.com/miralante/ludia/blob/main/CI-CD.md) | Despliegue manual con Wrangler después de que CI pase. Workers Builds no está conectado; usa Wrangler `4.129.1`. |
+| [Ludia](https://github.com/miralante/ludia/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
 | [Memofun](https://github.com/miralante/memofun/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
 | [Okeymoney](https://github.com/miralante/okeymoney/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
-| [Routime](https://github.com/miralante/routime/blob/main/CI-CD.md) | El método documentado es Workers Builds con Git connector. También existe `pages-deploy.yml`, una ruta distinta de Cloudflare Pages que requiere secretos; no la actives sin confirmar que ese es el destino deseado. |
+| [Routime](https://github.com/miralante/routime/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
 | [Sinonimia](https://github.com/miralante/sinonimia/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
 | [Teclatlon](https://github.com/miralante/teclatlon/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
 
@@ -138,21 +138,6 @@ paralelo con CI. No presupongas que un check rojo cancela un build del Git
 connector: usa protección de rama para bloquear la integración. Para los pasos
 propios de cada servicio, recuperación, dominios y rutas, consulta el
 `CI-CD.md` propio de cada aplicación.
-
-### Publicación manual de Ludia
-
-Desde la raíz de `ludia`, cuando el workflow haya pasado:
-
-```powershell
-npx wrangler@4.129.1 login
-npx wrangler@4.129.1 deploy --dry-run
-npx wrangler@4.129.1 deploy
-```
-
-El inicio de sesión solo hace falta si Wrangler no tiene una sesión válida.
-Después, revisa el despliegue en Cloudflare y abre la URL canónica de Ludia.
-No ejecutes Wrangler manualmente para otro proyecto salvo que su `CI-CD.md`
-lo indique.
 
 ## Referencias
 
@@ -194,7 +179,7 @@ No service worker: this is a landing page, not an installable PWA. `_headers` se
 
 ## Deploy, rollback, and domains
 
-Push to `main`: Workers Builds, through the Cloudflare Git connector, publishes pushes to `main`, in parallel with the GitHub validation, so a red check does not stop the publication. For a manual deployment or preview, authenticate with `npx wrangler login`, then run `npx wrangler deploy --dry-run` and `npx wrangler deploy` (Wrangler reads `wrangler.toml`). To retry or roll back, open **Workers & Pages → apptonomia → Deployments** and select a prior successful version.
+Push to `main`: Workers Builds, through the Cloudflare Git connector, publishes it automatically, in parallel with the GitHub validation, so a red check does not stop the publication. There is no manual deploy command: do not run `wrangler deploy` by hand. Workers Builds runs `npx wrangler deploy` with the empty build command. To retry or roll back, open **Workers & Pages → apptonomia → Deployments** and select a prior successful version.
 
 To add a custom domain, use **Workers & Pages → `apptonomia` → Custom domains → Set up a custom domain**. Cloudflare configures DNS for a zone in the account; otherwise follow the wizard's DNS instructions. Current setup: `apptonomia.uk` is the apex custom domain; its DNS is in the same Cloudflare account.
 
@@ -206,7 +191,7 @@ The portal makes no server-side calls; linked suite apps are client-side too. Th
 
 - [`wrangler.toml`](wrangler.toml) — Worker and asset configuration.
 - [`_headers`](_headers) — security and cache policy.
-- [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — validation and gated production deployment.
-- [`CI-CD.md`](CI-CD.md) — suite-wide test matrix, release steps, and deployment modes.
+- [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — validation only; it does not deploy.
+- [`CI-CD.md`](CI-CD.md) — suite-wide test matrix, release steps, and the deploy model.
 - [`CLAUDE.md`](CLAUDE.md) — agent workflow and, where applicable, the canonical service-worker cache contract (§B.1).
 - [Miralante's shared Cloudflare runbook](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) — common setup and recovery steps.

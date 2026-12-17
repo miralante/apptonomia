@@ -284,7 +284,7 @@ No hay `npm test` en este repo. El chequeo estructural es
 3. Verifica que `_headers` se mantenga dentro del límite por
    archivo de Cloudflare de 100 reglas de cabecera.
 4. Verifica que ningún archivo enviado exceda los 25 MB
-   (límite por archivo de Cloudflare Pages).
+   (límite por archivo de Cloudflare).
 
 El script `check-forbidden-terms.js` escanea el árbol del portal
 en busca de términos clínicos que no deben aparecer en
