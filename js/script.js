@@ -1,79 +1,31 @@
-/* Apptonomia — App.i18n core (registry + t()).
-   Loaded synchronously after the head bootstrap (which already picked
-   the active locale from the browser) and before strings.es.js /
-   strings.en.js, which call register() on us. After both strings files
-   have registered, the DOMContentLoaded handler walks [data-i18n]
-   nodes and applies the translations — the head bootstrap already did
-   a first pass with whatever strings it could inline, so this is the
-   second, complete pass.
-   No routing, no shared core (utils / tts / storage are not needed
-   here): this is a static landing, the whole i18n system fits in
-   ~20 lines. */
+/* Apptonomia — landing behaviour that sits next to the shared i18n engine
+   (js/i18n.js). The engine owns the locale and the translation. This file
+   adds only what the landing needs on top of it:
+     - the in-place language change from the shared picker (see onChange);
+     - the footer injector used by about/ and legal/;
+     - a reload when the page comes back from the back-forward cache, so the
+       links and availability match the published version. */
 (function () {
   'use strict';
 
-  var DEFAULT_LOCALE = 'en';
+  /* Language change from the shared ⚙️ drawer. The picker calls
+     App.i18n.setLocale(), which saves the choice; because this hook is
+     registered, the engine does not reload. We then re-apply the page here.
 
-  window.App = window.App || {};
-  var tables = {};
-  var activeLocale = (typeof window.__APPTONOMIA_LOCALE__ === 'string')
-    ? window.__APPTONOMIA_LOCALE__
-    : DEFAULT_LOCALE;
-
-  /* Locale-change applier. Exposed as App.i18n.set(locale) so the
-     dropdown picker in assets/js/locale-picker.js (and any other
-     caller) can switch language at runtime without going through
-     a static [data-locale] button. Reads from the existing
-     tables; no need to reload the page or re-fetch the strings. */
-  function applyLocale(locale) {
-    activeLocale = locale;
-    document.documentElement.lang = locale;
-    var t = App.i18n.t;
-    var meta = document.querySelector('meta[data-i18n-attr="meta.description"]');
-    if (meta) meta.setAttribute('content', t('meta.description'));
-    var nodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < nodes.length; i++) {
-      var key = nodes[i].getAttribute('data-i18n');
-      var value = t(key);
-      if (value) nodes[i].textContent = value;
-    }
-    var injected = document.querySelectorAll('footer[data-footer-app] [data-i18n]');
-    for (var n = 0; n < injected.length; n++) {
-      var k = injected[n].getAttribute('data-i18n');
-      var v = t(k);
-      if (v) injected[n].textContent = v;
-    }
-    try { localStorage.setItem('apptonomia:locale', locale); } catch (e) { /* ignore */ }
-  }
-
-  App.i18n = {
-    register: function (table, locale) {
-      tables[locale] = table;
-    },
-    t: function (key) {
-      var locales = [App.i18n.locale(), DEFAULT_LOCALE];
-      for (var i = 0; i < locales.length; i++) {
-        var table = tables[locales[i]];
-        if (!table) continue;
-        var value = table;
-        var parts = key.split('.');
-        for (var j = 0; j < parts.length; j++) {
-          if (value == null) break;
-          value = value[parts[j]];
-        }
-        if (typeof value === 'string') return value;
+     ?lang= is resolved by the engine before the saved choice, so it is removed
+     from the address bar first. Otherwise a page opened as ?lang=es would stay
+     Spanish after the reader picks English. */
+  window.LocalePicker = window.LocalePicker || {};
+  window.LocalePicker.onChange = function (locale) {
+    try {
+      var url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.delete('lang');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
       }
-      return key;
-    },
-    /* Active locale is decided by the head bootstrap and stored on
-       App.i18n so register() / t() can find it. The bootstrap picks
-       it before any string file loads. */
-    locale: function () { return activeLocale; },
-    /* Programmatic locale switch. The dropdown picker calls this
-       after the user picks a new language; the function walks the
-       DOM and re-applies every [data-i18n] node in the new locale
-       (no page reload required). */
-    set: applyLocale
+    } catch (e) { /* ignore: an odd URL keeps its parameter */ }
+    document.documentElement.lang = locale;
+    App.i18n.apply(document);
   };
 
   /* Firefox can restore a page snapshot from its session history without
@@ -86,11 +38,11 @@
   /* ---------------------------------------------------------------
     * Shared footer injector (apptonomia is a static landing; the
     * core is intentionally minimal — no assets/js/utils.js — so
-    * injectFooter lives next to App.i18n rather than in a separate
-    * utils module. Fills any <footer data-footer-app>...</footer>
-    * marker with the canonical one-link "back to portal" footer
-    * used by about/ and legal/. Idempotent: a footer that already
-    * has child elements is skipped.
+    * injectFooter lives here rather than in a separate utils module.
+    * Fills any <footer data-footer-app>...</footer> marker with the
+    * canonical one-link "back to portal" footer used by about/ and
+    * legal/. Idempotent: a footer that already has child elements is
+    * skipped.
     * --------------------------------------------------------------- */
 
   function injectFooter() {
@@ -103,22 +55,16 @@
       if (extraClass) footer.className = (footer.className ? footer.className + ' ' : '') + extraClass;
       footer.innerHTML = '<a class="btn btn-secondary-alt" href="../index.html" data-i18n="' + i18nKey + '"></a>';
       /* Re-apply the active locale's text to the freshly inserted node. */
-      var t = App.i18n.t;
       var a = footer.querySelector('[data-i18n]');
       if (a) {
-        var value = t(i18nKey);
+        var value = App.i18n.t(i18nKey);
         if (value) a.textContent = value;
       }
     }
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    /* The head bootstrap already did a pre-paint pass that translated
-       every [data-i18n] node. By the time DOMContentLoaded fires the
-       visible text is already in the active locale, so all that is left
-       here is the footer. The language is no longer switched by a pair of
-       buttons on this page: it lives in the shared header dropdown, which
-       wires itself through App.i18n. */
-    injectFooter();
-  });
+  /* The engine has already translated the page at DOMContentLoaded (its own
+     listener runs first, since js/i18n.js loads before this file). The footer
+     is the only part inserted after that, so it is the only part left here. */
+  document.addEventListener('DOMContentLoaded', injectFooter);
 })();

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-locale="es">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="pageTitle">Apptonomia — Quiénes la hacen</title>
+  <title data-i18n="team.pageTitle">Apptonomia — Quiénes la hacen</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" data-i18n="pageDescription" content="Quién mantiene Apptonomia y cómo contribuir al proyecto.">
+  <meta name="description" data-i18n-meta="team.pageDescription" content="Quién mantiene Apptonomia y cómo contribuir al proyecto.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <!-- Antes apuntan a assets/css/*.css, que no existen en team/: la pagina
      salia sin una sola regla de estilo y la comprobacion de contraste la
@@ -14,36 +14,38 @@
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../about/styles.css">
   <link rel="stylesheet" href="../assets/css/locale-picker.css">
+  <script src="../js/i18n.js"></script>
   <script src="strings.es.js"></script>
+  <script src="strings.en.js"></script>
 </head>
 <body data-suite-kind="info" data-suite-blocks>
   <div class="container about">
     <header>
       <div data-suite-header data-suite-mark="🌿" data-suite-name="Apptonomia" data-suite-portal="https://apptonomia.uk/"></div>
       <div class="suite-chrome-activity" data-suite-activity data-suite-icon="👥">
-        <h1 data-i18n="teamTitle">Quiénes la hacen</h1>
+        <h1 data-i18n="team.teamTitle">Quiénes la hacen</h1>
       </div>
     </header>
     <div class="about-intro">
-      <p class="tagline" data-i18n="tagline">Apptonomia es el metaproyecto que une los siete hermanos de la suite. Software libre (GNU AGPL v3.0), mantenido por una red distribuida de personas. Aquí explicamos quién hay detrás y cómo ayudar.</p>
+      <p class="tagline" data-i18n="team.tagline">Apptonomia es el metaproyecto que une los siete hermanos de la suite. Software libre (GNU AGPL v3.0), mantenido por una red distribuida de personas. Aquí explicamos quién hay detrás y cómo ayudar.</p>
     </div>
     <main class="suite-main">
     <div data-suite-block="content" class="stack">
       <section class="card">
-        <h2 data-i18n="techTeamTitle">Equipo técnico</h2>
-        <p data-i18n="techTeamText">Mantiene el código del portal <code>apptonomia.uk</code>, las integraciones entre los siete hermanos, la accesibilidad técnica y la integración continua. Suele trabajar vía pull requests y revisión en GitHub.</p>
+        <h2 data-i18n="team.techTeamTitle">Equipo técnico</h2>
+        <p data-i18n="team.techTeamText">Mantiene el código del portal <code>apptonomia.uk</code>, las integraciones entre los siete hermanos, la accesibilidad técnica y la integración continua. Suele trabajar vía pull requests y revisión en GitHub.</p>
       </section>
       <section class="card">
-        <h2 data-i18n="clinicTeamTitle">Equipo clínico y educativo</h2>
-        <p data-i18n="clinicTeamText">Profesionales de apoyo, maestros de educación especial, psicopedagogos y logopedas que prueban las apps con su población y aportan criterios reales sobre cómo encajan en una sesión, una clase o un plan de apoyo.</p>
+        <h2 data-i18n="team.clinicTeamTitle">Equipo clínico y educativo</h2>
+        <p data-i18n="team.clinicTeamText">Profesionales de apoyo, maestros de educación especial, psicopedagogos y logopedas que prueban las apps con su población y aportan criterios reales sobre cómo encajan en una sesión, una clase o un plan de apoyo.</p>
       </section>
       <section class="card">
-        <h2 data-i18n="outreachTeamTitle">Equipo de divulgación y sostenibilidad</h2>
-        <p data-i18n="outreachTeamText">Comunicación, fundaciones y administraciones públicas que difunden la suite, financian su mantenimiento o coordinan forks comunitarios para colectivos con necesidades específicas.</p>
+        <h2 data-i18n="team.outreachTeamTitle">Equipo de divulgación y sostenibilidad</h2>
+        <p data-i18n="team.outreachTeamText">Comunicación, fundaciones y administraciones públicas que difunden la suite, financian su mantenimiento o coordinan forks comunitarios para colectivos con necesidades específicas.</p>
       </section>
       <section class="card">
-        <h2 data-i18n="howHelpTitle">Cómo ayudar</h2>
-        <p data-i18n="howHelpText">Pull requests a cualquiera de los siete repositorios abiertos, traducción a más idiomas, prueba con población real y reporte de incidencias, o difusión entre centros, profesionales y familias. Cualquier forma de ayuda cuenta.</p>
+        <h2 data-i18n="team.howHelpTitle">Cómo ayudar</h2>
+        <p data-i18n="team.howHelpText">Pull requests a cualquiera de los siete repositorios abiertos, traducción a más idiomas, prueba con población real y reporte de incidencias, o difusión entre centros, profesionales y familias. Cualquier forma de ayuda cuenta.</p>
       </section>
     </div>
   </main>
@@ -52,7 +54,7 @@
   <footer data-suite-footer data-suite-base="../" data-suite-portal="https://apptonomia.uk/" data-suite-contact="hello@apptonomia.uk"></footer>
   </div>
 
-  <script src="../assets/js/team-page-lang.js"></script>
+  <script src="../js/prepaint.js"></script>
 <!-- Controles compartidos con la pantalla principal: el desplegable de idioma
      y el ⚙️ de la cabecera, con su cajón de accesibilidad. Mismos ficheros que la
      portada, para que las dos páginas compartan la copia en caché. -->

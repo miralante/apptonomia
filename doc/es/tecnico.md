@@ -19,9 +19,9 @@ apptonomia/
 ├── wrangler.toml                    ← Configuración de Cloudflare Workers + static assets
 ├── 404.html                         ← Fallback de Cloudflare para rutas sin match
 ├── js/
-│   ├── bootstrap.js                 ← Detección de idioma pre-paint, <html lang>
-│   ├── prepaint.js                  ← Script inline antes de las hojas de estilo
-│   ├── script.js                    ← Comportamiento principal del portal
+│   ├── i18n.js                      ← Motor i18n compartido (window.App.i18n)
+│   ├── prepaint.js                  ← Pasada de traducción previa al pintado, final del <body>
+│   ├── script.js                    ← Comportamiento del portal sobre el motor
 │   ├── strings.es.js                ← Copy de UI en es
 │   └── strings.en.js                ← Copy de UI en en
 ├── css/
@@ -64,13 +64,16 @@ apptonomia/
 
 - El `<head>` con los metadatos SEO, Open Graph, Twitter Card,
   JSON-LD `ItemList`, URL canónica y la etiqueta `<html lang>`.
-- El `<script>` de pre-paint (`js/prepaint.js`) que establece el
-  idioma activo antes de que se parsee cualquier CSS.
-- El `<script>` de bootstrap (`js/bootstrap.js`) que detecta el
-  locale preferido desde `navigator.languages` y cae a español.
-- El `<script>` principal (`js/script.js`) que cablea el selector
-  de idioma, los manejadores de clic de las tarjetas y las
-  actualizaciones de las meta tags Open Graph.
+- El motor i18n compartido (`js/i18n.js`), cargado antes que los
+  archivos de textos. Resuelve el locale: `?lang=`, después la
+  elección guardada, después los idiomas del navegador (el primero
+  soportado, recorriendo la lista entera) y por último `en`.
+- El `<script>` de pre-paint (`js/prepaint.js`), al final del body,
+  que fija `<html lang>` y aplica las traducciones mientras se
+  analiza el body.
+- El `<script>` del portal (`js/script.js`), que gestiona el cambio
+  de idioma en el sitio desde el selector, el inyector del pie y la
+  recarga al volver atrás en el historial.
 - El `<body>` con las seis tarjetas, cada una renderizada desde
   un atributo data que mapea al `strings.<locale>.js` del locale
   activo.
@@ -79,26 +82,32 @@ El portal **no** renderiza contenido desde una base de datos.
 Cada pieza de texto de UI vive en `js/strings.<locale>.js`, y
 el portal es un archivo estático puro.
 
-### 2.1 Bootstrap i18n
+### 2.1 Motor i18n
 
-El script de bootstrap (`js/bootstrap.js`) es intencionalmente
-diminuto:
+El portal usa el motor compartido de la suite. Su `js/i18n.js` es el
+bloque canónico (`scripts/suite/i18n-core.js`) con las constantes del
+portal encima. La resolución del idioma es la del motor
+(`apptonomia/doc/es/i18n.md` §2), la misma en todas las apps:
 
 ```js
-// Pseudo-código, ver js/bootstrap.js para la versión canónica.
-function detectLocale(navigatorLanguages, supported) {
+// Pseudo-código, el detect() del motor en js/i18n.js es el canónico.
+function detect(navigatorLanguages, supported, fallback) {
   for (const lang of navigatorLanguages || []) {
-    const base = lang.toLowerCase().split('-')[0];
+    const base = lang.toLowerCase().split(/[-_]/)[0];
     if (supported.indexOf(base) !== -1) return base;
   }
-  return 'es'; // predeterminado
+  return fallback; // 'en'
 }
 ```
 
+La elección se guarda en `apptonomia:locale` y la página la lee en
+la siguiente visita. Cambiar de idioma vuelve a aplicar la página en
+el sitio (`window.LocalePicker.onChange` en `js/script.js`), sin
+recargar.
+
 El locale activo se refleja en `<html lang>`, se escribe en
 `<title>`, `<meta name="description">`, `<meta property="og:*">`
-y el JSON-LD `ItemList`. No se escribe en `localStorage` — el
-portal es sin estado a propósito.
+y el JSON-LD `ItemList`. El portal no escribe en `localStorage` nada más que su elección de idioma.
 
 ---
 
@@ -184,37 +193,34 @@ Estos flags solo tocan `graphify-out/` del hermano. El meta-grafo de `graphify-o
 
 ### 4.1 `js/strings.<locale>.js`
 
-Cada locale tiene su propio archivo:
+Cada locale tiene su propio archivo, que registra una tabla en el motor:
 
 ```js
-// js/strings.es.js (forma canónica)
-window.STRINGS = {
-  es: {
-    'meta.title': 'Apptonomia — suite de actividades',
-    'meta.description': '…',
-    'cards.calculia.name': 'Calculia',
-    'cards.calculia.tagline': '…',
+// js/strings.es.js (forma)
+window.App = window.App || {};
+if (window.App.i18n) {
+  App.i18n.register({
+    meta: { description: '…' },
+    cards: { calculia: { name: 'Calculia', tagline: '…' } }
     // …
-  }
-};
+  }, 'es');
+}
 ```
 
-El script principal (`js/script.js`) lee desde
-`window.STRINGS[currentLocale]`; si falta una clave, cae al
-bloque `es` (que es la fuente de verdad para cada clave).
+Las búsquedas usan claves con puntos mediante `App.i18n.t()`. El motor
+cae a `en` si falta una clave y, después, a la propia clave. Los dos
+archivos deben mantener la paridad de claves; `npm run test:i18n` lo
+comprueba.
 
 ### 4.2 Añadir un nuevo locale
 
-Receta:
-
-1. Crea `js/strings.<locale>.js` con el mismo conjunto de claves
-   que `js/strings.es.js`, traducido.
-2. Añade el locale a la lista `SUPPORTED` en `js/bootstrap.js`.
-3. Añade un botón al selector de idioma en `index.html`.
-4. Actualiza `scripts/checks/check.js` para incluir el nuevo locale en
-   el chequeo de paridad.
-5. Actualiza los badges de `README.md` + `README.es.md` (el
-   badge `i18n`) para listar el nuevo locale.
+Un locale nuevo es un cambio para toda la suite. La receta completa,
+con `SUPPORTED` y `BCP47` del motor y el paso de sincronización, está en
+[`i18n.md`](i18n.md) §9. En resumen: añadir el locale al motor canónico y
+sincronizarlo, crear `js/strings.<locale>.js` con las mismas claves y
+ejecutar `npm run lint`. Después añadirlo a `requiredLocales` en
+`assets/js/locale-picker-config.js`, de donde el selector toma sus
+opciones.
 
 Receta completa: ver [`i18n.md`](i18n.md).
 

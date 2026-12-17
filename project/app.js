@@ -4,12 +4,9 @@
    de slide y selector de idioma (es/en) sobre los strings declarados en
    strings.es.js / strings.en.js. Sin dependencias, accesible por diseño.
 
-   Convenciones de la suite heredadas:
-   - Detección de locale por navigator.languages con fallback a "en".
-   - data-i18n="key" -> reemplaza textContent.
-   - data-i18n-aria="key" -> reemplaza aria-label.
-   - data-i18n-aria-pressed="key" -> toggle aria-pressed según el texto
-     ("true"/"false"), usado por los buttons ES/EN.
+   Idioma: el motor compartido (js/i18n.js, window.App.i18n) resuelve el
+   idioma y traduce data-i18n / data-i18n-aria / data-i18n-meta. Este
+   script solo repinta el deck cuando se cambia el idioma desde el cajón.
    - Sin frameworks, sin librerías.
    ========================================================================== */
 
@@ -17,47 +14,13 @@
   'use strict';
 
   // ---------------------------------------------------------------------
-  // i18n mínimo (mismo patrón que el resto de la suite)
+  // i18n: the shared engine (js/i18n.js) resolves the locale and translates
+  // the page. This script only repaints in place when the reader changes it
+  // from the drawer (see LocalePicker.onChange below).
   // ---------------------------------------------------------------------
-  var DIC = {};
-  var currentLocale = 'es';
-
-  function loadDictionary(locale) {
-    var dict = (window.I18N && window.I18N[locale]) || {};
-    DIC = dict;
-    currentLocale = locale;
-  }
-
-  function t(key) {
-    return (DIC && DIC[key]) || key;
-  }
-
-  function applyI18n() {
-    var nodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < nodes.length; i++) {
-      var key = nodes[i].getAttribute('data-i18n');
-      nodes[i].textContent = t(key);
-    }
-    var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
-    for (var j = 0; j < ariaNodes.length; j++) {
-      var aKey = ariaNodes[j].getAttribute('data-i18n-aria');
-      ariaNodes[j].setAttribute('aria-label', t(aKey));
-    }
-    var apNodes = document.querySelectorAll('[data-i18n-aria-pressed]');
-    for (var k = 0; k < apNodes.length; k++) {
-      var apKey = apNodes[k].getAttribute('data-i18n-aria-pressed');
-      apNodes[k].setAttribute('aria-pressed', String(t(apKey) === 'true'));
-    }
-    // <title> también se i18niza si lleva data-i18n.
-    document.documentElement.setAttribute('lang', currentLocale);
-  }
-
-  function pickInitialLocale() {
-    var navLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-    var primary = navLang.toLowerCase().split(/[-_]/)[0];
-    var supported = Object.keys(window.I18N || {});
-    if (supported.indexOf(primary) !== -1) return primary;
-    return supported.indexOf('en') !== -1 ? 'en' : (supported[0] || 'en');
+  function repaint(locale) {
+    document.documentElement.lang = locale;
+    window.App.i18n.apply(document);
   }
 
   // ---------------------------------------------------------------------
@@ -148,39 +111,11 @@
   // ---------------------------------------------------------------------
   // Selector de idioma
   // ---------------------------------------------------------------------
-  function setLocale(locale) {
-    if (!window.I18N || !window.I18N[locale]) return;
-    loadDictionary(locale);
-    applyI18n();
-    try {
-      window.localStorage.setItem('deck.locale', locale);
-      /* El desplegable compartido de la cabecera lee 'apptonomia:locale'
-         para saber que idioma marcar. El deck tenía su propia clave y
-         nadie se las sincronizaba, así que tras un cambio hecho desde el
-         desplegable el deck podía arrancar en un idioma y el desplegable
-         anunciar otro. Se escriben las dos en el mismo sitio. */
-      window.localStorage.setItem('apptonomia:locale', locale);
-    } catch (e) { /* localStorage puede estar bloqueado en modo privado */ }
-  }
-
-  /* Contrato que el desplegable compartido espera en toda la suite: llama
-     App.i18n.set(locale) para cambiar el idioma. Esta pagina trae su propio
-     cargador de diccionario, asi que setLocale es justo lo que necesita. */
-  window.App = window.App || {};
-  window.App.i18n = window.App.i18n || {};
-  window.App.i18n.locale = function () { return currentLocale; };
-  window.App.i18n.set = setLocale;
-  window.App.i18n.setLocale = setLocale;
-
-  function bindLangButtons() {
-    var btns = document.querySelectorAll('[data-locale]');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].addEventListener('click', function (e) {
-        var loc = e.currentTarget.getAttribute('data-locale');
-        setLocale(loc);
-      });
-    }
-  }
+  /* The drawer's picker saves the choice (App.i18n.setLocale) and then calls
+     this hook. The engine does not reload the page when the hook exists, so the
+     deck is repainted here and keeps its slide position. */
+  window.LocalePicker = window.LocalePicker || {};
+  window.LocalePicker.onChange = repaint;
 
   // ---------------------------------------------------------------------
   // Botones prev / next / print
@@ -245,11 +180,7 @@
   // ---------------------------------------------------------------------
   function init() {
     collectSlides();
-    var saved = null;
-    try { saved = window.localStorage.getItem('deck.locale'); } catch (e) { saved = null; }
-    var initial = saved || pickInitialLocale();
-    setLocale(initial);
-    bindLangButtons();
+    repaint(window.App.i18n.locale());
     bindNavButtons();
     updateCounter();
     // Marcar la primera slide como activa.

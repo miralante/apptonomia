@@ -1,30 +1,16 @@
 /* Apptonomia — pre-paint translation pass.
-   Loaded synchronously AFTER both strings files (which call register()
-   on App.i18n) but still inline in the body, so the browser executes
-   this script during the parse of the body — before the first paint
-   of the page. The result: an English-speaking visitor never sees a
-   flash of Spanish copy, even though the HTML source itself has the
-   Spanish text in [data-i18n] fallbacks.
+   Loaded synchronously at the end of <body>, after js/i18n.js and both strings
+   files, so it runs while the body is parsed, before the first paint. An
+   English-speaking visitor never sees a flash of Spanish copy, even though the
+   HTML source carries the Spanish text as its fallback.
 
-   Extracted from index.html into a separate file so the page can
-   stay CSP-strict (script-src 'self', no inline scripts). The
-   decision to put this in the body (rather than the head) is on
-   purpose: it relies on [data-i18n] nodes already being parsed,
-   so it needs to run after the body has been parsed — keeping it
-   the last <script src="..."> in the body is the simplest way to
-   guarantee ordering without an inline-script dependency. */
+   The engine translates at DOMContentLoaded too; this pass exists only to make
+   the first paint correct. It is external (not inline) because the CSP is
+   script-src 'self'. */
 (function () {
   'use strict';
 
-  var t = (window.App && App.i18n) ? App.i18n.t : function (k) { return k; };
-
-  var meta = document.querySelector('meta[data-i18n-attr="meta.description"]');
-  if (meta) meta.setAttribute('content', t('meta.description'));
-
-  var nodes = document.querySelectorAll('[data-i18n]');
-  for (var i = 0; i < nodes.length; i++) {
-    var key = nodes[i].getAttribute('data-i18n');
-    var value = t(key);
-    if (value) nodes[i].textContent = value;
-  }
+  if (!window.App || !App.i18n) return;
+  document.documentElement.lang = App.i18n.locale();
+  App.i18n.apply(document);
 })();

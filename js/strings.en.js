@@ -7,7 +7,10 @@ if (window.App.i18n) {
   App.i18n.register({
     core: {
       skipToContent: 'Skip to content',
-      aboutApp: 'About the app'
+      aboutApp: 'About the app',
+      /* The header name of the shared chrome (suite-chrome.js). The engine blanks
+         a missing key, so the landing names itself here in both locales. */
+      chrome: { appName: 'Apptonomia' }
     },
     meta: {
       description: 'Gateway to the Apptonomia suite: Calculia, Memofun, Okeymoney, Sinonimia, Teclatlon, Routime and Ludia.'

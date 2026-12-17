@@ -1,0 +1,176 @@
+# Estándar de i18n de la suite
+
+> 🌐 **Other language:** [English](../en/i18n-standard.md)
+
+Este estándar obliga al **código** multilingüe y a la **documentación** multilingüe de las siete
+apps hermanas y del portal. Dice qué es común y no debe variar, y señala dónde vive la parte
+concreta de cada app. Cada app mantiene su propia guía, `doc/es/I18N.md` (la del portal es
+`doc/es/i18n.md`), que sigue el orden de secciones del §12 y añade solo los valores concretos de
+la app y sus desviaciones declaradas.
+
+Fuentes de verdad:
+
+- Motor compartido: [`scripts/suite/i18n-core.js`](../../scripts/suite/i18n-core.js). Se copia en cada app como `assets/js/i18n.js` (`js/i18n.js` en Sinonimia y en el portal). Su bloque `suite:i18n-core` es idéntico en las nueve copias, la del portal incluida (ver el Anexo A).
+- Comprobador compartido: [`scripts/suite/check-i18n.js`](../../scripts/suite/check-i18n.js). Se copia en cada app como `scripts/checks/i18n.js`.
+- Control de modificación: `scripts/checks/i18n-doc.lock.json` y `scripts/suite/check-suite-i18n-doc.js`.
+
+Si este documento y el código no coinciden, manda el código y este documento se corrige. Si la guía de una app y este estándar no coinciden, la guía debe ajustarse o declarar la desviación (§13).
+
+---
+
+## 1. Política de idioma
+
+- **Locales soportados**: `es` y `en`. `es` es la fuente de verdad del contenido. `en` es el idioma de interfaz por defecto y el de reserva.
+- **El código está en inglés.** Identificadores, comentarios, claves de diccionario, nombres de fichero (kebab-case en minúsculas) y mensajes de commit van en inglés. Los *valores* de `strings.<locale>.js` son el texto traducible.
+- **La interfaz es multilingüe.** Todo texto visible existe en todos los locales soportados y nunca va escrito a mano en `app.js` o `index.html`.
+- **El contenido mantiene paridad.** Lecciones, palabras, adivinanzas, historias y demás contenido didáctico existen en todos los locales soportados. Una app puede declarar una excepción de contenido en su guía (por ejemplo, las barajas de memofun se escriben en un solo idioma y se etiquetan con él).
+- **Ningún locale se descarga de un CDN.** Todo viaja con la app y funciona sin conexión.
+
+## 2. Resolución del idioma (motor compartido)
+
+El motor resuelve el locale activo en este orden. Gana el primer valor válido:
+
+1. **Resolvers** que la app registra con `addResolver(fn)` (por ejemplo, un router por hash que conoce el idioma de la pantalla actual).
+2. **Parámetro de URL** `?lang=<locale>`, si el locale está soportado.
+3. **Preferencia guardada** bajo la `STORAGE_KEY` de la app (§3).
+4. **Idioma del navegador**: la lista de idiomas del navegador (`navigator.languages`), recorrida en orden. Gana la primera entrada cuyo prefijo de dos letras está soportado; una lista como `fr-FR, es-ES` recibe español (decisión 5).
+5. **`DEFAULT_LOCALE`** (`en`).
+
+`setLocale(loc)` guarda la preferencia. Después recarga la página, salvo que la página haya registrado `window.LocalePicker.onChange`; en ese caso la app repinta en sitio y no debe recargar, porque la recarga leería la URL y no la preferencia guardada.
+
+## 3. Almacenamiento
+
+- La clave de preferencia es **`<app>:locale`** (por ejemplo `calculia:locale`). Es la convención de la suite. Una app que use otra clave debe declararlo (Anexo A).
+- Una app escribe y borra solo sus propias claves. Nunca llama a `localStorage.clear()` y nunca toca datos de otra app.
+
+## 4. API del motor y constantes
+
+| Elemento | Dónde vive | Significado |
+|---|---|---|
+| `SUPPORTED`, `BCP47` | bloque compartido (idéntico en cada app) | el catálogo de locales y la etiqueta BCP-47 usada para la voz |
+| `STORAGE_KEY`, `DEFAULT_LOCALE`, `TITLE_SUFFIX`, `TEXT_FIELDS`, `DICT` | constantes encima del bloque (por app) | identidad de la app y su diccionario |
+| `register(dict, locale)` | compartido | añade el diccionario de un locale; el segundo argumento indica qué locale es |
+| `t(key, params)` | compartido | busca una clave con puntos; sustituye los marcadores `{nombre}` con `params`; una clave inexistente devuelve `""` y avisa en consola |
+| `pick(key)` | compartido | una entrada al azar de una clave de tipo array (para variantes) |
+| `apply(root)` | compartido | rellena `data-i18n`, `data-i18n-aria`, `data-i18n-meta` y `data-i18n-title` |
+| `locale()`, `setLocale(loc)`, `lang()` | compartido | locale activo; lo guarda; etiqueta BCP-47 del locale activo |
+| `data(key)`, `registerStructure()` | compartido | árboles de datos partidos por idioma: estructura en `data.js`, texto en los ficheros de cadenas |
+
+**Cambios en el catálogo.** `SUPPORTED` y `BCP47` están en el bloque compartido: un idioma nuevo se añade una sola vez, en el `scripts/suite/i18n-core.js` canónico, y se sincroniza a todas las apps (§11, paso 1). Una app no debe publicar un locale del que no tiene cadenas.
+
+## 5. Ficheros de cadenas
+
+- **Un fichero por idioma y por ámbito.** `strings.es.js` y `strings.en.js` en la raíz, un par por herramienta o actividad (`tools/<slug>/`) y un par por página legal o de ajustes (`legal/`). Cada fichero registra un locale con `App.i18n.register(dict, '<locale>')`.
+- **Las claves van en inglés, con puntos y espacios de nombres** (`core.back`, `nivel.c1`). Las claves compartidas (`core.*`, `feedback.*`, claves de dinero) se definen una vez en el diccionario del motor y nunca se redefinen en un fichero de cadenas.
+- **Se comprueba la paridad.** Todos los locales tienen las mismas claves. Un valor está vacío en todos los locales o en ninguno. Todo marcador `{placeholder}` aparece en todos los locales. Una página que usa `data-i18n-title` tiene una clave `title`.
+- **Los marcadores** son `{nombre}`. Se pasan como objeto: `App.i18n.t('maximo', { n: 10 })`. No se sustituyen a mano.
+- **Nada de arrays para datos indexados por posición.** `t()` une un array con comas. Usa un objeto con claves de texto (`{ 0: '', 1: 'miles' }`) y léelo con `t('grupo.' + i)`.
+- **El comprobador** es `scripts/checks/i18n.js` (copia de `check-i18n.js`). Se ejecuta como `npm run test:i18n` y primero en `npm run lint`. Con `--html` comprueba también las claves `data-i18n*` estáticas de las páginas que cargan un fichero de cadenas.
+
+## 6. HTML, arranque previo al pintado y orden de carga
+
+- **El contenido por defecto del HTML está en español** (la fuente de verdad). La página se lee bien antes de que se ejecuten los scripts, y `apply()` lo sobrescribe al arrancar.
+- **Atributos.** `data-i18n` pone texto, `data-i18n-aria` pone `aria-label`, `data-i18n-meta` pone el `content` de un elemento meta, y la clave `data-i18n-title` en el elemento raíz `<html>` pone el título del documento seguido de `TITLE_SUFFIX`. `placeholder` en inputs y textareas no lo cubre `apply()` y se fija en JavaScript.
+- **Arranque previo al pintado.** Un script en línea en `<head>` fija `<html lang>` antes de cargar cualquier hoja de estilo, para que el primer pintado ya esté en el idioma correcto. Toda app con selector visible lo tiene.
+- **El orden de carga es obligatorio:** motor (`assets/js/i18n.js`), después todos los ficheros de cadenas registrados, después `data.js`, después `app.js`. Usa solo etiquetas `<script>` síncronas. No uses `document.write`, porque sus scripts se ejecutan después del primer render y `t()` devolvería claves.
+- **Carga.** Todos los ficheros de locale de un ámbito se cargan de forma síncrona. Cargar solo el locale activo es válido, pero la guía debe decirlo, porque la reserva y el selector necesitan que exista el otro locale.
+
+## 7. Selector de idioma
+
+- El selector es el componente compartido `locale-picker`. Se monta en `.suite-controls` de la cabecera. La página no contiene botones de idioma escritos a mano.
+- El selector lista los locales de `SUPPORTED`. Cada opción muestra el **nombre del idioma en ese mismo idioma** (Español, English). Se puede añadir una bandera, pero una bandera sola no es una etiqueta, porque una bandera nombra un país y no un idioma.
+- La página debe exponer `App.i18n.locale()` y `setLocale()`. Sin ellos el selector cambia su etiqueta y no traduce nada.
+
+## 8. Formatos: números, dinero y hora no se traducen
+
+Traducir un número, un importe o una palabra de hora palabra por palabra produce un valor que se lee mal o es falso. Cada app guarda estas reglas en un único módulo de formato.
+
+- **Los separadores** dependen del locale: español `1.234,50`, inglés `1,234.50`. El mapa vive en el módulo de formato de la app (calculia `dinero.js`, okeymoney `money.js`, el teclado numérico de teclatlon).
+- **Escala numérica.** El español usa la escala larga (`1 000 000 000` es "mil millones", `10¹²` es "un billón"); el inglés usa la escala corta (`10⁹` es "one billion"). Traducir "billón" como "billion" da un valor mil veces menor. Las actividades que leen en voz alta usan palabras de grupo propias de cada locale, no una copia traducida de la misma lista.
+- **Las expresiones de hora** son una tabla de frases por locale. "y cuarto", "menos cuarto" y "y media" son "quarter past", "quarter to" y "half past" en inglés. No son "and a quarter".
+- **El dinero** se guarda en céntimos enteros. La moneda no depende del idioma: una app que añade una moneda la modela como un par `(locale, moneda)` en un mapa aparte.
+- **Regla práctica:** antes de traducir cualquier texto con número, fecha, hora o importe, comprueba cómo lo diría un hablante nativo. La plantilla de la frase puede cambiar según el locale.
+
+## 9. El contenido cultural no se traduce literalmente
+
+Las adivinanzas, historias, juegos de palabras, refranes, nombres propios, referencias geográficas y ejemplos que dependen de la expresión o de la cultura se **reescriben** para el idioma de destino, con la misma dificultad y la misma intención didáctica. Una adivinanza traducida palabra por palabra deja de funcionar. Cada app enumera en su guía qué contenido guarda por locale.
+
+## 10. Espacios binarios `es`/`en`
+
+La guía de cada app tiene una tabla de los puntos del código que se bifurcan por idioma, con `fichero:línea` y el cambio que generaliza cada uno. La referencia es una búsqueda como `grep -rn "locale() === 'en'" assets/ tools/`. La tabla se actualiza en el mismo cambio que el código. No se publica un tercer locale mientras quede un espacio binario.
+
+## 11. Añadir un idioma (receta)
+
+1. **Motor.** Añade el código a `SUPPORTED` y su etiqueta BCP-47 a `BCP47` en el `scripts/suite/i18n-core.js` canónico, y sincronízalo a todas las apps.
+2. **Formatos.** Añade el separador decimal, las frases de hora y dinero y las palabras de grupo al módulo de formato (§8).
+3. **Cadenas.** Crea `strings.<código>.js` para cada ámbito, con las mismas claves que los ficheros existentes. Tradúcelas como lo haría un redactor nativo. `npm run test:i18n` debe pasar.
+4. **Contenido.** Añade el contenido por locale (arrays de `data.js`, adivinanzas, historias, palabras, lecciones). Escríbelo para el locale; no lo traduzcas literalmente (§9).
+5. **Selector.** El selector lee `SUPPORTED`, así que el nuevo locale aparece cuando pasan los pasos 1–4.
+6. **Service worker.** Añade cada fichero de cadenas nuevo a `FILES` de `sw.js` y sube `VERSION`.
+7. **Puertas.** `npm run lint` debe pasar.
+8. **Comprobación funcional.** Lee en voz alta algunos números, horas e importes en el nuevo idioma, cambia el idioma en todas las páginas y pide a un hablante nativo que revise el contenido.
+
+## 12. Documentación
+
+- **Ficheros.** Cada app tiene `doc/en/I18N.md` y `doc/es/I18N.md`. El portal tiene `doc/en/i18n.md` y `doc/es/i18n.md`. Los ficheros en inglés y en español comparten raíz en la misma carpeta, con el enlace al espejo en la línea 3.
+- **Orden de secciones.** Toda guía de app usa estas secciones en este orden. Una app puede añadir secciones detrás.
+  0. Política de idioma
+  1. Piezas del sistema
+  2. Resolución del idioma y almacenamiento (la `STORAGE_KEY` de la app y sus resolvers)
+  3. Ficheros de cadenas y claves
+  4. Atributos HTML y orden de carga
+  5. Selector
+  6. Números, dinero y hora (el módulo de formato de la app)
+  7. Contenido cultural (qué contenido es por locale)
+  8. Espacios binarios `es`/`en` (la tabla)
+  9. Receta: añadir un idioma
+  10. Qué no hacer
+  - **Validación compartida** (párrafo fijo, abajo; lo comprueba `check-suite-i18n-doc.js`)
+  11. Historial (opcional)
+- **Describe el motor por referencia, no de memoria.** Una guía apunta a `assets/js/i18n.js` y dice solo lo que añade la app. Cualquier descripción del comportamiento del motor debe coincidir con el código. La sección 2 de este estándar es la referencia.
+- **Validación compartida.** Cada guía de app lleva el mismo párrafo, bajo el encabezado "Validación compartida" (ES) o "Shared validation" (EN). El párrafo canónico está en `doc/es/i18n.md` (portal). Una app puede añadir después un párrafo de adenda.
+- **Bloqueo de modificación.** `scripts/checks/i18n-doc.lock.json` guarda el hash de cada guía revisada. Una guía editada falla la comprobación hasta que se revisa y se registra con `--lock`.
+
+## 13. Desviaciones
+
+Una app puede desviarse de este estándar solo en su propia guía, en una sección titulada "Desviaciones del estándar de la suite", con el motivo. Una desviación sin motivo es un defecto. El Anexo A lista las desviaciones conocidas hoy.
+
+---
+
+## Anexo A. Estado por app
+
+Verificado contra el código y las guías el 2026-12-17. El bloque del motor compartido es idéntico en las nueve copias, la del portal incluida.
+
+| App | Bloque del motor | Clave de almacenamiento | Defecto | `test:i18n` en `lint` | Guía | Desviaciones conocidas |
+|---|---|---|---|---|---|---|
+| Apptonomia (portal) | compartido, en `js/i18n.js` (sus constantes van encima del bloque). Pre-pintado en `js/prepaint.js`, al final del body | `apptonomia:locale` | `en` | sí (`test:i18n`, con `--html`) | `doc/*/i18n.md` | el pre-pintado va al final del body y no en el head, así que el head no contiene código de traducción. Las páginas de equipo y de proyecto usan el mismo motor (ver decisión 4) |
+| Calculia | compartido | `calculia:locale` | `en` | sí | `doc/*/I18N.md` | ver Anexo B |
+| Ludia | compartido | `ludia:locale` | `en` | sí (añadido el 2026-12-17) | `doc/*/I18N.md` | guía corta (19 líneas en EN); faltan las secciones 0–10 |
+| Memofun | compartido | `memofun:locale` | `en` | sí | `doc/*/I18N.md` | guía en el orden del §12 (formatos en §6, puntos binarios en §8); el contenido de las barajas queda fuera de la regla de paridad (declarado en su CLAUDE.md) |
+| Okeymoney | compartido | `okeymoney:locale` | `en` | sí | `doc/*/I18N.md` | la tabla de selector de su guía muestra una bandera junto a cada nombre de idioma (§7 prefiere nombres); la moneda es solo el euro (declarado) |
+| Routime | compartido | `routime:locale` | `en` | sí | `doc/*/I18N.md` | ninguna encontrada en esta pasada |
+| Sinonimia | compartido | `sinonimia:locale` (migrada desde `sinonimia-idioma`, 2026-12-17) | `en` | sí | `doc/*/I18N.md` | los ajustes de lectura viven en `sinonimia:accessibility` (migrados desde `sinonimia-idioma:accessibility`); la guía es un manual para añadir idiomas, no una referencia de arquitectura |
+| Teclatlon | compartido | `teclatlon:locale` | `en` | sí | `doc/*/I18N.md` | el arranque previo al pintado va en línea en `index.html` (permitido; la guía lo documenta) |
+
+**La clave de Sinonimia se renombró** de `sinonimia-idioma` a `sinonimia:locale`. Una migración única en `js/i18n.js` y `js/bootstrap-i18n.js` copia el valor guardado a la clave nueva y borra la antigua. Las páginas que leen la clave sin ejecutar la migración (`about/`, la página 404) leen la nueva y, si no existe, la antigua. Los ajustes de lectura se movieron igual, de `sinonimia-idioma:accessibility` a `sinonimia:accessibility`, en `js/locale-picker-config.js`, que se carga en todas las páginas. Lo cubre la prueba `22a` de `tests/app.spec.js`.
+
+## Anexo B. Discrepancias entre las guías y el código
+
+Detectadas al escribir este estándar y corregidas en cada guía el 2026-12-17. Se conservan como registro:
+
+- **Calculia**, §0 decía que solo se carga el locale activo. Se cargan los dos (§1.6). Corregido.
+- **Calculia**, §1.1 decía que `t()` devuelve la clave cuando falta. El motor devuelve `""` y avisa en consola. Corregido.
+- **Calculia**, §1.3 decía que no hay interpolación. El `t(key, params)` del motor rellena `{nombre}`. Corregido.
+- **Calculia**, §1.1 daba el orden de resolución sin resolvers ni `?lang=`. Corregido según §2 de este estándar.
+- **Calculia**, §1.1 y la receta usaban `SOPORTADOS`, `POR_DEFECTO` y `datos()`. Los nombres del motor son `SUPPORTED`, `DEFAULT_LOCALE` y `dataByLocale()`. Corregido.
+- **Calculia**, la receta ponía el catálogo en `assets/js/i18n.js`. Va en el motor canónico (§11). Corregido.
+- **Calculia**, §1.7 describía dos botones fijos de selector. El selector es la fila del cajón compartido. Corregido.
+- **Apptonomia (portal)**, la guía decía que el defecto era `es` y que la elección no se guardaba. Corregido según el comportamiento de §2.
+
+## Decisiones
+
+1. **Dónde vive el catálogo.** Resuelto: `SUPPORTED` y `BCP47` están en el bloque compartido del motor. Añadir un idioma es un cambio en toda la suite, en el motor canónico, sincronizado después a cada app.
+2. **Defecto del portal.** Resuelto: el portal se comporta como el resto de la suite. Defecto `en`, la elección se guarda en `apptonomia:locale` y se detecta el idioma del navegador. Sin excepción declarada.
+3. **Claves de Sinonimia.** Resuelto: el idioma pasó a `sinonimia:locale` y los ajustes de lectura a `sinonimia:accessibility` (Anexo A). Ambas migraciones se ejecutan una vez al cargar.
+4. **Motor del portal.** Resuelto: el portal usa el motor compartido (`js/i18n.js`, el bloque canónico más sus constantes). Desaparecen su `App.i18n` propio y `js/bootstrap.js`; el `locale()` del motor resuelve el idioma. Las páginas de equipo y de proyecto también usan el motor: la de equipo registra sus claves `team.*` y la de proyecto anida sus textos para `register`.
+5. **Lista de idiomas del navegador.** Resuelto: toda copia de la detección recorre la lista entera `navigator.languages` en su orden, y gana el primer prefijo soportado. Lo cumplen el bloque del motor, el selector compartido, el portal, las páginas de equipo y de proyecto, y la detección propia de Ludia y de Teclatlon. Una lista `fr-FR, es-ES` recibe español.
