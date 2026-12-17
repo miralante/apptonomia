@@ -53,7 +53,7 @@ const APPS = [
     // the dark theme was unreadable.
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
-    header: ' data-suite-logo="/assets/img/icono.svg" data-suite-byline',
+    header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
     back: 'Volver a Calculia'
   },
@@ -62,7 +62,7 @@ const APPS = [
     name: 'Ludia',
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/styles.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
-    header: ' data-suite-logo="/assets/img/icon.svg" data-suite-byline',
+    header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
     back: 'Volver a Ludia'
   },
@@ -72,7 +72,7 @@ const APPS = [
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css',
       '/assets/css/base.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
-    header: ' data-suite-logo="/assets/img/icono.svg" data-suite-byline',
+    header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
     back: 'Volver a Memofun'
   },
@@ -83,7 +83,7 @@ const APPS = [
     // menu button of the flow block is the app's .btn, and it needs them on every page.
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
-    header: ' data-suite-logo="/assets/img/icono-euro.svg" data-suite-byline',
+    header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
     back: 'Volver a Okeymoney'
   },
@@ -96,7 +96,7 @@ const APPS = [
     // the dark theme was unreadable.
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/sw-update.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
-    header: ' data-suite-logo="/assets/img/icono.svg" data-suite-byline',
+    header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
     back: 'Volver a Routime'
   },
@@ -105,7 +105,7 @@ const APPS = [
     name: 'Sinonimia',
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/styles.css', '/assets/css/locale-picker.css'],
     scripts: ['/js/sw-register.js', '/js/suite-chrome.js', '/js/locale-picker-config.js', '/js/locale-picker.js'],
-    header: ` data-suite-logo="/img/logo.svg" data-suite-name="Sinonimia" data-suite-byline data-suite-portal="${PORTAL}"`,
+    header: ` data-suite-logo="/assets/img/logo.svg" data-suite-name="Sinonimia" data-suite-byline data-suite-portal="${PORTAL}"`,
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}" data-suite-contact="hello@apptonomia.uk"`,
     back: 'Volver a Sinonimia'
   },
@@ -119,7 +119,7 @@ const APPS = [
     // menu button of the flow block is the app's .btn, and it needs them on every page.
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/register-sw.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
-    header: ' data-suite-logo="/assets/img/icono.svg" data-suite-byline',
+    header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
     back: 'Volver a Teclatlon'
   },
@@ -132,7 +132,7 @@ const APPS = [
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/components.css', '/assets/css/styles.css', '/assets/css/locale-picker.css'],
     scripts: ['/js/i18n.js', '/strings.es.js', '/strings.en.js', '/js/suite-chrome.js',
       '/js/locale-picker-config.js', '/js/locale-picker.js'],
-    header: ' data-suite-logo="/assets/icons/icon.svg" data-suite-byline data-suite-name="{{DISPLAY_ES}}"',
+    header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline data-suite-name="{{DISPLAY_ES}}"',
     footer: ' data-suite-base="/"',
     back: 'Ir a la página principal'
   }

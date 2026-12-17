@@ -141,7 +141,7 @@ function startServer() {
 
     let filePath = path.resolve(ROOT, pathname.replace(/^\/+/, '') || 'index.html');
     if (pathname === '/') filePath = path.join(ROOT, 'index.html');
-    // Cloudflare Pages also serves .html pages without the extension. That route
+    // Cloudflare also serves .html pages without the extension. That route
     // is replicated here so the internal-link check validates the same URLs as production.
     if (!path.extname(filePath) && fs.existsSync(filePath + '.html')) {
       filePath += '.html';
@@ -451,7 +451,7 @@ async function exerciseFontSizeSettings(browser, baseUrl) {
       'The chosen size must change the computed text size of the app');
     assert.strictEqual(await page.locator('[data-settings-size="large"]').getAttribute('aria-pressed'), 'true');
     /* The settings key is chosen by each app (LocalePickerConfig), so it is read at
-       runtime instead of assumed: `sinonimia-idioma:accessibility`,
+       runtime instead of assumed: `sinonimia:accessibility`,
        `ludia:locale:accessibility`, `calculia:locale:accessibility`, ... */
     const settingsKey = await page.evaluate(() => {
       const cfg = window.LocalePickerConfig || {};
@@ -776,7 +776,7 @@ async function exerciseNativeSettings(browser, baseUrl) {
       assert.strictEqual(await page.locator('body').evaluate(node => node.classList.contains('high-contrast')), false,
         'Sinonimia must no longer carry its own high-contrast class');
       assert.deepEqual(
-        await page.evaluate(() => JSON.parse(localStorage.getItem('sinonimia-idioma:accessibility'))),
+        await page.evaluate(() => JSON.parse(localStorage.getItem(window.LocalePickerConfig.settingsStorageKey))),
         { textSize: 'large', textSizeSet: true, theme: 'light', contrast: true },
         'The reading settings must be saved under the shared drawer key');
       await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });

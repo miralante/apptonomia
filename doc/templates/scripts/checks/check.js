@@ -158,7 +158,7 @@ if (fs.existsSync(ASSETSIGNORE)) {
   if (ignored.includes('_headers')) report.failures.push('.assetsignore must NOT list _headers (wrangler would skip it)');
 }
 
-/* 7 and 8. Cloudflare Pages limits */
+/* 7 and 8. Cloudflare limits */
 if (common.checkHeaders(report, ROOT)) common.checkCspQuoting(report, ROOT);
 common.checkRedirects(report, ROOT);
 

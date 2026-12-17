@@ -20,7 +20,7 @@
    2. _redirects within Cloudflare's per-file limits (skipped when absent).
    3. _headers within the 100-rule limit, the 2 000-character line limit and
       the CSP quoting rule.
-   4. No shipped file reaches Cloudflare Pages' 25 MiB per-file limit.
+   4. No shipped file reaches Cloudflare's 25 MiB per-file limit.
       Warns at 20 MiB.
    5. No executable inline <script> (the production CSP drops it silently).
 
@@ -49,7 +49,7 @@ common.listDir(jsDir, /\.js$/).forEach((file) => {
   }
 });
 
-/* 2 and 3. Cloudflare Pages limits for _redirects and _headers */
+/* 2 and 3. Cloudflare limits for _redirects and _headers */
 common.checkRedirects(report, ROOT);
 if (common.checkHeaders(report, ROOT)) common.checkCspQuoting(report, ROOT);
 

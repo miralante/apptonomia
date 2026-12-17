@@ -167,6 +167,35 @@ const FILES = [
     ]
   },
   {
+    // The protected-documents check: roles.md must equal the canon, and the README and CLAUDE.md
+    // shared sections must match the template. Each app runs its copy in its own lint, against the
+    // canon found through SUITE_CANON_DIR (CI) or ../apptonomia (local).
+    canonical: 'check-suite-docs.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/check-suite-docs.js' },
+      { app: 'memofun', dest: 'scripts/checks/check-suite-docs.js' },
+      { app: 'routime', dest: 'scripts/checks/check-suite-docs.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/check-suite-docs.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/check-suite-docs.js' },
+      { app: 'ludia', dest: 'scripts/checks/check-suite-docs.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/check-suite-docs.js' }
+    ]
+  },
+  {
+    // The i18n guide check: the shared validation paragraph of the suite template (doc/templates/doc/{en,es}/i18n.md), and a lock that
+    // records each guide as reviewed (scripts/checks/i18n-doc.lock.json). Runs in each app's lint.
+    canonical: 'check-suite-i18n-doc.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/check-suite-i18n-doc.js' },
+      { app: 'memofun', dest: 'scripts/checks/check-suite-i18n-doc.js' },
+      { app: 'routime', dest: 'scripts/checks/check-suite-i18n-doc.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/check-suite-i18n-doc.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/check-suite-i18n-doc.js' },
+      { app: 'ludia', dest: 'scripts/checks/check-suite-i18n-doc.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/check-suite-i18n-doc.js' }
+    ]
+  },
+  {
     // The protected roles document, one per language. The whole file must equal the canon; check-suite-docs.js
     // fails on any hand edit in each app's lint. This entry replicates the canon to every sibling.
     from: 'doc/en/roles.md',

@@ -56,6 +56,7 @@ const APPS = [
   { app: 'sinonimia', js: 'js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'ludia', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'apptonomia/doc/templates', js: 'js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'apptonomia', js: 'js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
   { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
   { app: 'okeymoney', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },

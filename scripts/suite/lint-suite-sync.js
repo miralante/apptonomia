@@ -8,7 +8,8 @@
 //     stars and achievements engines), so a canonical change that was not synced is reported;
 //   - write-suite-manifest: the manifests match the canonical sources;
 //   - check-suite-css --suite: the two sync lists name the same adopters;
-//   - check-drift for each suite app: its shared blocks, base stylesheet and 404 match the canon.
+//   - check-drift for each suite app: its shared blocks, base stylesheet and 404 match the canon;
+//   - check-suite-docs: roles.md matches the canon whole, README and CLAUDE.md shared sections match the template.
 //
 // Not part of `npm run lint`: CI checks out apptonomia alone and has no sibling folders.
 // Node only, no dependencies. Exit code 1 when any check reports a difference.
@@ -44,6 +45,8 @@ function main() {
   const results = [];
   for (const script of SYNC) results.push(run(`${script} (check)`, script, []));
   results.push(run('check-suite-css --suite (sync lists)', 'check-suite-css.js', ['--suite']));
+  results.push(run('check-suite-docs (roles.md whole file, README and CLAUDE.md sections)', 'check-suite-docs.js', []));
+  results.push(run('check-suite-i18n-doc (shared validation paragraph, i18n guide locks)', 'check-suite-i18n-doc.js', []));
   for (const app of APPS) {
     results.push(run(`check-drift ${app}`, 'check-drift.js', ['--app', path.join(SUITE_ROOT, app), '--project', app]));
   }
