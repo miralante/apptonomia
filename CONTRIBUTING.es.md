@@ -71,7 +71,7 @@ hermano afectado para la descripción autorizada.
 |---|---|---|
 | 1 | 👤 **Persona usuaria** | La app — nunca este fichero. |
 | 2 | 🤝 **Apoyo** (familia / docente / terapeuta) | El `doc/es/roles.md` del hermano afectado. |
-| 3 | 💻 **Persona constructora** (contenido o código) | Este fichero, más el `doc/es/SPEC.md`, el `doc/es/tecnico.md` y el `CLAUDE.md` del hermano. |
+| 3 | 💻 **Persona constructora** (contenido o código) | Este fichero, más el `doc/es/spec.md`, el `doc/es/tecnico.md` y el `CLAUDE.md` del hermano. |
 
 > Las decisiones puramente técnicas viven en el rol de persona
 > constructora, **no porque se ignore a la persona usuaria, sino
@@ -139,7 +139,7 @@ para multi-idioma desde el inicio: la página va a través de
 
 ### Mejora de accesibilidad
 
-Lee primero [`doc/es/SPEC.md`](doc/es/SPEC.md) §3 — las restricciones
+Lee primero [`doc/es/spec.md`](doc/es/spec.md) §3 — las restricciones
 innegociables son botones ≥ 64×64 px, contraste WCAG AA, copy en
 lectura fácil y feedback sin presión. Cualquier cosa que las rompa
 será rechazada.

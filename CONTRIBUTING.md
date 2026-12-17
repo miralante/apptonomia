@@ -70,7 +70,7 @@ authoritative description.
 |---|---|---|
 | 1 | 👤 **End user** | The app — never this file. |
 | 2 | 🤝 **Support** (family / teacher / therapist) | The sibling's `doc/en/roles.md`. |
-| 3 | 💻 **Contributor** (content or code) | This file, plus that sibling's `doc/en/SPEC.md`, `doc/en/technical.md`, and `CLAUDE.md`. |
+| 3 | 💻 **Contributor** (content or code) | This file, plus that sibling's `doc/en/spec.md`, `doc/en/technical.md`, and `CLAUDE.md`. |
 
 > Technical decisions live with the contributor role, **not because the
 > end user is ignored, but because that is each role's domain.**
@@ -132,7 +132,7 @@ language requires **no changes** to the bootstrap or `script.js`.
 
 ### Accessibility fix
 
-Read [`SPEC.md`](SPEC.md) (or `doc/en/SPEC.md`) §3 first — the
+Read [`spec.md`](spec.md) (or `doc/en/spec.md`) §3 first — the
 non-negotiable product constraints are buttons ≥ 64×64 px, WCAG AA
 contrast, easy-read copy, and no-pressure feedback. Anything that
 breaks them will be rejected.

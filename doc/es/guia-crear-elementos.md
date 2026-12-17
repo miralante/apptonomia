@@ -3,7 +3,7 @@
 > Guía canónica de Apptonomia para diseñar actividades, lecciones,
 > ejercicios, barajas y otros elementos de aprendizaje en la suite
 > Miralante. Cada app adapta estas reglas a su público y a su producto;
-> sus documentos `SPEC.md` y `tecnico.md` concretan los requisitos propios.
+> sus documentos `spec.md` y `tecnico.md` concretan los requisitos propios.
 
 ## 1. Principios de diseño
 
@@ -85,7 +85,7 @@ preferencias de accesibilidad.
 - [ ] El juego refuerza la práctica sin presionar ni penalizar pausas.
 - [ ] Se ha probado el flujo completo con las preferencias de accesibilidad
       compatibles con la actividad.
-- [ ] Las reglas específicas de `SPEC.md` y `tecnico.md` están satisfechas.
+- [ ] Las reglas específicas de `spec.md` y `tecnico.md` están satisfechas.
 
 ## Ver también
 

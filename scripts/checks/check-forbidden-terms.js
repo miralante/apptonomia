@@ -15,13 +15,13 @@
  *   - about/privacidad.html            (linked from the landing footer)
  *
  * Out of scope (deliberately):
- *   - SPEC.md / CLAUDE.md / CONTRIBUTING.md / README*.md
+ *   - spec.md / CLAUDE.md / CONTRIBUTING.md / README*.md
  *     Internal docs may — and must — name the audience. That is exactly
  *     why this rule exists for the product surface.
  *   - graphs (graphify-out-meta/, scripts/sync-graphify-skill.js)
  *
  * Term list mirrors calculia / okeymoney / teclatlon: the suite-wide
- * blocklist that enforces SPEC.md §4 ("Mandatory rule: zero mentions
+ * blocklist that enforces spec.md §4 ("Mandatory rule: zero mentions
  * in the user-facing product"). Sinonimia has the same rule in
  * scripts/validar.js (with js/data.*.js excluded — dictionary entries
  * may legitimately name a real bureaucratic concept; apptonomia ships

@@ -3,7 +3,7 @@
 > Apptonomia's canonical guide for designing activities, lessons,
 > exercises, decks and other learning elements across the Miralante
 > suite. Each app adapts these principles to its audience and product;
-> its `SPEC.md` and technical guide define the project-specific requirements.
+> its `spec.md` and technical guide define the project-specific requirements.
 
 ## 1. Design principles
 
@@ -83,7 +83,7 @@ optional where appropriate, and respect accessibility preferences.
 - [ ] Play supports practice without pressure or penalties for pauses.
 - [ ] The full flow has been tried with the accessibility preferences supported
       by the activity.
-- [ ] The app's specific `SPEC.md` and technical requirements are satisfied.
+- [ ] The app's specific `spec.md` and technical requirements are satisfied.
 
 ## See also
 
