@@ -11,7 +11,7 @@
 If you are an AI agent working on this repository:
 
 1. Read [`CLAUDE.md`](CLAUDE.md) first — operational handbook +
-   suite-wide policies (Block A.1 canonical-source table).
+   suite-wide policies (the canonical-source table in How to work here, A.1).
 2. Use the canonical-sources table inside `doc/` to pick the
    source of truth for the topic:
    - **Suite compliance** (UNE 153101, WCAG AAA, public-facing

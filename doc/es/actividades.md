@@ -62,7 +62,7 @@ de la suite. Las superficies del plumbing son:
 | `scripts/sync-graphify-skill.js update --apply` | Refresca los grafos por proyecto que estén desactualizados y reconstruye `graphify-out-meta/graph.json`. |
 | `graphify-out-meta/graph.json` | Índice cross-project ligero: un nodo por hermano + aristas de similitud / jerarquía. |
 | `graphify-out-meta/graph.html` | Render visual del meta-grafo. |
-| `CLAUDE.md` Block A + Block B | Manual operativo + políticas transversales de la suite. |
+| `CLAUDE.md` (Cómo trabajar aquí + Reglas de toda la suite) | Manual operativo + políticas transversales de la suite. |
 | `doc/` | Esta carpeta: docs bilingües, cumplimiento de la suite, receta para nueva app, plantillas de archivo. |
 | `js/strings.<locale>.js` | Copy de UI del portal en es + en. |
 | `index.html` | El propio portal. |

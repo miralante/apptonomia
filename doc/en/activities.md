@@ -60,7 +60,7 @@ suite. The plumbing surfaces are:
 | `scripts/sync-graphify-skill.js update --apply` | Refreshes stale per-project graphs and rebuilds `graphify-out-meta/graph.json`. |
 | `graphify-out-meta/graph.json` | Thin cross-project index: one node per sibling + similarity / hierarchy edges. |
 | `graphify-out-meta/graph.html` | Visual rendering of the meta-graph. |
-| `CLAUDE.md` Block A + Block B | Operational handbook + suite-wide policies. |
+| `CLAUDE.md` (How to work here + Suite-wide rules) | Operational handbook + suite-wide policies. |
 | `doc/` | This folder: bilingual docs, suite compliance, new-app recipe, file templates. |
 | `js/strings.<locale>.js` | Landing UI copy in es + en. |
 | `index.html` | The landing itself. |

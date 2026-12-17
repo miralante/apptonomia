@@ -8,11 +8,11 @@
 //   exact    File index, CI/CD and browser tests, Responsive design contract,
 //            Shared components: one definition (suite-wide). The body must equal
 //            the template body (blank lines and indentation ignored).
-//   prefix   Scripts layout (suite-wide), Block A — Workflow, Block B — Suite-wide
-//            policies. The text before the first ### must start with the template
+//   prefix   Scripts layout (suite-wide), How to work here, After every change,
+//            Suite-wide rules. The text before the first ### must start with the template
 //            text, and every template ### subsection must exist, in the same order,
 //            and start with the template text. Extra text and extra ### subsections
-//            (project-specific) are kept.
+//            (project-specific) are kept. The Triggers table is project-specific: only its presence is checked.
 //   table    ### A.1 Canonical sources: the topic column (first column) of the
 //            template table must appear in the same order; the source column is
 //            project-specific.
@@ -37,9 +37,10 @@ const TEMPLATE = path.resolve(__dirname, '..', '..', 'doc', 'templates', 'CLAUDE
 const APPS = ['calculia', 'ludia', 'memofun', 'okeymoney', 'routime', 'sinonimia', 'teclatlon'];
 
 const EXACT = ['File index', 'CI/CD and browser tests', 'Responsive design contract', 'Shared components: one definition (suite-wide)'];
-const PREFIX = ['Scripts layout (suite-wide)', 'Block A — Workflow', 'Block B — Suite-wide policies'];
+const PREFIX = ['Scripts layout (suite-wide)', 'How to work here', 'After every change', 'Suite-wide rules'];
 const EXISTS = ['About this project', 'Other projects in the Apptonomia suite'];
 const LAST = 'Project-specific rules';
+const HOW_TO = 'How to work here';
 
 const norm = (lines) => lines.map((l) => l.trim()).filter((l) => l !== '');
 const normStr = (lines) => norm(lines).join('\n');
@@ -154,13 +155,13 @@ function checkApp(appDir, appId, tpl, apply, report) {
       order = Math.max(order, pos);
       const tBody = normStr(tpl.lines.slice(ts.start + 1, ts.end));
       const aBody = normStr(lines.slice(as.start + 1, as.end));
-      if (!ts.title.startsWith("A.1") && !aBody.startsWith(tBody)) {
+      if (!ts.title.startsWith("A.1") && ts.title !== "Triggers" && !aBody.startsWith(tBody)) {
         note(`DRIFT ${appId} ${title} / ${ts.title}: does not start with the template text (by hand)`);
       }
     }
 
     // A.1 table: the topic column must match the template, in order.
-    if (title === 'Block A — Workflow') {
+    if (title === HOW_TO) {
       const tsA1 = tp.subs.find((s) => s.title.startsWith('A.1'));
       const asA1 = ap.subs.find((s) => s.title.startsWith('A.1'));
       if (tsA1 && asA1) {
@@ -170,6 +171,16 @@ function checkApp(appDir, appId, tpl, apply, report) {
         if (!same) note(`DRIFT ${appId} A.1 Canonical sources: topic rows differ from the template (by hand)`);
       }
     }
+  }
+
+  // Top-level order: the template's sections must appear in the template's order.
+  let lastPos = -1;
+  const appOrder = parse(lines.join('\n')).secs.map((s) => s.title);
+  for (const s of tpl.secs) {
+    const pos = appOrder.indexOf(s.title);
+    if (pos < 0) continue;
+    if (pos < lastPos) note(`DRIFT ${appId} ${s.title}: out of template order (by hand)`);
+    lastPos = Math.max(lastPos, pos);
   }
 
   // Existence and final section.

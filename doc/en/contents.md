@@ -8,7 +8,7 @@ or [`indice.md`](../es/indice.md) (Spanish).
 
 ---
 
-## Block A — Workflow
+## How to work here
 
 | # | Document | Audience |
 |---|---|---|
@@ -19,7 +19,7 @@ or [`indice.md`](../es/indice.md) (Spanish).
 | A.5 | [`technical.md`](technical.md) — architecture, structure, scripts, deploy | Developers |
 | A.6 | [`i18n.md`](i18n.md) — how the es/en landing UI works, recipe to add a locale | Translators, developers |
 
-## Block B — Suite-wide policies and recipes
+## Suite-wide policies and recipes
 
 | # | Document | Audience |
 |---|---|---|
@@ -28,7 +28,7 @@ or [`indice.md`](../es/indice.md) (Spanish).
 | B.3 | [`activities.md`](activities.md) — what the metaproject ships (six cards + plumbing + templates) | New contributors |
 | B.4 | [`app-types.md`](app-types.md) — components by app type (type × component matrix, page and test contracts) | Developers of any sibling |
 
-## Block C — File templates
+## File templates
 
 | # | Document / folder | Audience |
 |---|---|---|

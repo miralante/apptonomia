@@ -9,7 +9,7 @@ metaproyecto Apptonomia. El punto de entrada es
 
 ---
 
-## Bloque A — Flujo de trabajo
+## Cómo trabajar aquí
 
 | # | Documento | Para quién |
 |---|---|---|
@@ -20,7 +20,7 @@ metaproyecto Apptonomia. El punto de entrada es
 | A.5 | [`tecnico.md`](tecnico.md) — arquitectura, estructura, scripts, despliegue | Desarrolladores/as |
 | A.6 | [`i18n.md`](i18n.md) — cómo funciona la UI es/en del portal, receta para añadir un locale | Traductores/as, desarrolladores/as |
 
-## Bloque B — Políticas y recetas de toda la suite
+## Políticas y recetas de toda la suite
 
 | # | Documento | Para quién |
 |---|---|---|
@@ -29,7 +29,7 @@ metaproyecto Apptonomia. El punto de entrada es
 | B.3 | [`actividades.md`](actividades.md) — qué envía el metaproyecto (seis tarjetas + plumbing + plantillas) | Nuevos colaboradores/as |
 | B.4 | [`tipos-de-app.md`](tipos-de-app.md) — componentes por tipo de app (matriz tipo × componente, contratos de página y de pruebas) | Desarrolladores/as de cualquier hermano |
 
-## Bloque C — Plantillas de archivos
+## Plantillas de archivos
 
 | # | Documento / carpeta | Para quién |
 |---|---|---|

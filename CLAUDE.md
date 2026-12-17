@@ -1,93 +1,39 @@
 # CLAUDE.md — AI agent workflow
 
-## File index
-
-This file has the same structure in every app of the suite. Sections marked
-*fixed* keep their title, number and order, so an agent finds the same rule in
-the same place everywhere. Only the product slots (About this project, the A.1 source table, What this is, Commands and Architecture) and the last section, **Project-specific rules**, hold this app's own content. Every other section has the same text in every app of the suite.
-
-| Order | Section | Kind |
-|---|---|---|
-| 1 | CI/CD and browser tests | fixed |
-| 2 | About this project | product slot: the metaproject in one sentence |
-| 3 | Other projects in the Apptonomia suite | fixed; the seven siblings are listed in §A.1.1 |
-| 4 | Responsive design contract | fixed |
-| 5 | Shared components: one definition (suite-wide) | fixed |
-| 6 | Block A — Workflow: A.1 canonical sources, Scripts layout (suite-wide), A.2 mandatory workflow, A.3 external operations, A.4 out of scope, A.5 after every change; the A.1 table is a product slot | fixed |
-| 7 | Block B — Suite-wide policies: B.1 to B.7 | fixed; the app adds only its own rules |
-| 8 | Project-specific rules | app only, always last |
-
-This file is the operational handbook for AI agents working in this
-repository. It is intentionally short and stable; anything that grows
-beyond a short rule belongs in the canonical sources listed in §A.1.
-
-The document is split in two blocks:
-
-- **Block A — Workflow** (§A.1 … §A.5): rules that govern *how* an
-  agent edits the metaproject (canonical sources, mandatory workflow,
-  external/destructive operations, scope of the file, triggers after every change).
-- **Block B — Suite-wide policies** (§B.1 … §B.7): rules that govern
-  *what* the suite does (cache contract across siblings, language,
-  accessibility & public-facing wording, meta-graph, GEO/AEO/LLMO;
-  stars and rewards do not apply to the landing).
-
-If two sections disagree, the more specific one wins: per-project
-rules in Block A override the suite-wide rules in Block B for the
-project at hand, and a rule about a specific topic wins over a
-general one on the same block.
-
-## CI/CD and browser tests
-
-Use this repository's configured test commands. See the
-[CI/CD guide for Miralante](CI-CD.md)
-for the full test matrix, release steps, and Cloudflare deployment process.
-
 ## About this project
-
 Apptonomia is the **metaproject root** of the Miralante suite: it hosts the public landing at `https://apptonomia.uk/` and the cross-project plumbing (sync scripts, the meta-graph, this handbook). It ships no product of its own.
 
-## Other projects in the Apptonomia suite
+## File index
+This file is the working handbook for AI agents in this repository. Every app
+of the suite has the same sections in the same order, so an agent finds the
+same rule in the same place everywhere. Sections marked *fixed* have the same
+text in every app. The product slots (About this project, the source table in
+How to work here, What this is, Commands and Architecture) and the last
+section, **Project-specific rules**, hold this app's own content.
 
-The seven siblings (Calculia, Ludia, Memofun, Okeymoney, Routime, Sinonimia, Teclatlon) are listed with their folders and CLAUDE.md files in §A.1.1. For per-project guidance, read each sibling's own `CLAUDE.md`; never auto-edit a sibling from here.
+| # | Section | What it holds | Kind |
+|---|---|---|---|
+| 1 | About this project | what the app is, in one sentence | product slot |
+| 2 | File index | this table and how the file is organised | fixed |
+| 3 | How to work here | canonical sources (A.1), mandatory steps (A.2), external and destructive operations (A.3), scope of this file (A.4) | fixed; the A.1 table is a product slot |
+| 4 | Scripts layout (suite-wide) | the scripts folder; Commands and Architecture | fixed; the content is a product slot |
+| 5 | CI/CD and browser tests | test commands and the release process | fixed |
+| 6 | After every change | the triggers to run before a change is reported as done, and development practices | fixed |
+| 7 | Suite-wide rules | inherited policies B.1 to B.7 (service worker, languages, accessibility, graphify, search visibility, stars, rewards) | fixed; the app adds only its own rules |
+| 8 | Responsive design contract | the layout standard | fixed |
+| 9 | Shared components: one definition (suite-wide) | where each shared component is defined | fixed |
+| 10 | Other projects in the Apptonomia suite | the seven siblings and their CLAUDE.md files | fixed |
+| 11 | Project-specific rules | this app's own rules | app only, always last |
 
-## Responsive design contract
+The numbers A.1 to A.4 and B.1 to B.7 are kept, so existing references such as
+"§B.1" stay valid. This file is intentionally short and stable; anything that
+grows beyond a short rule belongs in the canonical sources listed in A.1.
 
-Every suite page, including this landing and every new sibling, must use
-UTF-8 (`<meta charset="UTF-8">`) and the real viewport (`<meta name="viewport" content="width=device-width, initial-scale=1">`),
-fluid containers and `box-sizing: border-box`. Layouts must use flexible
-grids or stacks (`minmax(min(100%, ...), 1fr)`, flex wrapping) instead of
-fixed desktop columns. At narrow widths, controls and cards must fit the
-viewport without horizontal scrolling; collapse columns progressively,
-keep touch targets usable, and reduce decorative vertical gaps so the
-primary content appears without excessive scrolling. Validate at 320px,
-375px, 768px and desktop widths, checking both overflow and wasted empty
-space. Teclatlon may keep its explicit physical-keyboard mobile gate.
+If two rules disagree, the more specific one wins: a rule in Project-specific
+rules overrides a suite-wide rule for this app only, and a rule about one
+topic wins over a general one.
 
-Assets are served `no-cache`, so no `?v=` token is needed. When a cached CSS or JS file
-changes in a sibling PWA, bump its service-worker version (`<slug>-vN`) in the same change.
-After deployment, verify the published asset URL and hard-reload or use a fresh private
-session before judging the visual result.
-Do not consider a local-only check sufficient.
-
----
-
-## Shared components: one definition (suite-wide)
-
-A component that several pages or activities use is defined once, in the
-app's shared stylesheet, and never copied into a page's own stylesheet. A
-page's own stylesheet holds only what is specific to it (a picture, a grid,
-a symbol). Copies drift apart without anybody noticing: the same control ends
-up in a different place on each page, and every copy is valid CSS, so no check
-fails. A component used by two pages moves to the shared sheet in the same
-change. This app keeps its shared stylesheet in `assets/css/locale-picker.css`.
-
-Where an app has a shared component, it documents it in its design guide and
-guards it with a check. Calculia is the reference: the explanation carousel
-and the test sheet live in `calculia/assets/css/components.css` (`calculia/doc/en/design.md`
-§3.3–3.4), and `calculia/scripts/checks/design.js` (check 18) fails on a second copy.
-
-## Block A — Workflow
-
+## How to work here
 ### A.1 Canonical sources
 
 The canonical source for each topic prevails on that topic. If two
@@ -131,56 +77,6 @@ Each of the seven siblings has its own `CLAUDE.md`, its own `sw.js` and `manifes
 > without naming one, ask which one before editing. Each sibling has
 > its own version bumping, its own cache contract, and its own deploy
 > channel — touching one is never automatic for the others.
-
-## Scripts layout (suite-wide)
-
-Every app of the suite organises `scripts/` the same way, so a script that
-lives in one app can be found in the same place in the others:
-
-| Folder | What lives there |
-|---|---|
-| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
-| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
-| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
-| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
-| `scripts/dev/` | local servers, git hooks and housekeeping |
-| `scripts/one-off/` | one-shot scripts, kept for the record |
-
-The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
-`npm run test:sw`, `npm run test:sw-redirects`);
-the folder only says what kind of script it is. Apptonomia itself defines only
-its suite checks (`lint`, `lint:suite`, `lint:markup`, `test:i18n`, `test:ui`, `suite:contrast`); the test names listed here are what every sibling app must provide. An app with an
-extra check, such as sinonimia's `npm run test:offline`, lists it in its own
-CLAUDE.md. `scripts/ingest/` (the content pipeline), `scripts/download/` (caches)
-and `scripts/suite/` (the canonical kit in apptonomia) are app-specific.
-
-The root of `scripts/` is not a dumping ground: it holds only the entry
-points that run other scripts. Apptonomia keeps one there
-(`scripts/sync-graphify-skill.js`, the CLI that drives `graphify update` and
-the meta-graph builder); in every other app the root is empty. Everything
-else belongs to a folder.
-
-The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
-apps by `scripts/suite/sync-suite-test-kit.js`, `scripts/suite/sync-check-common.js` and
-`scripts/suite/sync-suite-crawler.js`. Edit the canonical file and run the sync;
-never edit a copy by hand.
-
-#### A.1.2 Commands
-
-There is no build step at the metaproject level — every project
-ships plain HTML/CSS/JS.
-
-- **Validate**: run `npm run lint` in each project you changed (CI runs the
-  same gate). From this directory, `npm run lint:suite` checks the seven
-  siblings in one pass and exits non-zero on any difference. The per-project
-  list, the suite check and the slow-app note are in `doc/en/technical.md` §6.1
-  (mirror `doc/es/tecnico.md` §6.1).
-- **Graphify**: the sync, refresh and query commands are in
-  `doc/en/technical.md` §3.1 and §3.3 (mirror `doc/es/tecnico.md`). For which
-  path to use when a question concerns one sibling, see §B.4 below.
-- **Meta-graph index**: [graphify-out-meta/](graphify-out-meta/) holds one node
-  per project plus similarity edges. The deep graphs stay in each project's own
-  `graphify-out/`.
 
 ### A.2 Mandatory workflow
 
@@ -230,9 +126,7 @@ git log --oneline -3
 
 ### A.3 External and destructive operations
 
-- A deploy (even to a temporary Cloudflare Pages preview) is a
-  network operation: request explicit approval before running it.
-  Commands are in `technical.md` §12.5.
+- A push to `main` is a production deploy: Cloudflare Workers Builds publishes it automatically (see `CI-CD.md`). Ask for explicit approval before pushing. Never run `wrangler deploy` by hand.
 - Never publish, push, or open/close external resources without an
   explicit request or authorization.
 - A push to `main` is a deploy: Workers Builds publishes every push to `main` through the Cloudflare Git connector. Treat a push as a deployment and ask first, as above. Runbook: [`CI-CD.md`](CI-CD.md).
@@ -249,25 +143,78 @@ suite-wide conventions shared across siblings. Detailed change history
 lives in Git; `CLAUDE.md` must stay brief, operational, and stable.
 **Size and placement.** This file holds what an agent must know on every task: the project's identity, its commands, its non-negotiable rules and pointers to the canonical sources. A procedure, a content ruleset or a reference table longer than about 40 lines does not belong here. It moves to the project's technical or internal guide, in both languages, and this file keeps a pointer plus only the rules that must be seen before every action (for example a hard prohibition). Review the file when a section grows past that size.
 
-### A.5 After every change: triggers and development practices
+## Scripts layout (suite-wide)
+Every app of the suite organises `scripts/` the same way, so a script that
+lives in one app can be found in the same place in the others:
 
+| Folder | What lives there |
+|---|---|
+| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
+| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
+| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
+| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
+| `scripts/dev/` | local servers, git hooks and housekeeping |
+| `scripts/one-off/` | one-shot scripts, kept for the record |
+
+The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
+`npm run test:sw`, `npm run test:sw-redirects`);
+the folder only says what kind of script it is. Apptonomia itself defines only
+its suite checks (`lint`, `lint:suite`, `lint:markup`, `test:i18n`, `test:ui`, `suite:contrast`); the test names listed here are what every sibling app must provide. An app with an
+extra check, such as sinonimia's `npm run test:offline`, lists it in its own
+CLAUDE.md. `scripts/ingest/` (the content pipeline), `scripts/download/` (caches)
+and `scripts/suite/` (the canonical kit in apptonomia) are app-specific.
+
+The root of `scripts/` is not a dumping ground: it holds only the entry
+points that run other scripts. Apptonomia keeps one there
+(`scripts/sync-graphify-skill.js`, the CLI that drives `graphify update` and
+the meta-graph builder); in every other app the root is empty. Everything
+else belongs to a folder.
+
+The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
+apps by `scripts/suite/sync-suite-test-kit.js`, `scripts/suite/sync-check-common.js` and
+`scripts/suite/sync-suite-crawler.js`. Edit the canonical file and run the sync;
+never edit a copy by hand.
+
+#### A.1.2 Commands
+
+There is no build step at the metaproject level — every project
+ships plain HTML/CSS/JS.
+
+- **Validate**: run `npm run lint` in each project you changed (CI runs the
+  same gate). From this directory, `npm run lint:suite` checks the seven
+  siblings in one pass and exits non-zero on any difference. The per-project
+  list, the suite check and the slow-app note are in `doc/en/technical.md` §6.1
+  (mirror `doc/es/tecnico.md` §6.1).
+- **Graphify**: the sync, refresh and query commands are in
+  `doc/en/technical.md` §3.1 and §3.3 (mirror `doc/es/tecnico.md`). For which
+  path to use when a question concerns one sibling, see §B.4 below.
+- **Meta-graph index**: [graphify-out-meta/](graphify-out-meta/) holds one node
+  per project plus similarity edges. The deep graphs stay in each project's own
+  `graphify-out/`.
+
+## CI/CD and browser tests
+Use this repository's configured test commands. See the
+[CI/CD guide for Miralante](CI-CD.md)
+for the full test matrix, release steps, and Cloudflare deployment process.
+
+## After every change
 Every change, however small, runs the triggers that match it before it is
 reported as done. Report only the checks you actually ran (§A.2.3).
 
-#### A.5.1 Triggers
+### Triggers
 
 | If the change… | Then, before reporting it done |
 |---|---|
 | touches any script or source file of the metaproject | run `npm run lint:suite` from this folder and the checks that cover the file; read the diff once more |
 | changes the landing (`index.html`, `js/strings.*.js`, SEO meta, the JSON-LD suite list) | run `npm run lint`, `npm run lint:markup` and `npm run test:ui`; keep the locale parity (§B.2) |
 | changes a file of the canonical kit (`scripts/suite/`) or a file copied into the siblings | edit the canonical file and run its sync script; never edit a copy by hand |
-| changes behaviour, a rule or the data format | update the canonical doc first (SPEC or technical, both languages), then the code; never write the rule into this file |
+| changes behaviour, a rule or the data format | update the canonical doc first (spec or technical, both languages), then the code; never write the rule into this file |
 | adds, moves or renames a file, folder or script | update the links that point to it and the Scripts layout if a script moved |
 | changes a sibling's cached file (its `sw.js` `FILES`) | do it in that sibling's own change and bump its `VERSION` there (§B.1); never edit a sibling's `sw.js` from here |
 | changes dependencies or server config (`package.json`, `_headers`, `_redirects`, `wrangler`) | run the lint and ask before any deploy (§A.3) |
 | is documentation only | check the links; no code gate is needed |
 
-#### A.5.2 Development practices
+### Development practices
 
 - **Naming.** Identifiers, comments and commit messages are in English (§B.2). Files and folders are lowercase kebab-case. A translated mirror keeps the stem of its canonical file (the pairs are listed in §A.1). Name things for what they are, not for the task that created them.
 - **Commits.** Commit only when the user asks. Group the changes into coherent commits: one feature, one fix, one documentation update or one dependency bump each. Do not mix unrelated changes. Write the subject in the imperative, up to 72 characters, and explain the why in the body when it is not obvious.
@@ -277,10 +224,7 @@ reported as done. Report only the checks you actually ran (§A.2.3).
 - **Secrets.** Never commit credentials, tokens or keys. Use environment variables and check `.gitignore` before adding a file.
 - **Push and deploy.** Push and deploy only with explicit approval (§A.3).
 
----
-
-## Block B — Suite-wide policies
-
+## Suite-wide rules
 ### B.1 Service worker cache (cross-project contract)
 
 The cache-bump rule is **not** owned here — it lives in each sibling's
@@ -389,8 +333,42 @@ Not applicable to this app: the landing gives no rewards. The suite's common rew
 
 The settings / data-reset pattern, which the siblings share, is documented under Project-specific rules.
 
-## Project-specific rules
+## Responsive design contract
+Every suite page, including this landing and every new sibling, must use
+UTF-8 (`<meta charset="UTF-8">`) and the real viewport (`<meta name="viewport" content="width=device-width, initial-scale=1">`),
+fluid containers and `box-sizing: border-box`. Layouts must use flexible
+grids or stacks (`minmax(min(100%, ...), 1fr)`, flex wrapping) instead of
+fixed desktop columns. At narrow widths, controls and cards must fit the
+viewport without horizontal scrolling; collapse columns progressively,
+keep touch targets usable, and reduce decorative vertical gaps so the
+primary content appears without excessive scrolling. Validate at 320px,
+375px, 768px and desktop widths, checking both overflow and wasted empty
+space. Teclatlon may keep its explicit physical-keyboard mobile gate.
 
+Assets are served `no-cache`, so no `?v=` token is needed. When a cached CSS or JS file
+changes in a sibling PWA, bump its service-worker version (`<slug>-vN`) in the same change.
+After deployment, verify the published asset URL and hard-reload or use a fresh private
+session before judging the visual result.
+Do not consider a local-only check sufficient.
+
+## Shared components: one definition (suite-wide)
+A component that several pages or activities use is defined once, in the
+app's shared stylesheet, and never copied into a page's own stylesheet. A
+page's own stylesheet holds only what is specific to it (a picture, a grid,
+a symbol). Copies drift apart without anybody noticing: the same control ends
+up in a different place on each page, and every copy is valid CSS, so no check
+fails. A component used by two pages moves to the shared sheet in the same
+change. This app keeps its shared stylesheet in `assets/css/locale-picker.css`.
+
+Where an app has a shared component, it documents it in its design guide and
+guards it with a check. Calculia is the reference: the explanation carousel
+and the test sheet live in `calculia/assets/css/components.css` (`calculia/doc/en/design.md`
+§3.3–3.4), and `calculia/scripts/checks/design.js` (check 18) fails on a second copy.
+
+## Other projects in the Apptonomia suite
+The seven siblings (Calculia, Ludia, Memofun, Okeymoney, Routime, Sinonimia, Teclatlon) are listed with their folders and CLAUDE.md files in §A.1.1. For per-project guidance, read each sibling's own `CLAUDE.md`; never auto-edit a sibling from here.
+
+## Project-specific rules
 > **Workspace double role (apptonomia only).** This `apptonomia/`
 > workspace plays two roles at once: (1) the **metaproject root** of
 > the Miralante suite — it carries the cross-project plumbing
