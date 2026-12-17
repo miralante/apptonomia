@@ -10,8 +10,8 @@ la app y sus desviaciones declaradas.
 
 Fuentes de verdad:
 
-- Motor compartido: [`scripts/suite/i18n-core.js`](../../scripts/suite/i18n-core.js). Se copia en cada app como `assets/js/i18n.js` (`js/i18n.js` en Sinonimia y en el portal). Su bloque `suite:i18n-core` es idéntico en las nueve copias, la del portal incluida (ver el Anexo A).
-- Comprobador compartido: [`scripts/suite/check-i18n.js`](../../scripts/suite/check-i18n.js). Se copia en cada app como `scripts/checks/i18n.js`.
+- Motor compartido: [`scripts/suite/i18n-core.js`](../../../../scripts/suite/i18n-core.js). Se copia en cada app como `assets/js/i18n.js` (`js/i18n.js` en Sinonimia y en el portal). Su bloque `suite:i18n-core` es idéntico en las nueve copias, la del portal incluida (ver el Anexo A).
+- Comprobador compartido: [`scripts/suite/check-i18n.js`](../../../../scripts/suite/check-i18n.js). Se copia en cada app como `scripts/checks/i18n.js`.
 - Control de modificación: `scripts/checks/i18n-doc.lock.json` y `scripts/suite/check-suite-i18n-doc.js`.
 
 Si este documento y el código no coinciden, manda el código y este documento se corrige. Si la guía de una app y este estándar no coinciden, la guía debe ajustarse o declarar la desviación (§13).

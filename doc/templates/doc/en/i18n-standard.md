@@ -10,8 +10,8 @@ and its declared deviations.
 
 Sources of truth:
 
-- Shared engine: [`scripts/suite/i18n-core.js`](../../scripts/suite/i18n-core.js). Copied into each app as `assets/js/i18n.js` (`js/i18n.js` in Sinonimia and the landing). Its `suite:i18n-core` block is identical in all nine copies, the landing included (see Annex A).
-- Shared checker: [`scripts/suite/check-i18n.js`](../../scripts/suite/check-i18n.js). Copied into each app as `scripts/checks/i18n.js`.
+- Shared engine: [`scripts/suite/i18n-core.js`](../../../../scripts/suite/i18n-core.js). Copied into each app as `assets/js/i18n.js` (`js/i18n.js` in Sinonimia and the landing). Its `suite:i18n-core` block is identical in all nine copies, the landing included (see Annex A).
+- Shared checker: [`scripts/suite/check-i18n.js`](../../../../scripts/suite/check-i18n.js). Copied into each app as `scripts/checks/i18n.js`.
 - Modification lock: `scripts/checks/i18n-doc.lock.json` and `scripts/suite/check-suite-i18n-doc.js`.
 
 Where this document and the code disagree, the code wins and this document is corrected. Where an app's guide and this standard disagree, the app's guide must either conform or declare the deviation (§13).
