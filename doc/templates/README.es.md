@@ -1,4 +1,4 @@
-# {{DISPLAY_ES}}
+# <img src="assets/img/logo.svg" alt="" height="40"> {{DISPLAY_ES}}
 
 > 🌐 **Otros idiomas:** [English](README.md)
 >
