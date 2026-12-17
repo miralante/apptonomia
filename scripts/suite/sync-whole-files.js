@@ -7,6 +7,10 @@
 //   carousel.js     -> calculia assets/js/carousel.js, the template js/carousel.js
 //   recall-card.js  -> memofun assets/js/recall-card.js, the template js/recall-card.js
 //   check-suite-css.js -> scripts/checks/check-suite-css.js of every suite app
+//   doc/<lang>/roles.md -> doc/<lang>/roles.md of every sibling (canon: apptonomia/doc/<lang>/roles.md)
+//
+// An entry with `from` takes its canonical file from apptonomia's own tree (relative to its root),
+// not from scripts/suite/.
 //
 // The marked blocks (CSS, and the JS blocks of feedback.js) are synced by sync-suite-blocks.js.
 //
@@ -24,6 +28,7 @@ const crypto = require('crypto');
 
 const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
 const SUITE_DIR = __dirname;
+const APP_ROOT = path.resolve(__dirname, '..', '..'); // apptonomia
 
 // sinonimia and ludia do not use these. The template is the file-scaffold every new sibling
 // starts from (doc/templates/), so it carries every whole-file script.
@@ -160,6 +165,32 @@ const FILES = [
       { app: 'sinonimia', dest: 'scripts/checks/i18n.js' },
       { app: 'apptonomia/doc/templates', dest: 'scripts/checks/i18n.js' }
     ]
+  },
+  {
+    // The protected roles document, one per language. The whole file must equal the canon; check-suite-docs.js
+    // fails on any hand edit in each app's lint. This entry replicates the canon to every sibling.
+    from: 'doc/en/roles.md',
+    targets: [
+      { app: 'calculia', dest: 'doc/en/roles.md' },
+      { app: 'ludia', dest: 'doc/en/roles.md' },
+      { app: 'memofun', dest: 'doc/en/roles.md' },
+      { app: 'okeymoney', dest: 'doc/en/roles.md' },
+      { app: 'routime', dest: 'doc/en/roles.md' },
+      { app: 'sinonimia', dest: 'doc/en/roles.md' },
+      { app: 'teclatlon', dest: 'doc/en/roles.md' }
+    ]
+  },
+  {
+    from: 'doc/es/roles.md',
+    targets: [
+      { app: 'calculia', dest: 'doc/es/roles.md' },
+      { app: 'ludia', dest: 'doc/es/roles.md' },
+      { app: 'memofun', dest: 'doc/es/roles.md' },
+      { app: 'okeymoney', dest: 'doc/es/roles.md' },
+      { app: 'routime', dest: 'doc/es/roles.md' },
+      { app: 'sinonimia', dest: 'doc/es/roles.md' },
+      { app: 'teclatlon', dest: 'doc/es/roles.md' }
+    ]
   }
 ];
 
@@ -180,7 +211,7 @@ function main() {
   let drift = 0;
 
   for (const file of FILES) {
-    const canonical = path.join(SUITE_DIR, file.canonical);
+    const canonical = file.from ? path.join(APP_ROOT, file.from) : path.join(SUITE_DIR, file.canonical);
     const canonicalHash = sha256(canonical);
 
     for (const t of file.targets) {
