@@ -15,14 +15,14 @@ section, **Project-specific rules**, hold this app's own content.
 |---|---|---|---|
 | 1 | About this project | what the app is, in one sentence | product slot |
 | 2 | File index | this table and how the file is organised | fixed |
-| 3 | How to work here | canonical sources (A.1), mandatory steps (A.2), external and destructive operations (A.3), scope of this file (A.4) | fixed; the A.1 table is a product slot |
-| 4 | Scripts layout (suite-wide) | the scripts folder; Commands and Architecture | fixed; the content is a product slot |
-| 5 | CI/CD and browser tests | test commands and the release process | fixed |
-| 6 | After every change | the triggers to run before a change is reported as done, and development practices | fixed |
-| 7 | Suite-wide rules | inherited policies B.1 to B.7 (service worker, languages, accessibility, graphify, search visibility, stars, rewards) | fixed; the app adds only its own rules |
-| 8 | Responsive design contract | the layout standard | fixed |
-| 9 | Shared components: one definition (suite-wide) | where each shared component is defined | fixed |
-| 10 | Other projects in the Apptonomia suite | the seven siblings and their CLAUDE.md files | fixed |
+| 3 | Other projects in the Apptonomia suite | the seven siblings and their CLAUDE.md files | fixed |
+| 4 | How to work here | canonical sources (A.1), mandatory steps (A.2), external and destructive operations (A.3), scope of this file (A.4) | fixed; the A.1 table is a product slot |
+| 5 | Suite-wide rules | inherited policies B.1 to B.7 (service worker, languages, accessibility, graphify, search visibility, stars, rewards) | fixed; the app adds only its own rules |
+| 6 | Responsive design contract | the layout standard | fixed |
+| 7 | Shared components: one definition (suite-wide) | where each shared component is defined | fixed |
+| 8 | Scripts layout (suite-wide) | the scripts folder; Commands and Architecture | fixed; the content is a product slot |
+| 9 | CI/CD and browser tests | test commands and the release process | fixed |
+| 10 | After every change | the triggers to run before a change is reported as done, and development practices | fixed |
 | 11 | Project-specific rules | this app's own rules | app only, always last |
 
 The numbers A.1 to A.4 and B.1 to B.7 are kept, so existing references such as
@@ -32,6 +32,9 @@ grows beyond a short rule belongs in the canonical sources listed in A.1.
 If two rules disagree, the more specific one wins: a rule in Project-specific
 rules overrides a suite-wide rule for this app only, and a rule about one
 topic wins over a general one.
+
+## Other projects in the Apptonomia suite
+The seven siblings (Calculia, Ludia, Memofun, Okeymoney, Routime, Sinonimia, Teclatlon) are listed with their folders and CLAUDE.md files in §A.1.1. For per-project guidance, read each sibling's own `CLAUDE.md`; never auto-edit a sibling from here.
 
 ## How to work here
 ### A.1 Canonical sources
@@ -142,87 +145,6 @@ files. This file only documents the **metaproject plumbing** and the
 suite-wide conventions shared across siblings. Detailed change history
 lives in Git; `CLAUDE.md` must stay brief, operational, and stable.
 **Size and placement.** This file holds what an agent must know on every task: the project's identity, its commands, its non-negotiable rules and pointers to the canonical sources. A procedure, a content ruleset or a reference table longer than about 40 lines does not belong here. It moves to the project's technical or internal guide, in both languages, and this file keeps a pointer plus only the rules that must be seen before every action (for example a hard prohibition). Review the file when a section grows past that size.
-
-## Scripts layout (suite-wide)
-Every app of the suite organises `scripts/` the same way, so a script that
-lives in one app can be found in the same place in the others:
-
-| Folder | What lives there |
-|---|---|
-| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
-| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
-| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
-| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
-| `scripts/dev/` | local servers, git hooks and housekeeping |
-| `scripts/one-off/` | one-shot scripts, kept for the record |
-
-The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
-`npm run test:sw`, `npm run test:sw-redirects`);
-the folder only says what kind of script it is. Apptonomia itself defines only
-its suite checks (`lint`, `lint:suite`, `lint:markup`, `test:i18n`, `test:ui`, `suite:contrast`); the test names listed here are what every sibling app must provide. An app with an
-extra check, such as sinonimia's `npm run test:offline`, lists it in its own
-CLAUDE.md. `scripts/ingest/` (the content pipeline), `scripts/download/` (caches)
-and `scripts/suite/` (the canonical kit in apptonomia) are app-specific.
-
-The root of `scripts/` is not a dumping ground: it holds only the entry
-points that run other scripts. Apptonomia keeps one there
-(`scripts/sync-graphify-skill.js`, the CLI that drives `graphify update` and
-the meta-graph builder); in every other app the root is empty. Everything
-else belongs to a folder.
-
-The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
-apps by `scripts/suite/sync-suite-test-kit.js`, `scripts/suite/sync-check-common.js` and
-`scripts/suite/sync-suite-crawler.js`. Edit the canonical file and run the sync;
-never edit a copy by hand.
-
-#### A.1.2 Commands
-
-There is no build step at the metaproject level — every project
-ships plain HTML/CSS/JS.
-
-- **Validate**: run `npm run lint` in each project you changed (CI runs the
-  same gate). From this directory, `npm run lint:suite` checks the seven
-  siblings in one pass and exits non-zero on any difference. The per-project
-  list, the suite check and the slow-app note are in `doc/en/technical.md` §6.1
-  (mirror `doc/es/tecnico.md` §6.1).
-- **Graphify**: the sync, refresh and query commands are in
-  `doc/en/technical.md` §3.1 and §3.3 (mirror `doc/es/tecnico.md`). For which
-  path to use when a question concerns one sibling, see §B.4 below.
-- **Meta-graph index**: [graphify-out-meta/](graphify-out-meta/) holds one node
-  per project plus similarity edges. The deep graphs stay in each project's own
-  `graphify-out/`.
-
-## CI/CD and browser tests
-Use this repository's configured test commands. See the
-[CI/CD guide for Miralante](CI-CD.md)
-for the full test matrix, release steps, and Cloudflare deployment process.
-
-## After every change
-Every change, however small, runs the triggers that match it before it is
-reported as done. Report only the checks you actually ran (§A.2.3).
-
-### Triggers
-
-| If the change… | Then, before reporting it done |
-|---|---|
-| touches any script or source file of the metaproject | run `npm run lint:suite` from this folder and the checks that cover the file; read the diff once more |
-| changes the landing (`index.html`, `js/strings.*.js`, SEO meta, the JSON-LD suite list) | run `npm run lint`, `npm run lint:markup` and `npm run test:ui`; keep the locale parity (§B.2) |
-| changes a file of the canonical kit (`scripts/suite/`) or a file copied into the siblings | edit the canonical file and run its sync script; never edit a copy by hand |
-| changes behaviour, a rule or the data format | update the canonical doc first (spec or technical, both languages), then the code; never write the rule into this file |
-| adds, moves or renames a file, folder or script | update the links that point to it and the Scripts layout if a script moved |
-| changes a sibling's cached file (its `sw.js` `FILES`) | do it in that sibling's own change and bump its `VERSION` there (§B.1); never edit a sibling's `sw.js` from here |
-| changes dependencies or server config (`package.json`, `_headers`, `_redirects`, `wrangler`) | run the lint and ask before any deploy (§A.3) |
-| is documentation only | check the links; no code gate is needed |
-
-### Development practices
-
-- **Naming.** Identifiers, comments and commit messages are in English (§B.2). Files and folders are lowercase kebab-case. A translated mirror keeps the stem of its canonical file (the pairs are listed in §A.1). Name things for what they are, not for the task that created them.
-- **Commits.** Commit only when the user asks. Group the changes into coherent commits: one feature, one fix, one documentation update or one dependency bump each. Do not mix unrelated changes. Write the subject in the imperative, up to 72 characters, and explain the why in the body when it is not obvious.
-- **Scope.** Keep each change minimal and on target. No refactors or reformatting in code the task does not touch.
-- **Gates.** Never skip a hook or a gate (`--no-verify`, a disabled check). If a gate fails, fix the cause or report it; do not work around it.
-- **Parallel work.** Read a file again before editing it, reconcile with any change made since you read it, and never overwrite work that is not yours (§A.2).
-- **Secrets.** Never commit credentials, tokens or keys. Use environment variables and check `.gitignore` before adding a file.
-- **Push and deploy.** Push and deploy only with explicit approval (§A.3).
 
 ## Suite-wide rules
 ### B.1 Service worker cache (cross-project contract)
@@ -365,8 +287,86 @@ guards it with a check. Calculia is the reference: the explanation carousel
 and the test sheet live in `calculia/assets/css/components.css` (`calculia/doc/en/design.md`
 §3.3–3.4), and `calculia/scripts/checks/design.js` (check 18) fails on a second copy.
 
-## Other projects in the Apptonomia suite
-The seven siblings (Calculia, Ludia, Memofun, Okeymoney, Routime, Sinonimia, Teclatlon) are listed with their folders and CLAUDE.md files in §A.1.1. For per-project guidance, read each sibling's own `CLAUDE.md`; never auto-edit a sibling from here.
+## Scripts layout (suite-wide)
+Every app of the suite organises `scripts/` the same way, so a script that
+lives in one app can be found in the same place in the others:
+
+| Folder | What lives there |
+|---|---|
+| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
+| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
+| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
+| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
+| `scripts/dev/` | local servers, git hooks and housekeeping |
+| `scripts/one-off/` | one-shot scripts, kept for the record |
+
+The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
+`npm run test:sw`, `npm run test:sw-redirects`);
+the folder only says what kind of script it is. Apptonomia itself defines only
+its suite checks (`lint`, `lint:suite`, `lint:markup`, `test:i18n`, `test:ui`, `suite:contrast`); the test names listed here are what every sibling app must provide. An app with an
+extra check, such as sinonimia's `npm run test:offline`, lists it in its own
+CLAUDE.md. `scripts/ingest/` (the content pipeline), `scripts/download/` (caches)
+and `scripts/suite/` (the canonical kit in apptonomia) are app-specific.
+
+The root of `scripts/` is not a dumping ground: it holds only the entry
+points that run other scripts. Apptonomia keeps one there
+(`scripts/sync-graphify-skill.js`, the CLI that drives `graphify update` and
+the meta-graph builder); in every other app the root is empty. Everything
+else belongs to a folder.
+
+The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
+apps by `scripts/suite/sync-suite-test-kit.js`, `scripts/suite/sync-check-common.js` and
+`scripts/suite/sync-suite-crawler.js`. Edit the canonical file and run the sync;
+never edit a copy by hand.
+
+#### A.1.2 Commands
+
+There is no build step at the metaproject level — every project
+ships plain HTML/CSS/JS.
+
+- **Validate**: run `npm run lint` in each project you changed (CI runs the
+  same gate). From this directory, `npm run lint:suite` checks the seven
+  siblings in one pass and exits non-zero on any difference. The per-project
+  list, the suite check and the slow-app note are in `doc/en/technical.md` §6.1
+  (mirror `doc/es/tecnico.md` §6.1).
+- **Graphify**: the sync, refresh and query commands are in
+  `doc/en/technical.md` §3.1 and §3.3 (mirror `doc/es/tecnico.md`). For which
+  path to use when a question concerns one sibling, see §B.4 below.
+- **Meta-graph index**: [graphify-out-meta/](graphify-out-meta/) holds one node
+  per project plus similarity edges. The deep graphs stay in each project's own
+  `graphify-out/`.
+
+## CI/CD and browser tests
+Use this repository's configured test commands. See the
+[CI/CD guide for Miralante](CI-CD.md)
+for the full test matrix, release steps, and Cloudflare deployment process.
+
+## After every change
+Every change, however small, runs the triggers that match it before it is
+reported as done. Report only the checks you actually ran (§A.2.3).
+
+### Triggers
+
+| If the change… | Then, before reporting it done |
+|---|---|
+| touches any script or source file of the metaproject | run `npm run lint:suite` from this folder and the checks that cover the file; read the diff once more |
+| changes the landing (`index.html`, `js/strings.*.js`, SEO meta, the JSON-LD suite list) | run `npm run lint`, `npm run lint:markup` and `npm run test:ui`; keep the locale parity (§B.2) |
+| changes a file of the canonical kit (`scripts/suite/`) or a file copied into the siblings | edit the canonical file and run its sync script; never edit a copy by hand |
+| changes behaviour, a rule or the data format | update the canonical doc first (spec or technical, both languages), then the code; never write the rule into this file |
+| adds, moves or renames a file, folder or script | update the links that point to it and the Scripts layout if a script moved |
+| changes a sibling's cached file (its `sw.js` `FILES`) | do it in that sibling's own change and bump its `VERSION` there (§B.1); never edit a sibling's `sw.js` from here |
+| changes dependencies or server config (`package.json`, `_headers`, `_redirects`, `wrangler`) | run the lint and ask before any deploy (§A.3) |
+| is documentation only | check the links; no code gate is needed |
+
+### Development practices
+
+- **Naming.** Identifiers, comments and commit messages are in English (§B.2). Files and folders are lowercase kebab-case. A translated mirror keeps the stem of its canonical file (the pairs are listed in §A.1). Name things for what they are, not for the task that created them.
+- **Commits.** Commit only when the user asks. Group the changes into coherent commits: one feature, one fix, one documentation update or one dependency bump each. Do not mix unrelated changes. Write the subject in the imperative, up to 72 characters, and explain the why in the body when it is not obvious.
+- **Scope.** Keep each change minimal and on target. No refactors or reformatting in code the task does not touch.
+- **Gates.** Never skip a hook or a gate (`--no-verify`, a disabled check). If a gate fails, fix the cause or report it; do not work around it.
+- **Parallel work.** Read a file again before editing it, reconcile with any change made since you read it, and never overwrite work that is not yours (§A.2).
+- **Secrets.** Never commit credentials, tokens or keys. Use environment variables and check `.gitignore` before adding a file.
+- **Push and deploy.** Push and deploy only with explicit approval (§A.3).
 
 ## Project-specific rules
 > **Workspace double role (apptonomia only).** This `apptonomia/`
