@@ -85,7 +85,7 @@ This repo may receive changes from the user and from several parallel
 sessions. Read the affected source files before editing; never
 overwrite in-flight work — re-read the file and reconcile if it
 changed since your last read. Update the canonical source for the
-topic, not a copy in `CLAUDE.md`. Keep `i18n` parity per the I18N
+topic, not a copy in `CLAUDE.md`. Keep `i18n` parity per the i18n
 docs.
 
 #### A.2.1 Session start
