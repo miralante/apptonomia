@@ -35,6 +35,8 @@ const SKIP = new Set(['TEMPLATES.md', 'TEMPLATES.es.md']);
 const TEXT_EXT = /\.(md|html|css|js|json|toml|yml|yaml|txt|svg)$/i;
 const TEXT_NAMES = new Set(['_headers', '.assetsignore', '.graphifyignore', 'LICENSE']);
 const PLACEHOLDER = /\{\{([A-Z][A-Z0-9_]*)\}\}/g;
+// A leading <!-- TEMPLATE … --> comment documents the template and is never rendered.
+const TEMPLATE_NOTE = /^<!-- TEMPLATE[\s\S]*?-->\n*/;
 const SECTION = /\{\{#([A-Z][A-Z0-9_]*)\}\}\n?([\s\S]*?)\{\{\/\1\}\}\n?/g;
 
 function parseArgs(argv) {
@@ -102,17 +104,15 @@ function valuesFor(opts) {
     EXTRA_HEADER_LIST: '',
     CI_EXTRA: '',
     CUSTOM_DOMAIN_NOTE: '',
-    // Slots of doc/templates/CI-CD.md. The ones that complete a sentence get a
-    // neutral text; the ones that are per-project get an empty default, so the
-    // generated document reads well before the maintainer fills it in.
-    DEPLOY_MODE: 'automatic deploy on push to the production branch',
-    CHECKS: 'structural and i18n checks, the shared header/footer markup check, the version bump check, the secret scan, the service-worker smoke and the Playwright suite',
-    BUILD_DETAIL: '',
-    FILES_DETAIL: '',
-    ROUTING_DETAIL: '',
-    CACHE_DETAIL: '`sw.js` uses network-first for page navigations and cache-first for every other file in `FILES`: online clients receive the server copy and the cache is used offline. It declares a `VERSION` and a `FILES` precache list. Bump `VERSION` in the same commit whenever a listed file changes; `scripts/checks/check-version-bump.js` enforces this in CI. Bump liberally so installed clients receive fixes. See `CLAUDE.md` §B.1',
-    OPS_DETAIL: 'Push to the production branch to deploy automatically. Workers Builds handles production deploys, so no local `wrangler login` and no GitHub deploy secret are needed.',
-    DOMAIN_DETAIL: '',
+    // Slots of doc/templates/CI-CD.md (the deploy is the same in every app, so
+    // there is no deploy slot). Per-project values start neutral; the maintainer
+    // fills them in the generated CI-CD.md.
+    LIVE_URL: `https://${opts.domain || `${slug}.apptonomia.uk`}`,
+    FALLBACK_URL: '',
+    NODE_VERSION: '20',
+    VALIDATE_COMMANDS: 'npm run lint\nnpm run lint:markup\nnode scripts/checks/check-version-bump.js\nnpm run test:ui',
+    SW_VERSION: `${slug}-v1`,
+    DOMAIN_NOTE: '',
     PROJECT_NOTES: ''
   };
   return Object.assign(values, opts.set);
@@ -132,7 +132,8 @@ function listFiles(dir, base = dir, out = []) {
 }
 
 function render(text, values, flags) {
-  const sections = text.replace(SECTION, (_, flag, body) => (flags.has(flag) ? body : ''));
+  const body = text.replace(TEMPLATE_NOTE, '');
+  const sections = body.replace(SECTION, (_, flag, section) => (flags.has(flag) ? section : ''));
   return sections.replace(PLACEHOLDER, (whole, key) => (key in values ? values[key] : whole));
 }
 
