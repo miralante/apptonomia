@@ -63,7 +63,7 @@ authoritative description.
 |---|---|---|
 | 1 | 👤 **End user** | The app — never this file. |
 | 2 | 🤝 **Support** (family / teacher / therapist) | `doc/en/roles.md`. |
-| 3 | 💻 **Contributor** (content or code) | This file, plus `doc/en/SPEC.md`, `doc/en/technical.md`, and `CLAUDE.md`. |
+| 3 | 💻 **Contributor** (content or code) | This file, plus `doc/en/spec.md`, `doc/en/technical.md`, and `CLAUDE.md`. |
 
 > Technical decisions live with the contributor role, **not because
 > the end user is ignored, but because that is each role's domain.**
@@ -81,7 +81,7 @@ authoritative description.
   canonical files, catalog parity, SW bump, didactics + easy-read
   rules). Siblings with their own content shape (a shared ledger,
   decks, words, lessons) point at their own guide under `doc/en/`.
-- **New language** — see the sibling's `doc/en/I18N.md` for the
+- **New language** — see the sibling's `doc/en/i18n.md` for the
   full recipe.
 - **Accessibility** — contrast, focus order, focus visibility, reduced
   motion, ARIA labels, easy-read copy (UNE 153101).
@@ -105,14 +105,14 @@ without a separate architecture review.
 
 ### New language
 
-See the sibling's `doc/en/I18N.md` for the full step-by-step. The
+See the sibling's `doc/en/i18n.md` for the full step-by-step. The
 architecture is multi-locale-ready from the start: every page goes
 through `App.i18n.t()` and `data-i18n` attributes, so adding a
 language requires **no changes** to the bootstrap or app code.
 
 ### Accessibility fix
 
-Read `doc/en/SPEC.md` (or `doc/en/spec.md`) §3 first — the
+Read `doc/en/spec.md` §3 first — the
 non-negotiable product constraints live there (buttons ≥ 64×64 px,
 WCAG AA contrast with AAA as the design target, easy-read copy,
 no-pressure feedback). Anything that breaks them will be rejected.

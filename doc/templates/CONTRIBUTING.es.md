@@ -86,7 +86,7 @@ hermano afectado para la descripción autorizada.
   SW, reglas de didáctica y lectura fácil). Los hermanos con su
   propia forma de contenido (ledger compartido, barajas, palabras,
   lecciones) apuntan a su propia guía bajo `doc/es/`.
-- **Nuevo idioma** — consulta el `doc/es/I18N.md` del hermano para
+- **Nuevo idioma** — consulta el `doc/es/i18n.md` del hermano para
   la receta completa.
 - **Accesibilidad** — contraste, orden de foco, visibilidad de foco,
   `prefers-reduced-motion`, etiquetas ARIA, copy en lectura fácil
@@ -115,7 +115,7 @@ de abajo la cubran sin una revisión arquitectónica aparte.
 
 ### Nuevo idioma
 
-Consulta el `doc/es/I18N.md` del hermano para el paso a paso
+Consulta el `doc/es/i18n.md` del hermano para el paso a paso
 completo. La arquitectura está lista para multi-idioma desde el
 inicio: cada página va a través de `App.i18n.t()` y atributos
 `data-i18n`, así que añadir un idioma **no requiere cambios** en el

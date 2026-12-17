@@ -168,8 +168,8 @@ con el código, corrige el código y después la tabla.
 - `doc/en/single-page-app.md` ya no llama «single-page» a Teclatlon ni a Okeymoney: el
   contrato cubre los tres tipos de una sola página. Se ha creado su espejo en español,
   [`app-una-pagina.md`](app-una-pagina.md).
-- La descripción de Okeymoney ya no dice «de propósito único» en `doc/en/SPEC.md` ni en
-  `doc/es/SPEC.md`. Su tipo es `shared-state`.
+- La descripción de Okeymoney ya no dice «de propósito único» en `doc/en/spec.md` ni en
+  `doc/es/spec.md`. Su tipo es `shared-state`.
 - `sinonimia/js/feedback.js` no es un fichero huérfano: lo carga su `index.html`. Su copia
   parcial es intencional, porque Sinonimia no usa rondas de respuesta (ver §3).
 - El motor i18n de Teclatlon, Sinonimia y Ludia usa ya el bloque canónico `i18n-core`, con

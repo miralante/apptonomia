@@ -4,7 +4,7 @@
 
 Este estándar obliga al **código** multilingüe y a la **documentación** multilingüe de las siete
 apps hermanas y del portal. Dice qué es común y no debe variar, y señala dónde vive la parte
-concreta de cada app. Cada app mantiene su propia guía, `doc/es/I18N.md` (la del portal es
+concreta de cada app. Cada app mantiene su propia guía, `doc/es/i18n.md` (la del portal es
 `doc/es/i18n.md`), que sigue el orden de secciones del §12 y añade solo los valores concretos de
 la app y sus desviaciones declaradas.
 
@@ -112,7 +112,7 @@ La guía de cada app tiene una tabla de los puntos del código que se bifurcan p
 
 ## 12. Documentación
 
-- **Ficheros.** Cada app tiene `doc/en/I18N.md` y `doc/es/I18N.md`. El portal tiene `doc/en/i18n.md` y `doc/es/i18n.md`. Los ficheros en inglés y en español comparten raíz en la misma carpeta, con el enlace al espejo en la línea 3.
+- **Ficheros.** Cada app tiene `doc/en/i18n.md` y `doc/es/i18n.md`. El portal tiene `doc/en/i18n.md` y `doc/es/i18n.md`. Los ficheros en inglés y en español comparten raíz en la misma carpeta, con el enlace al espejo en la línea 3.
 - **Orden de secciones.** Toda guía de app usa estas secciones en este orden. Una app puede añadir secciones detrás.
   0. Política de idioma
   1. Piezas del sistema
@@ -128,7 +128,7 @@ La guía de cada app tiene una tabla de los puntos del código que se bifurcan p
   - **Validación compartida** (párrafo fijo, abajo; lo comprueba `check-suite-i18n-doc.js`)
   11. Historial (opcional)
 - **Describe el motor por referencia, no de memoria.** Una guía apunta a `assets/js/i18n.js` y dice solo lo que añade la app. Cualquier descripción del comportamiento del motor debe coincidir con el código. La sección 2 de este estándar es la referencia.
-- **Validación compartida.** Cada guía de app lleva el mismo párrafo, bajo el encabezado "Validación compartida" (ES) o "Shared validation" (EN). El párrafo canónico está en `doc/es/i18n.md` (portal). Una app puede añadir después un párrafo de adenda.
+- **Validación compartida.** Cada guía de app lleva el mismo párrafo, bajo el encabezado "Validación compartida" (ES) o "Shared validation" (EN). El párrafo canónico está en la plantilla de la suite, `doc/templates/doc/es/i18n.md` (y `doc/templates/doc/en/i18n.md` para EN), que comprueba `check-suite-i18n-doc.js`. Una app puede añadir después un párrafo de adenda.
 - **Bloqueo de modificación.** `scripts/checks/i18n-doc.lock.json` guarda el hash de cada guía revisada. Una guía editada falla la comprobación hasta que se revisa y se registra con `--lock`.
 
 ## 13. Desviaciones
@@ -144,13 +144,13 @@ Verificado contra el código y las guías el 2026-12-17. El bloque del motor com
 | App | Bloque del motor | Clave de almacenamiento | Defecto | `test:i18n` en `lint` | Guía | Desviaciones conocidas |
 |---|---|---|---|---|---|---|
 | Apptonomia (portal) | compartido, en `js/i18n.js` (sus constantes van encima del bloque). Pre-pintado en `js/prepaint.js`, al final del body | `apptonomia:locale` | `en` | sí (`test:i18n`, con `--html`) | `doc/*/i18n.md` | el pre-pintado va al final del body y no en el head, así que el head no contiene código de traducción. Las páginas de equipo y de proyecto usan el mismo motor (ver decisión 4) |
-| Calculia | compartido | `calculia:locale` | `en` | sí | `doc/*/I18N.md` | ver Anexo B |
-| Ludia | compartido | `ludia:locale` | `en` | sí (añadido el 2026-12-17) | `doc/*/I18N.md` | guía corta (19 líneas en EN); faltan las secciones 0–10 |
-| Memofun | compartido | `memofun:locale` | `en` | sí | `doc/*/I18N.md` | guía en el orden del §12 (formatos en §6, puntos binarios en §8); el contenido de las barajas queda fuera de la regla de paridad (declarado en su CLAUDE.md) |
-| Okeymoney | compartido | `okeymoney:locale` | `en` | sí | `doc/*/I18N.md` | la tabla de selector de su guía muestra una bandera junto a cada nombre de idioma (§7 prefiere nombres); la moneda es solo el euro (declarado) |
-| Routime | compartido | `routime:locale` | `en` | sí | `doc/*/I18N.md` | ninguna encontrada en esta pasada |
-| Sinonimia | compartido | `sinonimia:locale` (migrada desde `sinonimia-idioma`, 2026-12-17) | `en` | sí | `doc/*/I18N.md` | los ajustes de lectura viven en `sinonimia:accessibility` (migrados desde `sinonimia-idioma:accessibility`); la guía es un manual para añadir idiomas, no una referencia de arquitectura |
-| Teclatlon | compartido | `teclatlon:locale` | `en` | sí | `doc/*/I18N.md` | el arranque previo al pintado va en línea en `index.html` (permitido; la guía lo documenta) |
+| Calculia | compartido | `calculia:locale` | `en` | sí | `doc/*/i18n.md` | ver Anexo B |
+| Ludia | compartido | `ludia:locale` | `en` | sí (añadido el 2026-12-17) | `doc/*/i18n.md` | guía en el orden del §12 (secciones 0–10 presentes); el fichero va en minúsculas, a diferencia de las demás apps |
+| Memofun | compartido | `memofun:locale` | `en` | sí | `doc/*/i18n.md` | guía en el orden del §12 (formatos en §6, puntos binarios en §8); el contenido de las barajas queda fuera de la regla de paridad (declarado en su CLAUDE.md) |
+| Okeymoney | compartido | `okeymoney:locale` | `en` | sí | `doc/*/i18n.md` | la tabla de selector de su guía muestra una bandera junto a cada nombre de idioma (§7 prefiere nombres); la moneda es solo el euro (declarado) |
+| Routime | compartido | `routime:locale` | `en` | sí | `doc/*/i18n.md` | ninguna encontrada en esta pasada |
+| Sinonimia | compartido | `sinonimia:locale` (migrada desde `sinonimia-idioma`, 2026-12-17) | `en` | sí | `doc/*/i18n.md` | los ajustes de lectura viven en `sinonimia:accessibility` (migrados desde `sinonimia-idioma:accessibility`); la guía es un manual para añadir idiomas, no una referencia de arquitectura |
+| Teclatlon | compartido | `teclatlon:locale` | `en` | sí | `doc/*/i18n.md` | el arranque previo al pintado va en un script externo `assets/js/gate.js`, cargado en `<head>` (la CSP es `script-src 'self'`; la guía lo documenta) |
 
 **La clave de Sinonimia se renombró** de `sinonimia-idioma` a `sinonimia:locale`. Una migración única en `js/i18n.js` y `js/bootstrap-i18n.js` copia el valor guardado a la clave nueva y borra la antigua. Las páginas que leen la clave sin ejecutar la migración (`about/`, la página 404) leen la nueva y, si no existe, la antigua. Los ajustes de lectura se movieron igual, de `sinonimia-idioma:accessibility` a `sinonimia:accessibility`, en `js/locale-picker-config.js`, que se carga en todas las páginas. Lo cubre la prueba `22a` de `tests/app.spec.js`.
 

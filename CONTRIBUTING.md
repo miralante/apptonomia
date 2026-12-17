@@ -96,7 +96,7 @@ contributions will be one of:
   for the full recipe and [`doc/templates/`](doc/templates/) for
   the file scaffolds. This is **not** a small change — it needs
   an explicit scope and a maintainer review before any PR.
-- **New language** — see [`doc/en/I18N.md`](doc/en/I18N.md) §5
+- **New language** — see [`doc/en/i18n.md`](doc/en/i18n.md) §5
 - **Accessibility** — contrast, focus order, focus visibility, reduced
   motion, ARIA labels
 - **SEO / metadata** — `<meta>` tags, JSON-LD, `og:` / `twitter:` cards
@@ -123,7 +123,7 @@ deserves its own thread.
 
 ### New language
 
-See [`doc/en/I18N.md`](doc/en/I18N.md) §5 for the full step-by-step
+See [`doc/en/i18n.md`](doc/en/i18n.md) §5 for the full step-by-step
 (register the locale in `bootstrap.js`, add a `strings.<locale>.js`,
 add a language button to `index.html`, mirror in both strings files).
 The architecture is multi-locale-ready from the start: the page goes

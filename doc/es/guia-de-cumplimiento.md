@@ -214,7 +214,7 @@ contribuye no lo reinvente por app.
    | `calculia` | `calculia:` | [`../../../calculia/assets/js/storage.js`](../../../calculia/assets/js/storage.js) |
    | `memofun` | *TBD — claves vistas: `prefs.cursoFijado` (sin prefijo de proyecto)* | necesita auditoría clave por clave |
    | `okeymoney` | `okeymoney:` (libro contable compartido `okeymoney:data`) | [`../../../okeymoney/app.js`](../../../okeymoney/app.js) |
-   | `sinonimia` | `sinonimia-` (con guion) — vista: `sinonimia-idioma` | `sinonimia/js/bootstrap-i18n.js:43` |
+   | `sinonimia` | `sinonimia:locale` (idioma), `sinonimia:accessibility` (ajustes de lectura); prefijo de reinicio `sinonimia` | `sinonimia/js/i18n.js` (migración), `sinonimia/js/locale-picker-config.js` |
    | `teclatlon` | *TBD — migrando claves legacy en vuelo* | `teclatlon/app.js:30` (migración en curso) |
 
    *El propio Apptonomia no envía una PWA y no almacena datos de

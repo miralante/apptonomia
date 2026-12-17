@@ -147,7 +147,7 @@ if (window.App.i18n) {
       langStep2: 'Copia strings.es.js como strings.<tu-idioma>.js y traduce las claves.',
       langStep3: 'Registra el idioma en el selector y en el conmutador de la cabecera.',
       langStep4: 'Abre un pull request. Lo revisamos contigo y lo publicamos.',
-      langCta: 'Una buena traducción ayuda a cientos de familias. La guía paso a paso vive en cada repositorio, en doc/<lang>/I18N.md.',
+      langCta: 'Una buena traducción ayuda a cientos de familias. La guía paso a paso vive en cada repositorio, en doc/<lang>/i18n.md.',
       footer: 'Presentación institucional'
     }
   }, 'es');

@@ -4,7 +4,7 @@
 
 This standard binds the multilingual **code** and the multilingual **documentation** of the seven
 sibling apps and the landing. It states what is common and must not vary, and it says where each
-app's concrete part lives. Each app keeps its own guide, `doc/en/I18N.md` (the landing's is
+app's concrete part lives. Each app keeps its own guide, `doc/en/i18n.md` (the landing's is
 `doc/en/i18n.md`), which follows the section order in §12 and adds only the app's concrete values
 and its declared deviations.
 
@@ -112,7 +112,7 @@ Every app's guide has a table of the places that branch by language, with `file:
 
 ## 12. Documentation
 
-- **Files.** Each app has `doc/en/I18N.md` and `doc/es/I18N.md`. The landing has `doc/en/i18n.md` and `doc/es/i18n.md`. The English and Spanish files share the same stem in the same folder, with the link to the mirror on line 3.
+- **Files.** Each app has `doc/en/i18n.md` and `doc/es/i18n.md`. The landing has `doc/en/i18n.md` and `doc/es/i18n.md`. The English and Spanish files share the same stem in the same folder, with the link to the mirror on line 3.
 - **Section order.** Every app guide uses these sections in this order. An app may add sections after them.
   0. Language policy
   1. Pieces of the system
@@ -128,7 +128,7 @@ Every app's guide has a table of the places that branch by language, with `file:
   - **Shared validation** (fixed paragraph, below; checked by `check-suite-i18n-doc.js`)
   11. History (optional)
 - **Describe the engine by reference, not from memory.** A guide points to `assets/js/i18n.js` and states only what the app adds. Any restatement of the engine's behaviour must match the code. Section 2 of this standard is the reference.
-- **Shared validation.** Every app guide carries the same paragraph, with the heading "Shared validation" (EN) or "Validación compartida" (ES). The paragraph is the canonical one in `doc/en/i18n.md` (landing). An app may add an addendum paragraph after it.
+- **Shared validation.** Every app guide carries the same paragraph, with the heading "Shared validation" (EN) or "Validación compartida" (ES). The paragraph is the canonical one in the suite template, `doc/templates/doc/en/i18n.md` (and `doc/templates/doc/es/i18n.md` for ES), checked by `check-suite-i18n-doc.js`. An app may add an addendum paragraph after it.
 - **Modification lock.** `scripts/checks/i18n-doc.lock.json` records the hash of each reviewed guide. An edited guide fails the check until it is reviewed and recorded with `--lock`.
 
 ## 13. Deviations
@@ -144,13 +144,13 @@ Verified against the code and the guides on 2026-12-17. The shared engine block 
 | App | Engine block | Storage key | Default | `test:i18n` in `lint` | Guide | Known deviations |
 |---|---|---|---|---|---|---|
 | Apptonomia (landing) | shared, in `js/i18n.js` (its constants sit above the block). Pre-paint in `js/prepaint.js`, at the end of the body | `apptonomia:locale` | `en` | yes (`test:i18n`, `--html`) | `doc/*/i18n.md` | the pre-paint pass runs at the end of the body, not in the head, so the head holds no translation code. The team and project pages use the same engine (Decision 4) |
-| Calculia | shared | `calculia:locale` | `en` | yes | `doc/*/I18N.md` | see Annex B |
-| Ludia | shared | `ludia:locale` | `en` | yes (added 2026-12-17) | `doc/*/I18N.md` | short guide (19 lines in EN); sections 0–10 missing |
-| Memofun | shared | `memofun:locale` | `en` | yes | `doc/*/I18N.md` | guide in the §12 order (formats in §6, binary spots in §8); deck content is not in the parity rule (declared in its CLAUDE.md) |
-| Okeymoney | shared | `okeymoney:locale` | `en` | yes | `doc/*/I18N.md` | the guide's selector table shows a flag next to each language name (§7 prefers names); the currency is euro only (declared) |
-| Routime | shared | `routime:locale` | `en` | yes | `doc/*/I18N.md` | none found in this pass |
-| Sinonimia | shared | `sinonimia:locale` (migrated from `sinonimia-idioma`, 2026-12-17) | `en` | yes | `doc/*/I18N.md` | the reading settings live under `sinonimia:accessibility` (migrated from `sinonimia-idioma:accessibility`); the guide is a how-to for adding languages, not an architecture reference |
-| Teclatlon | shared | `teclatlon:locale` | `en` | yes | `doc/*/I18N.md` | pre-paint is `assets/js/gate.js`, an external script in `<head>` (the guide documents it) |
+| Calculia | shared | `calculia:locale` | `en` | yes | `doc/*/i18n.md` | see Annex B |
+| Ludia | shared | `ludia:locale` | `en` | yes (added 2026-12-17) | `doc/*/i18n.md` | guide in the §12 order (sections 0–10 present); the file is lowercase, unlike the other apps |
+| Memofun | shared | `memofun:locale` | `en` | yes | `doc/*/i18n.md` | guide in the §12 order (formats in §6, binary spots in §8); deck content is not in the parity rule (declared in its CLAUDE.md) |
+| Okeymoney | shared | `okeymoney:locale` | `en` | yes | `doc/*/i18n.md` | the guide's selector table shows a flag next to each language name (§7 prefers names); the currency is euro only (declared) |
+| Routime | shared | `routime:locale` | `en` | yes | `doc/*/i18n.md` | none found in this pass |
+| Sinonimia | shared | `sinonimia:locale` (migrated from `sinonimia-idioma`, 2026-12-17) | `en` | yes | `doc/*/i18n.md` | the reading settings live under `sinonimia:accessibility` (migrated from `sinonimia-idioma:accessibility`); the guide is a how-to for adding languages, not an architecture reference |
+| Teclatlon | shared | `teclatlon:locale` | `en` | yes | `doc/*/i18n.md` | pre-paint is `assets/js/gate.js`, an external script in `<head>` (the guide documents it) |
 
 **Sinonimia's key was renamed** from `sinonimia-idioma` to `sinonimia:locale`. A one-time migration in `js/i18n.js` and `js/bootstrap-i18n.js` copies the saved value to the new key and removes the old one. Pages that read the key without running the migration (`about/`, the 404 page) read the new key and fall back to the old one. The reading settings moved the same way, from `sinonimia-idioma:accessibility` to `sinonimia:accessibility`, in `js/locale-picker-config.js`, which loads on every page. Covered by test `22a` in its `tests/app.spec.js`.
 
