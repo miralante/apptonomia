@@ -146,6 +146,20 @@ copiar y pegar de cada archivo obligatorio. Tras renombrar los
 marcadores, tendrás la anatomía de archivos en su sitio sin
 escribir nada desde cero.
 
+### 3.1 Lo que hereda cada app
+
+- **Sincronizado frente a propio.** Las piezas comunes (cabecera y pie
+  compartidos, motores de estrellas y logros, tokens de diseño, componentes
+  compartidos, kit de pruebas, servidor local) son copias del kit canónico de
+  `scripts/suite/`. Nunca edites una copia: edita el archivo de `scripts/suite/`
+  y ejecuta su script de sincronización (`sync-suite-test-kit.js`,
+  `sync-check-common.js`, `sync-suite-crawler.js`). Los archivos propios de la app
+  (`app.js`, `i18n.js`, sus textos y sus pruebas) se editan dentro de la app.
+  [`templates/TEMPLATES.es.md`](../templates/TEMPLATES.es.md) indica cuál es cuál.
+- **Mismo orden en `CLAUDE.md`.** Cada `CLAUDE.md` tiene las mismas secciones
+  numeradas (A.1 a A.4, B.1 a B.7 y, al final, las reglas específicas del
+  proyecto). Parte de la plantilla y recórtala; no reordenes las secciones.
+
 ---
 
 ## 4. Anatomía de archivos obligatoria

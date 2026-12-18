@@ -14,8 +14,9 @@
 
 Apptonomia es el **portal de la suite Apptonomia**: una landing estática que
 presenta las siete aplicaciones de la suite y enlaza con cada una en su propio
-dominio. No tiene actividades propias. Este repositorio también guarda la
-documentación y las herramientas comunes de la suite.
+dominio. No tiene actividades propias. Este repositorio es también la plantilla
+de la que se genera cada app nueva de la suite (`doc/templates/`, con
+`scripts/dev/new-app.js`), y guarda el kit común que las apps copian.
 
 - 🌐 **Landing**: [apptonomia.uk](https://apptonomia.uk/)
 - 📦 **Repositorio**: [github.com/miralante/apptonomia](https://github.com/miralante/apptonomia)

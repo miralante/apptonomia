@@ -146,6 +146,19 @@ The [`templates/`](../templates/) folder has a copy-paste scaffold
 for every required file. After renaming placeholders, you'll have
 the file anatomy in place without writing anything from scratch.
 
+### 3.1 What every app inherits
+
+- **Synced versus app-owned.** The shared pieces (shared header and footer, stars
+  and achievements engines, design tokens, shared components, test kit, local
+  server) are copies of the canonical kit in `scripts/suite/`. Never edit a copy:
+  edit the file there and run its sync script (`sync-suite-test-kit.js`,
+  `sync-check-common.js`, `sync-suite-crawler.js`). Files that belong to the app
+  (`app.js`, `i18n.js`, its strings and its own specs) are edited in the app.
+  [`templates/TEMPLATES.md`](../templates/TEMPLATES.md) says which is which.
+- **Same `CLAUDE.md` layout.** Every app's `CLAUDE.md` has the same numbered
+  sections (A.1 to A.4, B.1 to B.7, and Project-specific rules last). Start from
+  the template's `CLAUDE.md` and trim it; do not reorder the sections.
+
 ---
 
 ## 4. Required file anatomy
