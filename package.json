@@ -9,7 +9,9 @@
     "lint:readme": "node scripts/suite/readme-sections.js --check",
     "lint:claude": "node scripts/suite/claude-sections.js --check",
     "lint:docs": "node scripts/suite/check-suite-docs.js",
-    "lint:i18n-doc": "node scripts/suite/check-suite-i18n-doc.js"
+    "lint:i18n-doc": "node scripts/suite/check-suite-i18n-doc.js",
+    "lint:i18n-sync": "node scripts/suite/sync-i18n-doc.js",
+    "test:i18n-doc": "node --test scripts/suite/test-i18n-doc.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0"

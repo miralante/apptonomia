@@ -25,6 +25,7 @@ const APPS = ['calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia
 const SYNC = [
   'sync-suite-base.js', 'sync-suite-blocks.js', 'sync-suite-chrome.js', 'sync-whole-files.js',
   'sync-suite-test-kit.js', 'sync-suite-crawler.js', 'sync-check-common.js', 'sync-stars-engine.js', 'sync-achievements-engine.js',
+  'sync-i18n-doc.js',
   // The manifests: after every sync they must match the canonical sources (the sync scripts write them).
   'write-suite-manifest.js',
 ];
