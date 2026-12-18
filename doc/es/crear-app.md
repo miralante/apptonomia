@@ -541,10 +541,9 @@ No hagas push si una prueba obligatoria falta, falla o no se pudo ejecutar.
 ## 10. Primer despliegue
 
 La suite se despliega a **Cloudflare Workers + static assets** vía
-el conector Git de Cloudflare — ver el `CI-CD.md` de cada
-hermano para el contrato por app, y el `CI-CD.md` del
-metaproyecto para el runbook compartido (rebuild, rollback,
-dominio personalizado, rotación de credenciales).
+el conector Git de Cloudflare. `CI-CD.md` es el runbook único de la
+suite (rebuild, rollback, dominio personalizado, rutas); los datos de
+cada app están en su `wrangler.toml` y su `validate.yml`.
 
 Una checklist de primer despliegue:
 

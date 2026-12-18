@@ -267,9 +267,10 @@ en cada petición y un despliegue se ve de inmediato. No se usan tokens `?v=`.
 
 El primer despliegue de un proyecto nuevo sigue
 [`../../CI-CD.md`](../../CI-CD.md). El
-`CI-CD.md` del metaproyecto es el runbook canónico para
-toda la suite; los `CI-CD.md` por hermano describen
-detalles específicos por app.
+`CI-CD.md` es un único documento, idéntico en todos los
+repositorios de la suite; los datos de cada app (nombre del Worker,
+URL, gates, service worker) se leen de su `wrangler.toml`, su
+`validate.yml` y su `sw.js`.
 
 ---
 

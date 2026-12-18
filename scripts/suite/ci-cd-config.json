@@ -1,145 +1,55 @@
 {
-  "note": "Per-app values for the CI-CD.md rendered from doc/templates/CI-CD.md by scripts/suite/sync-ci-cd.js. Edit this file (or the template), then run the sync. Do not edit the rendered CI-CD.md: CI fails on drift. SW_VERSION is read from each app's sw.js, not from here.",
+  "note": "Per-app values for the two production smoke files rendered by scripts/suite/sync-ci-cd.js from doc/templates/.github/workflows/smoke-prod.yml and doc/templates/scripts/checks/smoke-prod.js. CI-CD.md is not rendered: it is one identical document, replicated by sync-ci-cd-doc.js. Edit this file or the templates, then run the sync. Do not edit the rendered files: CI fails on drift.",
   "apps": {
     "apptonomia": {
       "display": "Apptonomia",
       "live": "https://apptonomia.uk",
       "serviceWorker": false,
-      "smokeOnly": true,
-      "nodeVersion": "20",
-      "validate": [],
-      "domainNote": "",
-      "projectNotes": ""
+      "nodeVersion": "20"
     },
     "calculia": {
       "display": "Calculia",
       "live": "https://calculia.apptonomia.uk",
-      "fallback": "https://calculia.miralante.workers.dev",
       "serviceWorker": true,
-      "nodeVersion": "20",
-      "validate": [
-        "npm run lint",
-        "npm run lint:markup",
-        "node scripts/checks/check-version-bump.js",
-        "npm run test:ui",
-        "npm run test:crawl",
-        "npm run test:progress-bars",
-        "npm run test:sw",
-        "npm run test:sw-redirects"
-      ],
-      "domainNote": "Canonical is `calculia.apptonomia.uk` in `app.config.json`, page canonical/OG metadata, and `sitemap.xml`. The `workers.dev` fallback serves the same Worker; if one URL differs, check both point here.",
-      "projectNotes": "No server-side calls or environment variables are needed; fonts, icons, and activity data are bundled. `_redirects` contains only two compatibility 301s: `/site/` and `/site/index.html` to `/`. `package.json` is for the local Playwright UI smoke test only. Folder-based pages use implicit `index.html` lookup; the landing is `/` with no redirect, and `/site/` has no retained file. Keep the two `_redirects` rules; do not add a catch-all."
+      "nodeVersion": "20"
     },
     "ludia": {
       "display": "Ludia",
       "live": "https://ludia.apptonomia.uk",
       "serviceWorker": true,
-      "nodeVersion": "22",
-      "validate": [
-        "npm run lint",
-        "npm run lint:markup",
-        "node scripts/checks/check-version-bump.js",
-        "npm run test:ui",
-        "npm run test:crawl",
-        "npm run test:sw",
-        "npm run test:sw-redirects"
-      ],
-      "domainNote": "`ludia.apptonomia.uk` is declared in `wrangler.toml`; deployment provisions it in the Cloudflare account that owns the zone. No `workers.dev` fallback is documented.",
-      "projectNotes": "Wrangler is a deployment tool, not an app dependency. Before publishing, review `.assetsignore`, `_headers`, `wrangler.toml` and the full source diff. `.assetsignore` excludes source-control files, docs, local tooling and temporary QA files, which return 404. The service worker starts at `ludia-v1`; install fetches with `cache: reload`, a new worker waits for old tabs rather than replacing code during a game, and activation removes only older `ludia-v*` and legacy `enroca-v*` caches. For local use, open `index.html` or run `python scripts/dev/serve.py`; install and offline caching require HTTPS or localhost. The initial publication succeeded on 2026-09-12 (Cloudflare version `54c08d76-d01d-478c-b917-152f2d837081`, source commit `a787bee`, 24 public assets)."
+      "nodeVersion": "22"
     },
     "memofun": {
       "display": "Memofun",
-      "live": "https://memofun.miralante.workers.dev",
+      "live": "https://memofun.apptonomia.uk",
       "serviceWorker": true,
       "nodeVersion": "20",
-      "ownSmokeScript": true,
-      "validate": [
-        "npm run lint",
-        "npm run lint:markup",
-        "node scripts/checks/check-version-bump.js",
-        "node scripts/checks/i18n-keys-smoke.js (informative)",
-        "node scripts/checks/scan-secrets.js",
-        "npm run test:crawl",
-        "npm run test:ui",
-        "npm run test:sw",
-        "npm run test:sw-redirects"
-      ],
-      "domainNote": "Current setup: no custom domain; the `workers.dev` URL is the live origin.",
-      "projectNotes": "The app is static HTML/CSS/JS, has no external CDN or server-side calls, and needs no environment variables. `.assetsignore` defines the upload scope, excluding repository metadata and development files; it replaced `[build] command = \"rm -rf .git\"`, which was POSIX-only and deleted the local repository on Windows. `package.json` contains development and CI test tooling only. No `_redirects` or `functions/`. Each section (`tools/<slug>/`, `about/`, `legal/`, `decks/`) has its own `index.html`. `scripts/checks/smoke-prod.js` keeps the app's own checks (i18n keys against the live registration, `decks/manifest.json` reachability, security headers from `_headers`). Forks may set the URL with the `PRODUCTION_URL` repository variable."
+      "ownSmokeScript": true
     },
     "okeymoney": {
       "display": "Okeymoney",
-      "live": "https://okeymoney.miralante.workers.dev",
+      "live": "https://okeymoney.apptonomia.uk",
       "serviceWorker": true,
-      "nodeVersion": "20",
-      "validate": [
-        "npm run lint",
-        "npm run lint:markup",
-        "node scripts/checks/check-version-bump.js",
-        "npm run test:ui",
-        "npm run test:crawl",
-        "npm run test:sw",
-        "npm run test:sw-redirects"
-      ],
-      "domainNote": "Current setup: no custom domain; the `workers.dev` URL is the live origin.",
-      "projectNotes": "No server-side calls or environment variables. Speech uses the browser Web Speech API; other data stays in the user's `localStorage`. The root `package.json` contains development and CI test tooling only. Single-page app: all screens are in `index.html`, tabs switch in `app.js`, and the wizard is an overlay; `404.html` handles unmatched URLs."
+      "nodeVersion": "20"
     },
     "routime": {
       "display": "Routime",
       "live": "https://routime.apptonomia.uk",
-      "fallback": "https://routime.miralante.workers.dev",
       "serviceWorker": true,
-      "nodeVersion": "20",
-      "validate": [
-        "npm run lint",
-        "npm run lint:markup",
-        "node scripts/checks/check-version-bump.js",
-        "node scripts/checks/i18n-keys-smoke.js (informative)",
-        "node scripts/checks/scan-secrets.js",
-        "npm run test:ui",
-        "npm run test:crawl",
-        "npm run test:sw",
-        "npm run test:sw-redirects"
-      ],
-      "domainNote": "`routime.apptonomia.uk` is canonical; its CNAME was set through Workers Custom Domains. The historical `routime.pages.dev` no longer resolves (Firebase Hosting was decommissioned).",
-      "projectNotes": "`wrangler.toml` was re-added on 2026-08-21 to enable the 404 fallback; keep it. The root and each `tools/<slug>/`, `about/`, `config/` and `legal/` directory have `index.html`; the root meta refresh to `index.html` is client-side only. No environment variables; fonts, icons and activity data are bundled. The old `firebase.json` headers were replaced by `_headers`. The `content/` folder holds authoring artefacts that are never shipped. Activity changes that touch navigation, the service worker or layout need a WebKit check with `node scripts/browser/cross-browser.js <slug>`; it is manual and separate from CI."
+      "nodeVersion": "20"
     },
     "sinonimia": {
       "display": "Sinonimia",
-      "live": "https://sinonimia.miralante.workers.dev",
+      "live": "https://sinonimia.apptonomia.uk",
       "serviceWorker": true,
       "nodeVersion": "20",
-      "ownSmokeScript": true,
-      "validate": [
-        "npm run lint",
-        "npm run test:ingest-eol",
-        "npm run lint:markup",
-        "node scripts/checks/check-version-bump.js",
-        "npm run test:crawl",
-        "npm run test:ui",
-        "npm run test:sw",
-        "npm run test:sw-redirects",
-        "npm run test:offline"
-      ],
-      "domainNote": "Current setup: no custom domain; the `workers.dev` URL is the live origin.",
-      "projectNotes": "`npm run test:ingest-eol` checks dictionary field edits against CRLF fixtures and scans ingestion writers for newline-only field locators. For local commits, enable the CRLF pre-commit hook once with `npm run setup:hooks`. No server-side calls or environment variables. ARASAAC pictograms are bundled in `img/` and served from the same origin. The shell is network-first; hash-keyed dictionary and pictogram caches are immutable and cache-first, and `_headers` sets one-year immutable cache for dictionary, CSS, images and app scripts. Every section has its own `index.html`; no `_redirects` or `functions/`. `package.json` holds only the development and CI test tooling. The live 404 fallback was verified to return the styled `404.html`. `scripts/checks/smoke-prod.js` keeps the app's own checks. The regenerable downloads in `scripts/download/` can be cleared with `node scripts/dev/clean-downloads.js`; the content pipeline is described in `scripts/ingest/README.md`."
+      "ownSmokeScript": true
     },
     "teclatlon": {
       "display": "Teclatlon",
-      "live": "https://teclatlon.miralante.workers.dev",
+      "live": "https://teclatlon.apptonomia.uk",
       "serviceWorker": true,
-      "nodeVersion": "20",
-      "validate": [
-        "npm run lint",
-        "npm run lint:markup",
-        "node scripts/checks/check-version-bump.js",
-        "npm run test:ui",
-        "npm run test:crawl",
-        "npm run test:sw",
-        "npm run test:sw-redirects"
-      ],
-      "domainNote": "Current setup: no custom domain; the `workers.dev` URL is the live origin.",
-      "projectNotes": "The root `package.json` contains development-only Playwright checks; the app has no runtime npm dependencies. `.assetsignore` excludes the package manifests, `node_modules/`, tests, scripts and documentation from uploaded assets. The root app and `legal/` each have an `index.html`; implicit lookup handles deep links. No server-side calls or runtime environment variables are needed; fonts, icons and activity data are bundled. `not_found_handling = \"404-page\"` serves the repository's `404.html`; before that file existed, an unmatched path returned an empty response. The service worker is network-first, so a hard refresh picks up new code on a good connection; the cache matters only offline."
+      "nodeVersion": "20"
     }
   }
 }

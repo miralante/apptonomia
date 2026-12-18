@@ -528,10 +528,9 @@ Do not push if a required test is missing, fails, or could not be run.
 ## 10. First deploy
 
 The suite deploys to **Cloudflare Workers + static assets** via the
-Cloudflare Git connector — see each sibling's `CI-CD.md` for
-the per-app contract, and the metaproject's `CI-CD.md` for the
-shared runbook (rebuild, rollback, custom domain, credential
-rotation).
+Cloudflare Git connector. `CI-CD.md` is the one runbook for the whole
+suite (rebuild, rollback, custom domain, routes); the per-app facts are
+in the repository's `wrangler.toml` and `validate.yml`.
 
 A first-deploy checklist:
 

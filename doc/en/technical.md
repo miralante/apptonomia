@@ -317,9 +317,10 @@ request and a deploy is visible at once. No `?v=` tokens are used.
 ### 5.4 First deploy
 
 The first deploy of a brand-new project follows
-[`../../CI-CD.md`](../../CI-CD.md). The metaproject's
-`CI-CD.md` is the canonical runbook for the whole suite;
-per-sibling `CI-CD.md` files describe per-app specifics.
+[`../../CI-CD.md`](../../CI-CD.md). That file is one document,
+identical in every repository of the suite; the per-app facts (Worker
+name, live URL, gates, service worker) are read from each repository's
+`wrangler.toml`, `validate.yml` and `sw.js`.
 
 ---
 

@@ -12,7 +12,8 @@
     "lint:i18n-doc": "node scripts/suite/check-suite-i18n-doc.js",
     "lint:i18n-sync": "node scripts/suite/sync-i18n-doc.js",
     "test:i18n-doc": "node --test scripts/suite/test-i18n-doc.js",
-    "test:i18n-engine": "node --test scripts/suite/test-i18n-engine.js"
+    "test:i18n-engine": "node --test scripts/suite/test-i18n-engine.js",
+    "test:ci-cd-doc": "node --test scripts/suite/test-ci-cd-doc.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0"

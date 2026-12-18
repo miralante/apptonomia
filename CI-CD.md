@@ -1,197 +1,63 @@
-# Guía CI/CD de Miralante
+# CI/CD
 
-Esta guía resume el ciclo de validación y publicación de los proyectos de la
-suite. Los workflows de GitHub Actions y la configuración de Cloudflare son la
-fuente operativa: si cambian, actualiza esta guía. Cada aplicación conserva
-esos detalles en su propio `CI-CD.md`; esta guía central resume la matriz y
-los enlaces de la suite.
+This file is identical in every repository of the Miralante suite. Its canonical copy is `apptonomia/CI-CD.md`. Do not edit a copy: change the canon, then replicate it (see [Replication and check](#replication-and-check)).
 
-## Flujo de trabajo
+It states only what is specific to this suite. Everything else is in the repository itself:
 
-1. Trabaja en una rama y abre un pull request hacia `main`.
-2. Desde la raíz del proyecto, ejecuta los checks comunes y las pruebas de la
-   sección siguiente. Usa la versión de Node del workflow del proyecto.
-3. En **GitHub → Actions**, confirma que los checks bloqueantes hayan pasado
-   antes de integrar el PR. Los informes informativos no bloquean la integración.
-4. Al integrar en `main`, sigue el método de publicación del proyecto. En los
-   proyectos con Cloudflare Git connector, Cloudflare Workers Builds y GitHub
-   Actions son procesos separados: el conector puede publicar el push mientras
-   CI aún se ejecuta. Configura protección de rama y checks requeridos si los
-   fallos de CI deben impedir que el cambio llegue a producción.
-5. Abre la URL de producción y comprueba la ruta o función afectada. Si el
-   cambio modifica archivos precargados, confirma también el aumento de versión
-   del service worker.
-6. Si aparece una regresión, restaura una versión anterior en **Cloudflare →
-   Workers & Pages → proyecto → Deployments** y prepara un arreglo hacia delante.
-
-## Comprobaciones que se lanzan en CI
-
-En los ocho proyectos, la validación incluye:
-
-```sh
-npm run lint
-npm run lint:markup
-node scripts/checks/check-version-bump.js
-npm run test:ui
-```
-
-Además, el job `suite-drift` compara en cada repositorio todos los ficheros y
-bloques compartidos que usa esa app con sus fuentes canónicas en Apptonomia. La
-comprobación abarca el chrome compartido (cabecera y pie), bloques de
-interacción/logros, motores comunes, kit de tests, 404 generado y copia del
-auditor de marcado. El crawler se ejercita aparte con `npm run test:crawl`.
-Por separado, `npm run lint:markup`
-ejecuta ese auditor y valida los montajes de cada página. La propia plantilla
-se comprueba por separado en el workflow de Apptonomia.
-
-Apptonomia no tiene `sw.js`; su check de versión termina correctamente con el
-aviso de que no hay service worker. En las otras siete aplicaciones, el check
-falla si cambió un archivo precargado y no se incrementó su versión.
-La mayoría de los workflows usan Node 20; Ludia usa Node 22. Apptonomia también
-usa Node 22 para la prueba de la plantilla.
-
-Las siete aplicaciones también ejecutan estas comprobaciones de navegador y
-service worker:
-
-```sh
-npm run test:crawl
-npm run test:sw
-npm run test:sw-redirects
-```
-
-Apptonomia usa en su lugar una prueba de la plantilla que genera una app y
-ejecuta sus comprobaciones, incluida la suite de Playwright:
-
-```sh
-node scripts/checks/check-template.js --ui
-```
-
-### Política común de Playwright
-
-Las ocho aplicaciones y la plantilla incluyen `playwright.config.js`,
-`tests/playwright.js`, el script `npm run test:ui` y el mismo
-`tests/smoke.spec.js`, sincronizado desde `scripts/suite/smoke.spec.js`.
-Ese smoke valida únicamente el contrato compartido: carga e interfaz común,
-cajón de ajustes e idioma, ausencia de desbordamiento horizontal en móvil y
-respuesta 404 con navegación de vuelta.
-
-Las apps que siguen en desarrollo conservan solo este esqueleto general, sin
-specs funcionales específicas. Las regresiones propias de producto se mantienen
-en Memofun, Sinonimia y Teclatlon, que son las apps maduras de la suite. La
-plantilla genera únicamente el smoke general; `check-template.js --ui` lo
-ejecuta para comprobar que una app recién creada ya trae el contrato estándar.
-
-En los proyectos con `package.json`, instala primero las dependencias de
-desarrollo:
-
-```sh
-npm install --no-audit --no-fund
-npx playwright install --with-deps chromium
-```
-
-Estos son los pasos que sigue CI en Linux. En local, ejecuta las pruebas con el
-comando del proyecto (`npm run test:ui`); la instalación global compartida es
-opcional y no reemplaza las dependencias que declare el repositorio.
-
-## Checks adicionales
-
-| Proyecto | Checks de CI adicionales |
+| Fact | Where |
 |---|---|
-| Apptonomia | `node scripts/checks/check-forbidden-terms.js`; `node scripts/checks/scan-secrets.js` |
-| Calculia | — |
-| Ludia | — |
-| Memofun | `node scripts/checks/scan-secrets.js`; `node scripts/checks/i18n-keys-smoke.js` es informativo |
-| Okeymoney | — |
-| Routime | `node scripts/checks/scan-secrets.js`; `node scripts/checks/i18n-keys-smoke.js` es informativo |
-| Sinonimia | `npm run test:ingest-eol` — edición segura de datos con CRLF; `npm run test:offline` — caché y uso sin conexión |
-| Teclatlon | — |
+| Gates, job order, Node version | `.github/workflows/validate.yml` |
+| Worker name, live URL, asset and not-found settings | `wrangler.toml` |
+| Service worker version and cached files | `sw.js` (`VERSION`, `FILES`), where the app has one |
+| Local commands | `package.json` |
+| Production smoke check | `.github/workflows/smoke-prod.yml` |
 
-Memofun y Sinonimia ejecutan además `node scripts/checks/smoke-prod.js` contra el sitio
-publicado cada seis horas. Sus workflows también permiten lanzarlo manualmente.
+## Flow
 
-Hay pruebas adicionales en algunos `package.json` que no son gates de cada PR.
-Ejecútalas cuando el cambio afecte esa función:
+1. Branch from `main` and open a pull request into `main`.
+2. The **Validate** workflow runs on every push and pull request to `main`. It validates and never deploys.
+3. Merge when the validate jobs pass. Only branch protection that requires them stops a red change from merging. It is configured in GitHub; the repository cannot enforce it.
+4. A push to `main` is a production deployment. Cloudflare Workers Builds (the Git connector) publishes it in parallel with CI, whatever CI reports. Get the owner's approval before any push to `main`.
+5. Check the change on the live site: the route or function it touches. If it changed a file in the service worker's `FILES`, confirm `VERSION` was bumped in the same commit.
 
-- Calculia: `npm run test:quantities` y `npm run test:los-numeros`.
-- Routime: verifica en WebKit antes de integrar cada cambio. Para una actividad
-  nueva o cambios de navegación, service worker o layout, ejecuta además
-  `node scripts/browser/cross-browser.js <slug>`; es una comprobación manual de
-  Chromium, Firefox y WebKit, separada del workflow de CI.
-- Los proyectos que lo incluyan: `npm run test:contrast` para cambios de
-  contraste o estilos relacionados.
+## Gates and shared checks
 
-## Despliegue en Cloudflare
+The gates are the jobs of `validate.yml`; that file is the list. Run them locally with the commands it names, after its install steps.
 
-| Proyecto | Cómo se despliega (guía operativa por app) |
-|---|---|
-| [Apptonomia](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
-| [Calculia](https://github.com/miralante/calculia/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
-| [Ludia](https://github.com/miralante/ludia/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
-| [Memofun](https://github.com/miralante/memofun/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
-| [Okeymoney](https://github.com/miralante/okeymoney/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
-| [Routime](https://github.com/miralante/routime/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
-| [Sinonimia](https://github.com/miralante/sinonimia/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
-| [Teclatlon](https://github.com/miralante/teclatlon/blob/main/CI-CD.md) | Workers Builds, mediante Cloudflare Git connector, publica pushes a `main`. El workflow de GitHub valida y no despliega. |
+Some gates are suite checks whose files are replicated from apptonomia: the version-bump check, the protected documents, the shared components. A failing shared check means either the project broke a rule or a shared copy was edited by hand. Fix the project, or fix the canon and replicate it. Never edit a shared copy to make it pass.
 
-En los despliegues automáticos, la publicación de Cloudflare puede ocurrir en
-paralelo con CI. No presupongas que un check rojo cancela un build del Git
-connector: usa protección de rama para bloquear la integración. Para los pasos
-propios de cada servicio, recuperación, dominios y rutas, consulta el
-`CI-CD.md` propio de cada aplicación.
+Jobs marked informative, and `smoke-prod.yml`, do not block a merge.
 
-## Referencias
+## Production smoke
 
-- Esta guía incluye también el perfil de despliegue de Apptonomia.
-- Workflows de validación: `.github/workflows/validate.yml` en cada proyecto.
-- Workflows de publicación o smoke: `.github/workflows/` en cada proyecto.
+`smoke-prod.yml` checks the published site every six hours and can be started by hand (Actions, "Smoke test (production)"). It reads the repository variable `PRODUCTION_URL` when set, and otherwise the live URL. It reports; it does not gate.
 
+## Deploy and rollback
 
----
+- Workers Builds runs with an empty build command and the deploy command `npx wrangler deploy`. Never run `wrangler deploy` or `wrangler pages deploy` by hand. No Cloudflare API token, `wrangler login` or GitHub deploy secret is needed.
+- The project is a Worker with static assets: `wrangler.toml` sets `[assets]` and has no `main` script. Do not convert it to classic Pages.
+- Rollback: Cloudflare, Workers & Pages, the Worker, Deployments. Retry or roll back to the last good version. Then fix forward in a new commit, bumping `VERSION` if the app has a service worker.
+- Rebuild without a commit: Workers & Pages, the Worker, Create deployment.
 
-## Cloudflare deployment profile — Apptonomia
+## Routing, domains and URLs
 
-> **Deploy:** Workers Builds, through the Cloudflare Git connector, publishes pushes to `main`. The GitHub workflow validates and does not deploy. The Cloudflare dashboard is the source of truth for project settings. This is a Worker with static assets, not classic Pages. Live at <https://apptonomia.uk>.
-
-## Configuration
-
-| Setting | Value |
-|---|---|
-| Worker | `apptonomia` |
-| Production branch | `main` |
-| Framework preset | None |
-| Build command | (empty) |
-| Output / root | `.` / repository root |
-| GitHub workflow | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — validation on pushes and pull requests; it does not deploy |
-
-`wrangler.toml` is the deploy configuration: it pins the Worker name, serves `[assets] directory = "."` without a `main` script, and sets `not_found_handling = "404-page"`. Keep it; do not convert this project to classic Pages (`pages_build_output_dir` or `wrangler pages deploy`). Cloudflare Workers Builds runs Wrangler against this file.
-
-`_headers` applies security and cache headers at deploy time; no dashboard rules are needed. The app needs no runtime environment variables. Deploying needs no GitHub secret. `package.json` defines the suite gate scripts. No `_redirects` or `functions/`.
-
-## Routing and Workers.dev
-
-Cloudflare serves static Worker assets through an active `workers.dev` subdomain or custom domain. A deployment can succeed yet serve nothing without an active route. If a Worker shows **No active routes**, enable its Workers.dev subdomain under **Workers & Pages → `apptonomia` → Settings → Triggers**. If only a route table is available, add `*/*` on the account's `workers.dev` zone for Worker `apptonomia`. Routes are dashboard settings, not `wrangler.toml`; enabling one needs no rebuild. If a deployment is not active afterward, retry or promote the latest successful deployment.
-
-The landing is the apex domain. `www.apptonomia.uk` redirects to it with a dashboard-configured 308.
+- A successful deployment can serve nothing. If the Worker shows **No active routes**, enable its workers.dev subdomain (Settings, Triggers), or add a `*/*` route on the account's workers.dev zone. Routes live in the dashboard, not in `wrangler.toml`, and need no rebuild.
+- Custom domains: Workers & Pages, the Worker, Custom domains.
+- Each repository may have a `CI-CD.app.md` at its root with its own domains and dashboard settings (canonical URL, `workers.dev` fallback). It is owned by that app: it is not replicated and not checked, and this file does not repeat its content.
+- Folder pages use implicit `index.html` lookup. Do not add a catch-all rewrite: `/index.html` matches it and Cloudflare reports an infinite loop. Unknown paths are served by `404.html` through the not-found setting.
 
 ## Cache and service worker
 
-No service worker: this is a landing page, not an installable PWA. `_headers` serves every asset as `no-cache, must-revalidate`. The CSP is strict (`default-src 'self'`, no third-party CDN or inline scripts, system fonts); pictograms are Unicode glyphs, so `img-src` can stay `'self' data:`.
+For an app with `sw.js`: bump `VERSION` in the same commit as any change to a file in `FILES`, and list every new shipped file in `FILES`. The cache-bump gate enforces it. `_headers` serves assets as `no-cache, must-revalidate`, so do not add `?v=` tokens.
 
-## Deploy, rollback, and domains
+## Secrets
 
-Push to `main`: Workers Builds, through the Cloudflare Git connector, publishes it automatically, in parallel with the GitHub validation, so a red check does not stop the publication. There is no manual deploy command: do not run `wrangler deploy` by hand. Workers Builds runs `npx wrangler deploy` with the empty build command. To retry or roll back, open **Workers & Pages → apptonomia → Deployments** and select a prior successful version.
+The apps need no runtime environment variables and no secrets in the repository. The GitHub and Cloudflare connection uses OAuth; revoke it at <https://github.com/settings/applications>.
 
-To add a custom domain, use **Workers & Pages → `apptonomia` → Custom domains → Set up a custom domain**. Cloudflare configures DNS for a zone in the account; otherwise follow the wizard's DNS instructions. Current setup: `apptonomia.uk` is the apex custom domain; its DNS is in the same Cloudflare account.
+## Replication and check
 
-## Project-specific notes
-
-The portal makes no server-side calls; linked suite apps are client-side too. The `www` redirect is configured in Cloudflare, not this repository.
-
-## References
-
-- [`wrangler.toml`](wrangler.toml) — Worker and asset configuration.
-- [`_headers`](_headers) — security and cache policy.
-- [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — validation only; it does not deploy.
-- [`CI-CD.md`](CI-CD.md) — suite-wide test matrix, release steps, and the deploy model.
-- [`CLAUDE.md`](CLAUDE.md) — agent workflow and, where applicable, the canonical service-worker cache contract (§B.1).
-- [Miralante's shared Cloudflare runbook](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) — common setup and recovery steps.
+- Canon: `apptonomia/CI-CD.md`. Copies: the same file at the root of each sibling repository, and `apptonomia/doc/templates/CI-CD.md`, the scaffold for new apps.
+- Replicate from apptonomia: `node scripts/suite/sync-ci-cd-doc.js` reports drift and changes nothing; add `--apply` to copy the canon; `--only <app>` limits the run. Then commit each repository's copy with that repository's own change.
+- Check in each app: `npm run lint` runs `scripts/checks/check-suite-docs.js`, which fails unless the app's `CI-CD.md` equals the canon. In CI the canon is cloned from apptonomia.
+- Check all repositories at once: `npm run lint:suite` in apptonomia.
+- Prove the tools work: `npm run test:ci-cd-doc` in apptonomia. It builds a throw-away suite and never touches the real repositories.

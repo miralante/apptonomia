@@ -145,8 +145,8 @@ The Miralante suite is built around a single privacy promise:
   static assets and nothing else.
 
 The full threat model is in
-[`../../CLAUDE.md`](../../CLAUDE.md) §A.2.2 and the per-sibling
-`CI-CD.md`.
+[`../../CLAUDE.md`](../../CLAUDE.md) §A.2.2. The deploy-side access
+and secrets are in [`../../CI-CD.md`](../../CI-CD.md).
 
 ### 5.1 When the support person should consider wiping
 

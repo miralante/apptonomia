@@ -155,8 +155,8 @@ de privacidad: **nada sale del dispositivo**. Concretamente:
   static assets y nada más.
 
 El modelo de amenaza completo está en la
-[`../../CLAUDE.md`](../../CLAUDE.md) §A.2.2 y en cada
-`CI-CD.md` por hermano.
+[`../../CLAUDE.md`](../../CLAUDE.md) §A.2.2. El acceso y los secretos
+del despliegue están en [`../../CI-CD.md`](../../CI-CD.md).
 
 ### 5.1 Cuándo la persona de apoyo debería plantearse borrar
 
