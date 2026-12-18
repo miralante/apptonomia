@@ -29,8 +29,9 @@ function engineBlock(text) {
   return text.slice(start, end + END.length);
 }
 
-/* Builds a fresh App.i18n for one fake browser. `languages` is navigator.languages. */
-function makeEngine(languages, storage) {
+/* Builds a fresh App.i18n for one fake browser. `languages` is navigator.languages.
+   `fileText` (optional) is the file to run; by default the file under test. */
+function makeEngine(languages, storage, fileText) {
   const warnings = [];
   const store = storage || {};
   const win = { App: {}, location: { search: '' }, LocalePicker: undefined };
@@ -60,7 +61,7 @@ function makeEngine(languages, storage) {
     'var TITLE_SUFFIX = "";',
     'var TEXT_FIELDS = {};',
     'var DICT = { es: {}, en: {} };',
-    engineBlock(fs.readFileSync(FILE, 'utf8'))
+    engineBlock(fileText || fs.readFileSync(FILE, 'utf8'))
   ].join('\n');
   vm.runInContext(source, sandbox, { filename: FILE });
   return { i18n: win.App.i18n, warnings };
@@ -78,6 +79,25 @@ test('detects the first supported language in the browser list (standard §2, de
 test('a supported language later in the list wins over an unsupported first one', () => {
   const { i18n } = makeEngine(['de', 'fr', 'es']);
   assert.equal(i18n.locale(), 'es');
+});
+
+/* The bug this engine had before: only the first browser language counted. The
+   version below is the canonical block with that single change, built from the
+   real text so it cannot drift. The scenarios above must reject it. */
+function firstLanguageOnly(text) {
+  const needle = 'if (SUPPORTED.indexOf(prefix) !== -1) return prefix;';
+  if (text.split(needle).length !== 2) {
+    throw new Error('detect() changed: update firstLanguageOnly() so it still models the old bug');
+  }
+  return text.replace(needle, 'if (i === 0 && SUPPORTED.indexOf(prefix) !== -1) return prefix;');
+}
+
+test('regression: the old first-language-only detect fails the scenarios above', () => {
+  const old = firstLanguageOnly(fs.readFileSync(FILE, 'utf8'));
+  const { i18n: a } = makeEngine(['fr-FR', 'es-ES', 'en-US'], undefined, old);
+  assert.notEqual(a.locale(), 'es', 'the old bug must give a different answer here');
+  const { i18n: b } = makeEngine(['de', 'fr', 'es'], undefined, old);
+  assert.notEqual(b.locale(), 'es', 'the old bug must give a different answer here');
 });
 
 test('falls back to the default locale when no browser language is supported', () => {
