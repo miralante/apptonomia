@@ -12,7 +12,10 @@ const GOOD_HEAD =
   'var STORAGE_KEY = "app-locale";\n' +
   'var DEFAULT_LOCALE = "en";\n' +
   'var TITLE_SUFFIX = " - App";\n' +
-  'var DICT = {};\n';
+  'var DICT = {};\n' +
+  'var SUPPORTED_LOCALES = ["es", "en"];\n' +
+  'var LOCALE_TAGS = { es: "es-ES", en: "en-US" };\n' +
+  'var NATIVE_NAMES = { es: "Español", en: "English" };\n';
 
 test('a copy that declares the whole contract passes', () => {
   assert.deepStrictEqual(contractProblems(GOOD_HEAD + BLOCK), []);

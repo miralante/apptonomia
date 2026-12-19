@@ -33,7 +33,8 @@ function engineBlock(text) {
 function makeEngine(languages, storage) {
   const warnings = [];
   const store = storage || {};
-  const win = { App: {}, location: { search: '' }, LocalePicker: undefined };
+  const reloads = { count: 0 };
+  const win = { App: {}, location: { search: '', reload: () => { reloads.count += 1; } }, LocalePicker: undefined };
   const consoleStub = { warn: (...args) => warnings.push(args.join(' ')) };
   win.console = consoleStub;
   const documentStub = {
@@ -59,10 +60,13 @@ function makeEngine(languages, storage) {
     'var DEFAULT_LOCALE = "en";',
     'var TITLE_SUFFIX = "";',
     'var DICT = { es: {}, en: {} };',
+    'var SUPPORTED_LOCALES = ["es", "en"];',
+    'var LOCALE_TAGS = { es: "es-ES", en: "en-US" };',
+    'var NATIVE_NAMES = { es: "Español", en: "English" };',
     engineBlock(fs.readFileSync(FILE, 'utf8'))
   ].join('\n');
   vm.runInContext(source, sandbox, { filename: FILE });
-  return { i18n: win.App.i18n, warnings };
+  return { i18n: win.App.i18n, warnings, reloads };
 }
 
 test('the engine block exists in the file under test', () => {
@@ -96,10 +100,44 @@ test('t() returns the registered text and fills {placeholders}', () => {
   assert.equal(i18n.t('count.one'), 'one item');
 });
 
-test('t() of a missing key returns "" and warns, never the raw key', () => {
+test('t() of a missing key returns the key itself and warns once', () => {
   const { i18n, warnings } = makeEngine(['en-US']);
-  assert.equal(i18n.t('no.such.key'), '');
+  assert.equal(i18n.t('no.such.key'), 'no.such.key');
+  assert.equal(i18n.t('no.such.key'), 'no.such.key');
   assert.equal(warnings.length, 1);
+});
+
+test('has() tells a present key from a missing one', () => {
+  const { i18n } = makeEngine(['en-US']);
+  i18n.register({ menu: 'Menu', empty: '' }, 'en');
+  assert.equal(i18n.has('menu'), true);
+  assert.equal(i18n.has('empty'), true);
+  assert.equal(i18n.has('no.such.key'), false);
+});
+
+test('a plural entry is chosen by params.count (en: one / other)', () => {
+  const { i18n } = makeEngine(['en-US']);
+  i18n.register({ piece: { one: '{count} piece', other: '{count} pieces' } }, 'en');
+  assert.equal(i18n.t('piece', { count: 1 }), '1 piece');
+  assert.equal(i18n.t('piece', { count: 0 }), '0 pieces');
+  assert.equal(i18n.t('piece', { count: 5 }), '5 pieces');
+});
+
+test('a plural entry without a count is a missing key, not "[object Object]"', () => {
+  const { i18n, warnings } = makeEngine(['en-US']);
+  i18n.register({ piece: { one: 'piece', other: 'pieces' } }, 'en');
+  assert.equal(i18n.t('piece'), 'piece');
+  assert.equal(warnings.length, 1);
+});
+
+test('setLocale() reloads only without an onChange hook, unless opts.reload says otherwise', () => {
+  const { i18n, reloads } = makeEngine(['en-US']);
+  i18n.setLocale('es');
+  assert.equal(reloads.count, 1, 'static page: reload by default');
+  i18n.setLocale('es', { reload: false });
+  assert.equal(reloads.count, 1, 'reload: false never reloads');
+  i18n.setLocale('es', { reload: true });
+  assert.equal(reloads.count, 2, 'reload: true always reloads');
 });
 
 test('register() merges a second file under the same branch', () => {

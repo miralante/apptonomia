@@ -47,16 +47,17 @@ El motor resuelve el locale activo en este orden. Gana el primer valor válido:
 
 | Elemento | Dónde vive | Significado |
 |---|---|---|
-| `SUPPORTED`, `BCP47` | bloque compartido (idéntico en cada app) | el catálogo de locales y la etiqueta BCP-47 usada para la voz |
+| `SUPPORTED_LOCALES`, `LOCALE_TAGS`, `NATIVE_NAMES` | cada app, encima del bloque compartido | el catálogo de locales, la etiqueta BCP-47 usada para la voz y los plurales, y los nombres de los idiomas para el selector |
 | `STORAGE_KEY`, `DEFAULT_LOCALE`, `TITLE_SUFFIX`, `TEXT_FIELDS`, `DICT` | constantes encima del bloque (por app) | identidad de la app y su diccionario |
 | `register(dict, locale)` | compartido | añade el diccionario de un locale; el segundo argumento indica qué locale es |
-| `t(key, params)` | compartido | busca una clave con puntos; sustituye los marcadores `{nombre}` con `params`; una clave inexistente devuelve `""` y avisa en consola |
+| `t(key, params)` | compartido | busca una clave con puntos; sustituye los marcadores `{nombre}` con `params`; una entrada en plural (`one`, `other`…) se elige con `params.count`; una clave inexistente devuelve la propia clave y avisa en consola una vez |
+| `has(key)` | compartido | `true` si la clave tiene valor en el idioma activo o en el por defecto |
 | `pick(key)` | compartido | una entrada al azar de una clave de tipo array (para variantes) |
 | `apply(root)` | compartido | rellena `data-i18n`, `data-i18n-aria`, `data-i18n-meta` y `data-i18n-title` |
 | `locale()`, `setLocale(loc)`, `lang()` | compartido | locale activo; lo guarda; etiqueta BCP-47 del locale activo |
 | `data(key)`, `registerStructure()` | compartido | árboles de datos partidos por idioma: estructura en `data.js`, texto en los ficheros de cadenas |
 
-**Cambios en el catálogo.** `SUPPORTED` y `BCP47` están en el bloque compartido: un idioma nuevo se añade una sola vez, en el `scripts/suite/i18n-core.js` canónico, y se sincroniza a todas las apps (§11, paso 1). Una app no debe publicar un locale del que no tiene cadenas.
+**Cambios en el catálogo.** `SUPPORTED_LOCALES`, `LOCALE_TAGS` y `NATIVE_NAMES` los declara cada app encima del bloque compartido: un idioma nuevo es un cambio en el `i18n.js` de cada app y en sus cadenas. El bloque compartido no cambia. Una app no debe publicar un locale del que no tiene cadenas.
 
 ## 5. Ficheros de cadenas
 
@@ -78,7 +79,7 @@ El motor resuelve el locale activo en este orden. Gana el primer valor válido:
 ## 7. Selector de idioma
 
 - El selector es el componente compartido `locale-picker`. Se monta en `.suite-controls` de la cabecera. La página no contiene botones de idioma escritos a mano.
-- El selector lista los locales de `SUPPORTED`. Cada opción muestra el **nombre del idioma en ese mismo idioma** (Español, English). Se puede añadir una bandera, pero una bandera sola no es una etiqueta, porque una bandera nombra un país y no un idioma.
+- El selector lista los locales de `SUPPORTED_LOCALES`. Cada opción muestra el **nombre del idioma en ese mismo idioma** (Español, English). Se puede añadir una bandera, pero una bandera sola no es una etiqueta, porque una bandera nombra un país y no un idioma.
 - La página debe exponer `App.i18n.locale()` y `setLocale()`. Sin ellos el selector cambia su etiqueta y no traduce nada.
 
 ## 8. Formatos: números, dinero y hora no se traducen
@@ -101,11 +102,11 @@ La guía de cada app tiene una tabla de los puntos del código que se bifurcan p
 
 ## 11. Añadir un idioma (receta)
 
-1. **Motor.** Añade el código a `SUPPORTED` y su etiqueta BCP-47 a `BCP47` en el `scripts/suite/i18n-core.js` canónico, y sincronízalo a todas las apps.
+1. **Constantes.** Añade el código a `SUPPORTED_LOCALES`, su etiqueta BCP-47 a `LOCALE_TAGS` y su nombre a `NATIVE_NAMES`, en el `i18n.js` de cada app, encima del bloque compartido. El bloque compartido no se edita.
 2. **Formatos.** Añade el separador decimal, las frases de hora y dinero y las palabras de grupo al módulo de formato (§8).
 3. **Cadenas.** Crea `strings.<código>.js` para cada ámbito, con las mismas claves que los ficheros existentes. Tradúcelas como lo haría un redactor nativo. `npm run test:i18n` debe pasar.
 4. **Contenido.** Añade el contenido por locale (arrays de `data.js`, adivinanzas, historias, palabras, lecciones). Escríbelo para el locale; no lo traduzcas literalmente (§9).
-5. **Selector.** El selector lee `SUPPORTED`, así que el nuevo locale aparece cuando pasan los pasos 1–4.
+5. **Selector.** El selector lee `SUPPORTED_LOCALES`, así que el nuevo locale aparece cuando pasan los pasos 1–4.
 6. **Service worker.** Añade cada fichero de cadenas nuevo a `FILES` de `sw.js` y sube `VERSION`.
 7. **Puertas.** `npm run lint` debe pasar.
 8. **Comprobación funcional.** Lee en voz alta algunos números, horas e importes en el nuevo idioma, cambia el idioma en todas las páginas y pide a un hablante nativo que revise el contenido.
@@ -159,7 +160,8 @@ Verificado contra el código y las guías el 2026-12-17. El bloque del motor com
 Detectadas al escribir este estándar y corregidas en cada guía el 2026-12-17. Se conservan como registro:
 
 - **Calculia**, §0 decía que solo se carga el locale activo. Se cargan los dos (§1.6). Corregido.
-- **Calculia**, §1.1 decía que `t()` devuelve la clave cuando falta. El motor devuelve `""` y avisa en consola. Corregido.
+- **Calculia**, §1.1 decía que `t()` devuelve la clave cuando falta. El motor devolvía `""` y avisaba en consola. Corregido.
+- **Motor (cambio posterior)**, la regla de arriba se invirtió a propósito: una clave inexistente devuelve la propia clave, avisa una vez por clave e idioma, y una etiqueta vacía ya no llega al lector. El código que escribía `t(clave) || valor` ahora comprueba `has(clave)`. suite-chrome y feedback ya comprobaban la clave.
 - **Calculia**, §1.3 decía que no hay interpolación. El `t(key, params)` del motor rellena `{nombre}`. Corregido.
 - **Calculia**, §1.1 daba el orden de resolución sin resolvers ni `?lang=`. Corregido según §2 de este estándar.
 - **Calculia**, §1.1 y la receta usaban `SOPORTADOS`, `POR_DEFECTO` y `datos()`. Los nombres del motor son `SUPPORTED`, `DEFAULT_LOCALE` y `dataByLocale()`. Corregido.
@@ -169,7 +171,7 @@ Detectadas al escribir este estándar y corregidas en cada guía el 2026-12-17. 
 
 ## Decisiones
 
-1. **Dónde vive el catálogo.** Resuelto: `SUPPORTED` y `BCP47` están en el bloque compartido del motor. Añadir un idioma es un cambio en toda la suite, en el motor canónico, sincronizado después a cada app.
+1. **Dónde vive el catálogo.** Resuelto: `SUPPORTED_LOCALES`, `LOCALE_TAGS` y `NATIVE_NAMES` los declara cada app encima del bloque compartido del motor. Añadir un idioma toca las constantes de cada app, no el bloque compartido.
 2. **Defecto del portal.** Resuelto: el portal se comporta como el resto de la suite. Defecto `en`, la elección se guarda en `apptonomia:locale` y se detecta el idioma del navegador. Sin excepción declarada.
 3. **Claves de Sinonimia.** Resuelto: el idioma pasó a `sinonimia:locale` y los ajustes de lectura a `sinonimia:accessibility` (Anexo A). Ambas migraciones se ejecutan una vez al cargar.
 4. **Motor del portal.** Resuelto: el portal usa el motor compartido (`js/i18n.js`, el bloque canónico más sus constantes). Desaparecen su `App.i18n` propio y `js/bootstrap.js`; el `locale()` del motor resuelve el idioma. Las páginas de equipo y de proyecto también usan el motor: la de equipo registra sus claves `team.*` y la de proyecto anida sus textos para `register`.

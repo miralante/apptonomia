@@ -47,16 +47,17 @@ The engine resolves the active locale in this order. The first valid value wins:
 
 | Element | Where it lives | Meaning |
 |---|---|---|
-| `SUPPORTED`, `BCP47` | shared block (identical in every app) | the locale catalogue and the BCP-47 tag used for speech |
+| `SUPPORTED_LOCALES`, `LOCALE_TAGS`, `NATIVE_NAMES` | each app, above the shared block | the locale catalogue, the BCP-47 tag used for speech and plurals, and the language names for the selector |
 | `STORAGE_KEY`, `DEFAULT_LOCALE`, `TITLE_SUFFIX`, `TEXT_FIELDS`, `DICT` | constants above the block (per app) | app identity and the dictionary |
 | `register(dict, locale)` | shared | adds a locale's dictionary; the second argument says which locale |
-| `t(key, params)` | shared | looks up a dotted key; replaces `{name}` placeholders from `params`; a missing key returns `""` and logs a warning |
+| `t(key, params)` | shared | looks up a dotted key; replaces `{name}` placeholders from `params`; a plural entry (`one`, `other`…) is chosen by `params.count`; a missing key returns the key itself and logs a warning once |
+| `has(key)` | shared | `true` when the key has a value in the active or the default locale |
 | `pick(key)` | shared | a random entry of an array key (for variants) |
 | `apply(root)` | shared | fills `data-i18n`, `data-i18n-aria`, `data-i18n-meta` and `data-i18n-title` |
 | `locale()`, `setLocale(loc)`, `lang()` | shared | active locale; saves it; BCP-47 tag of the active locale |
 | `data(key)`, `registerStructure()` | shared | locale-split data trees: structure in `data.js`, text in the strings files |
 
-**Catalogue changes.** `SUPPORTED` and `BCP47` are in the shared block, so a new language is added once, in the canonical `scripts/suite/i18n-core.js`, and synced to every app (§11, step 1). An app must not ship a locale it has no strings for.
+**Catalogue changes.** `SUPPORTED_LOCALES`, `LOCALE_TAGS` and `NATIVE_NAMES` are declared by each app above the shared block, so a new language is a change to each app's `i18n.js` and its strings. The shared block does not change. An app must not ship a locale it has no strings for.
 
 ## 5. Strings files
 
@@ -78,7 +79,7 @@ The engine resolves the active locale in this order. The first valid value wins:
 ## 7. Language selector
 
 - The selector is the shared `locale-picker` component. It is mounted in `.suite-controls` of the header. The page contains no hand-written language buttons.
-- The selector lists the locales from `SUPPORTED`. Each option shows the **language name in that language** (Español, English). A flag may be added, but a flag alone is not a label, because a flag names a country and not a language.
+- The selector lists the locales from `SUPPORTED_LOCALES`. Each option shows the **language name in that language** (Español, English). A flag may be added, but a flag alone is not a label, because a flag names a country and not a language.
 - The page must expose `App.i18n.locale()` and `setLocale()`. Without them the selector changes its label and translates nothing.
 
 ## 8. Formats: numbers, money and time are not translated
@@ -101,11 +102,11 @@ Every app's guide has a table of the places that branch by language, with `file:
 
 ## 11. Adding a language (recipe)
 
-1. **Engine.** Add the code to `SUPPORTED` and its BCP-47 tag to `BCP47` in the canonical `scripts/suite/i18n-core.js`, then sync it to every app.
+1. **Constants.** Add the code to `SUPPORTED_LOCALES`, its BCP-47 tag to `LOCALE_TAGS` and its name to `NATIVE_NAMES`, in the `i18n.js` of every app, above the shared block. The shared block is not edited.
 2. **Formats.** Add the decimal separator, the clock and money phrases and any group words to the formatting module (§8).
 3. **Strings.** Create `strings.<code>.js` for every scope, with the same keys as the existing files. Translate them as a native writer would. `npm run test:i18n` must pass.
 4. **Content.** Add the per-locale content (`data.js` arrays, riddles, stories, words, lessons). Write it for the locale; do not translate it literally (§9).
-5. **Selector.** The selector reads `SUPPORTED`, so the new locale appears once steps 1–4 pass.
+5. **Selector.** The selector reads `SUPPORTED_LOCALES`, so the new locale appears once steps 1–4 pass.
 6. **Service worker.** Add every new strings file to `sw.js` `FILES` and bump `VERSION`.
 7. **Gates.** `npm run lint` must pass.
 8. **Functional check.** Read a few numbers, times and amounts aloud in the new locale, switch the language on every page, and have a native speaker review the content.
@@ -159,7 +160,8 @@ Verified against the code and the guides on 2026-12-17. The shared engine block 
 Found while writing this standard, and corrected in each guide on 2026-12-17. Kept as the record:
 
 - **Calculia**, §0 said only the active locale is loaded. Both are loaded (§1.6). Corrected.
-- **Calculia**, §1.1 said `t()` returns the key when it is missing. The engine returns `""` and logs a warning. Corrected.
+- **Calculia**, §1.1 said `t()` returns the key when it is missing. The engine returned `""` and logs a warning. Corrected.
+- **Engine (later change)**, the rule above was reversed on purpose: a missing key returns the key itself, warns once per key and locale, and a blank label no longer reaches the reader. Code that wrote `t(key) || fallback` now tests `has(key)`. suite-chrome and feedback already tested for the key.
 - **Calculia**, §1.3 said there is no interpolation. The engine's `t(key, params)` fills `{name}`. Corrected.
 - **Calculia**, §1.1 gave the resolution order without resolvers and `?lang=`. Corrected to §2 of this standard.
 - **Calculia**, §1.1 and the recipe used `SOPORTADOS`, `POR_DEFECTO` and `datos()`. The engine names are `SUPPORTED`, `DEFAULT_LOCALE` and `dataByLocale()`. Corrected.
@@ -169,7 +171,7 @@ Found while writing this standard, and corrected in each guide on 2026-12-17. Ke
 
 ## Decisions
 
-1. **Where the catalogue lives.** Resolved: `SUPPORTED` and `BCP47` are in the shared engine block. Adding a language is a change to the whole suite, in the canonical engine, then synced to every app.
+1. **Where the catalogue lives.** Resolved: `SUPPORTED_LOCALES`, `LOCALE_TAGS` and `NATIVE_NAMES` are declared by each app above the shared engine block. Adding a language touches each app's constants, not the shared block.
 2. **Landing default.** Resolved: the landing behaves like the rest of the suite. Default `en`, the choice is stored under `apptonomia:locale`, and the browser language is detected. No declared exception.
 3. **Sinonimia keys.** Resolved: the language moved to `sinonimia:locale` and the reading settings to `sinonimia:accessibility` (Annex A). Both migrations run once on load.
 4. **Landing engine.** Resolved: the landing runs on the shared engine (`js/i18n.js`, the canonical block plus its own constants). Its own `App.i18n` and `js/bootstrap.js` are gone; the engine's `locale()` resolves the language. The team and project pages use the same engine too: the team page registers its `team.*` keys, and the project page nests its strings for `register`.
