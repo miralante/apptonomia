@@ -189,7 +189,7 @@ per app.
 
 ### 5.1 Canonical reference
 
-- **The gear drawer** (`templates/js/locale-picker.js`, one copy per app) is
+- **The gear drawer** (`templates/js/locale-picker.js` and `templates/js/locale-settings.js`, one copy per app) is
   the one place for settings: text size, sounds, theme, language, the reset
   of the person's data and the reset of everything. Two-step confirmation,
   no analytics, no network. Data tools that only one app has (a backup, a
@@ -523,8 +523,8 @@ seeing the old cached files until the SW unregisters.
 
 The cost of bumping is one integer; the cost of not bumping is
 "the user thinks the fix didn't land". Bump liberally rather than
-conservatively. See each sibling's own `CI-CD.md` for the
-per-app deploy contract.
+conservatively. The deploy runbook is the suite's `CI-CD.md`; each
+app's own facts are in its `CI-CD.app.md`.
 
 ### 7.2 The rule, in one line
 

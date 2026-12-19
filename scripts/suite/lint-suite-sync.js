@@ -48,6 +48,7 @@ function main() {
   results.push(run('check-suite-css --suite (sync lists)', 'check-suite-css.js', ['--suite']));
   results.push(run('check-suite-docs (roles.md whole file, README and CLAUDE.md sections)', 'check-suite-docs.js', []));
   results.push(run('check-suite-i18n-doc (shared validation paragraph, i18n guide locks)', 'check-suite-i18n-doc.js', []));
+  results.push(run('check-i18n-contract (app constants and window.App above the shared block)', 'check-i18n-contract.js', []));
   for (const app of APPS) {
     results.push(run(`check-drift ${app}`, 'check-drift.js', ['--app', path.join(SUITE_ROOT, app), '--project', app]));
   }

@@ -5,6 +5,7 @@
     "lint:suite": "node scripts/suite/lint-suite-sync.js",
     "lint:markup": "node scripts/checks/suite-markup.js && node scripts/checks/suite-branding.js",
     "test:ui": "playwright test",
+    "test:picker": "node scripts/browser/picker-smoke.js",
     "suite:contrast": "node scripts/suite/contrast/measure.mjs",
     "lint:readme": "node scripts/suite/readme-sections.js --check",
     "lint:claude": "node scripts/suite/claude-sections.js --check",
@@ -13,6 +14,7 @@
     "lint:i18n-sync": "node scripts/suite/sync-i18n-doc.js",
     "test:i18n-doc": "node --test scripts/suite/test-i18n-doc.js",
     "test:i18n-engine": "node --test scripts/suite/test-i18n-engine.js",
+    "test:i18n-contract": "node --test scripts/suite/test-i18n-contract.js",
     "test:ci-cd-doc": "node --test scripts/suite/test-ci-cd-doc.js",
     "test:suite-manifest": "node --test scripts/suite/test-suite-manifest.js"
   },

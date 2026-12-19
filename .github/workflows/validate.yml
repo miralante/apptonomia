@@ -152,6 +152,9 @@ jobs:
       - name: Run Playwright UI suite
         run: npm run test:ui
 
+      - name: Run locale picker smoke test
+        run: npm run test:picker
+
   suite-drift:
     name: Shared suite components and scaffold match canonical sources
     runs-on: ubuntu-latest

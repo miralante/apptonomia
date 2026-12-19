@@ -195,7 +195,7 @@ contribuye no lo reinvente por app.
 
 ### 5.1 Referencia canónica
 
-- **El cajón del ⚙️** (`templates/js/locale-picker.js`, una copia por app) es
+- **El cajón del ⚙️** (`templates/js/locale-picker.js` y `templates/js/locale-settings.js`, una copia por app) es
   el único sitio de ajustes: tamaño de letra, sonidos, tema, idioma, borrado
   de los datos de la persona y borrado total. Confirmación en dos pasos, sin
   analítica, sin red. Las herramientas de datos que solo tiene una app
@@ -540,8 +540,9 @@ que el SW se desregistra.
 
 El coste de bumpear es un entero; el coste de no bumpear es "la
 persona usuaria piensa que el arreglo no llegó". Bumpea con
-generosidad, no con cautela. Ver el `CI-CD.md` de cada hermano
-para el contrato de despliegue por app.
+generosidad, no con cautela. El runbook de despliegue es el
+`CI-CD.md` de la suite; los datos propios de cada app están en su
+`CI-CD.app.md`.
 
 ### 7.2 La regla, en una línea
 
