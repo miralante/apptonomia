@@ -183,6 +183,7 @@ viable que debes tener **antes** del primer despliegue:
   `app.config.json > supportEmail` de cada repo, con fallback
   duro en el script)
 - `CI-CD.md` (runbook de despliegue)
+- `CI-CD.app.md` (los datos de panel propios de la app; copia `doc/templates/CI-CD.app.md` y rellénalo)
 - `_headers`, `wrangler.toml`, `404.html`
 - `index.html` + `app.js` (o `tools/<slug>/app.js` para catálogos)
 - `strings.es.js` + `strings.en.js`

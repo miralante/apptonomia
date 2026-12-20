@@ -182,6 +182,7 @@ viable subset you must have **before** the first deploy:
   each repo's `app.config.json > supportEmail`, with a hard
   fallback in the script)
 - `CI-CD.md` (deploy runbook)
+- `CI-CD.app.md` (the app's own dashboard facts; copy `doc/templates/CI-CD.app.md` and fill it in)
 - `_headers`, `wrangler.toml`, `404.html`
 - `index.html` + `app.js` (or `tools/<slug>/app.js` for catalogues)
 - `strings.es.js` + `strings.en.js`
