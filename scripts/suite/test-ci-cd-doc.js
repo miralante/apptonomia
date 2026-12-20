@@ -17,6 +17,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
+const crypto = require('node:crypto');
 
 const HERE = __dirname;
 const REAL_CANON = path.join(HERE, '..', '..', 'CI-CD.md');
@@ -165,13 +166,58 @@ function makeSibling(t) {
   write(path.join(canon, 'CI-CD.md'), CANON_TEXT);
   write(path.join(canon, 'doc', 'en', 'roles.md'), ROLES);
   write(path.join(canon, 'doc', 'es', 'roles.md'), ROLES);
+  write(path.join(canon, 'CODE_OF_CONDUCT.md'), COC_EN);
+  write(path.join(canon, 'CODE_OF_CONDUCT.es.md'), COC_ES);
   fs.mkdirSync(path.join(canon, 'scripts', 'suite'), { recursive: true });
   fs.copyFileSync(path.join(HERE, 'check-suite-docs.js'), path.join(canon, 'scripts', 'suite', 'check-suite-docs.js'));
   // Section checkers are not under test here: stubs that report clean.
   write(path.join(canon, 'scripts', 'suite', 'readme-sections.js'), 'process.exit(0);\n');
   write(path.join(canon, 'scripts', 'suite', 'claude-sections.js'), 'process.exit(0);\n');
+  write(path.join(canon, 'scripts', 'suite', 'security-md.js'), 'process.exit(0);\n');
 
   const app = path.join(root, 'calculia');
+  writeProjectDocs(app);
+  write(path.join(app, 'CI-CD.md'), CANON_TEXT);
+  write(path.join(app, 'doc', 'en', 'roles.md'), ROLES);
+  write(path.join(app, 'doc', 'es', 'roles.md'), ROLES);
+  fs.mkdirSync(path.join(app, 'scripts', 'checks'), { recursive: true });
+  fs.copyFileSync(path.join(HERE, 'check-suite-docs.js'), path.join(app, 'scripts', 'checks', 'check-suite-docs.js'));
+  writeLock(app);
+  return { app, check: path.join(app, 'scripts', 'checks', 'check-suite-docs.js') };
+}
+
+// The app's modification lock, as lock-suite-docs.js --lock writes it: sha256 of each protected document, line endings aside.
+// The code of conduct is a canon document: the canon and every app carry the same text.
+const COC_EN = '# Code of conduct\n\nBe kind.\n';
+const COC_ES = '# Código de conducta\n\nSé amable.\n';
+const LOCK_DOCS = ['CI-CD.md', 'doc/en/roles.md', 'doc/es/roles.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md', 'SECURITY.md', 'SECURITY.es.md', 'CLAUDE.md', 'README.md', 'README.es.md', 'CONTRIBUTING.md', 'CONTRIBUTING.es.md'];
+// The project documents each app owns (locked by hash only).
+function writeProjectDocs(app) {
+  write(path.join(app, 'CLAUDE.md'), '# CLAUDE\n\nThis app\'s own rules.\n');
+  write(path.join(app, 'README.md'), '# App\n\nThe app in English.\n');
+  write(path.join(app, 'README.es.md'), '# App\n\nLa app en español.\n');
+  write(path.join(app, 'CONTRIBUTING.md'), '# Contributing\n\nThe workflow.\n');
+  write(path.join(app, 'CONTRIBUTING.es.md'), '# Contribuir\n\nEl flujo de trabajo.\n');
+  write(path.join(app, 'CODE_OF_CONDUCT.md'), COC_EN);
+  write(path.join(app, 'CODE_OF_CONDUCT.es.md'), COC_ES);
+  // SECURITY files are rendered from the template; this fixture's stub canon checker does not render them.
+  write(path.join(app, 'SECURITY.md'), '# Security policy\n\nThe app\'s policy.\n');
+  write(path.join(app, 'SECURITY.es.md'), '# Política de seguridad\n\nLa política de la app.\n');
+}
+function writeLock(app) {
+  const docs = {};
+  for (const rel of LOCK_DOCS) {
+    docs[rel] = crypto.createHash('sha256').update(read(path.join(app, rel)).replace(/\r\n/g, '\n'), 'utf8').digest('hex');
+  }
+  write(path.join(app, 'scripts', 'checks', 'suite-docs.lock.json'), JSON.stringify({ note: 'test lock', docs }, null, 2));
+}
+
+// A lone app with no canon next to it and no SUITE_CANON_DIR: only the app's own files and its check.
+function makeLone(t) {
+  const lone = fs.mkdtempSync(path.join(os.tmpdir(), 'cicd-lone-'));
+  t.after(() => fs.rmSync(lone, { recursive: true, force: true }));
+  const app = path.join(lone, 'calculia');
+  writeProjectDocs(app);
   write(path.join(app, 'CI-CD.md'), CANON_TEXT);
   write(path.join(app, 'doc', 'en', 'roles.md'), ROLES);
   write(path.join(app, 'doc', 'es', 'roles.md'), ROLES);
@@ -203,14 +249,50 @@ test('sibling check fails when its CI-CD.md is missing', (t) => {
   assert.match(out(res), /calculia\/CI-CD\.md: missing/);
 });
 
-test('sibling check is skipped, not failed, when no canon is reachable', (t) => {
-  // A lone app in its own temp folder: no ../apptonomia next to it, and no SUITE_CANON_DIR.
-  const lone = fs.mkdtempSync(path.join(os.tmpdir(), 'cicd-lone-'));
-  t.after(() => fs.rmSync(lone, { recursive: true, force: true }));
-  const alone = path.join(lone, 'calculia', 'scripts', 'checks');
-  fs.mkdirSync(alone, { recursive: true });
-  fs.copyFileSync(path.join(HERE, 'check-suite-docs.js'), path.join(alone, 'check-suite-docs.js'));
-  const res = run(path.join(alone, 'check-suite-docs.js'), [], path.join(lone, 'calculia'));
+test('sibling check fails when its CODE_OF_CONDUCT.md differs from the canon', (t) => {
+  const { app, check } = makeSibling(t);
+  write(path.join(app, 'CODE_OF_CONDUCT.md'), COC_EN + 'a local edit\n');
+  const res = run(check, [], app);
+  assert.equal(res.status, 1, out(res));
+  assert.match(out(res), /calculia\/CODE_OF_CONDUCT\.md: differs from apptonomia\/CODE_OF_CONDUCT\.md \(whole file\)/);
+});
+
+test('with no canon reachable, a locked app passes: the template comparison is skipped, the lock is checked', (t) => {
+  const { app, check } = makeLone(t);
+  writeLock(app);
+  const res = run(check, [], app);
   assert.equal(res.status, 0, out(res));
-  assert.match(out(res), /skipped: the canonical apptonomia is not reachable/);
+  assert.match(out(res), /canon comparison skipped/);
+  assert.match(out(res), /OK: protected documents match their modification lock/);
+});
+
+test('with no canon reachable, an edit after the lock still fails: the lock needs no canon', (t) => {
+  const { app, check } = makeLone(t);
+  writeLock(app);
+  write(path.join(app, 'doc', 'es', 'roles.md'), ROLES + 'una edición\n');
+  const res = run(check, [], app);
+  assert.equal(res.status, 1, out(res));
+  assert.match(out(res), /calculia\/doc\/es\/roles\.md: modified since it was reviewed/);
+});
+
+test('with no canon reachable, an edit to a locked engine file (js/i18n.js) fails the check', (t) => {
+  const { app, check } = makeLone(t);
+  write(path.join(app, 'js', 'i18n.js'), 'engine v1\n');
+  writeLock(app);
+  const lockFile = path.join(app, 'scripts', 'checks', 'suite-docs.lock.json');
+  const lock = JSON.parse(read(lockFile));
+  lock.docs['js/i18n.js'] = crypto.createHash('sha256').update('engine v1\n', 'utf8').digest('hex');
+  write(lockFile, JSON.stringify(lock, null, 2));
+  assert.equal(run(check, [], app).status, 0, 'the engine as locked passes');
+  write(path.join(app, 'js', 'i18n.js'), 'engine v1\nan edit\n');
+  const res = run(check, [], app);
+  assert.equal(res.status, 1, out(res));
+  assert.match(out(res), /calculia\/js\/i18n\.js: modified since it was reviewed/);
+});
+
+test('with no canon reachable and no lock, the check fails as unlocked', (t) => {
+  const { app, check } = makeLone(t);
+  const res = run(check, [], app);
+  assert.equal(res.status, 1, out(res));
+  assert.match(out(res), /calculia\/scripts\/checks\/suite-docs\.lock\.json: unlocked/);
 });

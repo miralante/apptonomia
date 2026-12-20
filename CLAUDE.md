@@ -58,7 +58,7 @@ location.
 | Cross-project convention: settings/data-reset pattern | [`doc/en/guia-de-cumplimiento.md` §5](doc/en/guia-de-cumplimiento.md#5-settings--data-reset-pattern) ↔ [`doc/es/guia-de-cumplimiento.md` §5](doc/es/guia-de-cumplimiento.md#5-settings--data-reset-pattern) — canonical reference in `crear-app.md` + `doc/templates/`, summarised under Project-specific rules |
 | Cross-project convention: landing typography | [`doc/en/guia-de-cumplimiento.md` §6](doc/en/guia-de-cumplimiento.md#6-landing-typography) → [`doc/es/guia-de-cumplimiento.md` §6](doc/es/guia-de-cumplimiento.md#6-tipografía-del-portal) |
 | Human contribution flow | [`CONTRIBUTING.md`](CONTRIBUTING.md) → [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) |
-| **Suite-wide security policy** (`SECURITY.md` / `SECURITY.es.md`) | [`doc/templates/SECURITY.md`](doc/templates/SECURITY.md) → [`doc/templates/SECURITY.es.md`](doc/templates/SECURITY.es.md); rendered into every sibling by [`scripts/one-off/write-security-md.js`](scripts/one-off/write-security-md.js) |
+| **Suite-wide security policy** (`SECURITY.md` / `SECURITY.es.md`) | [`doc/templates/SECURITY.md`](doc/templates/SECURITY.md) → [`doc/templates/SECURITY.es.md`](doc/templates/SECURITY.es.md); rendered into every sibling by [`scripts/suite/security-md.js`](scripts/suite/security-md.js) (each app's copy must equal its rendering) |
 | AI agent operational flow | `CLAUDE.md` (this file) |
 
 #### A.1.1 Sibling projects (the seven)
@@ -408,3 +408,19 @@ two-step confirmation, the no-analytics / no-network rule, the
 live in the canonical documentation. New siblings are expected
 to follow the recipe; existing siblings are expected to converge
 towards it. Existing siblings reach the pattern from the header gear drawer, not from a separate settings page.
+
+### Locks (suite-wide)
+
+Some files of each sibling are locked by hash, so a change that skips the
+record is caught by the checks. The locks are `scripts/checks/suite-docs.lock.json`
+(CI-CD.md, the roles documents, CLAUDE.md, the README files, the contributing guides,
+the code of conduct (compared with the canon), the SECURITY files (compared with their rendering of the
+template, `scripts/suite/security-md.js`), and sinonimia's i18n engine files) and `scripts/checks/i18n-doc.lock.json` (the i18n guides). The full
+list, the controls and the procedure are in the header of
+`scripts/suite/lock-suite-docs.js`; the checks run in `npm run lint:suite`.
+
+Never edit a lock by hand. After a change to a locked file, record it from this
+folder with `node scripts/suite/lock-suite-docs.js --lock --only <app>` (or
+`node scripts/suite/check-suite-i18n-doc.js --lock --only <app>` for a guide),
+then commit the change and its lock together. Do not report the change done
+before `npm run lint:suite` passes.

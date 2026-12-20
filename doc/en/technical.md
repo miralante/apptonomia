@@ -367,6 +367,13 @@ per check and exits non-zero on any difference. It is the local, cross-repo
 view; it does not replace the per-app CI, because every app is its own git
 repository.
 
+The locks these checks read are described in the header of
+`scripts/suite/lock-suite-docs.js`. `npm run lint:suite` runs the document lock
+check and the i18n-guide lock check. The tests that prove the tools work are
+`npm run test:ci-cd-doc` (replicate and check of CI-CD.md),
+`npm run test:suite-docs-lock` (the modification lock) and `npm run test:i18n-doc`
+(the i18n-guide check).
+
 Sinonimia is by far the slowest app. It syntax-checks about 3,000 dictionary
 shards and then loads them all into memory, which takes much longer on a
 OneDrive-synced folder than in CI on Linux.

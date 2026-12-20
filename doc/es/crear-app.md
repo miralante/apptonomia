@@ -177,9 +177,9 @@ viable que debes tener **antes** del primer despliegue:
 - `SECURITY.md` + `SECURITY.es.md` (plantilla canónica en
   [`doc/templates/SECURITY.md`](../templates/SECURITY.md) ↔
   [`doc/templates/SECURITY.es.md`](../templates/SECURITY.es.md);
-  ver §11 abajo: **no se editan a mano**, se renderizan con
-  `scripts/one-off/write-security-md.js`; el canal
-  `{{SUPPORT_EMAIL}}` se resuelve desde
+  ver §11 abajo: **no se editan a mano**, se renderizan desde la
+  plantilla con `scripts/suite/security-md.js` y van bloqueados por
+  hash; el canal `{{SUPPORT_EMAIL}}` se resuelve desde
   `app.config.json > supportEmail` de cada repo, con fallback
   duro en el script)
 - `CI-CD.md` (runbook de despliegue)
@@ -216,7 +216,7 @@ memofun, sinonimia) y `master` (calculia, okeymoney, teclatlon,
 routime); la plantilla de SECURITY se parametriza con
 `{{DEFAULT_BRANCH}}`, así que hoy cada archivo es fiel a su
 repo. Migrar a `main` es editar una sola línea en
-[`scripts/one-off/write-security-md.js`](../scripts/one-off/write-security-md.js)
+en la tabla `REPOS` de [`scripts/suite/security-md.js`](../../scripts/suite/security-md.js)
 tras subir el rename.
 
 ### 4.3 El contrato de test
@@ -587,12 +587,12 @@ Son utilidades de housekeeping ejecutadas desde
 (construir una vez, re-ejecutar cuando cambian los valores,
 nunca en cada commit).
 
-### `write-security-md.js`
+### `security-md.js`
 
-Re-render idempotente de `SECURITY.{md,es.md}` para cada hermano
-más las dos plantillas canónicas en `doc/templates/`. Lee la
-tabla `REPOS` al inicio del script — ese es el único sitio a
-editar cuando un valor cambia:
+Renderiza `SECURITY.{md,es.md}` de cada app desde las dos plantillas
+de `doc/templates/`, con los valores de esa app. La tabla `REPOS` al
+inicio del script guarda los valores de cada app, y es el único sitio
+a editar cuando uno de ellos cambia:
 
 | Campo | Cuándo editar |
 |---|---|
@@ -603,14 +603,16 @@ editar cuando un valor cambia:
 
 ```bash
 # desde apptonomia/ (cualquier cwd):
-node scripts/one-off/write-security-md.js
+node scripts/suite/security-md.js            # comprueba cada app: no cambia nada
+node scripts/suite/security-md.js --apply    # escribe las copias renderizadas
 ```
 
-Escribe `wrote <path>` por cada archivo que produce (14 concretos
-+ 2 plantillas = 16 líneas de salida) y sale con código no cero
-si alguna variable requerida en las plantillas no resuelve. Sin
-efectos secundarios: no toca `git`, no hace `npm install`, no
-abre el navegador.
+Sale con código no cero cuando una copia no es su renderizado, o
+cuando una variable de la plantilla no tiene valor. Las copias
+también van bloqueadas por hash (`lock-suite-docs.js`), y
+`npm run test:security-md` demuestra el renderizado y la
+comprobación. Sin más efectos que las copias: no toca `git`, no
+hace `npm install`, no abre el navegador.
 
 ## Ver también
 

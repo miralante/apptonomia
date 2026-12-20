@@ -177,10 +177,10 @@ viable subset you must have **before** the first deploy:
   [`doc/templates/SECURITY.md`](../templates/SECURITY.md) ↔
   [`doc/templates/SECURITY.es.md`](../templates/SECURITY.es.md);
   see §11 below — these are *not* edited by hand, they're
-  rendered by `scripts/one-off/write-security-md.js`; the
-  channel `{{SUPPORT_EMAIL}}` resolves to each repo's
-  `app.config.json > supportEmail`, with a hard fallback in the
-  script)
+  rendered from the template by `scripts/suite/security-md.js`
+  and locked by hash; the channel `{{SUPPORT_EMAIL}}` resolves to
+  each repo's `app.config.json > supportEmail`, with a hard
+  fallback in the script)
 - `CI-CD.md` (deploy runbook)
 - `_headers`, `wrangler.toml`, `404.html`
 - `index.html` + `app.js` (or `tools/<slug>/app.js` for catalogues)
@@ -214,7 +214,7 @@ are a mix of `main` (apptonomia, memofun, sinonimia) and
 `master` (calculia, okeymoney, teclatlon, routime); the SECURITY
 template is parametrized by `{{DEFAULT_BRANCH}}`, so each repo's
 file stays truthful today. Migration to `main` is a one-line edit
-in [`scripts/one-off/write-security-md.js`](../scripts/one-off/write-security-md.js)
+in the `REPOS` table of [`scripts/suite/security-md.js`](../../scripts/suite/security-md.js)
 after the rename is pushed.
 
 ### 4.3 The test contract
@@ -572,12 +572,12 @@ These are quality-of-life helpers run from
 pattern (build once, re-run when values change, never on every
 commit).
 
-### `write-security-md.js`
+### `security-md.js`
 
-Idempotent re-render of `SECURITY.{md,es.md}` for every sibling
-plus the two canonical templates at `doc/templates/`. Reads the
-`REPOS` table at the top of the script — that's the only place to
-edit when a value changes:
+Renders `SECURITY.{md,es.md}` for every app from the two templates at
+`doc/templates/`, with that app's values. The `REPOS` table at the top
+of the script holds the per-app values, and it is the only place to
+edit when one of them changes:
 
 | Field | When to edit |
 |---|---|
@@ -588,14 +588,15 @@ edit when a value changes:
 
 ```bash
 # from apptonomia/ (any cwd):
-node scripts/one-off/write-security-md.js
+node scripts/suite/security-md.js            # check every app: changes nothing
+node scripts/suite/security-md.js --apply    # write the rendered copies
 ```
 
-It writes `wrote <path>` for every file it produces (14 concrete
-+ 2 templates = 16 lines of output) and exits non-zero if any
-required token in the templates does not resolve. No side
-effects: doesn't touch `git`, doesn't `npm install`, doesn't open
-the browser.
+The check exits non-zero when a copy is not its rendering, or when a
+template token has no value. The copies are also locked by hash
+(`lock-suite-docs.js`), and `npm run test:security-md` proves the
+rendering and the check. No side effects beyond the copies: doesn't
+touch `git`, doesn't `npm install`, doesn't open the browser.
 
 ## See also
 

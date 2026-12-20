@@ -220,11 +220,41 @@ const FILES = [
       { app: 'sinonimia', dest: 'doc/es/roles.md' },
       { app: 'teclatlon', dest: 'doc/es/roles.md' }
     ]
+  },
+  {
+    // The code of conduct, both languages, linked from the README's contributing section. The whole file must equal
+    // the canon (apptonomia/CODE_OF_CONDUCT*.md); check-suite-docs.js fails on any difference in each app's lint.
+    from: 'CODE_OF_CONDUCT.md',
+    targets: [
+      { app: 'calculia', dest: 'CODE_OF_CONDUCT.md' },
+      { app: 'ludia', dest: 'CODE_OF_CONDUCT.md' },
+      { app: 'memofun', dest: 'CODE_OF_CONDUCT.md' },
+      { app: 'okeymoney', dest: 'CODE_OF_CONDUCT.md' },
+      { app: 'routime', dest: 'CODE_OF_CONDUCT.md' },
+      { app: 'sinonimia', dest: 'CODE_OF_CONDUCT.md' },
+      { app: 'teclatlon', dest: 'CODE_OF_CONDUCT.md' }
+    ]
+  },
+  {
+    from: 'CODE_OF_CONDUCT.es.md',
+    targets: [
+      { app: 'calculia', dest: 'CODE_OF_CONDUCT.es.md' },
+      { app: 'ludia', dest: 'CODE_OF_CONDUCT.es.md' },
+      { app: 'memofun', dest: 'CODE_OF_CONDUCT.es.md' },
+      { app: 'okeymoney', dest: 'CODE_OF_CONDUCT.es.md' },
+      { app: 'routime', dest: 'CODE_OF_CONDUCT.es.md' },
+      { app: 'sinonimia', dest: 'CODE_OF_CONDUCT.es.md' },
+      { app: 'teclatlon', dest: 'CODE_OF_CONDUCT.es.md' }
+    ]
   }
 ];
 
+// Documents (.md) are compared line endings aside, as the other document checks do (a copy written with CRLF
+// is not drift). Scripts and git hooks are compared byte for byte: a CRLF hook is a real change.
 function sha256(file) {
-  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  const raw = fs.readFileSync(file);
+  const data = file.endsWith('.md') ? Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n'), 'utf8') : raw;
+  return crypto.createHash('sha256').update(data).digest('hex');
 }
 
 function onlyFilter() {

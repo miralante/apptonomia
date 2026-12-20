@@ -26,6 +26,8 @@ const SYNC = [
   'sync-suite-base.js', 'sync-suite-blocks.js', 'sync-suite-chrome.js', 'sync-whole-files.js',
   'sync-suite-test-kit.js', 'sync-suite-crawler.js', 'sync-check-common.js', 'sync-stars-engine.js', 'sync-achievements-engine.js',
   'sync-i18n-doc.js', 'sync-ci-cd-doc.js',
+  // The SECURITY files: each app's copy must be the template rendered with its values (security-md.js --apply writes).
+  'security-md.js',
   // The manifests: after every sync they must match the canonical sources (the sync scripts write them).
   'write-suite-manifest.js',
 ];
@@ -47,6 +49,7 @@ function main() {
   for (const script of SYNC) results.push(run(`${script} (check)`, script, []));
   results.push(run('check-suite-css --suite (sync lists)', 'check-suite-css.js', ['--suite']));
   results.push(run('check-suite-docs (roles.md whole file, README and CLAUDE.md sections)', 'check-suite-docs.js', []));
+  results.push(run('lock-suite-docs (modification locks of CI-CD.md, roles, CLAUDE.md and README)', 'lock-suite-docs.js', []));
   results.push(run('check-suite-i18n-doc (shared validation paragraph, i18n guide locks)', 'check-suite-i18n-doc.js', []));
   results.push(run('check-i18n-contract (app constants and window.App above the shared block)', 'check-i18n-contract.js', []));
   for (const app of APPS) {

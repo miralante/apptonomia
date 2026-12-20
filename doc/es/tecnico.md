@@ -318,6 +318,13 @@ comprobación y devuelve un código de salida distinto de cero ante cualquier
 diferencia. Es la vista local entre repositorios; no sustituye a la CI de cada app,
 porque cada app es su propio repositorio git.
 
+Los bloqueos que leen estas comprobaciones están descritos en la cabecera de
+`scripts/suite/lock-suite-docs.js`. `npm run lint:suite` ejecuta la comprobación
+del bloqueo de documentos y la del bloqueo de las guías de i18n. Los tests que
+demuestran que las herramientas funcionan son `npm run test:ci-cd-doc` (replicado
+y comprobación de CI-CD.md), `npm run test:suite-docs-lock` (el bloqueo de
+modificación) y `npm run test:i18n-doc` (la comprobación de las guías de i18n).
+
 Sinonimia es, con mucho, la app más lenta. Comprueba la sintaxis de unos 3.000
 fragmentos del diccionario y después los carga todos en memoria, lo que tarda
 mucho más en una carpeta sincronizada con OneDrive que en la CI de Linux.
