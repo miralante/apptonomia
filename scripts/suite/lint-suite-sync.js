@@ -28,6 +28,8 @@ const SYNC = [
   'sync-i18n-doc.js', 'sync-ci-cd-doc.js',
   // The SECURITY files: each app's copy must be the template rendered with its values (security-md.js --apply writes).
   'security-md.js',
+  // The CI-CD.app.md file: each app's copy must be the template rendered with its values (ci-cd-app-md.js --apply writes).
+  'ci-cd-app-md.js',
   // The manifests: after every sync they must match the canonical sources (the sync scripts write them).
   'write-suite-manifest.js',
 ];
