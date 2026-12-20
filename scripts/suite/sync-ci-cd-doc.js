@@ -8,8 +8,8 @@
 //   node scripts/suite/sync-ci-cd-doc.js --apply            # copy the canon where a copy differs
 //   node scripts/suite/sync-ci-cd-doc.js --only calculia    # limit the run to some apps
 //
-// HELD: the apps whose copy --apply must never write, for example a repository with unpushed work. None
-// is held now. Check mode still reports a held copy that differs. Each app's own lint checks its copy too
+// HELD: the apps whose copy --apply must never write, for example a repository with unpushed work. None is
+// held now. Check mode still reports a held copy that differs. Each app's own lint checks its copy too
 // (scripts/checks/check-suite-docs.js).
 //
 // Node only, no dependencies. Exit code 1 when a copy differs or is missing (check mode), when a held copy
