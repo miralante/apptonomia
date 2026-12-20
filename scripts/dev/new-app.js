@@ -174,7 +174,7 @@ function createApp(opts) {
   return { dest, files: files.length, values };
 }
 
-module.exports = { createApp, valuesFor, render };
+module.exports = { createApp, valuesFor, render, listFiles, isText, TEMPLATE_DIR };
 
 if (require.main === module) {
   try {

@@ -51,6 +51,7 @@ var FILES = [
   './js/feedback.js',
   './js/locale-picker-config.js',
   './js/locale-picker.js',
+  './js/locale-settings.js',
   './js/sw-register.js',
   './js/app.js',
   './activity/',
