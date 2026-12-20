@@ -159,6 +159,7 @@ function check(root, project) {
     compareFile(root, 'scripts/dev/serve.js', 'scripts/suite/serve.js', 'shared development server', problems);
     compareFile(root, 'tests/playwright.js', 'scripts/suite/tests-playwright.js', 'shared Playwright helper', problems);
     compareFile(root, 'tests/smoke.spec.js', 'scripts/suite/smoke.spec.js', 'shared Playwright smoke', problems);
+    compareFile(root, 'tests/shape-smoke.spec.js', 'scripts/suite/shape-smoke.spec.js', 'shared shape smoke', problems);
     const appId = project === 'template' ? 'apptonomia/doc/templates' : project;
     const spec = TEST_KIT_APPS.find((entry) => entry.app === appId);
     if (spec) {
