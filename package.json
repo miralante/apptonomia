@@ -19,6 +19,7 @@
     "lint:suite-docs-lock": "node scripts/suite/lock-suite-docs.js",
     "test:suite-docs-lock": "node --test scripts/suite/test-lock-suite-docs.js",
     "test:security-md": "node --test scripts/suite/test-security-md.js",
+    "test:ci-cd-app-md": "node --test scripts/suite/test-ci-cd-app-md.js",
     "test:suite-manifest": "node --test scripts/suite/test-suite-manifest.js"
   },
   "devDependencies": {

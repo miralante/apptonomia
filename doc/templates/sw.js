@@ -22,7 +22,7 @@
  * traffic is the app's own files.
  */
 
-var VERSION = '{{SLUG}}-v27';
+var VERSION = '{{SLUG}}-v28';
 var FILES = [
   './',
   './celebration/',
@@ -41,6 +41,7 @@ var FILES = [
   './assets/fonts/atkinson-hyperlegible-700.woff2',
   './assets/fonts/nunito-variable.woff2',
   './assets/img/logo.svg',
+  './js/prepaint.js',
   './js/i18n.js',
   './js/suite-chrome.js',
   './js/stars-engine.js',

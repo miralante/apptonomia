@@ -44,11 +44,15 @@ const PROJECT_DOCS = {
 // Rendered documents: the suite template rendered with each app's values (security-md.js), not a canon copy.
 const RENDERED = ['SECURITY.md', 'SECURITY.es.md'];
 const { writeRenderedFor } = require('./security-md.js');
+// The test kit the lock writer reads: the 404 page is rendered per app, and the two specs are compared with their canon.
+const { APPS: KIT_APPS, render404 } = require('./sync-suite-test-kit.js');
+const { renderedFor: renderedCiAppMd } = require('./ci-cd-app-md.js');
+const KIT_FILES = { 'tests/smoke.spec.js': 'smoke.spec.js', 'tests/shape-smoke.spec.js': 'shape-smoke.spec.js' };
+const RENDERED_404 = ['404.html'];
 
 // sinonimia's engine files (the lock lists them for sinonimia only).
 const ENGINE_DOCS = {
   'js/i18n.js': '// engine v1\nwindow.App = {};\n',
-  'js/bootstrap-i18n.js': '// pre-paint v1\n',
 };
 
 function write(file, text) {
@@ -77,13 +81,20 @@ function makeSuite(t) {
   write(path.join(apptonomia, 'scripts', 'suite', 'lock-suite-docs.js'), read(path.join(HERE, 'lock-suite-docs.js')));
   // The rendering of the SECURITY files reads the template from the canon (fixture copies of the real ones).
   write(path.join(apptonomia, 'scripts', 'suite', 'security-md.js'), read(path.join(HERE, 'security-md.js')));
+  write(path.join(apptonomia, 'scripts', 'suite', 'ci-cd-app-md.js'), read(path.join(HERE, 'ci-cd-app-md.js')));
+  for (const rel of ['sync-suite-test-kit.js', '404-page.html', 'smoke.spec.js', 'shape-smoke.spec.js']) write(path.join(apptonomia, 'scripts', 'suite', rel), read(path.join(HERE, rel)));
+  // The rendering of CI-CD.app.md reads the template from the canon too.
+  write(path.join(apptonomia, 'doc', 'templates', 'CI-CD.app.md'), read(path.join(HERE, '..', '..', 'doc', 'templates', 'CI-CD.app.md')));
   for (const rel of RENDERED) write(path.join(apptonomia, 'doc', 'templates', rel), read(path.join(HERE, '..', '..', 'doc', 'templates', rel)));
   for (const app of SIBLINGS) {
     for (const [rel, text] of Object.entries(DOCS)) write(path.join(root, app, rel), text);
     for (const [rel, text] of Object.entries(PROJECT_DOCS)) write(path.join(root, app, rel), text);
     if (app === 'sinonimia') for (const [rel, text] of Object.entries(ENGINE_DOCS)) write(path.join(root, app, rel), text);
-    write(path.join(root, app, 'app.config.json'), JSON.stringify({ supportEmail: 'hello@apptonomia.uk' }, null, 2));
+    write(path.join(root, app, 'app.config.json'), JSON.stringify({ supportEmail: 'hello@apptonomia.uk', domain: app + '.apptonomia.uk' }, null, 2));
     writeRenderedFor(app, path.join(root, app));
+    for (const [rel, canonical] of Object.entries(KIT_FILES)) write(path.join(root, app, rel), read(path.join(HERE, canonical)));
+    write(path.join(root, app, '404.html'), render404(KIT_APPS.find((spec) => spec.app === app)));
+    write(path.join(root, app, 'CI-CD.app.md'), renderedCiAppMd(app, path.join(root, app)));
   }
   return {
     root,
@@ -105,7 +116,7 @@ test('the lock writer records every app and the check then passes', (t) => {
   for (const app of SIBLINGS) {
     const lock = JSON.parse(read(s.lockFile(app)));
     const engine = app === 'sinonimia' ? Object.keys(ENGINE_DOCS) : [];
-    assert.deepEqual(Object.keys(lock.docs).sort(), [...Object.keys(DOCS), ...Object.keys(PROJECT_DOCS), ...RENDERED, ...engine].sort(), `${app} locks every protected document`);
+    assert.deepEqual(Object.keys(lock.docs).sort(), [...Object.keys(DOCS), ...Object.keys(PROJECT_DOCS), ...RENDERED, 'CI-CD.app.md', ...RENDERED_404, ...Object.keys(KIT_FILES), ...engine].sort(), `${app} locks every protected document`);
   }
   const res = run(s.script);
   assert.equal(res.status, 0, out(res));
@@ -230,11 +241,11 @@ test('an engine file dropped from the lock fails the check as unlocked', (t) => 
   const s = makeSuite(t);
   lockAll(s);
   const lock = JSON.parse(read(s.lockFile('sinonimia')));
-  delete lock.docs['js/bootstrap-i18n.js'];
+  delete lock.docs['js/i18n.js'];
   write(s.lockFile('sinonimia'), JSON.stringify(lock, null, 2));
   const res = run(s.script);
   assert.equal(res.status, 1, out(res));
-  assert.match(out(res), /sinonimia\/js\/bootstrap-i18n\.js: unlocked/);
+  assert.match(out(res), /sinonimia\/js\/i18n\.js: unlocked/);
 });
 
 test('a lock entry for a file that is not a protected document fails the check', (t) => {

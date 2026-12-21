@@ -246,6 +246,22 @@ const FILES = [
       { app: 'sinonimia', dest: 'CODE_OF_CONDUCT.es.md' },
       { app: 'teclatlon', dest: 'CODE_OF_CONDUCT.es.md' }
     ]
+  },
+  {
+    // The pre-paint locale script: <html lang> before the first paint, and the text too when the
+    // engine is already loaded. Its settings are data attributes on its <script> tag.
+    canonical: 'prepaint.js',
+    targets: [
+      { app: 'apptonomia', dest: 'js/prepaint.js' },
+      { app: 'apptonomia/doc/templates', dest: 'js/prepaint.js' },
+      { app: 'calculia', dest: 'assets/js/prepaint.js' },
+      { app: 'ludia', dest: 'assets/js/prepaint.js' },
+      { app: 'memofun', dest: 'assets/js/prepaint.js' },
+      { app: 'okeymoney', dest: 'assets/js/prepaint.js' },
+      { app: 'routime', dest: 'assets/js/prepaint.js' },
+      { app: 'sinonimia', dest: 'js/prepaint.js' },
+      { app: 'teclatlon', dest: 'assets/js/prepaint.js' }
+    ]
   }
 ];
 

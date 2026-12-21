@@ -16,10 +16,12 @@
 //      - canon documents, equal to apptonomia's copy and locked by hash too (DOCS below): CI-CD.md,
 //        doc/en/roles.md, doc/es/roles.md, CODE_OF_CONDUCT.md, CODE_OF_CONDUCT.es.md (replicated by sync-whole-files.js);
 //      - rendered documents, equal to the suite template rendered with the app's values (RENDERED below, controlled
-//        by scripts/suite/security-md.js): SECURITY.md, SECURITY.es.md;
+//        by scripts/suite/security-md.js): SECURITY.md, SECURITY.es.md; and CI-CD.app.md (by scripts/suite/ci-cd-app-md.js);
 //      - project documents, locked by hash only, the app owns their content (PROJECT_DOCS below): CLAUDE.md,
 //        README.md, README.es.md, CONTRIBUTING.md, CONTRIBUTING.es.md (the contributing section);
-//      - engine files, locked by hash only (ENGINE below, per app): sinonimia's js/i18n.js and js/bootstrap-i18n.js.
+//      - engine files, locked by hash only (ENGINE below, per app): sinonimia's js/i18n.js;
+//      - test kit copies, locked by hash and equal to their canon (KIT below): tests/smoke.spec.js and
+//        tests/shape-smoke.spec.js, written by scripts/suite/sync-suite-test-kit.js.
 //      Controlled by: `npm run lint:suite` here (every app, with the canon), and in each app by its own
 //      scripts/checks/check-suite-docs.js (`npm run lint`, also in CI), which needs no canon for the hash check.
 //   2. i18n-doc lock. Each app's scripts/checks/i18n-doc.lock.json locks doc/en/i18n.md and doc/es/i18n.md.
@@ -53,6 +55,11 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { renderedFor } = require('./security-md.js');
+const { renderedFor: renderedCiAppMd } = require('./ci-cd-app-md.js');
+// The rendered documents of one app: the SECURITY files (security-md.js) and CI-CD.app.md (ci-cd-app-md.js).
+const renderedDocs = (app, root) => ({ ...renderedFor(app, root), 'CI-CD.app.md': renderedCiAppMd(app, root) });
+const rendererOf = (rel) => (rel === 'CI-CD.app.md' ? 'ci-cd-app-md.js' : 'security-md.js');
+const { APPS: TEST_KIT_APPS, render404 } = require('./sync-suite-test-kit.js');
 
 const CANON_ROOT = path.resolve(__dirname, '..', '..'); // apptonomia
 const SUITE_ROOT = path.resolve(CANON_ROOT, '..');
@@ -63,11 +70,20 @@ const PROJECT_DOCS = ['CLAUDE.md', 'README.md', 'README.es.md', 'CONTRIBUTING.md
 const ALL_DOCS = [...DOCS, ...PROJECT_DOCS];
 // Rendered documents: each app's copy must equal the suite template rendered with the app's values (security-md.js).
 // Not a whole-file canon copy, so they are not in DOCS; they are locked by hash and compared with their rendering.
-const RENDERED = ['SECURITY.md', 'SECURITY.es.md'];
+const RENDERED = ['SECURITY.md', 'SECURITY.es.md', 'CI-CD.app.md'];
+// The 404 page: rendered with the app's values by sync-suite-test-kit.js (render404), locked by hash and
+// equal to its rendering. It is not in the shared-copies manifest: that one compares copies with the canon file.
+const RENDERED_404 = ['404.html'];
+const rendered404 = (app) => eolFree(render404(TEST_KIT_APPS.find((spec) => spec.app === app)));
 // Engine files: the app's i18n engine, locked by hash only (no canon compare; its shared block is checked by
 // sync-suite-blocks). Listed per app. sinonimia first; add an app here when its engine files are known.
-const ENGINE = { sinonimia: ['js/i18n.js', 'js/bootstrap-i18n.js'] };
-const docsFor = (app) => [...ALL_DOCS, ...RENDERED, ...(ENGINE[app] || [])];
+const ENGINE = { sinonimia: ['js/i18n.js'] };
+// Test kit specs: copies of apptonomia/scripts/suite/ (sync-suite-test-kit.js writes them, never a hand edit).
+// Each copy is locked by hash and must equal its canon file, both in check mode and at --lock time.
+const KIT = { 'tests/smoke.spec.js': 'smoke.spec.js', 'tests/shape-smoke.spec.js': 'shape-smoke.spec.js' };
+const docsFor = (app) => [...ALL_DOCS, ...RENDERED, ...RENDERED_404, ...Object.keys(KIT), ...(ENGINE[app] || [])];
+// The canon hash of a kit copy (apptonomia/scripts/suite/<name>).
+const kitCanonHash = (rel) => hash(path.join(CANON_ROOT, 'scripts', 'suite', KIT[rel]));
 const LOCK_REL = path.join('scripts', 'checks', 'suite-docs.lock.json');
 const NOTE = 'Written by apptonomia/scripts/suite/lock-suite-docs.js --lock. Records the protected documents as reviewed. Do not edit by hand.';
 
@@ -121,7 +137,7 @@ function checkApp(t, canon, problems) {
   if (!lock) {
     problems.push(`${label}/${LOCK_REL.split(path.sep).join('/')}: unlocked (missing or unreadable; run --lock)`);
   }
-  const rendered = renderedFor(label, t.root);
+  const rendered = renderedDocs(label, t.root);
   for (const rel of docsFor(label)) {
     const file = path.join(t.root, rel);
     if (!fs.existsSync(file)) {
@@ -132,8 +148,14 @@ function checkApp(t, canon, problems) {
     if (DOCS.includes(rel) && canon[rel] !== null && current !== canon[rel]) {
       problems.push(`${label}/${rel}: differs from the canon`);
     }
+    if (rel in KIT && current !== kitCanonHash(rel)) {
+      problems.push(`${label}/${rel}: differs from apptonomia/scripts/suite/${KIT[rel]} (test kit copy; run sync-suite-test-kit.js --apply)`);
+    }
     if (RENDERED.includes(rel) && eolFree(fs.readFileSync(file, 'utf8')) !== rendered[rel]) {
-      problems.push(`${label}/${rel}: differs from its rendering of the template (security-md.js)`);
+      problems.push(`${label}/${rel}: differs from its rendering of the template (${rendererOf(rel)})`);
+    }
+    if (RENDERED_404.includes(rel) && eolFree(fs.readFileSync(file, 'utf8')) !== rendered404(label)) {
+      problems.push(`${label}/${rel}: differs from its rendering (sync-suite-test-kit.js render404; run it with --apply)`);
     }
     if (lock) {
       if (!(rel in lock.docs)) problems.push(`${label}/${rel}: unlocked (not in the lock)`);
@@ -181,7 +203,7 @@ function lockMode(only) {
       continue;
     }
     const docs = {};
-    const rendered = renderedFor(t.app, t.root);
+    const rendered = renderedDocs(t.app, t.root);
     for (const rel of docsFor(t.app)) {
       const file = path.join(t.root, rel);
       if (!fs.existsSync(file)) {
@@ -194,7 +216,15 @@ function lockMode(only) {
         continue;
       }
       if (RENDERED.includes(rel) && eolFree(fs.readFileSync(file, 'utf8')) !== rendered[rel]) {
-        problems.push(`${t.app}/${rel}: differs from its rendering of the template (run security-md.js --apply first; not locked)`);
+        problems.push(`${t.app}/${rel}: differs from its rendering of the template (run ${rendererOf(rel)} --apply first; not locked)`);
+        continue;
+      }
+      if (RENDERED_404.includes(rel) && eolFree(fs.readFileSync(file, 'utf8')) !== rendered404(t.app)) {
+        problems.push(`${t.app}/${rel}: differs from its rendering (run sync-suite-test-kit.js --apply first; not locked)`);
+        continue;
+      }
+      if (rel in KIT && current !== kitCanonHash(rel)) {
+        problems.push(`${t.app}/${rel}: differs from apptonomia/scripts/suite/${KIT[rel]} (test kit copy; run sync-suite-test-kit.js --apply first; not locked)`);
         continue;
       }
       docs[rel] = current;

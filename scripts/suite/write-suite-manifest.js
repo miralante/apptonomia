@@ -40,10 +40,21 @@ const APPS = [
   'sinonimia'
 ];
 
-// Whole files: canonical name and the places an app keeps its copy.
+// Whole files: canonical name and the places an app keeps its copy. `except` lists the apps that keep
+// their own version (sinonimia has its own git hooks: its pre-commit and pre-push are not the canon).
 const WHOLE_FILES = [
   { canonical: 'suite-chrome.js', dests: ['assets/js/suite-chrome.js', 'js/suite-chrome.js'] },
-  { canonical: 'check-suite-css.js', dests: ['scripts/checks/check-suite-css.js'] }
+  { canonical: 'check-suite-css.js', dests: ['scripts/checks/check-suite-css.js'] },
+  { canonical: 'check-version-bump.js', dests: ['scripts/checks/check-version-bump.js'] },
+  { canonical: 'suite-branding.js', dests: ['scripts/checks/suite-branding.js'] },
+  { canonical: 'git-hooks/pre-commit', dests: ['.githooks/pre-commit'], except: ['sinonimia'] },
+  { canonical: 'git-hooks/pre-push', dests: ['.githooks/pre-push'], except: ['sinonimia'] },
+  // The i18n contract checker (the canonical is check-i18n.js; each app keeps it as scripts/checks/i18n.js).
+  { canonical: 'check-i18n.js', dests: ['scripts/checks/i18n.js'] },
+  // The checkers that guard the copies themselves. A hash cannot stop an edited checker from skipping its
+  // own check: the canonical compare in lint:suite (apptonomia) and the review of the diff do that.
+  { canonical: 'check-suite-sync.js', dests: ['scripts/checks/check-suite-sync.js'] },
+  { canonical: 'check-suite-docs.js', dests: ['scripts/checks/check-suite-docs.js'] }
 ];
 
 // Folders scanned for marked blocks. The copies live only there.
@@ -91,6 +102,7 @@ function copiesFor(appRel) {
   const copies = [];
 
   for (const whole of WHOLE_FILES) {
+    if ((whole.except || []).includes(appRel)) continue;
     const expected = sha256(normalize(canonicalText(whole.canonical)));
     for (const dest of whole.dests) {
       if (fs.existsSync(path.join(appRoot, dest))) {

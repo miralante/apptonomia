@@ -411,16 +411,28 @@ towards it. Existing siblings reach the pattern from the header gear drawer, not
 
 ### Locks (suite-wide)
 
-Some files of each sibling are locked by hash, so a change that skips the
-record is caught by the checks. The locks are `scripts/checks/suite-docs.lock.json`
-(CI-CD.md, the roles documents, CLAUDE.md, the README files, the contributing guides,
-the code of conduct (compared with the canon), the SECURITY files (compared with their rendering of the
-template, `scripts/suite/security-md.js`), and sinonimia's i18n engine files) and `scripts/checks/i18n-doc.lock.json` (the i18n guides). The full
-list, the controls and the procedure are in the header of
-`scripts/suite/lock-suite-docs.js`; the checks run in `npm run lint:suite`.
+Some files of each sibling are protected by hash, so a change that skips the
+record is caught by the checks. There are three locks:
+
+- `scripts/checks/suite-docs.lock.json` records the protected documents as reviewed: CI-CD.md, the roles
+  documents and the code of conduct (compared with the canon), CLAUDE.md, the README files, the contributing
+  guides, the SECURITY files and `404.html` (compared with their rendering of the template), the test kit
+  specs `tests/smoke.spec.js` and `tests/shape-smoke.spec.js` (compared with `scripts/suite/`), and
+  sinonimia's i18n engine file.
+- `scripts/checks/suite-sync.json` records the hash each shared copy must have: the shared header and footer
+  script, the marked blocks, the checkers (`check-suite-sync.js`, `check-suite-docs.js`, `check-i18n.js`,
+  `check-version-bump.js`, `suite-branding.js`) and the git hooks (except sinonimia's own). It is written by
+  `scripts/suite/write-suite-manifest.js` and checked in each app's CI by its `check-suite-sync.js`. A checker
+  in the manifest cannot guard itself; the comparison with the canon in `npm run lint:suite` does that.
+- `scripts/checks/i18n-doc.lock.json` records the i18n guides.
+
+The copies of the test kit in apptonomia itself have no lock file: the `suite-drift` CI job
+(`check-drift.js`) compares them with `scripts/suite/`. The full list, the controls and the procedure
+are in the header of `scripts/suite/lock-suite-docs.js`; the checks run in `npm run lint:suite`.
 
 Never edit a lock by hand. After a change to a locked file, record it from this
 folder with `node scripts/suite/lock-suite-docs.js --lock --only <app>` (or
 `node scripts/suite/check-suite-i18n-doc.js --lock --only <app>` for a guide),
 then commit the change and its lock together. Do not report the change done
 before `npm run lint:suite` passes.
+

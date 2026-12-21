@@ -174,6 +174,7 @@ function makeSibling(t) {
   write(path.join(canon, 'scripts', 'suite', 'readme-sections.js'), 'process.exit(0);\n');
   write(path.join(canon, 'scripts', 'suite', 'claude-sections.js'), 'process.exit(0);\n');
   write(path.join(canon, 'scripts', 'suite', 'security-md.js'), 'process.exit(0);\n');
+  write(path.join(canon, 'scripts', 'suite', 'ci-cd-app-md.js'), 'process.exit(0);\n');
 
   const app = path.join(root, 'calculia');
   writeProjectDocs(app);
