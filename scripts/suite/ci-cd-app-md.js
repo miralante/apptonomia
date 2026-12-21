@@ -47,12 +47,12 @@ const OVERRIDES = {
     domainSource: '`wrangler.toml` (`routes` with `custom_domain = true`); the deployment provisions it in the Cloudflare account that owns the zone',
   },
   sinonimia: {
-    canonicalUrl: 'https://sinonimia.miralante.workers.dev',
-    fallback: 'None.',
-    domainSource: `${DASHBOARD}; none is set`,
+    // The canonical URL is the custom domain from app.config.json (the default). The site answers
+    // there and its own page canonical says so; the workers.dev origin serves the same app.
+    fallback: workersDev('sinonimia'),
+    domainSource: `${DASHBOARD}; the custom domain \`sinonimia.apptonomia.uk\` is attached there`,
     notes: [
-      '`app.config.json` gives `sinonimia.apptonomia.uk` as its domain, but no custom domain is set: the canonical URL above is the `workers.dev` origin until one is.',
-      'The production smoke test uses `PRODUCTION_URL` when set, otherwise the `workers.dev` origin (`.github/workflows/smoke-prod.yml`).',
+      'The production smoke test uses `PRODUCTION_URL` when set, otherwise `https://sinonimia.apptonomia.uk` (`.github/workflows/smoke-prod.yml`).',
     ],
   },
 };
