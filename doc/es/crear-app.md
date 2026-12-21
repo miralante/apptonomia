@@ -157,8 +157,11 @@ escribir nada desde cero.
   (`app.js`, `i18n.js`, sus textos y sus pruebas) se editan dentro de la app.
   [`templates/TEMPLATES.es.md`](../templates/TEMPLATES.es.md) indica cuál es cuál.
 - **Mismo orden en `CLAUDE.md`.** Cada `CLAUDE.md` tiene las mismas secciones
-  numeradas (A.1 a A.4, B.1 a B.7 y, al final, las reglas específicas del
-  proyecto). Parte de la plantilla y recórtala; no reordenes las secciones.
+  numeradas del 0 al 9 (contexto, estándares, estructura, reglas, flujos,
+  comandos, verificación y documentación). Los bloques marcados `fixed` son
+  idénticos en todas las apps; los `slot` los rellena la app. Parte de la
+  plantilla (`templates/CLAUDE.md`), rellena los slots y no reordenes las
+  secciones. `scripts/suite/claude-sections.js` lo comprueba.
 
 ---
 

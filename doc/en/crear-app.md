@@ -156,8 +156,11 @@ the file anatomy in place without writing anything from scratch.
   (`app.js`, `i18n.js`, its strings and its own specs) are edited in the app.
   [`templates/TEMPLATES.md`](../templates/TEMPLATES.md) says which is which.
 - **Same `CLAUDE.md` layout.** Every app's `CLAUDE.md` has the same numbered
-  sections (A.1 to A.4, B.1 to B.7, and Project-specific rules last). Start from
-  the template's `CLAUDE.md` and trim it; do not reorder the sections.
+  sections 0 to 9 (context, standards, layout, rules, workflows, commands,
+  verification, documentation lookup). Blocks marked `fixed` are identical in
+  every app; the app fills the `slot` comments. Start from the template's
+  `CLAUDE.md`, fill the slots and do not reorder the sections;
+  `scripts/suite/claude-sections.js` checks it.
 
 ---
 
