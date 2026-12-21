@@ -171,7 +171,7 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
 - **Size of the buttons.** Every suite button (`.btn`, including the "← Menu" of the flow row and
   the screen's buttons marked `data-suite-flow-button`) has the same geometry in every app: minimum
   height and width 48px, padding 12px 24px, 3px border, text 18px scaled by the reader's
-  text-size preference (`--escala-texto`). The rule is the template's `suite-base.css`, copied
+  text-size preference (`--text-scale`). The rule is the template's `suite-base.css`, copied
   whole into each app; no app's tokens change it. The app sets only the colours (`--accent`,
   `--color-on-accent` in `brand.css`), and its own states (hover, focus, disabled) and variants.
 - **Branding of the buttons.** Every suite button is the app's `.btn`: the template's

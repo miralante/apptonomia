@@ -174,7 +174,7 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
 - **Tamaño de los botones.** Todo botón de la suite (`.btn`, incluido el «← Menú» de la fila de
   flujo y los botones de la pantalla marcados `data-suite-flow-button`) tiene la misma geometría
   en todas las apps: alto y ancho mínimos de 48px, padding 12px 24px, borde de 3px y texto de
-  18px escalado por la preferencia de tamaño de texto del lector (`--escala-texto`). La regla
+  18px escalado por la preferencia de tamaño de texto del lector (`--text-scale`). La regla
   está en la plantilla, `suite-base.css`, que se copia entera a cada app; ningún token de app la
   cambia. La app solo pone los colores (`--accent`, `--color-on-accent` en `brand.css`) y sus
   propios estados (hover, foco, deshabilitado) y variantes.

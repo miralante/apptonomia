@@ -715,7 +715,7 @@ body > footer[data-suite-footer] { padding-inline: 48px; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: calc(28px * var(--escala-texto, 1));
+  font-size: calc(28px * var(--text-scale, 1));
   font-weight: 700;
   color: var(--color-star, inherit);
 }
