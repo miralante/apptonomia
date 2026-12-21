@@ -329,6 +329,46 @@ Sinonimia es, con mucho, la app más lenta. Comprueba la sintaxis de unos 3.000
 fragmentos del diccionario y después los carga todos en memoria, lo que tarda
 mucho más en una carpeta sincronizada con OneDrive que en la CI de Linux.
 
+### 6.2 Pruebas de humo en toda la suite
+
+Una prueba de humo comprueba que una app sigue cargando y que su estructura
+compartida se mantiene. No es una prueba funcional: no juega una actividad ni
+comprueba una lista de palabras. Cada fila indica el fichero canónico, las copias
+que escriben los scripts de sincronización y dónde se ejecuta la prueba. Las copias
+nunca se editan a mano.
+
+| Prueba | Fichero canónico | Copias | Se ejecuta | ¿Bloquea un merge? |
+|---|---|---|---|---|
+| Humo de estructura de páginas, `tests/smoke.spec.js` | `scripts/suite/smoke.spec.js` | todas las apps, con `sync-suite-test-kit.js` | `npm run test:ui` en `validate.yml` | sí |
+| Contrato de cabecera de mazos, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | todas las apps; solo se ejecuta con `shape: deck-driven` | `npm run test:ui` | sí |
+| Humo del selector de idioma, `scripts/browser/picker-smoke.js` | `scripts/suite/picker-smoke.js` | todas las apps menos la plantilla | `npm run test:picker` | sí, donde la app lo conecte |
+| Rastreador de UI, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | todas las apps, con `sync-suite-crawler.js`; teclatlon mantiene la suya | `npm run test:crawl` | sí |
+| Humo de actividades, `scripts/browser/smoke.js` | ninguno: solo routime | routime | `npm run test:activities` | sí en routime |
+| Humo de precarga del service worker, `scripts/checks/smoke-sw.js` | `doc/templates/scripts/checks/smoke-sw.js` (aún no se sincroniza) | cada app, bifurcada | `npm run test:sw` | sí |
+| Humo de producción, `scripts/checks/smoke-prod.js` y `smoke-prod.yml` | `doc/templates/`, generado por `sync-ci-cd.js` | cada app | cada 6 horas | no: solo informa |
+
+Estado conocido en el momento de escribir esto:
+
+- **El humo del selector de idioma de Sinonimia falla.** Su selector de idioma no
+  tiene el cajón de engranaje ni `locale-settings.js`, así que las comprobaciones
+  compartidas no le aplican. No está conectado en `package.json` ni en
+  `validate.yml`. Arreglarlo implica pasar Sinonimia al cajón compartido, que es una
+  decisión de producto, no un cambio de prueba.
+- **El humo del service worker se ha bifurcado.** Las siete copias de las apps
+  difieren de la plantilla, que tiene 57 líneas y necesita `scripts/dev/serve.js` y
+  `scripts/checks/sw-files.js`. En las apps solo existe `serve.js`. Igualarlas es un
+  cambio por app, porque cada copia bloquea la CI de su app.
+
+Disparadores:
+
+- Un cambio en un fichero canónico de humo: editarlo en `apptonomia/scripts/suite/`
+  (o en `doc/templates/` para los humos de producción y del service worker) y
+  después ejecutar su script de sincronización. Nunca editar una copia.
+- Un nuevo script de humo en una app: añadir su nombre de script npm a esta tabla y
+  al `validate.yml` de la app, o indicar en la tabla por qué se ejecuta a mano.
+- Un cambio en el comportamiento de un humo: ejecutar el comando `npm run`
+  correspondiente de la app antes de dar el cambio por hecho.
+
 ---
 
 ## 7. Scripts de housekeeping

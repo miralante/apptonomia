@@ -436,3 +436,12 @@ folder with `node scripts/suite/lock-suite-docs.js --lock --only <app>` (or
 then commit the change and its lock together. Do not report the change done
 before `npm run lint:suite` passes.
 
+### Smoke tests (suite-wide triggers)
+
+The smoke tests (page structure, locale picker, UI crawler, activity smoke,
+service-worker precache, production smoke) are listed with their canonical
+file, copies, runner and blocking status in
+[`doc/en/technical.md` §6.2](doc/en/technical.md#62-smoke-tests-across-the-suite)
+↔ [`doc/es/tecnico.md` §6.2](doc/es/tecnico.md#62-pruebas-de-humo-en-toda-la-suite).
+A change to a smoke file is made in its canonical file, then synced; a copy is
+never edited. Report the known gaps in §6.2 as they stand, not as fixed.

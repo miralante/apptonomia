@@ -378,6 +378,44 @@ Sinonimia is by far the slowest app. It syntax-checks about 3,000 dictionary
 shards and then loads them all into memory, which takes much longer on a
 OneDrive-synced folder than in CI on Linux.
 
+### 6.2 Smoke tests across the suite
+
+A "smoke" test checks that an app still loads and that its shared structure
+holds. It is not a functional test: it does not play an activity or check a
+word list. Each row names the canonical file, the copies that the sync scripts
+write, and where the test runs. Copies are never edited by hand.
+
+| Test | Canonical file | Copies | Runs | Blocks a merge? |
+|---|---|---|---|---|
+| Page-structure smoke, `tests/smoke.spec.js` | `scripts/suite/smoke.spec.js` | every app, by `sync-suite-test-kit.js` | `npm run test:ui` in `validate.yml` | yes |
+| Deck header contract, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | every app; it runs only for `shape: deck-driven` | `npm run test:ui` | yes |
+| Locale picker smoke, `scripts/browser/picker-smoke.js` | `scripts/suite/picker-smoke.js` | every app except the template | `npm run test:picker` | yes, where the app wires it |
+| UI crawler, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | every app, by `sync-suite-crawler.js`; teclatlon keeps its own | `npm run test:crawl` | yes |
+| Activity smoke, `scripts/browser/smoke.js` | none: routime only | routime | `npm run test:activities` | yes in routime |
+| Service-worker precache smoke, `scripts/checks/smoke-sw.js` | `doc/templates/scripts/checks/smoke-sw.js` (not synced yet) | each app, forked | `npm run test:sw` | yes |
+| Production smoke, `scripts/checks/smoke-prod.js` and `smoke-prod.yml` | `doc/templates/`, rendered by `sync-ci-cd.js` | each app | every 6 hours | no: it reports only |
+
+Known state at the time of writing:
+
+- **Sinonimia's picker smoke fails.** Its language picker has no gear drawer and
+  no `locale-settings.js`, so the shared checks do not apply. It is not wired
+  into `package.json` or `validate.yml`. Fixing it means moving sinonimia to the
+  shared drawer, which is a product decision, not a test change.
+- **The service-worker smoke has forked.** The seven app copies differ from the
+  template, which is 57 lines and needs `scripts/dev/serve.js` and
+  `scripts/checks/sw-files.js`. Only `serve.js` exists in the apps. Making them
+  equal is a per-app change, because each copy gates that app's CI.
+
+Triggers:
+
+- A change to a canonical smoke file: edit it in `apptonomia/scripts/suite/`
+  (or in `doc/templates/` for the production and service-worker smokes), then run
+  its sync script. Never edit a copy.
+- A new smoke script in an app: add its npm script name to this table and to the
+  app's `validate.yml`, or say in the table why it runs by hand.
+- A change to a smoke's behaviour: run the app's `npm run` command for it before
+  reporting the change done.
+
 ---
 
 ## 7. Housekeeping scripts
