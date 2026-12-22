@@ -9,7 +9,7 @@
  *
  * It creates a throw-away app with scripts/dev/new-app.js in the OS temp folder and
  * runs, inside it: scripts/checks/check.js, scripts/checks/i18n.js, scripts/checks/smoke-sw.js,
- * scripts/checks/suite-markup.js and scripts/checks/scan-secrets.js (and, with --ui,
+ * scripts/checks/suite-markup.js and scripts/checks/check-secrets.js (and, with --ui,
  * `playwright test` from the machine-wide install). Any failure fails this script.
  * The template can no longer break without CI noticing.
  */
@@ -55,6 +55,10 @@ function run(label, command, args) {
 let ok = true;
 try {
   createApp({ slug: 'demo-app', es: 'Demo Ñandú', en: 'Demo App', dest: app, set: demoValues(), with: [] });
+  // check-secrets lists the tracked files with git, and a real app is a repository. The generated
+  // folder is not one yet, so index its files the way a first commit would.
+  spawnSync('git', ['init', '-q'], { cwd: app });
+  spawnSync('git', ['add', '-A'], { cwd: app });
   const accents = fs.readFileSync(path.join(app, 'strings.es.js'), 'utf8').includes('Demo Ñandú');
   console.log(accents ? 'ok       UTF-8 names survive the bootstrap' : '✗ UTF-8 names were mangled');
   ok = accents;
@@ -63,7 +67,7 @@ try {
   ok = run('scripts/checks/smoke-sw.js', process.execPath, ['scripts/checks/smoke-sw.js']) && ok;
   ok = run('scripts/checks/suite-markup.js', process.execPath, ['scripts/checks/suite-markup.js']) && ok;
   ok = run('scripts/checks/check-config.js', process.execPath, ['scripts/checks/check-config.js']) && ok;
-  ok = run('scripts/checks/scan-secrets.js', process.execPath, ['scripts/checks/scan-secrets.js']) && ok;
+  ok = run('scripts/checks/check-secrets.js', process.execPath, ['scripts/checks/check-secrets.js']) && ok;
   if (ui) ok = run('playwright test', 'playwright', ['test']) && ok;
 } catch (e) {
   console.error(`✗ new-app.js: ${e.message}`);

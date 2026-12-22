@@ -1,17 +1,17 @@
-# CI gate for the Apptonomia portal. Pull requests and pushes to main
-# run structural, markup, forbidden-terms, secrets, template and browser
-# checks. The cache-bump check exits successfully because this portal has
-# no service worker. This workflow does not deploy: Cloudflare Workers
-# Builds (Git connector) publishes every push to main. See
-# CI-CD.md for the suite-wide test matrix and release procedure.
+# CI gate for the Apptonomia portal. Pull requests and pushes to main run the
+# structural, markup, forbidden-terms, secrets, template, browser, drift and
+# i18n-contract gates. The portal has no service worker, so the cache-bump gate
+# exits successfully. The deploy job publishes the portal to Cloudflare only
+# after every gate above has passed, and only for a push to main.
 #
-# The `secrets-scan` job is intentionally best-effort: it uses plain
-# regex patterns that match the most common shapes of accidentally
-# committed secrets, and only fails the pipeline when it finds
-# something in the working tree. It is not a substitute for
-# `gitleaks` or `trufflehog`, and a clean run does not mean "no
-# secrets are present". It is the cheapest possible net for "did
-# anyone paste a key in a hurry?".
+# Secrets: scripts/suite/check-secrets.js (zero dependencies). It runs two
+# passes: the tracked files, and the commits this push or PR adds. It is the
+# same scanner as the rest of the suite. A reviewed false positive is silenced
+# with `secret-scan:ignore` on its line.
+#
+# Deploy needs two repository secrets: CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID. Workers Builds must be disabled for this repository,
+# or every push to main deploys twice. See CI-CD.md, "Deploy and rollback".
 name: Validate
 
 on:
@@ -19,21 +19,27 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Only a PR's older run is superseded. Every push to main gets a finished run.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
     name: npm run lint
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "20"
 
@@ -49,24 +55,32 @@ jobs:
       - name: Shared i18n guide tools (self-test of the replicate and check)
         run: npm run test:i18n-doc
 
+      - name: Shared README sections and CLAUDE.md sections match the template
+        run: |
+          npm run lint:readme
+          npm run lint:claude
+
+      - name: Suite tooling self-tests (run without the sibling repositories)
+        run: |
+          npm run test:ci-cd-doc
+          npm run test:suite-docs-lock
+          npm run test:security-md
+          npm run test:suite-manifest
+          npm run test:i18n-engine
+          npm run test:ci-cd-app-md
+
   forbidden-terms:
     name: forbidden-terms scan
-    # Enforces spec.md §4 ("Mandatory rule: zero mentions in the
-    # user-facing product") across the public landing: index.html,
-    # assets/js/*.js, and about/privacidad.html. Mirrors the FORBIDDEN_TERMS
-    # blocklist in calculia/okeymoney/teclatlon/scripts/checks/check.js and
-    # sinonimia/scripts/validar.js (where assets/js/data.*.js is excluded —
-    # dictionary entries may legitimately name a real bureaucratic
-    # concept; apptonomia ships no dictionary, so no such exception
-    # applies). Runs in its own job so it can fail fast on a copy
-    # regression without waiting on other steps.
+    # Enforces spec.md §4 ("Mandatory rule: zero mentions in the user-facing
+    # product") across the public landing. Runs in its own job so it fails fast.
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "20"
 
@@ -76,19 +90,19 @@ jobs:
   cache-bump:
     name: sw.js VERSION bump check (skipped — portal has no sw.js)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 2
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "20"
 
       - name: Verify VERSION was bumped when a cached file changed
-        # Same job shape as the rest of the suite (memofun, etc.).
         # The script prints "~ no sw.js found, skipping" and exits 0
         # because the portal does not ship a service worker.
         env:
@@ -98,27 +112,43 @@ jobs:
   secrets-scan:
     name: secrets scan
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout with full history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "20"
 
-      - name: Scan for accidentally committed secrets
-        run: node scripts/checks/scan-secrets.js
+      - name: Scan tracked files
+        run: node scripts/suite/check-secrets.js
+
+      - name: Scan the commits this push or PR adds
+        # A PR compares against its base; a push against event.before. A new
+        # branch has no usable base, so its whole history is scanned.
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            node scripts/suite/check-secrets.js --log HEAD
+          else
+            node scripts/suite/check-secrets.js --log "$BASE..HEAD"
+          fi
 
   template:
     name: new-app template produces a passing app
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "22"
 
@@ -129,28 +159,27 @@ jobs:
 
       - name: Generate an app from doc/templates and run its gates
         # scripts/dev/new-app.js into a temp folder, then its check.js, smoke-sw.js,
-        # suite-markup.js, scan-secrets.js and Playwright smoke suite.
+        # suite-markup.js, check-secrets.js and Playwright smoke suite.
         run: node scripts/checks/check-template.js --ui
 
   playwright:
     name: Playwright UI suite
-    # The portal's own browser regression suite (tests/*.spec.js): slides,
-    # keyboard navigation and the settings drawer (theme, contrast, text
-    # size, language inside the drawer). It was never wired into this
-    # workflow, so a stale expectation about the shared chrome could stay
-    # red in the repo for a week with every job green.
+    # The portal's own browser regression suite (tests/*.spec.js), and the
+    # locale picker smoke test.
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "20"
+          cache: npm
 
       - name: Install UI test dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
@@ -164,9 +193,10 @@ jobs:
   suite-drift:
     name: Shared suite components and scaffold match canonical sources
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Compare all shared suite components in Apptonomia
         run: node scripts/suite/check-drift.js --app . --project apptonomia
@@ -176,3 +206,56 @@ jobs:
 
       - name: Compare all shared suite components in the app template
         run: node scripts/suite/check-drift.js --app doc/templates --project template
+
+  i18n-contract:
+    name: i18n contract across the suite (clones the seven siblings)
+    # The test counts the i18n copies of the whole suite, so the siblings must
+    # sit next to this checkout. They are public repositories, cloned at their
+    # default branch, as the sibling workflows clone apptonomia.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout apptonomia
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          path: apptonomia
+
+      - name: Clone the seven sibling repositories beside it
+        run: |
+          for app in calculia ludia memofun okeymoney routime sinonimia teclatlon; do
+            git clone --depth 1 "https://github.com/miralante/$app.git" "$GITHUB_WORKSPACE/$app"
+          done
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "20"
+
+      - name: Run the i18n contract test
+        working-directory: apptonomia
+        run: npm run test:i18n-contract
+
+  deploy:
+    name: Deploy the portal to Cloudflare
+    # Runs only after every gate above has passed, and only for a push to main.
+    needs: [check, forbidden-terms, cache-bump, secrets-scan, template, playwright, suite-drift, i18n-contract]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+
+      - name: Deploy the Worker (static assets, reads wrangler.toml)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy

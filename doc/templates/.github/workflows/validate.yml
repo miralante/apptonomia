@@ -1,97 +1,220 @@
-# CI gate of {{DISPLAY_EN}} (Miralante suite). It never deploys: Cloudflare
-# deploys from its Git connector, reading wrangler.toml and _headers.
+# Canonical CI gate for the Miralante suite. The seven apps carry this file
+# unchanged; the only per-app value is the repository name, read from
+# github.event.repository.name. Apptonomia keeps its own workflow (the portal
+# has no service worker) and is the source for this one.
 #
-# Jobs:
-#   check        scripts/checks/check.js — syntax, anatomy, i18n parity, sw.js ↔ disk,
-#                .assetsignore, placeholders. Also the shared-markup audit.
-#   cache-bump   scripts/checks/check-version-bump.js — a cached file changed without
-#                a VERSION bump in sw.js. Needs the full history: with a shallow
-#                clone the PR base is missing and the script would silently fall
-#                back to HEAD~1, checking only the last commit.
-#   secrets-scan scripts/checks/scan-secrets.js — best-effort pattern scan.
-#   ui           npm run test:sw (service-worker smoke) and npm run test:ui
-#                (the Playwright specs in tests/). Locally Playwright is the
-#                machine-wide install (CLAUDE.md); here it is installed on the
-#                fly, never added to package.json.
+# Gates, in order:
+#   1. check        — npm run lint (structural, i18n, suite checks) and lint:markup.
+#   2. cache-bump   — scripts/checks/check-version-bump.js: a changed sw.js-cached file needs a VERSION bump.
+#   3. secrets-scan — scripts/checks/check-secrets.js, two passes: tracked files, then the commits this push or PR adds.
+#   4. ui-smoke     — Playwright specs, locale picker, UI crawler, service-worker and redirect checks.
+#   5. suite-drift  — shared components, CI-CD.md, README and CLAUDE.md sections against the apptonomia template.
 #
-# The gate names are the contract of the suite, not the technology behind
-# them: `test:ui` is always the Playwright suite and `test:crawl` is always
-# the crawler (only in the apps that ship scripts/browser/ui-smoke.js). Every gate
-# invoked here must exist in package.json, or the step fails silently.
+# Optional gates run only where the app defines the script (npm run --if-present):
+# test:ingest-eol, test:progress-bars, test:activities, test:offline.
+#
+# Deploy: the deploy job publishes the Worker to Cloudflare after every gate above
+# has passed, and only for a push to main. It needs the repository secrets
+# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. Workers Builds must be disabled
+# for the repository, or every push to main deploys twice.
 name: Validate
 
 on:
   push:
-    branches: [{{PRODUCTION_BRANCH}}]
+    branches: [main]
   pull_request:
-    branches: [{{PRODUCTION_BRANCH}}]
+    branches: [main]
   workflow_dispatch:
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
 
-env:
-  NODE_VERSION: '22'
-  PLAYWRIGHT_VERSION: '1.63.0'
+concurrency:
+  group: ci-${{ github.ref }}
+  # Only a PR's older run is superseded. Pushes to main each get a finished run.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
     name: npm run lint
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Fetch the suite canonical sources (apptonomia, public)
+        # Cloned outside the workspace, so the lint never scans it. SUITE_CANON_DIR points here.
+        run: git clone --depth 1 https://github.com/miralante/apptonomia.git "$RUNNER_TEMP/apptonomia"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
-      - name: Structural and i18n checks
+          node-version: "20"
+
+      - name: Run lint
+        env:
+          SUITE_CANON_DIR: ${{ runner.temp }}/apptonomia/scripts/suite
         run: npm run lint
-      - name: Shared header/footer markup
+
+      - name: Suite header and footer markup
         run: npm run lint:markup
+
+      - name: Optional dictionary EOL gate
+        run: npm run --if-present test:ingest-eol
 
   cache-bump:
     name: sw.js VERSION bump check
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          # Full history: the check diffs against the parent of HEAD (or DIFF_BASE).
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: "20"
+
       - name: Verify VERSION was bumped when a cached file changed
-        # PR: diff against the PR base. Push: against the previous tip, or the
-        # parent commit on a branch's first push (event.before is all zeros).
+        # DIFF_BASE follows the contract in scripts/checks/check-version-bump.js.
+        #  1. On a PR, use the PR's base SHA.
+        #  2. On a push, use event.before, except on a first-ever push to a new
+        #     branch (zero SHA), where HEAD~1 is used: a diff against the zero
+        #     SHA would flag every cached file as changed.
         env:
           DIFF_BASE: ${{ github.event.pull_request.base.sha || (github.event.before == '0000000000000000000000000000000000000000' && 'HEAD~1') || github.event.before }}
         run: node scripts/checks/check-version-bump.js
 
   secrets-scan:
-    name: scan for committed secrets
+    name: secrets scan
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout with full history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
-      - run: node scripts/checks/scan-secrets.js
+          fetch-depth: 0
 
-  ui:
-    name: service worker and Playwright smoke
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
-      - name: Service-worker precache smoke
-        run: npm run test:sw
-      - name: Install Playwright (CI only, not a project dependency)
+          node-version: "20"
+
+      - name: Scan tracked files
+        run: node scripts/checks/check-secrets.js
+
+      - name: Scan the commits this push or PR adds
+        # A PR compares against its base; a push against event.before. A new
+        # branch has no usable base, so its whole history is scanned.
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          npm install --no-save --no-audit --no-fund @playwright/test@${{ env.PLAYWRIGHT_VERSION }}
-          npx playwright install --with-deps chromium
-      - name: Playwright smoke suite
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            node scripts/checks/check-secrets.js --log HEAD
+          else
+            node scripts/checks/check-secrets.js --log "$BASE..HEAD"
+          fi
+
+  ui-smoke:
+    name: Playwright UI and service-worker smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          # Git LFS objects (sinonimia's pictograms); a no-op where there are none.
+          lfs: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "20"
+
+      - name: Install UI test dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the UI crawler
+        run: npm run test:crawl
+
+      - name: Run Playwright spec suite
         run: npm run test:ui
+
+      - name: Run locale picker smoke test
+        run: npm run test:picker
+
+      - name: Run service-worker smoke
+        run: npm run test:sw
+
+      - name: Run service-worker redirect check
+        # Serves the project through a server that reproduces Cloudflare's 307
+        # for every "/x.html" URL, then asserts Cache Storage holds no redirected
+        # entry and that navigation works offline.
+        run: npm run test:sw-redirects
+
+      - name: Run optional UI gates
+        run: |
+          npm run --if-present test:progress-bars
+          npm run --if-present test:activities
+          npm run --if-present test:offline
+
+  suite-drift:
+    name: Shared suite components and scaffold match canonical sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The repository name is the app id (miralante/<app>).
+      APP: ${{ github.event.repository.name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Checkout the suite template (apptonomia)
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: miralante/apptonomia
+          path: .suite-template
+
+      - name: Compare all shared suite components with the template
+        run: node .suite-template/scripts/suite/check-drift.js --app . --project "$APP"
+
+      - name: Check CI-CD.md against the template (sync-ci-cd --check)
+        run: node .suite-template/scripts/suite/sync-ci-cd.js --app . --app-id "$APP"
+
+      - name: Check the shared README sections against the template
+        run: node .suite-template/scripts/suite/readme-sections.js --check --app . --app-id "$APP"
+
+      - name: Check the shared CLAUDE.md sections against the template
+        run: node .suite-template/scripts/suite/claude-sections.js --check --app . --app-id "$APP"
+
+  deploy:
+    name: Deploy the Worker to Cloudflare
+    # Runs only after every gate above has passed, and only for a push to main.
+    needs: [check, cache-bump, secrets-scan, ui-smoke, suite-drift]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+
+      - name: Deploy (static assets, reads wrangler.toml)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy

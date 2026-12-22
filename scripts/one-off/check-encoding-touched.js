@@ -36,7 +36,7 @@ const MOJIBAKE =
    acentuado (si se hubiera perdido, saldría limpio y no roto) y que trae
    el `?v=` esperado del componente. */
 const ACCENTED = /[\u00C0-\u00FF]/g;
-const EXPECTED_TOKEN = 'locale-picker.js?v=apptonomia-v5ac';
+const EXPECTED_TOKEN = 'locale-picker.js?v=apptonomia-v5ac';  // secret-scan:ignore — a cache-busting version string, not a credential
 
 let failures = 0;
 for (const page of PAGES) {
