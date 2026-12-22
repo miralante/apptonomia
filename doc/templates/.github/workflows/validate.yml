@@ -13,10 +13,8 @@
 # Optional gates run only where the app defines the script (npm run --if-present):
 # test:ingest-eol, test:progress-bars, test:activities, test:offline.
 #
-# Deploy: the deploy job publishes the Worker to Cloudflare after every gate above
-# has passed, and only for a push to main. It needs the repository secrets
-# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. Workers Builds must be disabled
-# for the repository, or every push to main deploys twice.
+# Deploy: Cloudflare Workers Builds (Git connector) publishes every push to main;
+# this workflow does not deploy. See CI-CD.md.
 name: Validate
 
 on:
@@ -194,27 +192,3 @@ jobs:
       - name: Check the shared CLAUDE.md sections against the template
         run: node .suite-template/scripts/suite/claude-sections.js --check --app . --app-id "$APP"
 
-  deploy:
-    name: Deploy the Worker to Cloudflare
-    # Runs only after every gate above has passed, and only for a push to main.
-    needs: [check, cache-bump, secrets-scan, ui-smoke, suite-drift]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: deploy-production
-      cancel-in-progress: false
-    steps:
-      - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-
-      - name: Set up Node.js
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-        with:
-          node-version: "22"
-
-      - name: Deploy (static assets, reads wrangler.toml)
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4.177.0 deploy

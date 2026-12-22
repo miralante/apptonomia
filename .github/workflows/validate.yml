@@ -1,17 +1,12 @@
 # CI gate for the Apptonomia portal. Pull requests and pushes to main run the
 # structural, markup, forbidden-terms, secrets, template, browser, drift and
 # i18n-contract gates. The portal has no service worker, so the cache-bump gate
-# exits successfully. The deploy job publishes the portal to Cloudflare only
-# after every gate above has passed, and only for a push to main.
+# exits successfully. Cloudflare Workers Builds (Git connector) publishes every
+# push to main; this workflow does not deploy. See CI-CD.md.
 #
 # Secrets: scripts/suite/check-secrets.js (zero dependencies). It runs two
-# passes: the tracked files, and the commits this push or PR adds. It is the
-# same scanner as the rest of the suite. A reviewed false positive is silenced
-# with `secret-scan:ignore` on its line.
-#
-# Deploy needs two repository secrets: CLOUDFLARE_API_TOKEN and
-# CLOUDFLARE_ACCOUNT_ID. Workers Builds must be disabled for this repository,
-# or every push to main deploys twice. See CI-CD.md, "Deploy and rollback".
+# passes: the tracked files, and the commits this push or PR adds. A reviewed
+# false positive is silenced with `secret-scan:ignore` on its line.
 name: Validate
 
 on:
@@ -235,27 +230,3 @@ jobs:
         working-directory: apptonomia
         run: npm run test:i18n-contract
 
-  deploy:
-    name: Deploy the portal to Cloudflare
-    # Runs only after every gate above has passed, and only for a push to main.
-    needs: [check, forbidden-terms, cache-bump, secrets-scan, template, playwright, suite-drift, i18n-contract]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: deploy-production
-      cancel-in-progress: false
-    steps:
-      - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-
-      - name: Set up Node.js
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-        with:
-          node-version: "22"
-
-      - name: Deploy the Worker (static assets, reads wrangler.toml)
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4.177.0 deploy
