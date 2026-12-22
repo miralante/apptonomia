@@ -11,11 +11,9 @@
  * Run manually: node scripts/checks/scan-secrets.js
  *
  * Wired into the `secrets-scan` job in .github/workflows/validate.yml so
- * every push and PR is checked with the exact same logic. Same shape as
- * the sibling projects' scripts/checks/scan-secrets.js (memofun, routime); this
- * copy exists because the workflow referenced a script that had never
- * been committed here — and the YAML error that would have surfaced the
- * missing file also stopped the whole workflow from starting.
+ * every push and PR is checked with the exact same logic. This is the
+ * portal's own scanner. The seven siblings run the suite's shared
+ * scripts/checks/check-secrets.js instead (from scripts/suite/).
  *
  * Exit 0 if nothing was found, 1 if anything matched. Output:
  *   - matched files printed as `::error::possibly-leaked secret match in <path>`
