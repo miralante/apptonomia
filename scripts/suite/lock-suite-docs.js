@@ -19,14 +19,14 @@
 //        by scripts/suite/security-md.js): SECURITY.md, SECURITY.es.md; and CI-CD.app.md (by scripts/suite/ci-cd-app-md.js);
 //      - project documents, locked by hash only, the app owns their content (PROJECT_DOCS below): CLAUDE.md,
 //        README.md, README.es.md, CONTRIBUTING.md, CONTRIBUTING.es.md (the contributing section);
-//      - engine files, locked by hash only (ENGINE below, per app): sinonimia's js/i18n.js;
+//      - engine files, locked by hash only (ENGINE below, per app): sinonimia's assets/js/i18n.js;
 //      - test kit copies, locked by hash and equal to their canon (KIT below): tests/smoke.spec.js and
 //        tests/shape-smoke.spec.js, written by scripts/suite/sync-suite-test-kit.js.
 //      Controlled by: `npm run lint:suite` here (every app, with the canon), and in each app by its own
 //      scripts/checks/check-suite-docs.js (`npm run lint`, also in CI), which needs no canon for the hash check.
 //   2. i18n-doc lock. Each app's scripts/checks/i18n-doc.lock.json locks doc/en/i18n.md and doc/es/i18n.md.
 //      Written by scripts/suite/check-suite-i18n-doc.js --lock; checked by `npm run lint:i18n-doc` here.
-//   Not locked by any lock: the rest of the code (for example js/app.js, the strings, the dictionary, sw.js).
+//   Not locked by any lock: the rest of the code (for example assets/js/app.js, the strings, the dictionary, sw.js).
 //
 // HOW TO CHANGE A LOCKED FILE
 //   1. Make the change where the file's rule says: a canon document in apptonomia, then replicate it
@@ -77,7 +77,7 @@ const RENDERED_404 = ['404.html'];
 const rendered404 = (app) => eolFree(render404(TEST_KIT_APPS.find((spec) => spec.app === app)));
 // Engine files: the app's i18n engine, locked by hash only (no canon compare; its shared block is checked by
 // sync-suite-blocks). Listed per app. sinonimia first; add an app here when its engine files are known.
-const ENGINE = { sinonimia: ['js/i18n.js'] };
+const ENGINE = { calculia: ['assets/js/i18n.js'], ludia: ['assets/js/i18n.js'], memofun: ['assets/js/i18n.js'], okeymoney: ['assets/js/i18n.js'], routime: ['assets/js/i18n.js'], sinonimia: ['assets/js/i18n.js'], teclatlon: ['assets/js/i18n.js'] };
 // Test kit specs: copies of apptonomia/scripts/suite/ (sync-suite-test-kit.js writes them, never a hand edit).
 // Each copy is locked by hash and must equal its canon file, both in check mode and at --lock time.
 const KIT = { 'tests/smoke.spec.js': 'smoke.spec.js', 'tests/shape-smoke.spec.js': 'shape-smoke.spec.js' };

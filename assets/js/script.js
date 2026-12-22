@@ -1,5 +1,5 @@
 /* Apptonomia — landing behaviour that sits next to the shared i18n engine
-   (js/i18n.js). The engine owns the locale and the translation. This file
+   (assets/js/i18n.js). The engine owns the locale and the translation. This file
    adds only what the landing needs on top of it:
      - the in-place language change from the shared picker (see onChange);
      - the footer injector used by about/ and legal/;
@@ -15,18 +15,10 @@
      ?lang= is resolved by the engine before the saved choice, so it is removed
      from the address bar first. Otherwise a page opened as ?lang=es would stay
      Spanish after the reader picks English. */
-  window.LocalePicker = window.LocalePicker || {};
-  window.LocalePicker.onChange = function (locale) {
-    try {
-      var url = new URL(window.location.href);
-      if (url.searchParams.has('lang')) {
-        url.searchParams.delete('lang');
-        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-      }
-    } catch (e) { /* ignore: an odd URL keeps its parameter */ }
-    document.documentElement.lang = locale;
-    App.i18n.apply(document);
-  };
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
+    window.LocalePicker.repaint(function () { /* the picker sets lang, the static text and ?lang */ });
+  });
 
   /* Firefox can restore a page snapshot from its session history without
      revalidating the HTML. On restoration, request the current document so
@@ -64,7 +56,7 @@
   }
 
   /* The engine has already translated the page at DOMContentLoaded (its own
-     listener runs first, since js/i18n.js loads before this file). The footer
+     listener runs first, since assets/js/i18n.js loads before this file). The footer
      is the only part inserted after that, so it is the only part left here. */
   document.addEventListener('DOMContentLoaded', injectFooter);
 })();

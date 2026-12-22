@@ -64,7 +64,7 @@ de la suite. Las superficies del plumbing son:
 | `graphify-out-meta/graph.html` | Render visual del meta-grafo. |
 | `CLAUDE.md` (Cómo trabajar aquí + Reglas de toda la suite) | Manual operativo + políticas transversales de la suite. |
 | `doc/` | Esta carpeta: docs bilingües, cumplimiento de la suite, receta para nueva app, plantillas de archivo. |
-| `js/strings.<locale>.js` | Copy de UI del portal en es + en. |
+| `assets/js/strings.<locale>.js` | Copy de UI del portal en es + en. |
 | `index.html` | El propio portal. |
 | `_headers` | Cabeceras HTTP de seguridad (CSP, HSTS, Permissions-Policy, caché inmutable para fonts/CSS). |
 | `wrangler.toml` | Configuración de Cloudflare Workers + static assets. |

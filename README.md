@@ -105,7 +105,7 @@ The Spanish version of every document is in `doc/es/` (index: [`doc/es/indice.md
 
 ## 🛠️ Adding or expanding content
 
-The landing has one card per app in `index.html`. Its texts live in `js/strings.es.js` and `js/strings.en.js`; Spanish is the source of truth. To add an app to the suite, follow [`doc/en/crear-app.md`](doc/en/crear-app.md) and [`doc/en/technical.md`](doc/en/technical.md) §3.
+The landing has one card per app in `index.html`. Its texts live in `assets/js/strings.es.js` and `assets/js/strings.en.js`; Spanish is the source of truth. To add an app to the suite, follow [`doc/en/crear-app.md`](doc/en/crear-app.md) and [`doc/en/technical.md`](doc/en/technical.md) §3.
 
 ---
 

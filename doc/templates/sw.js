@@ -22,7 +22,7 @@
  * traffic is the app's own files.
  */
 
-var VERSION = '{{SLUG}}-v28';
+var VERSION = '{{SLUG}}-v29';
 var FILES = [
   './',
   './celebration/',
@@ -41,20 +41,20 @@ var FILES = [
   './assets/fonts/atkinson-hyperlegible-700.woff2',
   './assets/fonts/nunito-variable.woff2',
   './assets/img/logo.svg',
-  './js/prepaint.js',
-  './js/i18n.js',
-  './js/suite-chrome.js',
-  './js/stars-engine.js',
-  './js/carousel.js',
-  './js/shuffle-engine.js',
-  './js/recall-card.js',
-  './js/achievements-engine.js',
-  './js/feedback.js',
-  './js/locale-picker-config.js',
-  './js/locale-picker.js',
-  './js/locale-settings.js',
-  './js/sw-register.js',
-  './js/app.js',
+  './assets/js/prepaint.js',
+  './assets/js/i18n.js',
+  './assets/js/suite-chrome.js',
+  './assets/js/stars-engine.js',
+  './assets/js/carousel.js',
+  './assets/js/shuffle-engine.js',
+  './assets/js/recall-card.js',
+  './assets/js/achievements-engine.js',
+  './assets/js/feedback.js',
+  './assets/js/locale-picker-config.js',
+  './assets/js/locale-picker.js',
+  './assets/js/locale-settings.js',
+  './assets/js/sw-register.js',
+  './assets/js/app.js',
   './activity/',
   './activity/index.html',
   './activity/data.js',

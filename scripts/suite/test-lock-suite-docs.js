@@ -50,9 +50,9 @@ const { renderedFor: renderedCiAppMd } = require('./ci-cd-app-md.js');
 const KIT_FILES = { 'tests/smoke.spec.js': 'smoke.spec.js', 'tests/shape-smoke.spec.js': 'shape-smoke.spec.js' };
 const RENDERED_404 = ['404.html'];
 
-// sinonimia's engine files (the lock lists them for sinonimia only).
+// Each app's engine file (the lock lists it for every app).
 const ENGINE_DOCS = {
-  'js/i18n.js': '// engine v1\nwindow.App = {};\n',
+  'assets/js/i18n.js': '// engine v1\nwindow.App = {};\n',
 };
 
 function write(file, text) {
@@ -89,7 +89,7 @@ function makeSuite(t) {
   for (const app of SIBLINGS) {
     for (const [rel, text] of Object.entries(DOCS)) write(path.join(root, app, rel), text);
     for (const [rel, text] of Object.entries(PROJECT_DOCS)) write(path.join(root, app, rel), text);
-    if (app === 'sinonimia') for (const [rel, text] of Object.entries(ENGINE_DOCS)) write(path.join(root, app, rel), text);
+    for (const [rel, text] of Object.entries(ENGINE_DOCS)) write(path.join(root, app, rel), text);
     write(path.join(root, app, 'app.config.json'), JSON.stringify({ supportEmail: 'hello@apptonomia.uk', domain: app + '.apptonomia.uk' }, null, 2));
     writeRenderedFor(app, path.join(root, app));
     for (const [rel, canonical] of Object.entries(KIT_FILES)) write(path.join(root, app, rel), read(path.join(HERE, canonical)));
@@ -115,7 +115,7 @@ test('the lock writer records every app and the check then passes', (t) => {
   lockAll(s);
   for (const app of SIBLINGS) {
     const lock = JSON.parse(read(s.lockFile(app)));
-    const engine = app === 'sinonimia' ? Object.keys(ENGINE_DOCS) : [];
+    const engine = Object.keys(ENGINE_DOCS);
     assert.deepEqual(Object.keys(lock.docs).sort(), [...Object.keys(DOCS), ...Object.keys(PROJECT_DOCS), ...RENDERED, 'CI-CD.app.md', ...RENDERED_404, ...Object.keys(KIT_FILES), ...engine].sort(), `${app} locks every protected document`);
   }
   const res = run(s.script);
@@ -231,39 +231,41 @@ test('an unknown app in --only fails', (t) => {
 test('an edit to the i18n engine after the lock fails the check and names the file', (t) => {
   const s = makeSuite(t);
   lockAll(s);
-  write(s.appFile('sinonimia', 'js/i18n.js'), ENGINE_DOCS['js/i18n.js'] + 'a change to the engine\n');
+  write(s.appFile('sinonimia', 'assets/js/i18n.js'), ENGINE_DOCS['assets/js/i18n.js'] + 'a change to the engine\n');
   const res = run(s.script);
   assert.equal(res.status, 1, out(res));
-  assert.match(out(res), /sinonimia\/js\/i18n\.js: modified since it was reviewed/);
+  assert.match(out(res), /sinonimia\/assets\/js\/i18n\.js: modified since it was reviewed/);
 });
 
 test('an engine file dropped from the lock fails the check as unlocked', (t) => {
   const s = makeSuite(t);
   lockAll(s);
   const lock = JSON.parse(read(s.lockFile('sinonimia')));
-  delete lock.docs['js/i18n.js'];
+  delete lock.docs['assets/js/i18n.js'];
   write(s.lockFile('sinonimia'), JSON.stringify(lock, null, 2));
   const res = run(s.script);
   assert.equal(res.status, 1, out(res));
-  assert.match(out(res), /sinonimia\/js\/i18n\.js: unlocked/);
+  assert.match(out(res), /sinonimia\/assets\/js\/i18n\.js: unlocked/);
 });
 
 test('a lock entry for a file that is not a protected document fails the check', (t) => {
   const s = makeSuite(t);
   lockAll(s);
   const lock = JSON.parse(read(s.lockFile('teclatlon')));
-  lock.docs['js/i18n.js'] = '0'.repeat(64);
+  lock.docs['assets/js/extra.js'] = '0'.repeat(64);
   write(s.lockFile('teclatlon'), JSON.stringify(lock, null, 2));
   const res = run(s.script);
   assert.equal(res.status, 1, out(res));
-  assert.match(out(res), /teclatlon\/js\/i18n\.js: not a protected document/);
+  assert.match(out(res), /teclatlon\/assets\/js\/extra\.js: not a protected document/);
 });
 
-test('the engine is locked only for the app that lists it: no other app gets engine entries', (t) => {
+test('every app locks its own engine file (assets/js/i18n.js)', (t) => {
   const s = makeSuite(t);
   lockAll(s);
-  const lock = JSON.parse(read(s.lockFile('calculia')));
-  assert.equal('js/i18n.js' in lock.docs, false);
+  for (const app of SIBLINGS) {
+    const lock = JSON.parse(read(s.lockFile(app)));
+    assert.equal('assets/js/i18n.js' in lock.docs, true, app);
+  }
 });
 
 test('a missing canon document fails the check', (t) => {

@@ -16,7 +16,7 @@
    sync by scripts/suite/sync-check-common.js.
 
    Checks:
-   1. JS syntax: every js/*.js parses (node --check).
+   1. JS syntax: every assets/js/*.js parses (node --check).
    2. _redirects within Cloudflare's per-file limits (skipped when absent).
    3. _headers within the 100-rule limit, the 2 000-character line limit and
       the CSP quoting rule.
@@ -37,7 +37,7 @@ const common = require('../suite/check-common.js');
 const ROOT = path.join(__dirname, '..', '..');
 const report = common.newReport();
 
-/* 1. JS syntax on js/*.js */
+/* 1. JS syntax on assets/js/*.js */
 const jsDir = path.join(ROOT, 'js');
 common.listDir(jsDir, /\.js$/).forEach((file) => {
   report.checks++;

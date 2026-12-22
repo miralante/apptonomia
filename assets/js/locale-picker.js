@@ -5,7 +5,7 @@
      <div id="locale-picker"></div>
      <script src="assets/js/locale-picker.js" defer></script>
 
-   El script se autobusca los archivos `js/strings.*.js` o
+   El script se autobusca los archivos `assets/js/strings.*.js` o
    `assets/js/strings.*.js` del directorio actual (cualquier ruta
    relativa donde estén las traducciones), descubre los idiomas
    disponibles y construye el dropdown dinámicamente.
@@ -14,7 +14,8 @@
    - Si la app expone `App.i18n.locale()` / `App.i18n.register(table, locale)`,
      el componente re-aplica las traducciones al cambiar (igual que el
      switcher de 2 botones que tenía cada app).
-   - Si no, la app registra `window.LocalePicker.onChange(locale,
+   - Para repintar en la misma pagina, la app registra `window.LocalePicker.repaint(fn)`; sin registro, el idioma recarga la pagina.
+   - (Antiguo) window.LocalePicker.onChange(locale,
      nativeName, prev)`. Se llama SIEMPRE, tenga o no `App.i18n`:
      hay páginas cuyo contenido no son tablas sino pares de bloques
      `[data-lang-block]` que se muestran u ocultan moviendo un
@@ -69,7 +70,7 @@
   window.LocalePicker = window.LocalePicker || {};
   var cfg = window.LocalePickerConfig || {};
   var STORAGE_KEY = cfg.storageKey || 'apptonomia:locale';
-  var STRINGS_PATH = cfg.path !== undefined ? cfg.path : 'js/strings';
+  var STRINGS_PATH = cfg.path !== undefined ? cfg.path : 'assets/js/strings';
   var LOCALE_LABELS = cfg.localeLabels || null; // override opcional
   var ON_CHANGE = cfg.onChange || null; // callback custom si no usa App.i18n
   var DEFAULT_LOCALE = cfg.defaultLocale || 'en';
@@ -125,6 +126,33 @@
     document.head.appendChild(script);
   }
 
+  /* Repintado en la misma pagina (estandar i18n, seccion de repintado). La pagina
+     registra sus funciones con window.LocalePicker.repaint(fn). La primera registrada
+     instala window.LocalePicker.onChange, asi que el motor ya no recarga. Al cambiar
+     de idioma: <html lang>, App.i18n.apply() si existe, ?lang de la URL si la hay,
+     cada funcion registrada, y el cierre del cajon de ajustes (la recarga de antes
+     lo cerraba). Registrar dentro de DOMContentLoaded: los scripts diferidos se
+     ejecutan antes de ese evento, en cualquier orden. */
+  var repaints = [];
+  function repaintInPlace(locale) {
+    document.documentElement.lang = locale;
+    if (window.App && App.i18n && typeof App.i18n.apply === 'function') App.i18n.apply();
+    try {
+      var url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', locale);
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch (e) { /* una URL rara conserva su parametro */ }
+    for (var i = 0; i < repaints.length; i++) repaints[i](locale);
+    if (settingsApi && typeof settingsApi.close === 'function') settingsApi.close();
+  }
+  window.LocalePicker = window.LocalePicker || {};
+  window.LocalePicker.repaint = function (fn) {
+    repaints.push(fn);
+    window.LocalePicker.onChange = repaintInPlace;
+  };
+
   function buildSettingsDrawer() {
     if (!window.LocalePickerSettings) return;
     settingsApi = window.LocalePickerSettings.create(settingsEnv());
@@ -151,7 +179,7 @@
      Si STRINGS_PATH es null/falsy (modo "skip discovery"), usamos
      directamente NATIVE_LABELS sin hacer ningún fetch. Esto es lo que
      usan apps como sinonimia que guardan sus strings inline en
-     js/i18n.js en vez de un archivo por locale.
+     assets/js/i18n.js en vez de un archivo por locale.
      ============================================================ */
   var COMMON_LOCALES = ['es', 'en'];
   /* The engine's list (App.i18n.SUPPORTED) is the source; this is only the
@@ -318,7 +346,7 @@
 
   /* ============================================================
      Bootstrap: detectar locale actual y construir UI.
-     Orden de detección (el mismo que el motor compartido, js/i18n.js,
+     Orden de detección (el mismo que el motor compartido, assets/js/i18n.js,
      salvo ?lang=, que el motor resuelve antes de llegar aquí):
        1) elección guardada en localStorage
        2) idiomas del navegador (navigator.languages), en orden

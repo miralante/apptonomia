@@ -52,8 +52,7 @@ test('apps with their own values keep them: apptonomia notes, calculia notes, lu
   assert.match(renderedFor('calculia', appFolder(t, 'calculia')), /also written in `app\.config\.json`/);
   assert.match(renderedFor('ludia', appFolder(t, 'ludia')), /Custom domain set in \| `wrangler\.toml` \(`routes` with `custom_domain = true`\)/);
   const sinonimia = renderedFor('sinonimia', appFolder(t, 'sinonimia', 'sinonimia.example.test'));
-  assert.match(sinonimia, /\| Canonical URL \| `https:\/\/sinonimia\.miralante\.workers\.dev` \|/, 'the override wins over app.config.json');
-  assert.match(sinonimia, /none is set/);
+  assert.match(sinonimia, /\| Canonical URL \| `https:\/\/sinonimia\.example\.test` \|/, 'the canonical URL is the app.config.json domain, not the workers.dev fallback');
   assert.match(sinonimia, /PRODUCTION_URL/);
 });
 

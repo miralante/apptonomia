@@ -57,7 +57,7 @@ doc/templates/
 ├── activity/                  ← example activity page: question, answers, hint, reward (activity/app.js, data.js)
 ├── hub/                       ← example hub page: a menu of activities, with the instruction and no progress bar
 ├── strings.es.js / .en.js     ← UI strings; es is the source of truth
-├── js/
+├── assets/js/
 │   ├── i18n.js                ← App.i18n core (the app owns it)
 │   ├── app.js                 ← home page logic (the app owns it)
 │   ├── sw-register.js         ← registers sw.js from any page depth

@@ -126,7 +126,7 @@ internal documentation.
     user-facing product" (see every sibling's `spec.md` §4)
     continues to forbid **any** mention, including "usuario/a
     tipo", in `index.html`, `app.js`, `strings.<locale>.js`,
-    `js/i18n.js`, `about/privacidad.html` and any other
+    `assets/js/i18n.js`, `about/privacidad.html` and any other
     user-facing surface. The euphemism is for the outside world,
     not for what the visitor reads on the site.
   - Does **not** apply to project content that names a clinical
@@ -208,7 +208,7 @@ per app.
    | `calculia` | `calculia:` | [`../../../calculia/assets/js/storage.js`](../../../calculia/assets/js/storage.js) |
    | `memofun` | *TBD — keys seen: `prefs.cursoFijado` (no project prefix)* | needs per-key audit |
    | `okeymoney` | `okeymoney:` (single shared ledger `okeymoney:data`) | [`../../../okeymoney/app.js`](../../../okeymoney/app.js) |
-   | `sinonimia` | `sinonimia:locale` (language), `sinonimia:accessibility` (reading settings); reset prefix `sinonimia` | `sinonimia/js/i18n.js` (migration), `sinonimia/js/locale-picker-config.js` |
+   | `sinonimia` | `sinonimia:locale` (language), `sinonimia:accessibility` (reading settings); reset prefix `sinonimia` | `sinonimia/js/i18n.js`, `sinonimia/js/locale-picker-config.js` |
    | `teclatlon` | *TBD — currently migrating legacy keys* | `teclatlon/app.js:30` (migration in flight) |
 
    *Apptonomia itself does not ship a PWA and stores no user data,

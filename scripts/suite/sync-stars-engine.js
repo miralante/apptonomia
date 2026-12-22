@@ -24,10 +24,10 @@ const TARGETS = [
   { app: 'memofun', dest: 'assets/js/stars-engine.js' },
   { app: 'okeymoney', dest: 'assets/js/stars-engine.js' },
   { app: 'routime', dest: 'assets/js/stars-engine.js' },
-  { app: 'sinonimia', dest: 'js/stars-engine.js' },
+  { app: 'sinonimia', dest: 'assets/js/stars-engine.js' },
   { app: 'teclatlon', dest: 'assets/js/stars-engine.js' },
   // The file-template app every new sibling is scaffolded from (doc/templates/).
-  { app: 'apptonomia/doc/templates', dest: 'js/stars-engine.js' }
+  { app: 'apptonomia/doc/templates', dest: 'assets/js/stars-engine.js' }
 ];
 
 function sha256(file) {

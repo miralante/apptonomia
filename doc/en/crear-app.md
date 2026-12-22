@@ -446,7 +446,7 @@ new sibling means adding its card there. Files to touch in the
 
 1. **`index.html`** — add a new card linking to `<slug>.apptonomia.uk`.
    Follow the existing card shape; do not invent a new design.
-2. **`js/strings.es.js` + `js/strings.en.js`** — add the slug's
+2. **`assets/js/strings.es.js` + `assets/js/strings.en.js`** — add the slug's
    name, tagline and `aria-label` in both languages. Match the
    existing entries' tone (one sentence per language, easy-read).
 3. **`graphify-out-meta/graph.json`** — regenerated automatically

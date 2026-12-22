@@ -129,7 +129,7 @@ la documentación interna.
     usuaria" (ver `spec.md` §4 de cada hermano) sigue
     prohibiendo **cualquier** mención, incluido "usuario/persona tipo",
     en `index.html`, `app.js`, `strings.<locale>.js`,
-    `js/i18n.js`, `about/privacidad.html` y cualquier otra
+    `assets/js/i18n.js`, `about/privacidad.html` y cualquier otra
     superficie de usuario. El eufemismo es para el mundo
     exterior, no para lo que la persona visitante lee en el sitio.
   - **No** aplica al contenido del proyecto que nombra un concepto
@@ -214,7 +214,7 @@ contribuye no lo reinvente por app.
    | `calculia` | `calculia:` | [`../../../calculia/assets/js/storage.js`](../../../calculia/assets/js/storage.js) |
    | `memofun` | *TBD — claves vistas: `prefs.cursoFijado` (sin prefijo de proyecto)* | necesita auditoría clave por clave |
    | `okeymoney` | `okeymoney:` (libro contable compartido `okeymoney:data`) | [`../../../okeymoney/app.js`](../../../okeymoney/app.js) |
-   | `sinonimia` | `sinonimia:locale` (idioma), `sinonimia:accessibility` (ajustes de lectura); prefijo de reinicio `sinonimia` | `sinonimia/js/i18n.js` (migración), `sinonimia/js/locale-picker-config.js` |
+   | `sinonimia` | `sinonimia:locale` (idioma), `sinonimia:accessibility` (ajustes de lectura); prefijo de reinicio `sinonimia` | `sinonimia/js/i18n.js`, `sinonimia/js/locale-picker-config.js` |
    | `teclatlon` | *TBD — migrando claves legacy en vuelo* | `teclatlon/app.js:30` (migración en curso) |
 
    *El propio Apptonomia no envía una PWA y no almacena datos de

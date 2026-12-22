@@ -4,8 +4,8 @@
 // Keeps the whole-file shared scripts identical in every app that carries them. Each entry
 // is one canonical file in scripts/suite/ and the copies it is written to:
 //
-//   carousel.js     -> calculia assets/js/carousel.js, the template js/carousel.js
-//   recall-card.js  -> memofun assets/js/recall-card.js, the template js/recall-card.js
+//   carousel.js     -> calculia assets/js/carousel.js, the template assets/js/carousel.js
+//   recall-card.js  -> memofun assets/js/recall-card.js, the template assets/js/recall-card.js
 //   check-suite-css.js -> scripts/checks/check-suite-css.js of every suite app
 //   doc/<lang>/roles.md -> doc/<lang>/roles.md of every sibling (canon: apptonomia/doc/<lang>/roles.md)
 //
@@ -80,14 +80,14 @@ const FILES = [
     canonical: 'shuffle-engine.js',
     targets: [
       { app: 'calculia', dest: 'assets/js/shuffle-engine.js' },
-      { app: 'apptonomia/doc/templates', dest: 'js/shuffle-engine.js' }
+      { app: 'apptonomia/doc/templates', dest: 'assets/js/shuffle-engine.js' }
     ]
   },
   {
     canonical: 'carousel.js',
     targets: [
       { app: 'calculia', dest: 'assets/js/carousel.js' },
-      { app: 'apptonomia/doc/templates', dest: 'js/carousel.js' }
+      { app: 'apptonomia/doc/templates', dest: 'assets/js/carousel.js' }
     ]
   },
   {
@@ -148,7 +148,7 @@ const FILES = [
     canonical: 'recall-card.js',
     targets: [
       { app: 'memofun', dest: 'assets/js/recall-card.js' },
-      { app: 'apptonomia/doc/templates', dest: 'js/recall-card.js' }
+      { app: 'apptonomia/doc/templates', dest: 'assets/js/recall-card.js' }
     ]
   },
   {
@@ -252,14 +252,14 @@ const FILES = [
     // engine is already loaded. Its settings are data attributes on its <script> tag.
     canonical: 'prepaint.js',
     targets: [
-      { app: 'apptonomia', dest: 'js/prepaint.js' },
-      { app: 'apptonomia/doc/templates', dest: 'js/prepaint.js' },
+      { app: 'apptonomia', dest: 'assets/js/prepaint.js' },
+      { app: 'apptonomia/doc/templates', dest: 'assets/js/prepaint.js' },
       { app: 'calculia', dest: 'assets/js/prepaint.js' },
       { app: 'ludia', dest: 'assets/js/prepaint.js' },
       { app: 'memofun', dest: 'assets/js/prepaint.js' },
       { app: 'okeymoney', dest: 'assets/js/prepaint.js' },
       { app: 'routime', dest: 'assets/js/prepaint.js' },
-      { app: 'sinonimia', dest: 'js/prepaint.js' },
+      { app: 'sinonimia', dest: 'assets/js/prepaint.js' },
       { app: 'teclatlon', dest: 'assets/js/prepaint.js' }
     ]
   }

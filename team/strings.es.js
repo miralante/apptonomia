@@ -1,5 +1,5 @@
 /* Apptonomia — textos de la página de equipo (ES).
-   Registrados en el motor compartido (js/i18n.js). Las claves del marcado son
+   Registrados en el motor compartido (assets/js/i18n.js). Las claves del marcado son
    las rutas con punto, por ejemplo data-i18n="team.teamTitle". */
 window.App = window.App || {};
 if (window.App.i18n) {

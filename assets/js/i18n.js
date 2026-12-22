@@ -1,39 +1,32 @@
 /* ==========================================================================
-   {{DISPLAY_EN}} — internationalization core (window.App.i18n).
+   Apptonomia — internationalization core (window.App.i18n).
 
-   Load order on every page:
-     js/i18n.js -> strings.es.js -> strings.en.js -> the rest of the scripts.
+   Load order on every page that translates:
+     assets/js/i18n.js -> strings.es.js -> strings.en.js -> the rest of the scripts.
 
    Each strings.<locale>.js calls App.i18n.register(table, '<locale>') with a
-   nested table of English keys. Lookups use dotted keys ('home.title').
+   nested table of English keys. Lookups use dotted keys ('core.skipToContent').
 
-   Active locale: ?lang= in the URL (persisted), then the saved choice under
-   STORAGE_KEY, then the browser language, then DEFAULT_LOCALE. English is the
-   default and the fallback for a missing key.
+   Active locale: ?lang= in the URL, then the saved choice under STORAGE_KEY,
+   then the browser languages (the first one supported, scanning the whole
+   list), then DEFAULT_LOCALE. English is the default and the fallback for a
+   missing key (standard §2, decision 5).
 
-   A missing key returns '' (never the raw key, which would show up as
-   "home.title" in the page) and warns in the console.
-
-   Every key this app stores in localStorage starts with '{{SLUG}}:' so the
-   gear drawer's reset can clear them without touching anything else (never
-   localStorage.clear()).
+   The engine block below is the suite's canonical copy
+   (apptonomia/scripts/suite/i18n-core.js). The constants above it belong to
+   this app. Do not edit the block here: change the canonical file and sync.
    ========================================================================== */
-
 (function () {
   "use strict";
 
   window.App = window.App || {};
 
-  var STORAGE_KEY = "{{SLUG}}:locale";
+  var STORAGE_KEY = "apptonomia:locale";
   var DEFAULT_LOCALE = "en";
-  var TITLE_SUFFIX = " | {{DISPLAY_EN}}";
-
-  /* Built-in shell strings. strings.<locale>.js may override any of them:
-     register() deep-merges over this table. */
-  var DICT = {
-    es: {},
-    en: {}
-  };
+  var TITLE_SUFFIX = " | Apptonomia";
+  /* The landing has no structure/text split: every value is plain text. */
+  /* Built-in shell strings: none, the strings files register everything. */
+  var DICT = { es: {}, en: {} };
 
   /* Declared by the app for the shared engine (suite:i18n-core). */
   var SUPPORTED_LOCALES = ["es", "en"];

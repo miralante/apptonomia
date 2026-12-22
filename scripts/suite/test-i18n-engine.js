@@ -5,7 +5,7 @@
  *
  * By default it tests the canonical block. Set I18N_ENGINE_FILE to test an
  * app's copy instead, for example:
- *   I18N_ENGINE_FILE=../sinonimia/js/i18n.js node --test scripts/suite/test-i18n-engine.js
+ *   I18N_ENGINE_FILE=../sinonimia/assets/js/i18n.js node --test scripts/suite/test-i18n-engine.js
  */
 'use strict';
 

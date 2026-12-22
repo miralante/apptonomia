@@ -1,6 +1,6 @@
 /* Locale-picker configuration. A file, not an inline <script>: the CSP is
    `script-src 'self'`, which blocks inline scripts. Load it BEFORE
-   js/locale-picker.js.
+   assets/js/locale-picker.js.
 
    Every key the picker stores starts with '{{SLUG}}:' so the gear drawer's reset can clear it
    together with the rest of the app's data. `storageKey` matches

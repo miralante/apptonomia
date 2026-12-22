@@ -41,7 +41,7 @@ falta, no es uno de los cinco, o si no existe lo mínimo de su forma:
 | `deck-driven` | `decks/manifest.json` y la pantalla de estudio `tools/study/index.html` | `decks/`: una baraja JSON por fichero, sin código |
 | `shared-state` | `index.html` | un libro de estado compartido (`data.js` y `localStorage`) |
 | `single-purpose` | `index.html` | modos de práctica declarados en `data.js` |
-| `single-page` | `index.html` | un diccionario de datos (`js/data.*.js`) y una experiencia de búsqueda |
+| `single-page` | `index.html` | un diccionario de datos (`assets/js/data.*.js`) y una experiencia de búsqueda |
 
 El check solo comprueba lo mínimo. Lo que sigue (componentes compartidos, contratos de
 página y de pruebas) está en las secciones 3 y 4.
@@ -75,7 +75,7 @@ excepción, explicada abajo.
 Las excepciones (◐ y —) son de la app, no del tipo; cada una tiene su motivo:
 
 - **Respuesta y pista, en `single-page` y `multi-activity`.** `sinonimia` tiene
-  `js/feedback.js` y lo carga, pero el sync le envía solo `buttons` y `celebrate`: ningún
+  `assets/js/feedback.js` y lo carga, pero el sync le envía solo `buttons` y `celebrate`: ningún
   script de la app llama a las rondas de respuesta. `ludia` no es destino de `feedback.js`.
 - **Motor de logros, en `multi-activity`.** `calculia` y `routime` lo llevan; `ludia`
   no está en la lista de destinos.

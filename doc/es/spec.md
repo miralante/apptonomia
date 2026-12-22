@@ -18,7 +18,7 @@ Aloja dos cosas en un solo repo:
 1. **El portal público** en `https://apptonomia.uk/` — una tarjeta
    por app hermana, enlazando al dominio propio de esa app. Los
    metadatos SEO, Open Graph, JSON-LD `ItemList`, copy
-   multilingüe (`js/strings.es.js`, `js/strings.en.js`) y las
+   multilingüe (`assets/js/strings.es.js`, `assets/js/strings.en.js`) y las
    cabeceras HTTP de seguridad viven junto al plumbing entre
    proyectos.
 2. **El plumbing entre proyectos** — el meta-grafo en
@@ -104,7 +104,7 @@ se premia y con qué hitos. La política no cambia de una app a otra.
 
 1. **Estrellas.** Se gana una estrella al completar una actividad,
    baraja o ronda. Nunca se restan. El texto de progreso lo calcula
-   el motor común `js/stars-engine.js` (plantilla, sección B.6).
+   el motor común `assets/js/stars-engine.js` (plantilla, sección B.6).
 2. **Logros.** Son hitos calculados a partir del progreso guardado.
    Cada app define su propio catálogo. Un logro no es una segunda
    moneda ni obliga a hacer nada extra.
@@ -165,7 +165,7 @@ El portal envía:
   un selector manual como fallback.
 - El locale activo se refleja en `<html lang>` para los lectores
   de pantalla.
-- El copy de UI vive en `js/strings.<locale>.js`; **nunca** en
+- El copy de UI vive en `assets/js/strings.<locale>.js`; **nunca** en
   hardcoded dentro de `index.html` o `app.js`.
 - Ver [`i18n.md`](i18n.md) para la receta para añadir un tercer
   locale.

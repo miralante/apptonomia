@@ -49,7 +49,7 @@ location.
 | **Per-sibling product, audience, accessibility, architecture, i18n, catalogue, roadmap** | Each sibling's own `CLAUDE.md` (linked from §A.1.1 below) |
 | Metaproject plumbing (sync script, meta-graph, landing) | This file + `scripts/sync-graphify-skill.js` |
 | Shared blocks copied into the apps (shared header and footer, answer round, reward screen, engines) | [`doc/en/shared-blocks.md`](doc/en/shared-blocks.md) ↔ [`doc/es/bloques-compartidos.md`](doc/es/bloques-compartidos.md) |
-| Public landing (SEO, Open Graph, JSON-LD `ItemList`, multilingual copy) | This repo's `index.html`, `js/strings.es.js`, `js/strings.en.js` |
+| Public landing (SEO, Open Graph, JSON-LD `ItemList`, multilingual copy) | This repo's `index.html`, `assets/js/strings.es.js`, `assets/js/strings.en.js` |
 | **Suite compliance checklist** (UNE 153101, WCAG AA with AAA where feasible, public-facing wording "usuario/persona tipo", settings/data-reset, landing typography) | [`doc/en/guia-de-cumplimiento.md`](doc/en/guia-de-cumplimiento.md) → [`doc/es/guia-de-cumplimiento.md`](doc/es/guia-de-cumplimiento.md) |
 | **Pedagogical guide for creating learning elements across the suite** | [`doc/en/creating-elements-guide.md`](doc/en/creating-elements-guide.md) ↔ [`doc/es/guia-crear-elementos.md`](doc/es/guia-crear-elementos.md) |
 | **Creating a new sibling** (required files, scripts, doc tree, sw.js cache contract) | [`doc/en/crear-app.md`](doc/en/crear-app.md) → [`doc/es/crear-app.md`](doc/es/crear-app.md) |
@@ -173,7 +173,7 @@ siblings' `sw.js`.
 
 - **Project language: English (`en`).** Code, identifiers, comments, commit messages and dictionary keys are in English. `en` is the default UI language and the fallback when a key is missing.
 - **Content language: Spanish (`es`).** Spanish is the source of truth for the landing copy and the suite's documents; the English version must keep parity with it.
-- **UI**: multilingual. Every visible string exists in both `es` and `en`, lives in `js/strings.<locale>.js` and is never hardcoded in `index.html` or `app.js`.
+- **UI**: multilingual. Every visible string exists in both `es` and `en`, lives in `assets/js/strings.<locale>.js` and is never hardcoded in `index.html` or `app.js`.
 - **Product changes apply to all locales by default**: never ship a change that exists in one language only.
 - Full policy: [`doc/en/i18n.md`](doc/en/i18n.md) ↔ [`doc/es/i18n.md`](doc/es/i18n.md).
 
@@ -350,7 +350,7 @@ reported as done. Report only the checks you actually ran (§A.2.3).
 | If the change… | Then, before reporting it done |
 |---|---|
 | touches any script or source file of the metaproject | run `npm run lint:suite` from this folder and the checks that cover the file; read the diff once more |
-| changes the landing (`index.html`, `js/strings.*.js`, SEO meta, the JSON-LD suite list) | run `npm run lint`, `npm run lint:markup` and `npm run test:ui`; keep the locale parity (§B.2) |
+| changes the landing (`index.html`, `assets/js/strings.*.js`, SEO meta, the JSON-LD suite list) | run `npm run lint`, `npm run lint:markup` and `npm run test:ui`; keep the locale parity (§B.2) |
 | changes a file of the canonical kit (`scripts/suite/`) or a file copied into the siblings | edit the canonical file and run its sync script; never edit a copy by hand |
 | changes behaviour, a rule or the data format | update the canonical doc first (spec or technical, both languages), then the code; never write the rule into this file |
 | adds, moves or renames a file, folder or script | update the links that point to it and the Scripts layout if a script moved |
@@ -377,9 +377,9 @@ reported as done. Report only the checks you actually ran (§A.2.3).
 > `https://apptonomia.uk/` — `index.html` here is the portal page users
 > see first, with one card per sibling linking out to its own domain.
 > SEO metadata, Open Graph, JSON-LD `ItemList`, and the multilingual
-> landing copy (`js/strings.es.js`, `js/strings.en.js`) live alongside
+> landing copy (`assets/js/strings.es.js`, `assets/js/strings.en.js`) live alongside
 > the cross-project plumbing. Edits to this repo's landing
-> (`index.html`, `js/strings.*.js`, SEO meta, the JSON-LD suite list)
+> (`index.html`, `assets/js/strings.*.js`, SEO meta, the JSON-LD suite list)
 > are in scope here, but they must not bleed into the siblings: the
 > landing links out to each sibling's domain, it doesn't ship their
 > code. If the user names a sibling project ("calculia", "memofun", …)

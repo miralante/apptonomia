@@ -44,11 +44,11 @@ blocks with a canonical source are compared.
 | **reward-screen** (stars and summary) | `scripts/suite/reward-screen.js` and `.css` (marked blocks) | same as answer-round | `scripts/suite/sync-suite-blocks.js` |
 | **celebrate** (achievement screen: congratulation, "Ya tienes X · A por las Y", button "A por más"; shown in the page, not as a layer; no timer, no end screen) | `scripts/suite/celebrate.js` and `.css` (marked blocks) | same as answer-round; also the new-app template's `assets/css/suite-base.css` | `scripts/suite/sync-suite-blocks.js` |
 | **screen-body** (the body of a screen: a column at full width; the gap comes from the app's own `.stack`) | `scripts/suite/screen-body.css` (marked block) | the app's shared stylesheet; not the new-app template | `scripts/suite/sync-suite-blocks.js` |
-| **carousel** (explanation carousel: card, ← and → arrows, wiring) | `scripts/suite/carousel.css` (marked block) and `scripts/suite/carousel.js` (whole file) | calculia (`assets/css/components.css`, `assets/js/carousel.js`); the template (`assets/css/suite-base.css`, `js/carousel.js`) | `scripts/suite/sync-suite-blocks.js` (CSS) and `scripts/suite/sync-whole-files.js` (JS) |
-| **recall-card** (one question, the answer hidden until revealed; ← and → or swipe; `App.utils.recallCard`) | `scripts/suite/recall-card.css` (marked block) and `scripts/suite/recall-card.js` (whole file) | the template only (`assets/css/suite-base.css`, `js/recall-card.js`); sibling apps are not targets yet | `scripts/suite/sync-suite-blocks.js` (CSS) and `scripts/suite/sync-whole-files.js` (JS) |
-| **stars-engine** (`window.MiralanteStars`) | `scripts/suite/stars-engine.js` (whole file) | `assets/js/stars-engine.js` (sinonimia: `js/stars-engine.js`). Targets: calculia, memofun, routime, sinonimia, teclatlon, the scaffold | `scripts/suite/sync-stars-engine.js` |
+| **carousel** (explanation carousel: card, ← and → arrows, wiring) | `scripts/suite/carousel.css` (marked block) and `scripts/suite/carousel.js` (whole file) | calculia (`assets/css/components.css`, `assets/js/carousel.js`); the template (`assets/css/suite-base.css`, `assets/js/carousel.js`) | `scripts/suite/sync-suite-blocks.js` (CSS) and `scripts/suite/sync-whole-files.js` (JS) |
+| **recall-card** (one question, the answer hidden until revealed; ← and → or swipe; `App.utils.recallCard`) | `scripts/suite/recall-card.css` (marked block) and `scripts/suite/recall-card.js` (whole file) | the template only (`assets/css/suite-base.css`, `assets/js/recall-card.js`); sibling apps are not targets yet | `scripts/suite/sync-suite-blocks.js` (CSS) and `scripts/suite/sync-whole-files.js` (JS) |
+| **stars-engine** (`window.MiralanteStars`) | `scripts/suite/stars-engine.js` (whole file) | `assets/js/stars-engine.js` (sinonimia: `assets/js/stars-engine.js`). Targets: calculia, memofun, routime, sinonimia, teclatlon, the scaffold | `scripts/suite/sync-stars-engine.js` |
 | **achievements-engine** (`window.ApptonomiaAchievements`) | `scripts/suite/achievements-engine.js` (whole file) | `assets/js/achievements-engine.js`. Targets: calculia, okeymoney, memofun, routime, teclatlon, the scaffold | `scripts/suite/sync-achievements-engine.js` |
-| **shuffle-engine** (`App.shuffle`: the one shuffle of the suite, for the questions of a round, the options of a question and the draw of a battery; `keepOrder` is the only opt-out) | `scripts/suite/shuffle-engine.js` (whole file) | `assets/js/shuffle-engine.js` (calculia, which loads it before its test engine). Targets: calculia, the scaffold (`js/shuffle-engine.js`); the other apps are not targets yet | `scripts/suite/sync-whole-files.js` |
+| **shuffle-engine** (`App.shuffle`: the one shuffle of the suite, for the questions of a round, the options of a question and the draw of a battery; `keepOrder` is the only opt-out) | `scripts/suite/shuffle-engine.js` (whole file) | `assets/js/shuffle-engine.js` (calculia, which loads it before its test engine). Targets: calculia, the scaffold (`assets/js/shuffle-engine.js`); the other apps are not targets yet | `scripts/suite/sync-whole-files.js` |
 
 Two kinds of copy exist:
 
@@ -250,7 +250,7 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   header moves it into the instruction row when that screen shows, and it is hidden with the
   screen. An instruction block on an info, error or celebration page is forbidden. teclatlon
   does not use the screen mark: it takes each screen's instruction to the header with its own
-  code (`js/core.js`).
+  code (`assets/js/core.js`).
 
 ## Adding an app
 

@@ -20,15 +20,15 @@ const { APPS: TEST_KIT_APPS, render404: renderCanonical404 } = require('./sync-s
 
 // Paths for suite-chrome (the shared header AND footer component).
 const CHROME = {
-  apptonomia: ['js/suite-chrome.js', 'css/styles.css'],
+  apptonomia: ['assets/js/suite-chrome.js', 'css/styles.css'],
   calculia: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
   ludia: ['assets/js/suite-chrome.js', 'assets/css/styles.css'],
   memofun: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
   okeymoney: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
   routime: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
-  sinonimia: ['js/suite-chrome.js', 'assets/css/styles.css'],
+  sinonimia: ['assets/js/suite-chrome.js', 'assets/css/styles.css'],
   teclatlon: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
-  template: ['js/suite-chrome.js', 'assets/css/styles.css'],
+  template: ['assets/js/suite-chrome.js', 'assets/css/styles.css'],
 };
 
 // The rest of the canonical, synchronized suite kit, by app.
@@ -49,19 +49,19 @@ const FEEDBACK = {
   memofun: ['assets/js/feedback.js', 'assets/css/components.css'],
   okeymoney: ['assets/js/feedback.js', 'assets/css/components.css'],
   routime: ['assets/js/feedback.js', 'assets/css/components.css'],
-  sinonimia: ['js/feedback.js', 'assets/css/styles.css'],
+  sinonimia: ['assets/js/feedback.js', 'assets/css/styles.css'],
   teclatlon: ['assets/js/feedback.js', 'assets/css/components.css'],
-  template: ['js/feedback.js', 'assets/css/suite-base.css'],
+  template: ['assets/js/feedback.js', 'assets/css/suite-base.css'],
 };
 const STARS = {
   calculia: 'assets/js/stars-engine.js', memofun: 'assets/js/stars-engine.js',
-  routime: 'assets/js/stars-engine.js', sinonimia: 'js/stars-engine.js',
-  teclatlon: 'assets/js/stars-engine.js', template: 'js/stars-engine.js',
+  routime: 'assets/js/stars-engine.js', sinonimia: 'assets/js/stars-engine.js',
+  teclatlon: 'assets/js/stars-engine.js', template: 'assets/js/stars-engine.js',
 };
 const ACHIEVEMENTS = {
   calculia: 'assets/js/achievements-engine.js', okeymoney: 'assets/js/achievements-engine.js',
   memofun: 'assets/js/achievements-engine.js', routime: 'assets/js/achievements-engine.js',
-  teclatlon: 'assets/js/achievements-engine.js', template: 'js/achievements-engine.js',
+  teclatlon: 'assets/js/achievements-engine.js', template: 'assets/js/achievements-engine.js',
 };
 
 function eolFree(text) { return text.replace(/\r\n/g, '\n'); }
@@ -165,7 +165,7 @@ function check(root, project) {
     if (spec) {
       const pickerScript = spec.scripts.find((src) => /locale-picker\.js$/.test(src));
       const pickerCss = spec.css.find((href) => /locale-picker\.css$/.test(href));
-      if (pickerScript) compareFile(root, pickerScript.replace(/^\//, ''), 'doc/templates/js/locale-picker.js', 'shared language picker', problems);
+      if (pickerScript) compareFile(root, pickerScript.replace(/^\//, ''), 'doc/templates/assets/js/locale-picker.js', 'shared language picker', problems);
       if (pickerCss) compareFile(root, pickerCss.replace(/^\//, ''), 'doc/templates/assets/css/locale-picker.css', 'shared language picker styles', problems);
     }
     const expected404 = render404(project);

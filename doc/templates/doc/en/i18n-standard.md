@@ -10,7 +10,7 @@ and its declared deviations.
 
 Sources of truth:
 
-- Shared engine: [`scripts/suite/i18n-core.js`](../../../../scripts/suite/i18n-core.js). Copied into each app as `assets/js/i18n.js` (`js/i18n.js` in Sinonimia and the landing). Its `suite:i18n-core` block is identical in all nine copies, the landing included (see Annex A).
+- Shared engine: [`scripts/suite/i18n-core.js`](../../../../scripts/suite/i18n-core.js). Copied into each app as `assets/js/i18n.js` (`assets/js/i18n.js` in Sinonimia and the landing). Its `suite:i18n-core` block is identical in all nine copies, the landing included (see Annex A).
 - Shared checker: [`scripts/suite/check-i18n.js`](../../../../scripts/suite/check-i18n.js). Copied into each app as `scripts/checks/i18n.js`.
 - Modification lock: `scripts/checks/i18n-doc.lock.json` and `scripts/suite/check-suite-i18n-doc.js`.
 
@@ -36,7 +36,7 @@ The engine resolves the active locale in this order. The first valid value wins:
 4. **Browser language**: the browser's list of languages (`navigator.languages`), scanned in its order. The first entry whose two-letter prefix is supported wins; a list such as `fr-FR, es-ES` gets Spanish (decision 5).
 5. **`DEFAULT_LOCALE`** (`en`).
 
-`setLocale(loc)` stores the preference. It then reloads the page, unless the page has registered `window.LocalePicker.onChange`; in that case the app repaints in place and must not reload, because a reload would read the URL and not the saved preference.
+`setLocale(loc)` stores the preference. It then reloads the page, unless the page has registered a repaint with `window.LocalePicker.repaint(fn)`; in that case the picker repaints in place and must not reload, because a reload would read the URL and not the saved preference. The shared picker (`locale-picker.js`) does the common part of every in-place change: it sets `<html lang>`, calls `App.i18n.apply()`, updates `?lang=` in the address bar only when it is already there, runs each registered `fn(locale)`, and closes the settings drawer. A page registers its repaint after `DOMContentLoaded`, because the picker is deferred. A page with no dynamic text registers an empty function.
 
 ## 3. Storage
 
@@ -72,13 +72,13 @@ The engine resolves the active locale in this order. The first valid value wins:
 
 - **Default content in HTML is Spanish** (the source of truth). The page reads correctly before scripts run, and `apply()` overwrites it on startup.
 - **Attributes.** `data-i18n` sets text, `data-i18n-aria` sets `aria-label`, `data-i18n-meta` sets the `content` of a meta element, and the `data-i18n-title` key on the root `<html>` element sets the document title followed by `TITLE_SUFFIX`. `placeholder` on inputs and textareas is not covered by `apply()` and is set in JavaScript.
-- **Pre-paint.** An inline script in `<head>` sets `<html lang>` before any stylesheet loads, so the first paint is already in the right language. Every app with a visible selector has one.
+- **Pre-paint.** A synchronous script in `<head>`, `prepaint.js`, sets `<html lang>` before any stylesheet loads, so the first paint is already in the right language. It is an external file because the CSP forbids inline scripts. Every app with a visible selector has one.
 - **Load order is mandatory:** engine (`assets/js/i18n.js`), then every registered strings file, then `data.js`, then `app.js`. Use synchronous `<script>` tags only. Do not use `document.write`, because its scripts run after the first render and `t()` would return keys.
 - **Loading.** All locale files of a scope load synchronously. Conditional loading of only the active locale is allowed, but the guide must say so, because the fallback and the selector need the other locale to exist.
 
 ## 7. Language selector
 
-- The selector is the shared `locale-picker` component. It is mounted in `.suite-controls` of the header. The page contains no hand-written language buttons.
+- The selector is the shared `locale-picker` component. It lives as the first row of the header's ⚙️ settings drawer (`languageInDrawer: true`); the header has no language buttons. The page contains no hand-written language buttons.
 - The selector lists the locales from `SUPPORTED_LOCALES`. Each option shows the **language name in that language** (Español, English). A flag may be added, but a flag alone is not a label, because a flag names a country and not a language.
 - The page must expose `App.i18n.locale()` and `setLocale()`. Without them the selector changes its label and translates nothing.
 
@@ -144,16 +144,16 @@ Verified against the code and the guides on 2026-12-17. The shared engine block 
 
 | App | Engine block | Storage key | Default | `test:i18n` in `lint` | Guide | Known deviations |
 |---|---|---|---|---|---|---|
-| Apptonomia (landing) | shared, in `js/i18n.js` (its constants sit above the block). Pre-paint in `js/prepaint.js`, at the end of the body | `apptonomia:locale` | `en` | yes (`test:i18n`, `--html`) | `doc/*/i18n.md` | the pre-paint pass runs at the end of the body, not in the head, so the head holds no translation code. The team and project pages use the same engine (Decision 4) |
+| Apptonomia (landing) | shared, in `assets/js/i18n.js` (its constants sit above the block). Pre-paint in `assets/js/prepaint.js`, in the head, before the stylesheets and the engine | `apptonomia:locale` | `en` | yes (`test:i18n`, `--html`) | `doc/*/i18n.md` | the pre-paint runs in the head, as in every app of the suite, so the first paint is already translated. The team, project and dev pages use the same engine (Decision 4) |
 | Calculia | shared | `calculia:locale` | `en` | yes | `doc/*/i18n.md` | see Annex B |
 | Ludia | shared | `ludia:locale` | `en` | yes (added 2026-12-17) | `doc/*/i18n.md` | guide in the §12 order (sections 0–10 present); the file is lowercase, unlike the other apps |
 | Memofun | shared | `memofun:locale` | `en` | yes | `doc/*/i18n.md` | guide in the §12 order (formats in §6, binary spots in §8); deck content is not in the parity rule (declared in its CLAUDE.md) |
 | Okeymoney | shared | `okeymoney:locale` | `en` | yes | `doc/*/i18n.md` | the guide's selector table shows a flag next to each language name (§7 prefers names); the currency is euro only (declared) |
 | Routime | shared | `routime:locale` | `en` | yes | `doc/*/i18n.md` | none found in this pass |
-| Sinonimia | shared | `sinonimia:locale` (migrated from `sinonimia-idioma`, 2026-12-17) | `en` | yes | `doc/*/i18n.md` | the reading settings live under `sinonimia:accessibility` (migrated from `sinonimia-idioma:accessibility`); the guide is a how-to for adding languages, not an architecture reference |
-| Teclatlon | shared | `teclatlon:locale` | `en` | yes | `doc/*/i18n.md` | pre-paint is `assets/js/gate.js`, an external script in `<head>` (the guide documents it) |
+| Sinonimia | shared | `sinonimia:locale` (the language; the reading settings live under `sinonimia:accessibility`). The old keys `sinonimia-idioma` and `sinonimia-idioma:accessibility` are migrated once (see Annex A) | `en` | yes | `doc/*/i18n.md` | the guide is a how-to for adding languages, not an architecture reference. Its text still names the old keys until it is reviewed (held, see Annex A) |
+| Teclatlon | shared | `teclatlon:locale` | `en` | yes | `doc/*/i18n.md` | pre-paint is `assets/js/prepaint.js`, in `<head>`; `assets/js/gate.js` is the device gate, not the language (the guide documents it) |
 
-**Sinonimia's key was renamed** from `sinonimia-idioma` to `sinonimia:locale`. A one-time migration in `js/i18n.js` and `js/bootstrap-i18n.js` copies the saved value to the new key and removes the old one. Pages that read the key without running the migration (`about/`, the 404 page) read the new key and fall back to the old one. The reading settings moved the same way, from `sinonimia-idioma:accessibility` to `sinonimia:accessibility`, in `js/locale-picker-config.js`, which loads on every page. Covered by test `22a` in its `tests/app.spec.js`.
+**Sinonimia's keys follow the standard.** It stores the language under `sinonimia:locale` and the reading settings under `sinonimia:accessibility`, in `assets/js/i18n.js`, `assets/js/locale-picker-config.js`, `assets/js/app.js`, `assets/js/notfound-page.js`, `about/about.js` and `index.html`. The earlier keys `sinonimia-idioma` and `sinonimia-idioma:accessibility` are copied once to the new keys and then deleted: `assets/js/i18n.js` and `assets/js/locale-picker-config.js` run that migration, and `about/about.js` reads the old key as a fallback because it loads before them. The reset prefix stays `sinonimia`, which covers both the new keys and the progress keys (`sinonimia-…`).
 
 ## Annex B. Drift between the guides and the code
 
@@ -173,6 +173,6 @@ Found while writing this standard, and corrected in each guide on 2026-12-17. Ke
 
 1. **Where the catalogue lives.** Resolved: `SUPPORTED_LOCALES`, `LOCALE_TAGS` and `NATIVE_NAMES` are declared by each app above the shared engine block. Adding a language touches each app's constants, not the shared block.
 2. **Landing default.** Resolved: the landing behaves like the rest of the suite. Default `en`, the choice is stored under `apptonomia:locale`, and the browser language is detected. No declared exception.
-3. **Sinonimia keys.** Resolved: the language moved to `sinonimia:locale` and the reading settings to `sinonimia:accessibility` (Annex A). Both migrations run once on load.
-4. **Landing engine.** Resolved: the landing runs on the shared engine (`js/i18n.js`, the canonical block plus its own constants). Its own `App.i18n` and `js/bootstrap.js` are gone; the engine's `locale()` resolves the language. The team and project pages use the same engine too: the team page registers its `team.*` keys, and the project page nests its strings for `register`.
+3. **Sinonimia keys.** Closed: the language is stored under `sinonimia:locale`, with a one-time migration from `sinonimia-idioma` (Annex A). The guides name the old keys only in that migration sentence.
+4. **Landing engine.** Resolved: the landing runs on the shared engine (`assets/js/i18n.js`, the canonical block plus its own constants). Its own `App.i18n` and `assets/js/bootstrap.js` are gone; the engine's `locale()` resolves the language. The team and project pages use the same engine too: the team page registers its `team.*` keys, and the project page nests its strings for `register`.
 5. **Browser language list.** Resolved: every copy of the detection scans the whole `navigator.languages` list in its order, and the first supported prefix wins. The engine block, the shared picker, the landing, the team and project pages, and the app-level detection of Ludia and Teclatlon all follow the rule. A visitor whose list is `fr-FR, es-ES` gets Spanish.

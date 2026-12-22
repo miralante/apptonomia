@@ -30,7 +30,7 @@ redistributed with this app; they may not be sold on their own.
 (Keep this section if the sibling ships user-authored lexicon,
 illustrative examples, or similar content intended to be reusable.)
 
-The content under `js/data.<lang>.js` (or the per-language shard
+The content under `assets/js/data.<lang>.js` (or the per-language shard
 files listed in the manifest, when the dataset is sharded) is licensed
 under the **Creative Commons Attribution-ShareAlike 4.0 license
 (CC BY-SA 4.0)**, separate from the GNU AGPL v3.0 license above.

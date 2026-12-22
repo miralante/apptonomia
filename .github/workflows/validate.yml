@@ -53,9 +53,9 @@ jobs:
     name: forbidden-terms scan
     # Enforces spec.md §4 ("Mandatory rule: zero mentions in the
     # user-facing product") across the public landing: index.html,
-    # js/*.js, and about/privacidad.html. Mirrors the FORBIDDEN_TERMS
+    # assets/js/*.js, and about/privacidad.html. Mirrors the FORBIDDEN_TERMS
     # blocklist in calculia/okeymoney/teclatlon/scripts/checks/check.js and
-    # sinonimia/scripts/validar.js (where js/data.*.js is excluded —
+    # sinonimia/scripts/validar.js (where assets/js/data.*.js is excluded —
     # dictionary entries may legitimately name a real bureaucratic
     # concept; apptonomia ships no dictionary, so no such exception
     # applies). Runs in its own job so it can fail fast on a copy

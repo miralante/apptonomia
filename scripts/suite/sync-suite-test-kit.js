@@ -12,6 +12,8 @@
 //   404-page.html      -> <app>/404.html                  (rendered with the app's values)
 //   celebration-page.html -> <app>/celebration/index.html (rendered with the app's values)
 //   picker-smoke.js    -> <app>/scripts/browser/picker-smoke.js (whole file, copied as is)
+//   check-config.js    -> <app>/scripts/checks/check-config.js (whole file, copied as is)
+//   check-secrets.js   -> <app>/scripts/checks/check-secrets.js (whole file, copied as is; the one secret scanner of the siblings)
 //
 // The 404 page is rendered, not copied: every app has its own stylesheets,
 // its own scripts and its own name, and those live in the table below.
@@ -40,7 +42,7 @@ const APPS = [
     app: 'apptonomia',
     name: 'Apptonomia',
     css: ['/css/styles.css', '/assets/css/locale-picker.css'],
-    scripts: ['/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
+    scripts: ['/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-mark="🌱" data-suite-name="Apptonomia"',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}" data-suite-contact="hello@apptonomia.uk"`,
     back: 'Volver al portal'
@@ -105,7 +107,7 @@ const APPS = [
     app: 'sinonimia',
     name: 'Sinonimia',
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/styles.css', '/assets/css/locale-picker.css'],
-    scripts: ['/js/sw-register.js', '/js/suite-chrome.js', '/js/locale-picker-config.js', '/js/locale-picker.js'],
+    scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ` data-suite-logo="/assets/img/logo.svg" data-suite-name="Sinonimia" data-suite-byline data-suite-portal="${PORTAL}"`,
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}" data-suite-contact="hello@apptonomia.uk"`,
     back: 'Volver a Sinonimia'
@@ -131,8 +133,8 @@ const APPS = [
     app: 'apptonomia/doc/templates',
     name: '{{DISPLAY_ES}}',
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/components.css', '/assets/css/styles.css', '/assets/css/locale-picker.css'],
-    scripts: ['/js/i18n.js', '/strings.es.js', '/strings.en.js', '/js/suite-chrome.js',
-      '/js/locale-picker-config.js', '/js/locale-picker.js'],
+    scripts: ['/assets/js/i18n.js', '/strings.es.js', '/strings.en.js', '/assets/js/suite-chrome.js',
+      '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline data-suite-name="{{DISPLAY_ES}}"',
     footer: ' data-suite-base="/"',
     back: 'Ir a la página principal'
@@ -237,6 +239,7 @@ function targetsOf(app) {
      (which requires it) stays out of the portal; it is checked by scripts/checks/check.js. */
   if (app !== 'apptonomia') {
     targets.push({ rel: path.join(app, 'scripts', 'checks', 'check-config.js'), canonical: 'check-config.js' });
+    targets.push({ rel: path.join(app, 'scripts', 'checks', 'check-secrets.js'), canonical: 'check-secrets.js' });
   }
   const spec = APPS.find((entry) => entry.app === app);
   if (spec) {
@@ -245,8 +248,8 @@ function targetsOf(app) {
     if (pickerScript && pickerCss) {
       targets.push({
         rel: path.join(app, pickerScript.replace(/^\//, '')),
-        canonical: path.join('doc', 'templates', 'js', 'locale-picker.js'),
-        source: path.join(SUITE_ROOT, 'apptonomia', 'doc', 'templates', 'js', 'locale-picker.js')
+        canonical: path.join('doc', 'templates', 'assets', 'js', 'locale-picker.js'),
+        source: path.join(SUITE_ROOT, 'apptonomia', 'doc', 'templates', 'assets', 'js', 'locale-picker.js')
       });
       targets.push({
         rel: path.join(app, pickerCss.replace(/^\//, '')),
@@ -254,6 +257,11 @@ function targetsOf(app) {
         source: path.join(SUITE_ROOT, 'apptonomia', 'doc', 'templates', 'assets', 'css', 'locale-picker.css')
       });
     }
+      targets.push({
+        rel: path.join(app, 'assets', 'js', 'locale-settings.js'),
+        canonical: path.join('doc', 'templates', 'assets', 'js', 'locale-settings.js'),
+        source: path.join(SUITE_ROOT, 'apptonomia', 'doc', 'templates', 'assets', 'js', 'locale-settings.js')
+      });
   }
   return targets;
 }

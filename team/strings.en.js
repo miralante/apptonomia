@@ -1,5 +1,5 @@
 /* Apptonomia — team page texts (EN).
-   Registered in the shared engine (js/i18n.js). The markup keys are the dotted
+   Registered in the shared engine (assets/js/i18n.js). The markup keys are the dotted
    paths, for example data-i18n="team.teamTitle". Same keys as strings.es.js. */
 window.App = window.App || {};
 if (window.App.i18n) {

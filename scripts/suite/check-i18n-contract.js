@@ -25,7 +25,7 @@ const BEGIN = '/* suite:i18n-core:begin */';
 const CONTRACT = ['STORAGE_KEY', 'DEFAULT_LOCALE', 'TITLE_SUFFIX', 'DICT', 'SUPPORTED_LOCALES', 'LOCALE_TAGS', 'NATIVE_NAMES'];
 const MIN_COPIES = 9; // apptonomia, its template and the seven siblings' i18n copies
 // apptonomia and its template have no suite-sync manifest; they are checked by path.
-const APPTONOMIA_COPIES = ['js/i18n.js', 'doc/templates/js/i18n.js'];
+const APPTONOMIA_COPIES = ['assets/js/i18n.js', 'doc/templates/assets/js/i18n.js'];
 
 // Returns the list of contract problems in one copy's text (empty when it is fine).
 function contractProblems(text) {

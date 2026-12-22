@@ -62,7 +62,7 @@ suite. The plumbing surfaces are:
 | `graphify-out-meta/graph.html` | Visual rendering of the meta-graph. |
 | `CLAUDE.md` (How to work here + Suite-wide rules) | Operational handbook + suite-wide policies. |
 | `doc/` | This folder: bilingual docs, suite compliance, new-app recipe, file templates. |
-| `js/strings.<locale>.js` | Landing UI copy in es + en. |
+| `assets/js/strings.<locale>.js` | Landing UI copy in es + en. |
 | `index.html` | The landing itself. |
 | `_headers` | HTTP security headers (CSP, HSTS, Permissions-Policy, immutable cache for fonts/CSS). |
 | `wrangler.toml` | Cloudflare Workers + static assets config. |

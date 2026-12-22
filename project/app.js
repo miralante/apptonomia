@@ -4,7 +4,7 @@
    de slide y selector de idioma (es/en) sobre los strings declarados en
    strings.es.js / strings.en.js. Sin dependencias, accesible por diseño.
 
-   Idioma: el motor compartido (js/i18n.js, window.App.i18n) resuelve el
+   Idioma: el motor compartido (assets/js/i18n.js, window.App.i18n) resuelve el
    idioma y traduce data-i18n / data-i18n-aria / data-i18n-meta. Este
    script solo repinta el deck cuando se cambia el idioma desde el cajón.
    - Sin frameworks, sin librerías.
@@ -14,7 +14,7 @@
   'use strict';
 
   // ---------------------------------------------------------------------
-  // i18n: the shared engine (js/i18n.js) resolves the locale and translates
+  // i18n: the shared engine (assets/js/i18n.js) resolves the locale and translates
   // the page. This script only repaints in place when the reader changes it
   // from the drawer (see LocalePicker.onChange below).
   // ---------------------------------------------------------------------
@@ -114,8 +114,10 @@
   /* The drawer's picker saves the choice (App.i18n.setLocale) and then calls
      this hook. The engine does not reload the page when the hook exists, so the
      deck is repainted here and keeps its slide position. */
-  window.LocalePicker = window.LocalePicker || {};
-  window.LocalePicker.onChange = repaint;
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
+    window.LocalePicker.repaint(repaint);
+  });
 
   // ---------------------------------------------------------------------
   // Botones prev / next / print

@@ -53,10 +53,10 @@ const APPS = [
   { app: 'okeymoney', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'routime', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'teclatlon', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
-  { app: 'sinonimia', js: 'js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'sinonimia', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'ludia', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
-  { app: 'apptonomia/doc/templates', js: 'js/i18n.js', css: null, only: ['i18n-core'] },
-  { app: 'apptonomia', js: 'js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'apptonomia/doc/templates', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
+  { app: 'apptonomia', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
   { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
   { app: 'okeymoney', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
@@ -66,10 +66,10 @@ const APPS = [
   { app: 'teclatlon', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
   // sinonimia has no answer round or reward screen: it carries only the achievement
   // screen (celebrate), for the sentence star. Its own i18n, so no other block.
-  { app: 'sinonimia', js: 'js/feedback.js', css: 'assets/css/styles.css', only: ['buttons', 'celebrate'] },
+  { app: 'sinonimia', js: 'assets/js/feedback.js', css: 'assets/css/styles.css', only: ['buttons', 'celebrate'] },
   // The scaffold for new apps: its JS carries every block; its stylesheet only the
   // achievement screen (celebrate), the one component a new app starts with.
-  { app: 'apptonomia/doc/templates', js: 'js/feedback.js', css: null, only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate'] },
+  { app: 'apptonomia/doc/templates', js: 'assets/js/feedback.js', css: null, only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate'] },
   { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['celebrate', 'answer-round', 'carousel', 'recall-card'] },
   // The scaffold's shared components, as the apps carry them in components.css: the screen
   // body and menu, and the closing screen's styles. Not in TEMPLATE_BLOCKS: an app keeps its own copy.

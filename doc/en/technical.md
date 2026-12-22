@@ -18,9 +18,9 @@ apptonomia/
 ├── _headers                         ← Cloudflare HTTP security headers
 ├── wrangler.toml                    ← Cloudflare Workers + static-assets config
 ├── 404.html                         ← Cloudflare fallback for unmatched paths
-├── js/
+├── assets/js/
 │   ├── i18n.js                      ← Shared i18n engine (window.App.i18n)
-│   ├── prepaint.js                  ← Pre-paint translation pass, end of <body>
+│   ├── prepaint.js                  ← Pre-paint translation pass, in <head>
 │   ├── script.js                    ← Landing behaviour on top of the engine
 │   ├── strings.es.js                ← es UI copy
 │   └── strings.en.js                ← en UI copy
@@ -64,32 +64,32 @@ apptonomia/
 
 - The `<head>` with the SEO metadata, Open Graph, Twitter Card,
   JSON-LD `ItemList`, canonical URL and the `<html lang>` tag.
-- The shared i18n engine (`js/i18n.js`), loaded before the strings
+- The shared i18n engine (`assets/js/i18n.js`), loaded before the strings
   files. It resolves the locale: `?lang=`, then the stored choice,
   then the browser languages (the first supported one, scanning the
   whole list), then `en`.
-- The pre-paint `<script>` (`js/prepaint.js`), at the end of the
-  body, which sets `<html lang>` and applies the translations while
-  the body is parsed.
-- The landing `<script>` (`js/script.js`), which handles the
+- The pre-paint `<script>` (`assets/js/prepaint.js`), in the `<head>`,
+  before the stylesheets and the engine. It sets `<html lang>` and the
+  page title before the first paint; the engine translates the text when it loads.
+- The landing `<script>` (`assets/js/script.js`), which handles the
   in-place language change from the picker, the footer injector and
   the back-forward cache reload.
 - The `<body>` with the six cards, each rendered from a data
   attribute that maps to the active locale's `strings.<locale>.js`.
 
 The landing does **not** render content from a database. Every
-piece of UI text lives in `js/strings.<locale>.js`, and the
+piece of UI text lives in `assets/js/strings.<locale>.js`, and the
 landing is a pure static file.
 
 ### 2.1 i18n engine
 
-The landing uses the suite's shared engine. Its `js/i18n.js` is the
+The landing uses the suite's shared engine. Its `assets/js/i18n.js` is the
 canonical block (`scripts/suite/i18n-core.js`) with the landing's
 constants above it. The locale resolution is the engine's
 (`apptonomia/doc/en/i18n.md` §2), and it is the same in every app:
 
 ```js
-// Pseudo-code, the engine's detect() in js/i18n.js is canonical.
+// Pseudo-code, the engine's detect() in assets/js/i18n.js is canonical.
 function detect(navigatorLanguages, supported, fallback) {
   for (const lang of navigatorLanguages || []) {
     const base = lang.toLowerCase().split(/[-_]/)[0];
@@ -101,7 +101,7 @@ function detect(navigatorLanguages, supported, fallback) {
 
 The choice is stored under `apptonomia:locale`, and the page reads
 it on the next visit. Changing the language re-applies the page in
-place (`window.LocalePicker.onChange` in `js/script.js`), so no
+place (`window.LocalePicker.repaint(fn)` in `assets/js/script.js`), so no
 reload is needed.
 
 ---
@@ -247,13 +247,13 @@ have been refreshed).
 
 ## 4. i18n
 
-### 4.1 `js/strings.<locale>.js`
+### 4.1 `assets/js/strings.<locale>.js`
 
 Each locale has its own file. It registers one table with the
 engine:
 
 ```js
-// js/strings.es.js (shape)
+// assets/js/strings.es.js (shape)
 window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({
@@ -273,7 +273,7 @@ must keep key parity; `npm run test:i18n` checks it.
 A new locale is a suite-wide change. The full recipe, with the
 engine's `SUPPORTED` and `BCP47` and the sync step, is in
 [`i18n.md`](i18n.md) §9. In short: add the locale to the canonical
-engine and sync it, create `js/strings.<locale>.js` with the same keys,
+engine and sync it, create `assets/js/strings.<locale>.js` with the same keys,
 then add it to `requiredLocales` in `assets/js/locale-picker-config.js`,
 which is where the picker takes its options from. Then run `npm run lint`.
 

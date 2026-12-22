@@ -18,9 +18,9 @@ apptonomia/
 ├── _headers                         ← Cabeceras HTTP de seguridad de Cloudflare
 ├── wrangler.toml                    ← Configuración de Cloudflare Workers + static assets
 ├── 404.html                         ← Fallback de Cloudflare para rutas sin match
-├── js/
+├── assets/js/
 │   ├── i18n.js                      ← Motor i18n compartido (window.App.i18n)
-│   ├── prepaint.js                  ← Pasada de traducción previa al pintado, final del <body>
+│   ├── prepaint.js                  ← Pasada de traducción previa al pintado, en el <head>
 │   ├── script.js                    ← Comportamiento del portal sobre el motor
 │   ├── strings.es.js                ← Copy de UI en es
 │   └── strings.en.js                ← Copy de UI en en
@@ -64,14 +64,14 @@ apptonomia/
 
 - El `<head>` con los metadatos SEO, Open Graph, Twitter Card,
   JSON-LD `ItemList`, URL canónica y la etiqueta `<html lang>`.
-- El motor i18n compartido (`js/i18n.js`), cargado antes que los
+- El motor i18n compartido (`assets/js/i18n.js`), cargado antes que los
   archivos de textos. Resuelve el locale: `?lang=`, después la
   elección guardada, después los idiomas del navegador (el primero
   soportado, recorriendo la lista entera) y por último `en`.
-- El `<script>` de pre-paint (`js/prepaint.js`), al final del body,
-  que fija `<html lang>` y aplica las traducciones mientras se
-  analiza el body.
-- El `<script>` del portal (`js/script.js`), que gestiona el cambio
+- El `<script>` de pre-paint (`assets/js/prepaint.js`), en el `<head>`,
+  antes de las hojas de estilo y del motor. Fija `<html lang>` y el
+  título antes de la primera pintura; el motor traduce el texto al cargar.
+- El `<script>` del portal (`assets/js/script.js`), que gestiona el cambio
   de idioma en el sitio desde el selector, el inyector del pie y la
   recarga al volver atrás en el historial.
 - El `<body>` con las seis tarjetas, cada una renderizada desde
@@ -79,18 +79,18 @@ apptonomia/
   activo.
 
 El portal **no** renderiza contenido desde una base de datos.
-Cada pieza de texto de UI vive en `js/strings.<locale>.js`, y
+Cada pieza de texto de UI vive en `assets/js/strings.<locale>.js`, y
 el portal es un archivo estático puro.
 
 ### 2.1 Motor i18n
 
-El portal usa el motor compartido de la suite. Su `js/i18n.js` es el
+El portal usa el motor compartido de la suite. Su `assets/js/i18n.js` es el
 bloque canónico (`scripts/suite/i18n-core.js`) con las constantes del
 portal encima. La resolución del idioma es la del motor
 (`apptonomia/doc/es/i18n.md` §2), la misma en todas las apps:
 
 ```js
-// Pseudo-código, el detect() del motor en js/i18n.js es el canónico.
+// Pseudo-código, el detect() del motor en assets/js/i18n.js es el canónico.
 function detect(navigatorLanguages, supported, fallback) {
   for (const lang of navigatorLanguages || []) {
     const base = lang.toLowerCase().split(/[-_]/)[0];
@@ -102,7 +102,7 @@ function detect(navigatorLanguages, supported, fallback) {
 
 La elección se guarda en `apptonomia:locale` y la página la lee en
 la siguiente visita. Cambiar de idioma vuelve a aplicar la página en
-el sitio (`window.LocalePicker.onChange` en `js/script.js`), sin
+el sitio (`window.LocalePicker.repaint(fn)` en `assets/js/script.js`), sin
 recargar.
 
 El locale activo se refleja en `<html lang>`, se escribe en
@@ -191,12 +191,12 @@ Estos flags solo tocan `graphify-out/` del hermano. El meta-grafo de `graphify-o
 
 ## 4. i18n
 
-### 4.1 `js/strings.<locale>.js`
+### 4.1 `assets/js/strings.<locale>.js`
 
 Cada locale tiene su propio archivo, que registra una tabla en el motor:
 
 ```js
-// js/strings.es.js (forma)
+// assets/js/strings.es.js (forma)
 window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({
@@ -217,7 +217,7 @@ comprueba.
 Un locale nuevo es un cambio para toda la suite. La receta completa,
 con `SUPPORTED` y `BCP47` del motor y el paso de sincronización, está en
 [`i18n.md`](i18n.md) §9. En resumen: añadir el locale al motor canónico y
-sincronizarlo, crear `js/strings.<locale>.js` con las mismas claves y
+sincronizarlo, crear `assets/js/strings.<locale>.js` con las mismas claves y
 ejecutar `npm run lint`. Después añadirlo a `requiredLocales` en
 `assets/js/locale-picker-config.js`, de donde el selector toma sus
 opciones.

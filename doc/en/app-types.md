@@ -41,7 +41,7 @@ type is missing, is not one of the five, or when the minimum of its shape is abs
 | `deck-driven` | `decks/manifest.json` and the study screen `tools/study/index.html` | `decks/`: one JSON deck per file, no code |
 | `shared-state` | `index.html` | one shared-state ledger (`data.js` and `localStorage`) |
 | `single-purpose` | `index.html` | practice modes declared in `data.js` |
-| `single-page` | `index.html` | a data dictionary (`js/data.*.js`) and a search experience |
+| `single-page` | `index.html` | a data dictionary (`assets/js/data.*.js`) and a search experience |
 
 The check only tests the minimum. What follows (shared components, page and test
 contracts) is in sections 3 and 4.
@@ -75,7 +75,7 @@ exception, explained below.
 The exceptions (◐ and —) belong to the app, not to the type. Each has its reason:
 
 - **Answer and hint, in `single-page` and `multi-activity`.** `sinonimia` has
-  `js/feedback.js` and loads it, but the sync sends it only `buttons` and `celebrate`:
+  `assets/js/feedback.js` and loads it, but the sync sends it only `buttons` and `celebrate`:
   no script of the app calls the answer rounds. `ludia` is not a target of `feedback.js`.
 - **Achievements engine, in `multi-activity`.** `calculia` and `routime` carry it;
   `ludia` is not in the target list.

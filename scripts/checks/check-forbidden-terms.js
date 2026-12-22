@@ -11,7 +11,7 @@
  *
  * Scope: the public landing page only.
  *   - index.html                       (the portal itself)
- *   - js/*.js                          (bootstrap, prepaint, script, strings)
+ *   - assets/js/*.js                          (bootstrap, prepaint, script, strings)
  *   - about/privacidad.html            (linked from the landing footer)
  *
  * Out of scope (deliberately):
@@ -23,7 +23,7 @@
  * Term list mirrors calculia / okeymoney / teclatlon: the suite-wide
  * blocklist that enforces spec.md §4 ("Mandatory rule: zero mentions
  * in the user-facing product"). Sinonimia has the same rule in
- * scripts/validar.js (with js/data.*.js excluded — dictionary entries
+ * scripts/validar.js (with assets/js/data.*.js excluded — dictionary entries
  * may legitimately name a real bureaucratic concept; apptonomia ships
  * no dictionary, so no such exception applies here).
  *

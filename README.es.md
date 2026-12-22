@@ -106,7 +106,7 @@ Las versiones en inglés de cada documento están en `doc/en/` (índice:
 ## 🛠️ Añadir o ampliar contenido
 
 - La landing tiene una tarjeta por app en `index.html`. Sus textos están en
-  `js/strings.es.js` y `js/strings.en.js`; el español es la fuente de verdad.
+  `assets/js/strings.es.js` y `assets/js/strings.en.js`; el español es la fuente de verdad.
 - Para añadir una app a la suite, sigue [`doc/es/crear-app.md`](doc/es/crear-app.md)
   y [`doc/es/tecnico.md`](doc/es/tecnico.md) §3.
 

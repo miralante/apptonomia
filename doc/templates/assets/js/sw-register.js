@@ -1,7 +1,7 @@
 /* Registers the service worker from any page. A file, not an inline snippet:
    the CSP (`script-src 'self'`) blocks inline scripts.
 
-   sw.js is resolved against this file's own URL (js/sw-register.js ->
+   sw.js is resolved against this file's own URL (assets/js/sw-register.js ->
    ../sw.js), so the registration works from pages at any depth.
 
    When a NEW worker takes control of a page that already had one, the page

@@ -457,7 +457,7 @@ en el repo `apptonomia/`:
 1. **`index.html`** — añade una nueva tarjeta que enlace a
    `<slug>.apptonomia.uk`. Sigue la forma de las tarjetas
    existentes; no inventes un diseño nuevo.
-2. **`js/strings.es.js` + `js/strings.en.js`** — añade el nombre
+2. **`assets/js/strings.es.js` + `assets/js/strings.en.js`** — añade el nombre
    del slug, su tagline y `aria-label` en ambos idiomas. Iguala el
    tono de las entradas existentes (una frase por idioma, lectura
    fácil).

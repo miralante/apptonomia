@@ -64,7 +64,7 @@ const REQUIRED = [
   'CONTRIBUTING.md', 'CONTRIBUTING.es.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md',
   'SECURITY.md', 'SECURITY.es.md', 'CI-CD.md',
   '_headers', '.assetsignore', 'wrangler.toml', '404.html', 'index.html',
-  'strings.es.js', 'strings.en.js', 'js/i18n.js', 'js/suite-chrome.js',
+  'strings.es.js', 'strings.en.js', 'assets/js/i18n.js', 'assets/js/suite-chrome.js',
   'scripts/checks/i18n.js',
   'about/index.html', 'legal/index.html',
   'doc/en/index.md', 'doc/es/indice.md', '.graphifyignore',

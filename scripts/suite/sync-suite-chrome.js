@@ -4,7 +4,7 @@
 // Keeps the shared header and footer identical in every suite app. Canonical
 // sources live in scripts/suite/:
 //
-//   suite-chrome.js   -> the app's js/ file        (whole file, copied as is)
+//   suite-chrome.js   -> the app's assets/js/ file        (whole file, copied as is)
 //   suite-chrome.css  -> the app's shared stylesheet (marked block, between the
 //                        "suite:suite-chrome:begin" and "suite:suite-chrome:end" markers)
 //
@@ -32,15 +32,15 @@ const SUITE_DIR = path.join(__dirname);
 const NAME = 'suite-chrome';
 
 const TARGETS = [
-  { app: 'apptonomia/doc/templates', js: 'js/suite-chrome.js', css: 'assets/css/styles.css' },
+  { app: 'apptonomia/doc/templates', js: 'assets/js/suite-chrome.js', css: 'assets/css/styles.css' },
   { app: 'calculia', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
   { app: 'routime', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
   { app: 'memofun', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
   { app: 'okeymoney', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
   { app: 'teclatlon', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
   { app: 'ludia', js: 'assets/js/suite-chrome.js', css: 'assets/css/styles.css' },
-  { app: 'apptonomia', js: 'js/suite-chrome.js', css: 'css/styles.css' },
-  { app: 'sinonimia', js: 'js/suite-chrome.js', css: 'assets/css/styles.css' }
+  { app: 'apptonomia', js: 'assets/js/suite-chrome.js', css: 'css/styles.css' },
+  { app: 'sinonimia', js: 'assets/js/suite-chrome.js', css: 'assets/css/styles.css' }
 ];
 
 function beginMarker() { return '/* suite:' + NAME + ':begin'; }

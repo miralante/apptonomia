@@ -26,8 +26,8 @@ const TARGETS = [
   { app: 'memofun', dest: 'assets/js/achievements-engine.js' },
   { app: 'routime', dest: 'assets/js/achievements-engine.js' },
   { app: 'teclatlon', dest: 'assets/js/achievements-engine.js' },
-  { app: 'sinonimia', dest: 'js/achievements-engine.js' },
-  { app: 'apptonomia/doc/templates', dest: 'js/achievements-engine.js' }
+  { app: 'sinonimia', dest: 'assets/js/achievements-engine.js' },
+  { app: 'apptonomia/doc/templates', dest: 'assets/js/achievements-engine.js' }
 ];
 
 function sha256(file) {

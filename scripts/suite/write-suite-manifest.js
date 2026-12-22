@@ -8,7 +8,7 @@
 //
 // What is listed:
 //   - whole files: suite-chrome.js (the header and footer script) and check-suite-css.js;
-//   - marked blocks: every "/* suite:<name>:begin" found in the app's assets/, js/ and css/
+//   - marked blocks: every "/* suite:<name>:begin" found in the app's assets/, assets/js/ and css/
 //     folders, matched to scripts/suite/<name>.js or <name>.css by its extension.
 //
 // Run it after the sync scripts (sync-suite-blocks.js, sync-suite-chrome.js, sync-whole-files.js),
@@ -43,7 +43,7 @@ const APPS = [
 // Whole files: canonical name and the places an app keeps its copy. `except` lists the apps that keep
 // their own version (sinonimia has its own git hooks: its pre-commit and pre-push are not the canon).
 const WHOLE_FILES = [
-  { canonical: 'suite-chrome.js', dests: ['assets/js/suite-chrome.js', 'js/suite-chrome.js'] },
+  { canonical: 'suite-chrome.js', dests: ['assets/js/suite-chrome.js'] },
   { canonical: 'check-suite-css.js', dests: ['scripts/checks/check-suite-css.js'] },
   { canonical: 'check-version-bump.js', dests: ['scripts/checks/check-version-bump.js'] },
   { canonical: 'suite-branding.js', dests: ['scripts/checks/suite-branding.js'] },

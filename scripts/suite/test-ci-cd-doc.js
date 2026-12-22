@@ -276,19 +276,19 @@ test('with no canon reachable, an edit after the lock still fails: the lock need
   assert.match(out(res), /calculia\/doc\/es\/roles\.md: modified since it was reviewed/);
 });
 
-test('with no canon reachable, an edit to a locked engine file (js/i18n.js) fails the check', (t) => {
+test('with no canon reachable, an edit to a locked engine file (assets/js/i18n.js) fails the check', (t) => {
   const { app, check } = makeLone(t);
-  write(path.join(app, 'js', 'i18n.js'), 'engine v1\n');
+  write(path.join(app, 'assets', 'js', 'i18n.js'), 'engine v1\n');
   writeLock(app);
   const lockFile = path.join(app, 'scripts', 'checks', 'suite-docs.lock.json');
   const lock = JSON.parse(read(lockFile));
-  lock.docs['js/i18n.js'] = crypto.createHash('sha256').update('engine v1\n', 'utf8').digest('hex');
+  lock.docs['assets/js/i18n.js'] = crypto.createHash('sha256').update('engine v1\n', 'utf8').digest('hex');
   write(lockFile, JSON.stringify(lock, null, 2));
   assert.equal(run(check, [], app).status, 0, 'the engine as locked passes');
-  write(path.join(app, 'js', 'i18n.js'), 'engine v1\nan edit\n');
+  write(path.join(app, 'assets', 'js', 'i18n.js'), 'engine v1\nan edit\n');
   const res = run(check, [], app);
   assert.equal(res.status, 1, out(res));
-  assert.match(out(res), /calculia\/js\/i18n\.js: modified since it was reviewed/);
+  assert.match(out(res), /calculia\/assets\/js\/i18n\.js: modified since it was reviewed/);
 });
 
 test('with no canon reachable and no lock, the check fails as unlocked', (t) => {

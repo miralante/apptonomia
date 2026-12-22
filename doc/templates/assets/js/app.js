@@ -1,9 +1,9 @@
 /* {{DISPLAY_EN}} — home page script. Replace the body of start() with the
    app's own logic. Shared pieces it can use:
-     App.i18n        (js/i18n.js)          translations
-     App.feedback    (js/feedback.js)      answer round, reward screen, celebration
-     ApptonomiaStars (js/stars-engine.js)  star goals and milestones
-     ApptonomiaAchievements (js/achievements-engine.js) achievements board
+     App.i18n        (assets/js/i18n.js)          translations
+     App.feedback    (assets/js/feedback.js)      answer round, reward screen, celebration
+     ApptonomiaStars (assets/js/stars-engine.js)  star goals and milestones
+     ApptonomiaAchievements (assets/js/achievements-engine.js) achievements board
 
    Storage rule: every localStorage key starts with STORAGE_PREFIX, so the
    gear drawer's reset can clear the app's data and nothing else. */

@@ -18,7 +18,7 @@ hosts two things in one repo:
 1. **The public landing** at `https://apptonomia.uk/` — one card per
    sibling app, linking out to that sibling's own domain. SEO
    metadata, Open Graph, JSON-LD `ItemList`, multilingual copy
-   (`js/strings.es.js`, `js/strings.en.js`) and the HTTP security
+   (`assets/js/strings.es.js`, `assets/js/strings.en.js`) and the HTTP security
    headers live alongside the cross-project plumbing.
 2. **The cross-project plumbing** — the meta-graph at
    `graphify-out-meta/`, the sync script
@@ -104,7 +104,7 @@ one app to another.
 
 1. **Stars.** A star is earned for completing an activity, deck or
    round. Stars are never subtracted. The progress text is computed by
-   the shared engine `js/stars-engine.js` (template, section B.6).
+   the shared engine `assets/js/stars-engine.js` (template, section B.6).
 2. **Achievements.** Milestones computed from saved progress. Each app
    defines its own catalogue. An achievement is not a second currency
    and does not require any extra work.
@@ -163,7 +163,7 @@ The landing ships:
   selector as fallback.
 - The active locale is mirrored into `<html lang>` for screen
   readers.
-- UI copy lives in `js/strings.<locale>.js`; **never** hardcoded in
+- UI copy lives in `assets/js/strings.<locale>.js`; **never** hardcoded in
   `index.html` or `app.js`.
 - See [`i18n.md`](i18n.md) for the recipe to add a third locale.
 

@@ -1,5 +1,5 @@
 /* Apptonomia — deck strings (ES).
-   Registered in the shared engine (js/i18n.js) as a nested table; the keys used in
+   Registered in the shared engine (assets/js/i18n.js) as a nested table; the keys used in
    the markup are the dotted paths, for example data-i18n="deck.print". Keep parity
    with the other locale file. */
 window.App = window.App || {};
