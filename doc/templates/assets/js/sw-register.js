@@ -2,7 +2,7 @@
    the CSP (`script-src 'self'`) blocks inline scripts.
 
    sw.js is resolved against this file's own URL (assets/js/sw-register.js ->
-   ../sw.js), so the registration works from pages at any depth.
+   ../../sw.js, the root), so the registration works from pages at any depth.
 
    When a NEW worker takes control of a page that already had one, the page
    reloads once so the reader sees the new version. The first install does
@@ -12,7 +12,7 @@
   if (!('serviceWorker' in navigator)) return;
 
   var here = document.currentScript && document.currentScript.src;
-  var swUrl = here ? new URL('../sw.js', here).href : '/sw.js';
+  var swUrl = here ? new URL('../../sw.js', here).href : '/sw.js';
 
   var hadController = !!navigator.serviceWorker.controller;
   var reloaded = false;
