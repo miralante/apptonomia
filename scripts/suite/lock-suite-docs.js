@@ -81,7 +81,9 @@ const ENGINE = { calculia: ['assets/js/i18n.js'], ludia: ['assets/js/i18n.js'], 
 // Test kit specs: copies of apptonomia/scripts/suite/ (sync-suite-test-kit.js writes them, never a hand edit).
 // Each copy is locked by hash and must equal its canon file, both in check mode and at --lock time.
 const KIT = { 'tests/smoke.spec.js': 'smoke.spec.js', 'tests/shape-smoke.spec.js': 'shape-smoke.spec.js' };
-const docsFor = (app) => [...ALL_DOCS, ...RENDERED, ...RENDERED_404, ...Object.keys(KIT), ...(ENGINE[app] || [])];
+// apptonomia locks its own portal documents (canon, project and rendered documents, its 404 page) but not the test kit
+// copies in its own tree, which are checked against scripts/suite/ by the suite-drift job, and not the templates.
+const docsFor = (app) => [...ALL_DOCS, ...RENDERED, ...RENDERED_404, ...(app === 'apptonomia' ? [] : Object.keys(KIT)), ...(ENGINE[app] || [])];
 // The canon hash of a kit copy (apptonomia/scripts/suite/<name>).
 const kitCanonHash = (rel) => hash(path.join(CANON_ROOT, 'scripts', 'suite', KIT[rel]));
 const LOCK_REL = path.join('scripts', 'checks', 'suite-docs.lock.json');
@@ -121,7 +123,7 @@ function canonHashes() {
 }
 
 function targets(only) {
-  const list = SIBLINGS.map((app) => ({ app, root: path.join(SUITE_ROOT, app) }));
+  const list = [{ app: 'apptonomia', root: CANON_ROOT }, ...SIBLINGS.map((app) => ({ app, root: path.join(SUITE_ROOT, app) }))];
   if (!only) return list;
   return list.filter((t) => only.includes(t.app));
 }
@@ -250,7 +252,7 @@ function lockMode(only) {
 function main() {
   const only = onlyList();
   if (only) {
-    const unknown = only.filter((name) => !SIBLINGS.includes(name));
+    const unknown = only.filter((name) => name !== 'apptonomia' && !SIBLINGS.includes(name));
     if (unknown.length) {
       console.error(`suite docs lock: unknown app(s) in --only: ${unknown.join(', ')}`);
       process.exitCode = 1;

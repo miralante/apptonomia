@@ -1,0 +1,19 @@
+{
+  "note": "Written by apptonomia/scripts/suite/lock-suite-docs.js --lock. Records the protected documents as reviewed. Do not edit by hand.",
+  "docs": {
+    "404.html": "73b9d704a2f458912d7b86fdb2c0cbdd7dd9d0b94fc4c5ae2ab8c168cd8840d8",
+    "CI-CD.app.md": "ec43eba35b077011e4a61c61d11569f011cd3c6c4821ec2695afb1a86c2092e8",
+    "CI-CD.md": "707a457997af5599fe3b11813a74790e621773ae3dbdbbf6716f4fe7a7aa9825",
+    "CLAUDE.md": "0d2895ecc11318384165a4c850c66c3001c5d08250797a4a9d48fe8112db307f",
+    "CODE_OF_CONDUCT.es.md": "65c8fa18922d848470f6d77d4f089996c1bd81601252daa0a719702ffa2081ba",
+    "CODE_OF_CONDUCT.md": "7e86fb40262b6dae0c2287145f90b119cf1b06bc0f4809e8db53ba7777950879",
+    "CONTRIBUTING.es.md": "bc77f106c0a0cf2610ac3b2fae3c5d9242f152f5f3ae1b9f7b47229ec231c947",
+    "CONTRIBUTING.md": "eccb6f5d13174d9aac67b3462267156c9135d2acc717b09205fb15576a668189",
+    "README.es.md": "8847323e970b945d2907bf6271b843541c1571e7f1407b24c0598ed662e1031e",
+    "README.md": "99831b41b9fbe9c52505d909bb3c020dd143965a4c13e8a8d8e4a77506cbf2df",
+    "SECURITY.es.md": "a6fef11168208c297bd3b2cf956bcce6580cf0e42e3e56743230fffae09e4519",
+    "SECURITY.md": "c8ea1560dce9ba186b4812b153e96a1368a80016c31aba3ca642c3dcb933fa3f",
+    "doc/en/roles.md": "bddf69b359a32fb0063c471a5f1a4d80be57f3dd3aa3b83f8077f5ce1b81cd73",
+    "doc/es/roles.md": "fc815f1c5f238840f9ad48ef7ebbe3cc1cbec22ff98b9bc891e6682ae26acf9a"
+  }
+}
