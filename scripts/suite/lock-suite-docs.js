@@ -64,7 +64,7 @@ const { APPS: TEST_KIT_APPS, render404 } = require('./sync-suite-test-kit.js');
 const CANON_ROOT = path.resolve(__dirname, '..', '..'); // apptonomia
 const SUITE_ROOT = path.resolve(CANON_ROOT, '..');
 const SIBLINGS = ['calculia', 'ludia', 'memofun', 'okeymoney', 'routime', 'sinonimia', 'teclatlon'];
-const DOCS = ['CI-CD.md', 'doc/en/roles.md', 'doc/es/roles.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md'];
+const DOCS = ['CI-CD.md', 'doc/en/roles.md', 'doc/es/roles.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md', 'AGENTS.md', 'agent.md'];
 // The contributing section of the README links the contributing guides (the code of conduct is in DOCS: canon).
 const PROJECT_DOCS = ['CLAUDE.md', 'README.md', 'README.es.md', 'CONTRIBUTING.md', 'CONTRIBUTING.es.md'];
 const ALL_DOCS = [...DOCS, ...PROJECT_DOCS];

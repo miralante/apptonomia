@@ -262,6 +262,33 @@ const FILES = [
       { app: 'sinonimia', dest: 'assets/js/prepaint.js' },
       { app: 'teclatlon', dest: 'assets/js/prepaint.js' }
     ]
+  },
+  {
+    // The AI-agent pointers: AGENTS.md and agent.md are compatibility pointers to CLAUDE.md, the same text in
+    // every app. apptonomia's copy is the canon; it is replicated to the siblings (sinonimia is kept out while its
+    // own work is pending) and to the new-app template. check-suite-docs.js and lock-suite-docs.js lock them.
+    from: 'AGENTS.md',
+    targets: [
+      { app: 'calculia', dest: 'AGENTS.md' },
+      { app: 'ludia', dest: 'AGENTS.md' },
+      { app: 'memofun', dest: 'AGENTS.md' },
+      { app: 'okeymoney', dest: 'AGENTS.md' },
+      { app: 'routime', dest: 'AGENTS.md' },
+      { app: 'teclatlon', dest: 'AGENTS.md' },
+      { app: 'apptonomia/doc/templates', dest: 'AGENTS.md' }
+    ]
+  },
+  {
+    from: 'agent.md',
+    targets: [
+      { app: 'calculia', dest: 'agent.md' },
+      { app: 'ludia', dest: 'agent.md' },
+      { app: 'memofun', dest: 'agent.md' },
+      { app: 'okeymoney', dest: 'agent.md' },
+      { app: 'routime', dest: 'agent.md' },
+      { app: 'teclatlon', dest: 'agent.md' },
+      { app: 'apptonomia/doc/templates', dest: 'agent.md' }
+    ]
   }
 ];
 
