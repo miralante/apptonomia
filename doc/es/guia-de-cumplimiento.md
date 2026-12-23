@@ -195,7 +195,7 @@ contribuye no lo reinvente por app.
 
 ### 5.1 Referencia canónica
 
-- **El cajón del ⚙️** (`templates/js/locale-picker.js` y `templates/js/locale-settings.js`, una copia por app) es
+- **El cajón del ⚙️** (`doc/templates/assets/js/locale-picker.js` y `doc/templates/assets/js/locale-settings.js`, una copia por app) es
   el único sitio de ajustes: tamaño de letra, sonidos, tema, idioma, borrado
   de los datos de la persona y borrado total. Confirmación en dos pasos, sin
   analítica, sin red. Las herramientas de datos que solo tiene una app
@@ -214,7 +214,7 @@ contribuye no lo reinvente por app.
    | `calculia` | `calculia:` | [`../../../calculia/assets/js/storage.js`](../../../calculia/assets/js/storage.js) |
    | `memofun` | *TBD — claves vistas: `prefs.cursoFijado` (sin prefijo de proyecto)* | necesita auditoría clave por clave |
    | `okeymoney` | `okeymoney:` (libro contable compartido `okeymoney:data`) | [`../../../okeymoney/app.js`](../../../okeymoney/app.js) |
-   | `sinonimia` | `sinonimia:locale` (idioma), `sinonimia:accessibility` (ajustes de lectura); prefijo de reinicio `sinonimia` | `sinonimia/js/i18n.js`, `sinonimia/js/locale-picker-config.js` |
+   | `sinonimia` | `sinonimia:locale` (idioma), `sinonimia:locale:accessibility` (ajustes de lectura); prefijo de reinicio `sinonimia` | `sinonimia/assets/js/i18n.js`, `sinonimia/assets/js/locale-picker-config.js` |
    | `teclatlon` | *TBD — migrando claves legacy en vuelo* | `teclatlon/app.js:30` (migración en curso) |
 
    *El propio Apptonomia no envía una PWA y no almacena datos de

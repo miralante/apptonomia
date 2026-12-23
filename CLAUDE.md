@@ -400,7 +400,7 @@ the metaproject's
 [`doc/en/crear-app.md`](doc/en/crear-app.md) (mirror
 [`doc/es/crear-app.md`](doc/es/crear-app.md)) plus the file
 scaffolds under
-[`doc/templates/`](doc/templates/) — the gear drawer (`doc/templates/js/locale-picker.js`:
+[`doc/templates/`](doc/templates/) — the gear drawer (`doc/templates/assets/js/locale-picker.js`:
 theme, text size, sounds, reset and person reset, the same in every app),
 the `localStorage`-prefix convention, the
 two-step confirmation, the no-analytics / no-network rule, the

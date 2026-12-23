@@ -170,7 +170,7 @@ con el código, corrige el código y después la tabla.
   [`app-una-pagina.md`](app-una-pagina.md).
 - La descripción de Okeymoney ya no dice «de propósito único» en `doc/en/spec.md` ni en
   `doc/es/spec.md`. Su tipo es `shared-state`.
-- `sinonimia/js/feedback.js` no es un fichero huérfano: lo carga su `index.html`. Su copia
+- `sinonimia/assets/js/feedback.js` no es un fichero huérfano: lo carga su `index.html`. Su copia
   parcial es intencional, porque Sinonimia no usa rondas de respuesta (ver §3).
 - El motor i18n de Teclatlon, Sinonimia y Ludia usa ya el bloque canónico `i18n-core`, con
   sus constantes y cadenas propias por encima del bloque. `sync-suite-blocks.js` lo

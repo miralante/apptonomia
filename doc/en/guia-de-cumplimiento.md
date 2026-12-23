@@ -131,7 +131,7 @@ internal documentation.
     not for what the visitor reads on the site.
   - Does **not** apply to project content that names a clinical
     concept by its real-world name (e.g. a Sinonimia dictionary
-    entry about a disability certificate in `sinonimia/js/data.es.js`,
+    entry about a disability certificate in `sinonimia/assets/js/data.es.js`,
     or a Routime activity case study about a real bureaucratic
     procedure): that is content, not labelling of an audience.
 
@@ -189,7 +189,7 @@ per app.
 
 ### 5.1 Canonical reference
 
-- **The gear drawer** (`templates/js/locale-picker.js` and `templates/js/locale-settings.js`, one copy per app) is
+- **The gear drawer** (`doc/templates/assets/js/locale-picker.js` and `doc/templates/assets/js/locale-settings.js`, one copy per app) is
   the one place for settings: text size, sounds, theme, language, the reset
   of the person's data and the reset of everything. Two-step confirmation,
   no analytics, no network. Data tools that only one app has (a backup, a
@@ -208,7 +208,7 @@ per app.
    | `calculia` | `calculia:` | [`../../../calculia/assets/js/storage.js`](../../../calculia/assets/js/storage.js) |
    | `memofun` | *TBD — keys seen: `prefs.cursoFijado` (no project prefix)* | needs per-key audit |
    | `okeymoney` | `okeymoney:` (single shared ledger `okeymoney:data`) | [`../../../okeymoney/app.js`](../../../okeymoney/app.js) |
-   | `sinonimia` | `sinonimia:locale` (language), `sinonimia:accessibility` (reading settings); reset prefix `sinonimia` | `sinonimia/js/i18n.js`, `sinonimia/js/locale-picker-config.js` |
+   | `sinonimia` | `sinonimia:locale` (language), `sinonimia:locale:accessibility` (reading settings); reset prefix `sinonimia` | `sinonimia/assets/js/i18n.js`, `sinonimia/assets/js/locale-picker-config.js` |
    | `teclatlon` | *TBD — currently migrating legacy keys* | `teclatlon/app.js:30` (migration in flight) |
 
    *Apptonomia itself does not ship a PWA and stores no user data,

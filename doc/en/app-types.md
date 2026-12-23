@@ -170,7 +170,7 @@ disagree, correct the code first and then the table.
   [`app-una-pagina.md`](../es/app-una-pagina.md).
 - Okeymoney's description no longer says «single-purpose» in `doc/en/spec.md` or
   `doc/es/spec.md`. Its type is `shared-state`.
-- `sinonimia/js/feedback.js` is not an orphan file: its `index.html` loads it. The partial
+- `sinonimia/assets/js/feedback.js` is not an orphan file: its `index.html` loads it. The partial
   copy is intentional, because Sinonimia does not use answer rounds (see §3).
 - The i18n engine of Teclatlon, Sinonimia and Ludia now uses the canonical `i18n-core`
   block, with its own constants and strings above the block. `sync-suite-blocks.js`
