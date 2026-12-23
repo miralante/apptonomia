@@ -44,7 +44,7 @@ jobs:
       - name: Shared header/footer markup
         run: npm run lint:markup
 
-      - name: Shared i18n guide (shared block and lock)
+      - name: Shared i18n guide (shared block)
         run: npm run lint:i18n-doc
 
       - name: Shared i18n guide tools (self-test of the replicate and check)
@@ -58,9 +58,8 @@ jobs:
       - name: Suite tooling self-tests (run without the sibling repositories)
         run: |
           npm run test:ci-cd-doc
-          npm run test:suite-docs-lock
+          npm run test:lock
           npm run test:security-md
-          npm run test:suite-manifest
           npm run test:i18n-engine
           npm run test:ci-cd-app-md
 

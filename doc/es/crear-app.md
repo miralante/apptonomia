@@ -613,7 +613,7 @@ node scripts/suite/security-md.js --apply    # escribe las copias renderizadas
 
 Sale con código no cero cuando una copia no es su renderizado, o
 cuando una variable de la plantilla no tiene valor. Las copias
-también van bloqueadas por hash (`lock-suite-docs.js`), y
+también van bloqueadas por hash (`suite-lock.js`), y
 `npm run test:security-md` demuestra el renderizado y la
 comprobación. Sin más efectos que las copias: no toca `git`, no
 hace `npm install`, no abre el navegador.

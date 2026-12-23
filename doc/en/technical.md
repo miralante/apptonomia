@@ -367,16 +367,56 @@ per check and exits non-zero on any difference. It is the local, cross-repo
 view; it does not replace the per-app CI, because every app is its own git
 repository.
 
-The locks these checks read are described in the header of
-`scripts/suite/lock-suite-docs.js`. `npm run lint:suite` runs the document lock
-check and the i18n-guide lock check. The tests that prove the tools work are
-`npm run test:ci-cd-doc` (replicate and check of CI-CD.md),
-`npm run test:suite-docs-lock` (the modification lock) and `npm run test:i18n-doc`
-(the i18n-guide check).
+`npm run lint:suite` also runs the file lock (§6.1.1). The tests that prove the
+tools work are `npm run test:lock` (the file lock), `npm run test:ci-cd-doc`
+(replicate and check of CI-CD.md) and `npm run test:i18n-doc` (the i18n-guide check).
 
 Sinonimia is by far the slowest app. It syntax-checks about 3,000 dictionary
 shards and then loads them all into memory, which takes much longer on a
 OneDrive-synced folder than in CI on Linux.
+
+#### 6.1.1 The file lock
+
+The lock detects a change nobody reviewed in a protected file, and puts the original content back. It treats
+every file the same way, whether it is code, a document, a test or a git hook.
+
+| Piece | Where | What it does |
+|---|---|---|
+| Tool | `scripts/suite/suite-lock.js`, copied to `scripts/checks/suite-lock.js` of each app | checks, restores and records |
+| List | `scripts/suite/suite-lock-files.js` | decides which files are locked; the only list |
+| Record | `scripts/checks/suite.lock.json` of each repository | one entry per file |
+
+Each entry has a type and the git blob id of the content:
+
+| Type | Which files | Its original |
+|---|---|---|
+| `copy` | the files and marked blocks (`file#block`) that the sync scripts write | the file in apptonomia |
+| `rendered` | the SECURITY files, `CI-CD.app.md`, `404.html` and `celebration/index.html` | the template with the app's values |
+| `reviewed` | `CLAUDE.md`, the README, contributing and i18n guides; in apptonomia, also the shared documents and every file of `scripts/suite/` and `doc/templates/` | the last reviewed version, kept by git |
+
+A file that carries a marked block is locked only inside the block. The rest of each app (pages, strings, data,
+`sw.js`) is not locked.
+
+Commands, from `apptonomia/`. `--file <path>` limits any of them to one file:
+
+```bash
+node scripts/suite/suite-lock.js                         # check every app, change nothing
+node scripts/suite/suite-lock.js --restore --only <app>  # put the recorded content back
+node scripts/suite/suite-lock.js --lock --only <app>     # record the current content, once reviewed
+```
+
+From an app, `node scripts/checks/suite-lock.js [--restore]` does the same for that app.
+
+- **Restoring.** The content comes from the original in apptonomia or from git, and is used only if it matches the
+  record. The replaced version is first saved in `.git/suite-lock-backup/` of that repository. In a shallow clone an
+  old version may be missing: run `git fetch --unshallow`.
+- **Recording.** A copy or a rendering is recorded from its original, so an edited copy is refused. A sync script run
+  with `--apply` records the copies and renderings by itself; reviewed files change only with `--lock`.
+- **Changing an original.** Edit it in apptonomia, run its sync script with `--apply`, and record apptonomia.
+- **Locking another file.** Add it to `REVIEWED` in the list, or to the table of its sync script if it is a copy.
+- **Committing.** The record goes in the same commit as the files it records.
+- **Limit.** The lock stops mistakes, not intent: whoever can edit a file can also record it. The review of the diff
+  covers that.
 
 ### 6.2 Smoke tests across the suite
 

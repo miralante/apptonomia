@@ -42,9 +42,9 @@ test('every sibling renders both files with no placeholder left', (t) => {
 
 test('the rendering carries the app name, the repository, the branch and the support email', (t) => {
   const rendered = renderedFor('calculia', appFolder(t, 'calculia', 'support@example.test'));
-  assert.match(rendered['SECURITY.md'], /^# Security policy\n\nCalculia is a fully client-side/m);
+  assert.match(rendered['SECURITY.md'], /^# Security policy\n\nCalculia is a static site/m);
   assert.match(rendered['SECURITY.md'], /github\.com\/miralante\/calculia\/security\/advisories\/new/);
-  assert.match(rendered['SECURITY.md'], /`main` branch receives security patches/);
+  assert.match(rendered['SECURITY.md'], /deployed from the `main` branch/);
   assert.match(rendered['SECURITY.md'], /email `support@example\.test`/);
   assert.match(rendered['SECURITY.es.md'], /^# Política de seguridad\n\nCalculia es un sitio/m);
   assert.match(rendered['SECURITY.es.md'], /escribe a `support@example\.test`/);

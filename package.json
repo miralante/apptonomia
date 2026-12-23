@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "lint": "node scripts/checks/i18n.js --html && node scripts/checks/check.js && npm run lint:markup",
+    "lint": "node scripts/checks/i18n.js --html && node scripts/checks/check.js && npm run lint:markup && node scripts/suite/suite-lock.js --only apptonomia",
     "test:i18n": "node scripts/checks/i18n.js --html",
     "lint:suite": "node scripts/suite/lint-suite-sync.js",
     "lint:markup": "node scripts/checks/suite-markup.js && node scripts/checks/suite-branding.js",
@@ -16,11 +16,10 @@
     "test:i18n-engine": "node --test scripts/suite/test-i18n-engine.js",
     "test:i18n-contract": "node --test scripts/suite/test-i18n-contract.js",
     "test:ci-cd-doc": "node --test scripts/suite/test-ci-cd-doc.js",
-    "lint:suite-docs-lock": "node scripts/suite/lock-suite-docs.js",
-    "test:suite-docs-lock": "node --test scripts/suite/test-lock-suite-docs.js",
+    "lint:lock": "node scripts/suite/suite-lock.js",
+    "test:lock": "node --test scripts/suite/test-suite-lock.js",
     "test:security-md": "node --test scripts/suite/test-security-md.js",
-    "test:ci-cd-app-md": "node --test scripts/suite/test-ci-cd-app-md.js",
-    "test:suite-manifest": "node --test scripts/suite/test-suite-manifest.js"
+    "test:ci-cd-app-md": "node --test scripts/suite/test-ci-cd-app-md.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0"

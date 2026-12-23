@@ -598,7 +598,7 @@ node scripts/suite/security-md.js --apply    # write the rendered copies
 
 The check exits non-zero when a copy is not its rendering, or when a
 template token has no value. The copies are also locked by hash
-(`lock-suite-docs.js`), and `npm run test:security-md` proves the
+(`suite-lock.js`), and `npm run test:security-md` proves the
 rendering and the check. No side effects beyond the copies: doesn't
 touch `git`, doesn't `npm install`, doesn't open the browser.
 

@@ -114,6 +114,7 @@ function main() {
     console.log(`${current === null ? 'created' : 'updated'}  ${label}`);
   }
 
+  if (apply && require('./suite-lock.js').refreshCopies() > 0) process.exitCode = 1;
   if (problems.length) {
     console.error(`\nci-cd doc sync: ${problems.length} copy(ies) not in step with the canon:`);
     for (const p of problems) console.error(`  - ${p}`);

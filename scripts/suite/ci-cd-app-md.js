@@ -10,7 +10,7 @@
 //                                                          one app; prints DRIFT lines (check-suite-docs.js runs this in each app)
 //
 // The rendering is the canon: a copy that is not the rendering is drift. The copies are also locked by hash
-// (lock-suite-docs.js). Line endings do not count.
+// (suite-lock.js). Line endings do not count.
 //
 // Adding an app: add its entry to REPOS (empty is fine when the defaults hold), and its name to SIBLINGS. A new
 // placeholder in the template fails render() until it is given a value here.
@@ -161,12 +161,14 @@ function main() {
     for (const line of lines) console.log(`drift    ${line}`);
     drift += lines.length;
   }
+  if (apply && require('./suite-lock.js').refreshCopies() > 0) process.exitCode = 1;
   if (!apply && drift > 0) {
     console.log(`\n${drift} rendered copy(ies) differ from the template. Run with --apply.`);
     process.exitCode = 1;
   }
 }
 
-if (require.main === module) main();
-
+// The exports come first: suite-lock-files.js reads them while main() runs.
 module.exports = { renderedFor, writeRenderedFor, driftOf, REPOS, FILE, SIBLINGS, APPS };
+
+if (require.main === module) main();

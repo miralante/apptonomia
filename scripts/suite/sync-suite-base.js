@@ -65,12 +65,15 @@ function main() {
     }
   }
 
-  // The manifests follow the copies: regenerate them after an apply, so no sync leaves one behind.
-  if (doApply && require('./write-suite-manifest.js').writeAll({ apply: true }) > 0) process.exitCode = 1;
+  // The locks follow the copies: record them after an apply, so no sync leaves one behind.
+  if (doApply && require('./suite-lock.js').refreshCopies() > 0) process.exitCode = 1;
   if (!doApply && drift > 0) {
     console.log(`\n${drift} copy(ies) differ from the template. Run with --apply.`);
     process.exitCode = 1;
   }
 }
 
-main();
+// The exports come first: suite-lock-files.js reads them while main() runs.
+module.exports = { TARGETS: TARGETS.map((app) => ({ app, dest: DEST })) };
+
+if (require.main === module) main();

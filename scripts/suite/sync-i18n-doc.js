@@ -19,7 +19,7 @@
 // and writes the project part first. sinonimia is HELD: --apply never writes its guides, because it holds
 // unpushed work (see the suite memory). Check mode still reports it.
 //
-// After an apply, record the reviewed guides with `node scripts/suite/check-suite-i18n-doc.js --lock --only <app>`.
+// After an apply, record the reviewed guides with `node scripts/suite/suite-lock.js --lock --only <app>`.
 // Node only, no dependencies. Exit code 1 when a guide differs, is unmarked or malformed, or the canon is unusable.
 
 'use strict';
@@ -160,7 +160,7 @@ function main() {
     return;
   }
   console.log(apply
-    ? `OK: i18n guides shared blocks match the template (${changed} rewritten). Now record them: check-suite-i18n-doc.js --lock --only <app>`
+    ? `OK: i18n guides shared blocks match the template (${changed} rewritten). Now record them: suite-lock.js --lock --only <app>`
     : 'OK: i18n guides shared blocks match the template');
 }
 

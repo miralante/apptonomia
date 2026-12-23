@@ -140,8 +140,8 @@ function main() {
   drift += syncMarkupCheck(doApply);
   drift += syncBrandingCheck(doApply);
   drift += syncHeaderTest(doApply);
-  // The manifests follow the copies: regenerate them after an apply, so no sync leaves one behind.
-  if (doApply && require('./write-suite-manifest.js').writeAll({ apply: true }) > 0) process.exitCode = 1;
+  // The locks follow the copies: record them after an apply, so no sync leaves one behind.
+  if (doApply && require('./suite-lock.js').refreshCopies() > 0) process.exitCode = 1;
   if (!doApply && drift > 0) {
     console.log(`\n${drift} copy(ies) differ from scripts/suite/. Run with --apply.`);
     process.exitCode = 1;
@@ -262,4 +262,12 @@ function auditMarkup() {
   return problems;
 }
 
-main();
+// The exports come first: suite-lock-files.js reads them while main() runs.
+module.exports = {
+  TARGETS,
+  AUDIT_APPS,
+  // [copy, canonical] of the audits every app of AUDIT_APPS carries.
+  AUDIT_COPIES: [[MARKUP_CHECK, 'suite-markup.js'], [BRANDING_CHECK, 'suite-branding.js'], [HEADER_TEST, 'suite-header-test.js']],
+};
+
+if (require.main === module) main();

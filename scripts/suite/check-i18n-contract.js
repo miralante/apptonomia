@@ -10,9 +10,8 @@
 // This check reads each i18n copy and fails when one of them is missing above the
 // block. It does not replace the drift check: it checks the contract, not the text.
 //
-// The copies are the i18n-core entries of each sibling's scripts/checks/suite-sync.json,
-// plus the two in apptonomia itself (it and its template have no manifest, so they are
-// listed here). The check fails if it finds fewer copies than expected: a check that
+// The copies are the i18n-core entries of each sibling's scripts/checks/suite.lock.json,
+// plus the two in apptonomia itself, which are listed here. The check fails if it finds fewer copies than expected: a check that
 // finds nothing must not pass. Node only, no dependencies. Exit 1 on any problem.
 
 'use strict';
@@ -24,7 +23,7 @@ const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
 const BEGIN = '/* suite:i18n-core:begin */';
 const CONTRACT = ['STORAGE_KEY', 'DEFAULT_LOCALE', 'TITLE_SUFFIX', 'DICT', 'SUPPORTED_LOCALES', 'LOCALE_TAGS', 'NATIVE_NAMES'];
 const MIN_COPIES = 9; // apptonomia, its template and the seven siblings' i18n copies
-// apptonomia and its template have no suite-sync manifest; they are checked by path.
+// apptonomia and its template are checked by path.
 const APPTONOMIA_COPIES = ['assets/js/i18n.js', 'doc/templates/assets/js/i18n.js'];
 
 // Returns the list of contract problems in one copy's text (empty when it is fine).
@@ -43,16 +42,16 @@ function contractProblems(text) {
   return out;
 }
 
-// The i18n copies, found through each app's suite-sync manifest.
+// The i18n copies, found through each sibling's suite lock.
 function findCopies(root) {
   const copies = APPTONOMIA_COPIES.map((rel) => path.join(root, 'apptonomia', rel));
   for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const manifest = path.join(root, entry.name, 'scripts', 'checks', 'suite-sync.json');
-    if (!fs.existsSync(manifest)) continue;
-    const data = JSON.parse(fs.readFileSync(manifest, 'utf8'));
-    for (const c of data.copies || []) {
-      if (c.block === 'i18n-core') copies.push(path.join(root, entry.name, c.file));
+    if (!entry.isDirectory() || entry.name === 'apptonomia') continue;
+    const lock = path.join(root, entry.name, 'scripts', 'checks', 'suite.lock.json');
+    if (!fs.existsSync(lock)) continue;
+    for (const key of Object.keys(JSON.parse(fs.readFileSync(lock, 'utf8')).files || {})) {
+      const [file, block] = key.split('#');
+      if (block === 'i18n-core') copies.push(path.join(root, entry.name, file));
     }
   }
   return copies;

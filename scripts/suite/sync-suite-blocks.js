@@ -130,6 +130,17 @@ function targetFor(app, block) {
   return block.kind === 'js' ? app.js : app.css;
 }
 
+// The blocks one entry of APPS receives.
+function blocksFor(app) {
+  return BLOCKS.filter((block) => {
+    if (!targetFor(app, block)) return false; // this target has no file of that kind
+    if (app.only && !app.only.includes(block.name)) return false;
+    // The template's suite-base.css owns the achievement-screen styles for every app
+    // that adopts it: they are not copied into the app's own stylesheet (one definition).
+    return !(block.kind === 'css' && TEMPLATE_BLOCKS.includes(block.name) && TEMPLATE_OWNS.includes(app.app));
+  });
+}
+
 // --only <app>[,<app>...] limits the run to those targets (e.g. --only apptonomia/doc/templates),
 // so the canonical source can reach the template without touching the sibling repos.
 function onlyFilter() {
@@ -146,13 +157,8 @@ function main() {
 
   for (const app of APPS) {
     if (!wanted(app.app)) continue;
-    for (const block of BLOCKS) {
+    for (const block of blocksFor(app)) {
       const target = targetFor(app, block);
-      if (!target) continue; // this target has no file of that kind
-      if (app.only && !app.only.includes(block.name)) continue;
-      // The template's suite-base.css owns the achievement-screen styles for every app
-      // that adopts it: they are not copied into the app's own stylesheet (one definition).
-      if (block.kind === 'css' && TEMPLATE_BLOCKS.includes(block.name) && TEMPLATE_OWNS.includes(app.app)) continue;
       const rel = path.join(app.app, target);
       const dest = path.join(SUITE_ROOT, app.app, target);
       const label = `${block.name} (${block.kind})`;
@@ -179,12 +185,15 @@ function main() {
     }
   }
 
-  // The manifests follow the copies: regenerate them after an apply, so no sync leaves one behind.
-  if (doApply && require('./write-suite-manifest.js').writeAll({ apply: true }) > 0) process.exitCode = 1;
+  // The locks follow the copies: record them after an apply, so no sync leaves one behind.
+  if (doApply && require('./suite-lock.js').refreshCopies() > 0) process.exitCode = 1;
   if (!doApply && drift > 0) {
     console.log(`\n${drift} block(s) differ from scripts/suite/. Run with --apply.`);
     process.exitCode = 1;
   }
 }
 
-main();
+// The exports come first: suite-lock-files.js reads them while main() runs.
+module.exports = { APPS, blocksFor, targetFor };
+
+if (require.main === module) main();

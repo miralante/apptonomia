@@ -318,16 +318,60 @@ comprobación y devuelve un código de salida distinto de cero ante cualquier
 diferencia. Es la vista local entre repositorios; no sustituye a la CI de cada app,
 porque cada app es su propio repositorio git.
 
-Los bloqueos que leen estas comprobaciones están descritos en la cabecera de
-`scripts/suite/lock-suite-docs.js`. `npm run lint:suite` ejecuta la comprobación
-del bloqueo de documentos y la del bloqueo de las guías de i18n. Los tests que
-demuestran que las herramientas funcionan son `npm run test:ci-cd-doc` (replicado
-y comprobación de CI-CD.md), `npm run test:suite-docs-lock` (el bloqueo de
-modificación) y `npm run test:i18n-doc` (la comprobación de las guías de i18n).
+`npm run lint:suite` ejecuta también el bloqueo de ficheros (§6.1.1). Los tests que
+demuestran que las herramientas funcionan son `npm run test:lock` (el bloqueo de
+ficheros), `npm run test:ci-cd-doc` (replicado y comprobación de CI-CD.md) y
+`npm run test:i18n-doc` (la comprobación de las guías de i18n).
 
 Sinonimia es, con mucho, la app más lenta. Comprueba la sintaxis de unos 3.000
 fragmentos del diccionario y después los carga todos en memoria, lo que tarda
 mucho más en una carpeta sincronizada con OneDrive que en la CI de Linux.
+
+#### 6.1.1 El bloqueo de ficheros
+
+El bloqueo detecta un cambio que nadie ha revisado en un fichero protegido y repone el contenido original. Trata
+igual todos los ficheros, sean código, documentos, tests o hooks de git.
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Herramienta | `scripts/suite/suite-lock.js`, copiada a `scripts/checks/suite-lock.js` de cada app | comprueba, restaura y registra |
+| Lista | `scripts/suite/suite-lock-files.js` | decide qué ficheros se bloquean; es la única lista |
+| Registro | `scripts/checks/suite.lock.json` de cada repositorio | una entrada por fichero |
+
+Cada entrada lleva un tipo y el identificador de blob de git del contenido:
+
+| Tipo | Qué ficheros | Su original |
+|---|---|---|
+| `copy` | los ficheros y bloques marcados (`fichero#bloque`) que escriben los scripts de sincronización | el fichero de apptonomia |
+| `rendered` | los ficheros SECURITY, `CI-CD.app.md`, `404.html` y `celebration/index.html` | la plantilla con los valores de la app |
+| `reviewed` | `CLAUDE.md`, los README y las guías de contribución y de i18n; en apptonomia, también los documentos compartidos y todos los ficheros de `scripts/suite/` y `doc/templates/` | la última versión revisada, que guarda git |
+
+Un fichero con un bloque marcado se bloquea solo dentro del bloque. El resto de cada app (páginas, textos, datos,
+`sw.js`) no se bloquea.
+
+Comandos, desde `apptonomia/`. `--file <ruta>` limita cualquiera de ellos a un fichero:
+
+```bash
+node scripts/suite/suite-lock.js                         # comprueba todas las apps, no cambia nada
+node scripts/suite/suite-lock.js --restore --only <app>  # repone el contenido registrado
+node scripts/suite/suite-lock.js --lock --only <app>     # registra el contenido actual, ya revisado
+```
+
+Desde una app, `node scripts/checks/suite-lock.js [--restore]` hace lo mismo para esa app.
+
+- **Restaurar.** El contenido sale del original de apptonomia o de git, y solo se usa si coincide con el registro. La
+  versión sustituida se guarda antes en `.git/suite-lock-backup/` de ese repositorio. En un clon superficial puede
+  faltar una versión antigua: ejecuta `git fetch --unshallow`.
+- **Registrar.** Una copia o un renderizado se registran a partir de su original, así que se rechaza una copia
+  editada. Un script de sincronización con `--apply` registra solo las copias y los renderizados; los ficheros
+  revisados cambian únicamente con `--lock`.
+- **Cambiar un original.** Se edita en apptonomia, se ejecuta su script de sincronización con `--apply` y se registra
+  apptonomia.
+- **Bloquear otro fichero.** Se añade a `REVIEWED` en la lista, o a la tabla de su script de sincronización si es una
+  copia.
+- **Confirmar.** El registro va en el mismo commit que los ficheros que registra.
+- **Límite.** El bloqueo evita errores, no intenciones: quien puede editar un fichero también puede registrarlo. Eso lo
+  cubre la revisión del diff.
 
 ### 6.2 Pruebas de humo en toda la suite
 

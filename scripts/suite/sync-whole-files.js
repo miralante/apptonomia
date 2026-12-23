@@ -131,17 +131,17 @@ const FILES = [
     ]
   },
   {
-        // The shared-copies check. It reads scripts/checks/suite-sync.json (written by
-    // write-suite-manifest.js) and fails on any hand edit of a copy. Each app runs it in its own lint.
-    canonical: 'check-suite-sync.js',
+    // The file lock: checks and restores every protected file against scripts/checks/suite.lock.json.
+    // Each app runs it in its own lint. What is locked is decided in suite-lock-files.js.
+    canonical: 'suite-lock.js',
     targets: [
-      { app: 'calculia', dest: 'scripts/checks/check-suite-sync.js' },
-      { app: 'memofun', dest: 'scripts/checks/check-suite-sync.js' },
-      { app: 'routime', dest: 'scripts/checks/check-suite-sync.js' },
-      { app: 'teclatlon', dest: 'scripts/checks/check-suite-sync.js' },
-      { app: 'okeymoney', dest: 'scripts/checks/check-suite-sync.js' },
-      { app: 'ludia', dest: 'scripts/checks/check-suite-sync.js' },
-      { app: 'sinonimia', dest: 'scripts/checks/check-suite-sync.js' }
+      { app: 'calculia', dest: 'scripts/checks/suite-lock.js' },
+      { app: 'memofun', dest: 'scripts/checks/suite-lock.js' },
+      { app: 'routime', dest: 'scripts/checks/suite-lock.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/suite-lock.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/suite-lock.js' },
+      { app: 'ludia', dest: 'scripts/checks/suite-lock.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/suite-lock.js' }
     ]
   },
   {
@@ -163,6 +163,7 @@ const FILES = [
       { app: 'teclatlon', dest: 'scripts/checks/i18n.js' },
       { app: 'ludia', dest: 'scripts/checks/i18n.js' },
       { app: 'sinonimia', dest: 'scripts/checks/i18n.js' },
+      { app: 'apptonomia', dest: 'scripts/checks/i18n.js' },
       { app: 'apptonomia/doc/templates', dest: 'scripts/checks/i18n.js' }
     ]
   },
@@ -182,8 +183,8 @@ const FILES = [
     ]
   },
   {
-    // The i18n guide check: the shared validation paragraph of the suite template (doc/templates/doc/{en,es}/i18n.md), and a lock that
-    // records each guide as reviewed (scripts/checks/i18n-doc.lock.json). Runs in each app's lint.
+    // The i18n guide check: the shared block and the shared validation paragraph of the suite template
+    // (doc/templates/doc/{en,es}/i18n.md). Runs in each app's lint.
     canonical: 'check-suite-i18n-doc.js',
     targets: [
       { app: 'calculia', dest: 'scripts/checks/check-suite-i18n-doc.js' },
@@ -265,8 +266,8 @@ const FILES = [
   },
   {
     // The AI-agent pointers: AGENTS.md and agent.md are compatibility pointers to CLAUDE.md, the same text in
-    // every app. apptonomia's copy is the canon; it is replicated to the siblings (sinonimia is kept out while its
-    // own work is pending) and to the new-app template. check-suite-docs.js and lock-suite-docs.js lock them.
+    // every app. apptonomia's copy is the canon; it is replicated to the siblings and to the new-app template. The suite lock
+    // protects them.
     from: 'AGENTS.md',
     targets: [
       { app: 'calculia', dest: 'AGENTS.md' },
@@ -274,6 +275,7 @@ const FILES = [
       { app: 'memofun', dest: 'AGENTS.md' },
       { app: 'okeymoney', dest: 'AGENTS.md' },
       { app: 'routime', dest: 'AGENTS.md' },
+      { app: 'sinonimia', dest: 'AGENTS.md' },
       { app: 'teclatlon', dest: 'AGENTS.md' },
       { app: 'apptonomia/doc/templates', dest: 'AGENTS.md' }
     ]
@@ -286,6 +288,7 @@ const FILES = [
       { app: 'memofun', dest: 'agent.md' },
       { app: 'okeymoney', dest: 'agent.md' },
       { app: 'routime', dest: 'agent.md' },
+      { app: 'sinonimia', dest: 'agent.md' },
       { app: 'teclatlon', dest: 'agent.md' },
       { app: 'apptonomia/doc/templates', dest: 'agent.md' }
     ]
@@ -336,12 +339,15 @@ function main() {
     }
   }
 
-  // The manifests follow the copies: regenerate them after an apply, so no sync leaves one behind.
-  if (apply && require('./write-suite-manifest.js').writeAll({ apply: true }) > 0) process.exitCode = 1;
+  // The locks follow the copies: record them after an apply, so no sync leaves one behind.
+  if (apply && require('./suite-lock.js').refreshCopies() > 0) process.exitCode = 1;
   if (!apply && drift > 0) {
     console.log(`\n${drift} copy(ies) differ from their canonical file in scripts/suite/. Run with --apply.`);
     process.exitCode = 1;
   }
 }
 
-main();
+// The exports come first: suite-lock-files.js reads them while main() runs.
+module.exports = { FILES };
+
+if (require.main === module) main();

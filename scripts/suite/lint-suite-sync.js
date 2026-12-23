@@ -6,7 +6,7 @@
 // It runs, in check mode (nothing is changed):
 //   - every sync script (base, blocks, chrome, whole files, test kit, crawler, check-common,
 //     stars and achievements engines), so a canonical change that was not synced is reported;
-//   - write-suite-manifest: the manifests match the canonical sources;
+//   - suite-lock: every locked file of the eight apps matches its record and its original;
 //   - check-suite-css --suite: the two sync lists name the same adopters;
 //   - check-drift for each suite app: its shared blocks, base stylesheet and 404 match the canon;
 //   - check-suite-docs: roles.md matches the canon whole, README and CLAUDE.md shared sections match the template.
@@ -30,8 +30,6 @@ const SYNC = [
   'security-md.js',
   // The CI-CD.app.md file: each app's copy must be the template rendered with its values (ci-cd-app-md.js --apply writes).
   'ci-cd-app-md.js',
-  // The manifests: after every sync they must match the canonical sources (the sync scripts write them).
-  'write-suite-manifest.js',
 ];
 
 function run(label, script, args) {
@@ -51,8 +49,8 @@ function main() {
   for (const script of SYNC) results.push(run(`${script} (check)`, script, []));
   results.push(run('check-suite-css --suite (sync lists)', 'check-suite-css.js', ['--suite']));
   results.push(run('check-suite-docs (roles.md whole file, README and CLAUDE.md sections)', 'check-suite-docs.js', []));
-  results.push(run('lock-suite-docs (modification locks of CI-CD.md, roles, CLAUDE.md and README)', 'lock-suite-docs.js', []));
-  results.push(run('check-suite-i18n-doc (shared validation paragraph, i18n guide locks)', 'check-suite-i18n-doc.js', []));
+  results.push(run('suite-lock (every locked file, in every app)', 'suite-lock.js', []));
+  results.push(run('check-suite-i18n-doc (shared block and shared validation paragraph)', 'check-suite-i18n-doc.js', []));
   results.push(run('check-i18n-contract (app constants and window.App above the shared block)', 'check-i18n-contract.js', []));
   for (const app of APPS) {
     results.push(run(`check-drift ${app}`, 'check-drift.js', ['--app', path.join(SUITE_ROOT, app), '--project', app]));

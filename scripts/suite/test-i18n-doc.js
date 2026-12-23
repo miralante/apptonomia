@@ -74,9 +74,8 @@ function read(file) {
   return fs.readFileSync(file, 'utf8');
 }
 
-test('the check passes when every guide carries the template block and is locked', () => {
+test('the check passes when every guide carries the template block', () => {
   const s = makeSuite();
-  assert.equal(run(s, 'check-suite-i18n-doc.js', ['--lock']).status, 0);
   const check = run(s, 'check-suite-i18n-doc.js');
   assert.equal(check.status, 0, check.out);
   assert.match(check.out, /OK: i18n guides/);
@@ -85,8 +84,8 @@ test('the check passes when every guide carries the template block and is locked
 
 test('an edit to the shared block is reported, and --apply restores it and keeps the project text', () => {
   const s = makeSuite();
-  run(s, 'check-suite-i18n-doc.js', ['--lock']);
   const file = s.file('calculia', 'en');
+  const original = read(file);
   write(file, read(file).replace('- Shared rule one.', '- Shared rule EDITED.'));
 
   const check = run(s, 'sync-i18n-doc.js');
@@ -102,35 +101,26 @@ test('an edit to the shared block is reported, and --apply restores it and keeps
   assert.match(after, /calculia en project text/);
 
   assert.equal(run(s, 'sync-i18n-doc.js').status, 0);
-  // The restore is byte-for-byte the guide that was locked, so the lock still holds.
+  assert.equal(after, original, 'the restore is byte for byte the original guide');
   const restored = run(s, 'check-suite-i18n-doc.js');
   assert.equal(restored.status, 0, restored.out);
 });
 
-test('an edit to the shared block is caught by the check even when the lock is current', () => {
+test('an edit to the shared block is caught by the check', () => {
   const s = makeSuite();
-  run(s, 'check-suite-i18n-doc.js', ['--lock']);
   const file = s.file('calculia', 'en');
   write(file, read(file).replace('- Shared rule one.', '- Shared rule EDITED.'));
-  run(s, 'check-suite-i18n-doc.js', ['--lock', '--only', 'calculia']); // someone records the hand edit
   const check = run(s, 'check-suite-i18n-doc.js');
   assert.equal(check.status, 1);
   assert.match(check.out, /calculia\/doc\/en\/i18n\.md: the shared block differs from the suite template/);
 });
 
-test('a project edit outside the markers is not a shared drift, only a lock change to record', () => {
+test('a project edit outside the markers is not a shared drift', () => {
   const s = makeSuite();
-  run(s, 'check-suite-i18n-doc.js', ['--lock']);
   const file = s.file('ludia', 'es');
   write(file, read(file).replace('ludia es project text', 'ludia es project text, amended'));
 
   assert.equal(run(s, 'sync-i18n-doc.js').status, 0);
-  const check = run(s, 'check-suite-i18n-doc.js');
-  assert.equal(check.status, 1);
-  assert.doesNotMatch(check.out, /shared block differs/);
-  assert.match(check.out, /ludia\/doc\/es\/i18n\.md: modified since the lock/);
-
-  assert.equal(run(s, 'check-suite-i18n-doc.js', ['--lock', '--only', 'ludia']).status, 0);
   assert.equal(run(s, 'check-suite-i18n-doc.js').status, 0);
   assert.match(read(file), /amended/);
 });
@@ -204,7 +194,7 @@ test('sinonimia is held: drift is reported and --apply never writes it', () => {
   assert.match(read(file), /EDITED/);
 });
 
-test('--only limits both the sync and the lock to the named apps', () => {
+test('--only limits both the sync and the check to the named apps', () => {
   const s = makeSuite();
   for (const app of ['calculia', 'ludia']) {
     const file = s.file(app, 'en');
@@ -215,17 +205,14 @@ test('--only limits both the sync and the lock to the named apps', () => {
   assert.match(read(s.file('calculia', 'en')), /EDITED/);
   assert.equal(run(s, 'sync-i18n-doc.js', ['--only', 'calculia']).status, 1);
 
-  run(s, 'check-suite-i18n-doc.js', ['--lock', '--only', 'ludia']);
-  assert.ok(fs.existsSync(path.join(s.root, 'ludia', 'scripts', 'checks', 'i18n-doc.lock.json')));
-  assert.ok(!fs.existsSync(path.join(s.root, 'sinonimia', 'scripts', 'checks', 'i18n-doc.lock.json')),
-    'a lock run limited to ludia must not write sinonimia');
+  assert.equal(run(s, 'check-suite-i18n-doc.js', ['--only', 'ludia']).status, 0);
+  assert.equal(run(s, 'check-suite-i18n-doc.js', ['--only', 'calculia']).status, 1);
 });
 
 test('the shared paragraph is read without the end marker, so an unmarked guide is reported only for its markers', () => {
   const s = makeSuite();
   // Same text as the template, but without markers: only the marker rule may fail, not the paragraph rule.
   write(s.file('ludia', 'en'), `# Guide\n\n${SHARED.en.join('\n')}\n\n## Project specifics\n\nnone\n`);
-  run(s, 'check-suite-i18n-doc.js', ['--lock', '--only', 'ludia']);
   const check = run(s, 'check-suite-i18n-doc.js');
   assert.equal(check.status, 1);
   assert.match(check.out, /ludia\/doc\/en\/i18n\.md: no shared block markers/);
@@ -249,14 +236,20 @@ test('a sibling copy of the check compares its guide with the template block', (
   write(sibCheck, read(path.join(s.suiteDir, 'check-suite-i18n-doc.js')));
   const sib = (args) => spawnSync(process.execPath, [sibCheck, ...args], { encoding: 'utf8' });
 
-  assert.equal(sib(['--lock']).status, 0);
   const ok = sib([]);
   assert.equal(ok.status, 0, ok.stdout + ok.stderr);
 
   const file = s.file('calculia', 'en');
   write(file, read(file).replace('- Shared rule one.', '- Shared rule EDITED.'));
-  assert.equal(sib(['--lock']).status, 0);
   const edited = sib([]);
   assert.equal(edited.status, 1);
   assert.match(edited.stderr, /calculia\/doc\/en\/i18n\.md: the shared block differs from the suite template/);
+});
+
+test('a missing guide is reported', () => {
+  const s = makeSuite();
+  fs.rmSync(s.file('ludia', 'es'));
+  const check = run(s, 'check-suite-i18n-doc.js');
+  assert.equal(check.status, 1);
+  assert.match(check.out, /ludia\/doc\/es\/i18n\.md: missing/);
 });
