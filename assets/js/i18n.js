@@ -23,7 +23,7 @@
 
   var STORAGE_KEY = "apptonomia:locale";
   var DEFAULT_LOCALE = "en";
-  var TITLE_SUFFIX = " | Apptonomia";
+  var TITLE_SUFFIX = ""; // the portal titles carry the name themselves, as in the static <title>
   /* The landing has no structure/text split: every value is plain text. */
   /* Built-in shell strings: none, the strings files register everything. */
   var DICT = { es: {}, en: {} };

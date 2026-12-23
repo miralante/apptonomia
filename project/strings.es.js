@@ -9,6 +9,7 @@ if (window.App.i18n) {
       skipToContent: 'Ir al contenido'
     },
     deck: {
+      pageTitle: 'Apptonomia — Deck institucional',
       contextLabel: 'Deck institucional',
       print: 'Imprimir / PDF',
       coverEyebrow: 'Impacto social',

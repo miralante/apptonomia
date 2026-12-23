@@ -5,6 +5,12 @@
 window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({
+    /* The browser tab, from data-i18n-title on <html>. The Spanish ones equal the static <title>. */
+    docTitle: {
+      home: 'Apptonomia — A suite of apps to learn at your own pace',
+      about: 'Apptonomia — Suite presentation',
+      legal: 'Apptonomia — Data protection'
+    },
     core: {
       skipToContent: 'Skip to content',
       aboutApp: 'About the app',
