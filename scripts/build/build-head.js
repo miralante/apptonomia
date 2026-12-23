@@ -27,13 +27,11 @@
        would have required a per-app profile anyway.
 
    What the generated block does NOT do:
-     - It does NOT switch og:image to .svg: the meta still
-       points to og-image.svg as a temporary placeholder until
-       a designer exports the real 1200x630 PNG. SVG is not
-       supported by Open Graph / Twitter card crawlers (per
-       ogp.me), so previews will be missing until the PNG is
-       added. The SVG file itself carries a prominent
-       PLACEHOLDER comment for that reason.
+     - It does NOT reference og-image.svg. og:image and
+       twitter:image point to og-image.png, because Open Graph
+       and Twitter card crawlers do not render SVG (per ogp.me).
+       Each app keeps og-image.svg as the editable source and
+       og-image.png as the exported 1200x630 image.
 
    Exit codes:
      0  success (or --check with no diff)
@@ -115,10 +113,9 @@ function buildHead(cfg, opts) {
     lines.push('       Apptonomia is the suite gateway; its OG block is the broadest');
     lines.push('       (one ItemList with the 6 siblings in JSON-LD, see below). -->');
   } else {
-    lines.push('       og:image currently points to og-image.svg as a placeholder.');
-    lines.push('       Open Graph does NOT support SVG -- replace with a real');
-    lines.push('       1200x630 PNG (og-image.png) before public deploy for');
-    lines.push('       WhatsApp / LinkedIn / Twitter previews to render. -->');
+    lines.push('       og:image points to og-image.png (1200x630). Open Graph and');
+    lines.push('       Twitter crawlers do NOT render SVG, so the PNG is the one');
+    lines.push('       referenced; og-image.svg is kept as its editable source. -->');
   }
   lines.push('  <meta property="og:type" content="website">');
   lines.push('  <meta property="og:site_name" content="' + siteName + '">');
@@ -127,7 +124,7 @@ function buildHead(cfg, opts) {
   lines.push('  <meta property="og:title" content="' + escapeHtml(cfg.title) + '">');
   lines.push('  <meta property="og:description" content="' + escapeHtml(cfg.ogDescription) + '">');
   lines.push('  <meta property="og:url" content="https://' + domain + '/">');
-  lines.push('  <meta property="og:image" content="https://' + domain + '/og-image.svg">');
+  lines.push('  <meta property="og:image" content="https://' + domain + '/og-image.png">');
   lines.push('  <meta property="og:image:width" content="1200">');
   lines.push('  <meta property="og:image:height" content="630">');
   lines.push('  <meta property="og:image:alt" content="' + escapeHtml(cfg.ogImageAlt) + '">');
@@ -136,7 +133,7 @@ function buildHead(cfg, opts) {
   lines.push('  <meta name="twitter:card" content="summary_large_image">');
   lines.push('  <meta name="twitter:title" content="' + escapeHtml(cfg.title) + '">');
   lines.push('  <meta name="twitter:description" content="' + escapeHtml(cfg.twitterDescription) + '">');
-  lines.push('  <meta name="twitter:image" content="https://' + domain + '/og-image.svg">');
+  lines.push('  <meta name="twitter:image" content="https://' + domain + '/og-image.png">');
   lines.push('');
   lines.push('  <!-- ===== Theme / appearance ===== -->');
   lines.push('  <meta name="theme-color" content="' + escapeHtml(cfg.themeColor || '#FAF7F2') + '">');

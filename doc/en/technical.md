@@ -29,7 +29,7 @@ apptonomia/
 ├── assets/
 │   ├── fonts/                       ← Atkinson Hyperlegible + Nunito (woff2)
 │   ├── icons/                       ← Favicon, PWA icons
-│   └── og-image.svg                 ← Open Graph image
+│   └── og-image.png (+ og-image.svg source)  ← Open Graph image
 ├── about/                           ← "About this project" sub-page
 ├── legal/                           ← Legal sub-page
 ├── team/                            ← "Team" sub-page
@@ -53,7 +53,7 @@ apptonomia/
 ├── CODE_OF_CONDUCT.md, .es.md       ← Contributor Covenant
 ├── SECURITY.md, .es.md              ← Vulnerability disclosure
 ├── LICENSE                          ← GNU AGPL v3.0
-└── og-image.svg                     ← Open Graph image
+└── og-image.png, og-image.svg        ← Open Graph image
 ```
 
 ---

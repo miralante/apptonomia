@@ -14,7 +14,7 @@
   "ogTagline": "{{DISPLAY_ES}}",
   "themeColor": "#FFFFFF",
   "colorScheme": "light",
-  "ogImageAsset": "og-image.svg",
+  "ogImageAsset": "og-image.png",
   "iconAsset": "assets/img/logo.svg",
   "manifest": "manifest.json",
   "hasItemList": false,
