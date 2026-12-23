@@ -109,7 +109,6 @@ function valuesFor(opts) {
     // fills them in the generated CI-CD.md.
     LIVE_URL: `https://${opts.domain || `${slug}.apptonomia.uk`}`,
     FALLBACK_URL: '',
-    NODE_VERSION: '20',
     VALIDATE_COMMANDS: 'npm run lint\nnpm run lint:markup\nnode scripts/checks/check-version-bump.js\nnpm run test:ui',
     SW_VERSION: `${slug}-v1`,
     DOMAIN_NOTE: '',

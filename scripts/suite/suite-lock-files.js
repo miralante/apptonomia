@@ -112,6 +112,8 @@ function definitionsFor(app, root) {
   const spec = kit.APPS.find((entry) => entry.app === app);
   for (const rel of ['SECURITY.md', 'SECURITY.es.md']) out[rel] = rendered(() => security.renderedFor(app, root)[rel]);
   out['CI-CD.app.md'] = rendered(() => ciCd.renderedFor(app, root));
+  const smoke = require('./sync-ci-cd.js');
+  for (const rel of Object.keys(smoke.renderedFor(app))) out[rel] = rendered(() => smoke.renderedFor(app)[rel]);
   out['404.html'] = rendered(() => kit.render404(spec));
   out['celebration/index.html'] = rendered(() => kit.renderCelebration(spec));
 

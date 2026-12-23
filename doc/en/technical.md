@@ -391,7 +391,7 @@ Each entry has a type and the git blob id of the content:
 | Type | Which files | Its original |
 |---|---|---|
 | `copy` | the files and marked blocks (`file#block`) that the sync scripts write | the file in apptonomia |
-| `rendered` | the SECURITY files, `CI-CD.app.md`, `404.html` and `celebration/index.html` | the template with the app's values |
+| `rendered` | the SECURITY files, `CI-CD.app.md`, `404.html`, `celebration/index.html` and the production smoke files | the template with the app's values |
 | `reviewed` | `CLAUDE.md`, the README, contributing and i18n guides; in apptonomia, also the shared documents and every file of `scripts/suite/` and `doc/templates/` | the last reviewed version, kept by git |
 
 A file that carries a marked block is locked only inside the block. The rest of each app (pages, strings, data,
@@ -430,7 +430,7 @@ write, and where the test runs. Copies are never edited by hand.
 | Page-structure smoke, `tests/smoke.spec.js` | `scripts/suite/smoke.spec.js` | every app, by `sync-suite-test-kit.js` | `npm run test:ui` in `validate.yml` | yes |
 | Deck header contract, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | every app; it runs only for `shape: deck-driven` | `npm run test:ui` | yes |
 | Locale picker smoke, `scripts/browser/picker-smoke.js` | `scripts/suite/picker-smoke.js` | every app except the template | `npm run test:picker` | yes, where the app wires it |
-| UI crawler, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | every app, by `sync-suite-crawler.js`; teclatlon keeps its own | `npm run test:crawl` | yes |
+| UI crawler, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | every app, by `sync-suite-crawler.js`; teclatlon keeps its own | `npm run test:crawl` (CI splits its routes over four jobs, `UI_SMOKE_SHARD=1/4`) | yes |
 | Activity smoke, `scripts/browser/smoke.js` | none: routime only | routime | `npm run test:activities` | yes in routime |
 | Service-worker precache smoke, `scripts/checks/smoke-sw.js` | `doc/templates/scripts/checks/smoke-sw.js` (not synced yet) | each app, forked | `npm run test:sw` | yes |
 | Production smoke, `scripts/checks/smoke-prod.js` and `smoke-prod.yml` | `doc/templates/`, rendered by `sync-ci-cd.js` | each app | every 6 hours | no: it reports only |

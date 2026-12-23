@@ -1,48 +1,58 @@
-# wrangler assets exclusion list (Cloudflare Workers static assets).
-#
-# This portal is a plain static site: only the files a visitor loads may be
-# published. Without this file wrangler falls back to .gitignore, which does
-# NOT list .git/ (nobody gitignores it) and does not know that doc/,
-# scripts/, tests/ or the agent skill folders are internal. The result was
-# that apptonomia.uk served the whole repository: /.git/index, /CLAUDE.md,
-# /doc/en/spec.md and /scripts/*.js all answered 200.
-#
-# Calculia already had this file; the metaproject did not. Keep the two in
-# sync when a new top-level folder appears: the test is simple — would a
-# visitor ever need this file to use the portal? If not, it goes below.
-.wrangler/
+# Files Cloudflare must NOT publish (wrangler static assets). Without this file
+# wrangler publishes the whole repo root: .git/, CLAUDE.md, doc/, scripts/...
+# Rule of thumb: would a visitor ever need this file to use the app? If not,
+# it goes below. The same file in every app: edit apptonomia/doc/templates/.assetsignore
+# and run scripts/suite/sync-whole-files.js --apply there.
+# Do not list _headers or _redirects: Cloudflare reads them and never serves them.
+
+# Hidden files and folders (.git, .github, .githooks, .claude, .env...)
+.*
+!.well-known/
+.assetsignore
 .git/
-.claude/
 .github/
-.agents/
-.codex/
+.claude/
+.wrangler/
+.dev/
+.graphifyignore
+**/.env*
+
+# Tooling, tests and documents
 node_modules/
 graphify-out*/
-graphify-out-meta/
-.graphifyignore
-.dev/
-scripts/
 doc/
+scripts/
 tests/
 test-results/
 playwright-report/
-_mojibake_test/
-.assetsignore
-/*.md
-/*.log
+audit-out/
+dev/null/
+*.md
+*.log
+*.bak
+*.toml
 package.json
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
 playwright.config.js
-/wrangler.toml
+app.config.json
+
+# Local servers and one-off scripts at the root
 /serve.js
+/audit_all.js
+/validate_all.js
+/fix-*.js
+/debug*.js
+/shot-*.png
 /_o.txt
-**/.env*
+
+# Credentials, in case one is ever left in the folder
 **/*.pem
 **/*.p12
 **/*.pfx
 **/*.key
 **/credentials.json
 **/service-account*.json
-app.config.json
+**/firebase-adminsdk*.json
+**/gha-creds-*.json

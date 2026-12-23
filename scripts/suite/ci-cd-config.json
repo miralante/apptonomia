@@ -4,52 +4,44 @@
     "apptonomia": {
       "display": "Apptonomia",
       "live": "https://apptonomia.uk",
-      "serviceWorker": false,
-      "nodeVersion": "20"
+      "serviceWorker": false
     },
     "calculia": {
       "display": "Calculia",
       "live": "https://calculia.apptonomia.uk",
-      "serviceWorker": true,
-      "nodeVersion": "20"
+      "serviceWorker": true
     },
     "ludia": {
       "display": "Ludia",
       "live": "https://ludia.apptonomia.uk",
-      "serviceWorker": true,
-      "nodeVersion": "22"
+      "serviceWorker": true
     },
     "memofun": {
       "display": "Memofun",
       "live": "https://memofun.apptonomia.uk",
       "serviceWorker": true,
-      "nodeVersion": "20",
       "ownSmokeScript": true
     },
     "okeymoney": {
       "display": "Okeymoney",
       "live": "https://okeymoney.apptonomia.uk",
-      "serviceWorker": true,
-      "nodeVersion": "20"
+      "serviceWorker": true
     },
     "routime": {
       "display": "Routime",
       "live": "https://routime.apptonomia.uk",
-      "serviceWorker": true,
-      "nodeVersion": "20"
+      "serviceWorker": true
     },
     "sinonimia": {
       "display": "Sinonimia",
       "live": "https://sinonimia.apptonomia.uk",
       "serviceWorker": true,
-      "nodeVersion": "20",
       "ownSmokeScript": true
     },
     "teclatlon": {
       "display": "Teclatlon",
       "live": "https://teclatlon.apptonomia.uk",
-      "serviceWorker": true,
-      "nodeVersion": "20"
+      "serviceWorker": true
     }
   }
 }

@@ -45,7 +45,6 @@ function targetsFor(id, entry, root) {
     ...valuesFor({ slug: id, es: entry.display, en: entry.display }),
     DISPLAY: entry.display,
     LIVE_URL: entry.live,
-    NODE_VERSION: entry.nodeVersion || '20',
   };
   const flags = new Set([entry.serviceWorker ? 'SW' : 'NO_SW']);
   const template = (rel) => render(fs.readFileSync(path.join(TEMPLATES, rel), 'utf8'), values, flags);
@@ -100,15 +99,29 @@ function main() {
       }
     }
   }
+  // The locks follow the files: record them after an apply, so no sync leaves one behind.
+  if (opts.apply && !opts.app && require('./suite-lock.js').refreshCopies() > 0) process.exitCode = 1;
   if (!opts.apply && drift) {
     console.error(`${drift} file(s) out of sync with doc/templates/ and ci-cd-config.json`);
     process.exitCode = 1;
   }
 }
 
-try {
-  main();
-} catch (e) {
-  console.error(`sync-ci-cd: ${e.message}`);
-  process.exitCode = 1;
+// The rendered files of one app beside apptonomia, by path: suite-lock-files.js reads them while main() runs.
+function renderedFor(id) {
+  const out = {};
+  if (!CONFIG.apps[id]) return out;
+  for (const t of targetsFor(id, CONFIG.apps[id], '')) out[t.file.split(path.sep).join('/')] = t.text;
+  return out;
+}
+
+module.exports = { renderedFor };
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (e) {
+    console.error(`sync-ci-cd: ${e.message}`);
+    process.exitCode = 1;
+  }
 }

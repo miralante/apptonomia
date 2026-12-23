@@ -150,7 +150,7 @@ if (IS_PWA) {
 const ASSETSIGNORE = path.join(ROOT, '.assetsignore');
 if (fs.existsSync(ASSETSIGNORE)) {
   const ignored = fs.readFileSync(ASSETSIGNORE, 'utf8').split(/\r?\n/).map((l) => l.trim());
-  for (const needed of ['.git/', 'doc/', 'scripts/', 'tests/', '/*.md']) {
+  for (const needed of ['.git/', 'doc/', 'scripts/', 'tests/', '*.md']) {
     report.checks++;
     if (!ignored.includes(needed)) report.failures.push(`.assetsignore must list ${needed} (otherwise Cloudflare publishes it)`);
   }

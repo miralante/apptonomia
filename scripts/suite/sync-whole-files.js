@@ -265,6 +265,33 @@ const FILES = [
     ]
   },
   {
+    // What Cloudflare must not publish: one list for every site.
+    from: 'doc/templates/.assetsignore',
+    targets: [
+      { app: 'apptonomia', dest: '.assetsignore' },
+      { app: 'calculia', dest: '.assetsignore' },
+      { app: 'ludia', dest: '.assetsignore' },
+      { app: 'memofun', dest: '.assetsignore' },
+      { app: 'okeymoney', dest: '.assetsignore' },
+      { app: 'routime', dest: '.assetsignore' },
+      { app: 'sinonimia', dest: '.assetsignore' },
+      { app: 'teclatlon', dest: '.assetsignore' }
+    ]
+  },
+  {
+    // The CI gate of the apps. apptonomia keeps its own workflow: the portal has no service worker.
+    from: 'doc/templates/.github/workflows/validate.yml',
+    targets: [
+      { app: 'calculia', dest: '.github/workflows/validate.yml' },
+      { app: 'ludia', dest: '.github/workflows/validate.yml' },
+      { app: 'memofun', dest: '.github/workflows/validate.yml' },
+      { app: 'okeymoney', dest: '.github/workflows/validate.yml' },
+      { app: 'routime', dest: '.github/workflows/validate.yml' },
+      { app: 'sinonimia', dest: '.github/workflows/validate.yml' },
+      { app: 'teclatlon', dest: '.github/workflows/validate.yml' }
+    ]
+  },
+  {
     // The AI-agent pointers: AGENTS.md and agent.md are compatibility pointers to CLAUDE.md, the same text in
     // every app. apptonomia's copy is the canon; it is replicated to the siblings and to the new-app template. The suite lock
     // protects them.

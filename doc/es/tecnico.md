@@ -343,7 +343,7 @@ Cada entrada lleva un tipo y el identificador de blob de git del contenido:
 | Tipo | Qué ficheros | Su original |
 |---|---|---|
 | `copy` | los ficheros y bloques marcados (`fichero#bloque`) que escriben los scripts de sincronización | el fichero de apptonomia |
-| `rendered` | los ficheros SECURITY, `CI-CD.app.md`, `404.html` y `celebration/index.html` | la plantilla con los valores de la app |
+| `rendered` | los ficheros SECURITY, `CI-CD.app.md`, `404.html`, `celebration/index.html` y los ficheros de la prueba de producción | la plantilla con los valores de la app |
 | `reviewed` | `CLAUDE.md`, los README y las guías de contribución y de i18n; en apptonomia, también los documentos compartidos y todos los ficheros de `scripts/suite/` y `doc/templates/` | la última versión revisada, que guarda git |
 
 Un fichero con un bloque marcado se bloquea solo dentro del bloque. El resto de cada app (páginas, textos, datos,
@@ -386,7 +386,7 @@ nunca se editan a mano.
 | Humo de estructura de páginas, `tests/smoke.spec.js` | `scripts/suite/smoke.spec.js` | todas las apps, con `sync-suite-test-kit.js` | `npm run test:ui` en `validate.yml` | sí |
 | Contrato de cabecera de mazos, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | todas las apps; solo se ejecuta con `shape: deck-driven` | `npm run test:ui` | sí |
 | Humo del selector de idioma, `scripts/browser/picker-smoke.js` | `scripts/suite/picker-smoke.js` | todas las apps menos la plantilla | `npm run test:picker` | sí, donde la app lo conecte |
-| Rastreador de UI, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | todas las apps, con `sync-suite-crawler.js`; teclatlon mantiene la suya | `npm run test:crawl` | sí |
+| Rastreador de UI, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | todas las apps, con `sync-suite-crawler.js`; teclatlon mantiene la suya | `npm run test:crawl` (la CI reparte sus rutas en cuatro trabajos, `UI_SMOKE_SHARD=1/4`) | sí |
 | Humo de actividades, `scripts/browser/smoke.js` | ninguno: solo routime | routime | `npm run test:activities` | sí en routime |
 | Humo de precarga del service worker, `scripts/checks/smoke-sw.js` | `doc/templates/scripts/checks/smoke-sw.js` (aún no se sincroniza) | cada app, bifurcada | `npm run test:sw` | sí |
 | Humo de producción, `scripts/checks/smoke-prod.js` y `smoke-prod.yml` | `doc/templates/`, generado por `sync-ci-cd.js` | cada app | cada 6 horas | no: solo informa |
