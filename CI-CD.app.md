@@ -13,4 +13,4 @@ Rendered from the suite template `apptonomia/doc/templates/CI-CD.app.md` with th
 
 ## Notes
 
-- The `www` host redirects to the apex with a 308 configured in Cloudflare, not in this repository.
+- `www.apptonomia.uk` does not exist: it has no DNS record. Only the apex is published.

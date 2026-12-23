@@ -36,7 +36,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: "24"
+          node-version-file: .node-version
 
       - name: Run structural and i18n checks
         run: npm run lint
@@ -77,7 +77,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: "24"
+          node-version-file: .node-version
 
       - name: Scan landing for disability/OT/minors mentions
         run: node scripts/checks/check-forbidden-terms.js
@@ -95,7 +95,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: "24"
+          node-version-file: .node-version
 
       - name: Verify VERSION was bumped when a cached file changed
         # The script prints "~ no sw.js found, skipping" and exits 0
@@ -117,7 +117,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: "24"
+          node-version-file: .node-version
 
       - name: Scan tracked files
         run: node scripts/suite/check-secrets.js
@@ -145,7 +145,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: "24"
+          node-version-file: .node-version
 
       - name: Install Playwright (CI only, not a project dependency)
         run: |
@@ -167,23 +167,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
-      - name: Set up Node.js
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-        with:
-          node-version: "24"
-          cache: npm
-
-      - name: Install UI test dependencies
-        run: npm ci --no-audit --no-fund
-
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Set up the browser tests
+        uses: ./.github/actions/ui-setup
 
       - name: Run Playwright UI suite
         run: npm run test:ui
 
       - name: Run locale picker smoke test
         run: npm run test:picker
+
+  contrast:
+    name: text contrast
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Set up the browser tests
+        uses: ./.github/actions/ui-setup
+
+      - name: Measure the contrast of every page in the three themes
+        env:
+          SMOKE_QUIET: "1"
+        run: npm run test:contrast
 
   suite-drift:
     name: Shared suite components and scaffold match canonical sources
@@ -224,7 +231,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: "24"
+          node-version-file: apptonomia/.node-version
 
       - name: Run the i18n contract test
         working-directory: apptonomia

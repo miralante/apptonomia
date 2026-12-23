@@ -523,14 +523,14 @@ Tres capas, cada una con un dueño:
 |---|---|---|---|
 | Kit: `playwright.config.js`, `tests/playwright.js`, `tests/smoke.spec.js`, `scripts/dev/serve.js` | `doc/templates/` y `scripts/suite/` | La plantilla | Copiada por `sync-suite-test-kit.js`, y sólo los archivos de su tabla |
 | Specs de la app (`tests/*.spec.js` distintos del smoke) | cada app | La app | Nunca las escribe la plantilla ni el sync |
-| Herramientas de la suite (medición de contraste, diagnósticos) | `scripts/suite/contrast/` | La plantilla | No se copian: se ejecutan desde la plantilla contra cualquier carpeta hermana |
+| Herramientas de la suite (medición de contraste, diagnósticos) | `scripts/suite/contrast/` | La plantilla | `sync-whole-files.js` copia `measure.mjs` y `discover-pages.mjs` en `scripts/browser/contrast/`; los diagnósticos no se copian |
 
 Reglas:
 
 - `sync-suite-test-kit.js` escribe sólo los archivos listados en su tabla. Su modo `--check` informa de la deriva sin escribir nada. Las specs propias de una app quedan fuera de su alcance.
 - Una app en desarrollo puede no declarar Playwright todavía. CI lo instala al vuelo como se describe arriba, así que la app puede entrar en la suite sin la dependencia.
 - Los checks de contraste de cada app se quedan donde están (teclatlon `tests/contrast-check.spec.js`, calculia `scripts/browser/probe-temas-contraste.js`). La herramienta de la suite no los reemplaza.
-- `npm run suite:contrast` es una herramienta, no un gate: mide una app servida a mano (`scripts/suite/contrast/README.md`). Los gates son los scripts `test:*` que llama CI.
+- `npm run test:contrast` es un gate: la CI mide todas las páginas de la app en los tres temas (`scripts/suite/contrast/README.md`). Los gates son los scripts `test:*` que llama CI.
 - Un script o workflow que apunta fuera de su repo se rompe en silencio si la carpeta se mueve. Antes de mover o borrar algo en la raíz de la suite, busca referencias en los scripts de `package.json`, en los workflows y en los docs de cada app.
 
 Los gates `lint`, `lint:markup` y `test:ui` son obligatorios: cada

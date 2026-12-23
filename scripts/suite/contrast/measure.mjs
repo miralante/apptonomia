@@ -12,24 +12,45 @@
    efectivo (subiendo por los ancestros hasta algo opaco), con los
    umbrales WCAG 2.1: 4.5:1 para texto normal, 3:1 para texto grande.
 
-   Uso (desde la raíz de la suite):
-     node scripts/suite/contrast/measure.mjs <proyecto> <url-relativa> [raiz-del-proyecto]
-
-   El proyecto debe exponer un servidor de previsualización; este
-   archivo no levanta servidor por sí mismo para poder apuntar al de
-   cualquier proyecto. */
+   Usage: node measure.mjs [app] [route|all] [app folder]
+   Without arguments it measures every page of the app in the current folder.
+   It serves the app itself; set SMOKE_BASE to measure a server already running. */
 import { chromium } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
+import http from 'node:http';
 import { discoverPages, hasNotFound } from './discover-pages.mjs';
 
 const [, , projectArg, routeArg, rootArg] = process.argv;
-const PROJECT = projectArg || 'teclatlon';
+const PROJECT = projectArg || path.basename(process.cwd());
 // Sin ruta, recorre todas las páginas HTML del proyecto.
-const ROUTE = routeArg === 'all' ? '' : (routeArg || '/');
-const ROOT = rootArg || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', PROJECT);
-const BASE = (process.env.SMOKE_BASE || 'http://127.0.0.1:4173').replace(/\/+$/, '');
+const ROUTE = !routeArg || routeArg === 'all' ? '' : routeArg;
+const SUITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
+const ROOT = path.resolve(rootArg || (projectArg ? path.join(SUITE, PROJECT) : '.'));
+
+/* A static server that answers like the published site: a folder serves its index.html and an unknown
+   path gets 404.html with status 404. */
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ico': 'image/x-icon',
+};
+function serve(root) {
+  const server = http.createServer((req, res) => {
+    let file = path.join(root, decodeURIComponent(req.url.split(/[?#]/)[0]));
+    if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403); res.end(); return; }
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    let status = 200;
+    if (!fs.existsSync(file)) { status = 404; file = path.join(root, '404.html'); }
+    if (!fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
+    res.writeHead(status, { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve('http://127.0.0.1:' + server.address().port)));
+}
+const BASE = (process.env.SMOKE_BASE || await serve(ROOT)).replace(/\/+$/, '');
+const WORKERS = Number(process.env.SMOKE_WORKERS || 4);
 const QUIET = process.env.SMOKE_QUIET === '1';
 const NOT_FOUND = process.env.SMOKE_404 !== '0';
 const REPORT = process.env.SMOKE_REPORT || '';
@@ -331,136 +352,142 @@ let failedPages = 0;
 const allFailures = [];
 const emptyPages = new Set();
 
-for (const target of pages) {
+/* One job per page and theme, several at a time. Each job keeps its lines and prints them together. */
+const jobs = pages.flatMap((target) => THEMES.map((theme) => ({ target, theme })));
+async function runJob({ target, theme }) {
+  const lines = [];
+  const log = (text) => lines.push(text);
   const url = target.url === '/__404__' ? '/ruta-que-no-existe-404' : target.url;
-  for (const theme of THEMES) {
-    const ctx = await browser.newContext({
-      viewport: { width: 1280, height: 900 },
-      colorScheme: theme === 'dark' ? 'dark' : 'light',
-      serviceWorkers: 'block',
-    });
-    const page = await ctx.newPage();
-    const errors = [];
-    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    page.on('pageerror', (e) => errors.push(String(e)));
+  const ctx = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    colorScheme: theme === 'dark' ? 'dark' : 'light',
+    serviceWorkers: 'block',
+  });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
 
-    try {
-      const res = await page.goto(BASE + url, { waitUntil: 'domcontentloaded', timeout: 30000 });
-      if (res && res.status() >= 400 && target.url !== '/__404__') {
-        throw new Error(`HTTP ${res.status()}`);
-      }
-      // Espera a que la app hidrate: sin esto el conteo de textos
-      // visibles varía entre temas según cuánto tarde el JS en pintar,
-      // y un tema puede "pasar" sin que llegara a medirse casi nada.
-      await page.waitForLoadState('load').catch(() => {});
-      await page.waitForFunction(
-        () => document.querySelectorAll('h1, p, button, a').length > 5,
-        { timeout: 15000 },
-      ).catch(() => {});
-      // Fuerza el tema: el conmutador lo aplica, pero para medir la
-      // paleta directamente se pone el atributo, que es lo que las
-      // paletas de cada proyecto escuchan.
-      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
-      // Doble frame: el repintado por cambio de tema necesita un ciclo.
-      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-      await page.waitForTimeout(600);
-      const rows = await page.evaluate(measure);
-      const skipped = rows.skipped;
-      totalChecked += rows.length;
-      // Una pagina con 0 textos no es un aprobado: es un punto ciego. Sin
-      // este aviso, un 404 vacio o una vista que no renderiza sale verde.
-      if (!rows.length) {
-        emptyPages.add(`${target.file} · ${theme}`);
-        console.log(`\n[${PROJECT}] AVISO ${target.file} · ${theme}: 0 textos medidos (pagina vacia o sin renderizar)`);
-        if (skipped) {
-          console.log(`   descartados: sinTexto=${skipped.noText} tamaño0=${skipped.zeroSize} oculto=${skipped.hidden} transparente=${skipped.transparent} duplicado=${skipped.dup}`);
-        }
-      }
-      const low = rows.filter((r) => r.ratio < r.need);
-      const worst = rows.slice().sort((a, b) => a.ratio - b.ratio).slice(0, 3);
-
-      if (!QUIET) {
-        console.log(`\n[${PROJECT}] ${target.file} · ${theme}: ${rows.length} textos, ${low.length} bajo contraste`);
-        if (skipped) {
-          console.log(`   descartados: sinTexto=${skipped.noText} tamaño0=${skipped.zeroSize} oculto=${skipped.hidden} transparente=${skipped.transparent} duplicado=${skipped.dup}`);
-        }
-        if (worst.length && !low.length) {
-          console.log(`   peores: ${worst.map((w) => `${w.tag}.${w.cls || '-'}="${w.text}" ${w.ratio}`).join(' | ')}`);
-        }
-        for (const l of low.slice(0, 10)) {
-          console.log(`   BAJO ${l.tag}.${l.cls} "${l.text}" ${l.ratio}<${l.need} fg=${l.fg} bg=${l.bg}`);
-        }
-        if (errors.length) console.log(`   errores de consola: ${errors.slice(0, 2).join(' | ')}`);
-      }
-      if (low.length) {
-        failedThemes++;
-        failedPages++;
-        for (const l of low) {
-          allFailures.push({
-            project: PROJECT, file: target.file, theme, surface: 'page',
-            sel: `${l.tag}.${l.cls}`, text: l.text,
-            ratio: l.ratio, need: l.need, fg: l.fg, bg: l.bg,
-          });
-        }
-      }
-
-      /* Segunda superficie: el cajón de ajustes.
-         El ⚙️ es un control de la cabecera, así que ninguna medida de
-         página lo abría nunca. Sus textos (título, etiquetas de tema y
-         tamaño, "Alto contraste", la nota de pie) se componían con
-         tokens que solo existían dentro del cajón, sin que nada los
-         midiera en ningún tema: un token nuevo que sí existe en los tres
-         passes verde hasta que alguien lo usa en una pantalla que nadie
-         abre durante la medición.
-
-         Se mide el cajón COMPARTIDO (el que crea locale-picker.js) y el
-         propio de la app cuando lo hay (teclatlon, #btnOpenSettings).
-         Un cajón que se abre pero no da texts se avisa: igual que una
-         página vacía, un cajón vacío es un punto ciego, no un aprobado. */
-      const gearSelector = await page.evaluate(() =>
-        document.querySelector('.locale-settings-trigger, #btnOpenSettings') ? (
-          document.querySelector('.locale-settings-trigger') ? '.locale-settings-trigger' : '#btnOpenSettings'
-        ) : null);
-      if (gearSelector) {
-        try {
-          await page.click(gearSelector, { timeout: 5000 });
-          await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-          await page.waitForTimeout(250);
-          const drawerRows = await page.evaluate(measure);
-          const drawerLow = drawerRows.filter((r) => r.ratio < r.need);
-          totalChecked += drawerRows.length;
-          if (!drawerRows.length) {
-            console.log(`\n[${PROJECT}] AVISO ${target.file} · ${theme}: el cajón de ajustes se abrio pero dio 0 textos`);
-          }
-          if (!QUIET) {
-            console.log(`   cajon: ${drawerRows.length} textos, ${drawerLow.length} bajo contraste`);
-            for (const l of drawerLow.slice(0, 10)) {
-              console.log(`   BAJO cajon ${l.tag}.${l.cls} "${l.text}" ${l.ratio}<${l.need} fg=${l.fg} bg=${l.bg}`);
-            }
-          }
-          if (drawerLow.length) {
-            failedThemes++;
-            failedPages++;
-            for (const l of drawerLow) {
-              allFailures.push({
-                project: PROJECT, file: target.file, theme, surface: 'drawer',
-                sel: `${l.tag}.${l.cls}`, text: l.text,
-                ratio: l.ratio, need: l.need, fg: l.fg, bg: l.bg,
-              });
-            }
-          }
-          await page.keyboard.press('Escape').catch(() => {});
-        } catch (e) {
-          console.log(`\n[${PROJECT}] ${target.file} · ${theme}: no se pudo abrir el cajon de ajustes (${e.message})`);
-        }
-      }
-    } catch (e) {
-      failedThemes++;
-      console.log(`\n[${PROJECT}] ${target.file} · ${theme}: ERROR ${e.message}`);
+  try {
+    const res = await page.goto(BASE + url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    if (res && res.status() >= 400 && target.url !== '/__404__') {
+      throw new Error(`HTTP ${res.status()}`);
     }
-    await ctx.close();
+    // Espera a que la app hidrate: sin esto el conteo de textos
+    // visibles varía entre temas según cuánto tarde el JS en pintar,
+    // y un tema puede "pasar" sin que llegara a medirse casi nada.
+    await page.waitForLoadState('load').catch(() => {});
+    await page.waitForFunction(
+      () => document.querySelectorAll('h1, p, button, a').length > 5,
+      { timeout: 5000 },
+    ).catch(() => {});
+    // Fuerza el tema: el conmutador lo aplica, pero para medir la
+    // paleta directamente se pone el atributo, que es lo que las
+    // paletas de cada proyecto escuchan.
+    await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+    // Doble frame: el repintado por cambio de tema necesita un ciclo.
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    await page.waitForTimeout(600);
+    const rows = await page.evaluate(measure);
+    const skipped = rows.skipped;
+    totalChecked += rows.length;
+    // Una pagina con 0 textos no es un aprobado: es un punto ciego. Sin
+    // este aviso, un 404 vacio o una vista que no renderiza sale verde.
+    if (!rows.length) {
+      emptyPages.add(`${target.file} · ${theme}`);
+      log(`\n[${PROJECT}] AVISO ${target.file} · ${theme}: 0 textos medidos (pagina vacia o sin renderizar)`);
+      if (skipped) {
+        log(`   descartados: sinTexto=${skipped.noText} tamaño0=${skipped.zeroSize} oculto=${skipped.hidden} transparente=${skipped.transparent} duplicado=${skipped.dup}`);
+      }
+    }
+    const low = rows.filter((r) => r.ratio < r.need);
+    const worst = rows.slice().sort((a, b) => a.ratio - b.ratio).slice(0, 3);
+
+    if (!QUIET) {
+      log(`\n[${PROJECT}] ${target.file} · ${theme}: ${rows.length} textos, ${low.length} bajo contraste`);
+      if (skipped) {
+        log(`   descartados: sinTexto=${skipped.noText} tamaño0=${skipped.zeroSize} oculto=${skipped.hidden} transparente=${skipped.transparent} duplicado=${skipped.dup}`);
+      }
+      if (worst.length && !low.length) {
+        log(`   peores: ${worst.map((w) => `${w.tag}.${w.cls || '-'}="${w.text}" ${w.ratio}`).join(' | ')}`);
+      }
+      for (const l of low.slice(0, 10)) {
+        log(`   BAJO ${l.tag}.${l.cls} "${l.text}" ${l.ratio}<${l.need} fg=${l.fg} bg=${l.bg}`);
+      }
+      if (errors.length) log(`   errores de consola: ${errors.slice(0, 2).join(' | ')}`);
+    }
+    if (low.length) {
+      failedThemes++;
+      failedPages++;
+      for (const l of low) {
+        allFailures.push({
+          project: PROJECT, file: target.file, theme, surface: 'page',
+          sel: `${l.tag}.${l.cls}`, text: l.text,
+          ratio: l.ratio, need: l.need, fg: l.fg, bg: l.bg,
+        });
+      }
+    }
+
+    /* Segunda superficie: el cajón de ajustes.
+       El ⚙️ es un control de la cabecera, así que ninguna medida de
+       página lo abría nunca. Sus textos (título, etiquetas de tema y
+       tamaño, "Alto contraste", la nota de pie) se componían con
+       tokens que solo existían dentro del cajón, sin que nada los
+       midiera en ningún tema: un token nuevo que sí existe en los tres
+       passes verde hasta que alguien lo usa en una pantalla que nadie
+       abre durante la medición.
+
+       Se mide el cajón COMPARTIDO (el que crea locale-picker.js) y el
+       propio de la app cuando lo hay (teclatlon, #btnOpenSettings).
+       Un cajón que se abre pero no da texts se avisa: igual que una
+       página vacía, un cajón vacío es un punto ciego, no un aprobado. */
+    const gearSelector = await page.evaluate(() =>
+      document.querySelector('.locale-settings-trigger, #btnOpenSettings') ? (
+        document.querySelector('.locale-settings-trigger') ? '.locale-settings-trigger' : '#btnOpenSettings'
+      ) : null);
+    if (gearSelector) {
+      try {
+        await page.click(gearSelector, { timeout: 5000 });
+        await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+        await page.waitForTimeout(250);
+        const drawerRows = await page.evaluate(measure);
+        const drawerLow = drawerRows.filter((r) => r.ratio < r.need);
+        totalChecked += drawerRows.length;
+        if (!drawerRows.length) {
+          log(`\n[${PROJECT}] AVISO ${target.file} · ${theme}: el cajón de ajustes se abrio pero dio 0 textos`);
+        }
+        if (!QUIET) {
+          log(`   cajon: ${drawerRows.length} textos, ${drawerLow.length} bajo contraste`);
+          for (const l of drawerLow.slice(0, 10)) {
+            log(`   BAJO cajon ${l.tag}.${l.cls} "${l.text}" ${l.ratio}<${l.need} fg=${l.fg} bg=${l.bg}`);
+          }
+        }
+        if (drawerLow.length) {
+          failedThemes++;
+          failedPages++;
+          for (const l of drawerLow) {
+            allFailures.push({
+              project: PROJECT, file: target.file, theme, surface: 'drawer',
+              sel: `${l.tag}.${l.cls}`, text: l.text,
+              ratio: l.ratio, need: l.need, fg: l.fg, bg: l.bg,
+            });
+          }
+        }
+        await page.keyboard.press('Escape').catch(() => {});
+      } catch (e) {
+        log(`\n[${PROJECT}] ${target.file} · ${theme}: no se pudo abrir el cajon de ajustes (${e.message})`);
+      }
+    }
+  } catch (e) {
+    failedThemes++;
+    log(`\n[${PROJECT}] ${target.file} · ${theme}: ERROR ${e.message}`);
   }
+  await ctx.close();
+  if (lines.length) console.log(lines.join('\n'));
 }
+await Promise.all(Array.from({ length: WORKERS }, async () => {
+  for (let job = jobs.shift(); job; job = jobs.shift()) await runJob(job);
+}));
 
 await browser.close();
 

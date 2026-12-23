@@ -11,6 +11,7 @@ import path from 'node:path';
 const SKIP_DIRS = new Set([
   'node_modules', '.git', 'test-results', 'doc', 'docs', 'ingest',
   'download', 'graphify-out', 'graphify-out-meta', '.claude', 'tools-out',
+  'scripts', 'tests', 'playwright-report', '.suite-template', 'dev',
 ]);
 
 /** Rutas que no son páginas reales del producto. */

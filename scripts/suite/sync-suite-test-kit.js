@@ -54,7 +54,7 @@ const APPS = [
     // ink) that the shared drawer and the header button read. Without it the
     // 404 page fell back to the neutral defaults and the settings drawer in
     // the dark theme was unreadable.
-    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
+    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/base.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
@@ -84,7 +84,7 @@ const APPS = [
     name: 'Okeymoney',
     // tokens.css carries the app's brand colour and its ink (--accent, --color-on-accent): the
     // menu button of the flow block is the app's .btn, and it needs them on every page.
-    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
+    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/base.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
@@ -97,7 +97,7 @@ const APPS = [
     // ink) that the shared drawer and the header button read. Without it the
     // 404 page fell back to the neutral defaults and the settings drawer in
     // the dark theme was unreadable.
-    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
+    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/base.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/sw-update.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
@@ -120,7 +120,7 @@ const APPS = [
     // exist in teclatlon, so the page came out without the app's styles.
     // tokens.css carries the app's brand colour and its ink (--accent, --color-on-accent): the
     // menu button of the flow block is the app's .btn, and it needs them on every page.
-    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
+    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/tokens.css', '/assets/css/base.css', '/assets/css/components.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/register-sw.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,

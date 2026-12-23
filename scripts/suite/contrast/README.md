@@ -15,16 +15,15 @@ check and still ships unreadable. This folder measures what the eye sees.
 
 ## Usage
 
-The tool does not start a server. Serve the app first, then measure it:
+Every app carries a copy of `measure.mjs` and `discover-pages.mjs` in `scripts/browser/contrast/`
+(`sync-whole-files.js`), and CI runs it in the `contrast` job. The tool serves the app itself:
 
 ```powershell
-node scripts/dev/serve.js 4173          # in the app folder, or: node ludia/scripts/dev/serve.js 4173
-node scripts/suite/contrast/measure.mjs ludia /          # one page
-node scripts/suite/contrast/measure.mjs ludia all        # every page
+npm run test:contrast                                          # in an app: every page
+node scripts/browser/contrast/measure.mjs ludia /about/ .      # in an app: one page
+node scripts/suite/contrast/measure.mjs ludia                  # from apptonomia: every page of a sibling
 ```
 
-Environment: `SMOKE_BASE` (default `http://127.0.0.1:4173`), `SMOKE_THEMES`
-(e.g. `light,dark`), `SMOKE_CRAWL=0` to skip link discovery.
-
-It runs from the suite template, against any sibling in the same folder. It is not a
-CI gate: nothing in `package.json` named `test:*` depends on it.
+Environment: `SMOKE_THEMES` (e.g. `light,dark`), `SMOKE_WORKERS` (jobs at the same time, 4),
+`SMOKE_CRAWL=0` to skip link discovery, `SMOKE_QUIET=1` for the summary only, `SMOKE_REPORT` (a JSON
+file with every failure), `SMOKE_BASE` to measure a server that is already running.

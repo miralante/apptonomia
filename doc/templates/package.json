@@ -7,6 +7,11 @@
     "serve": "node scripts/dev/serve.js",
     "test:sw": "node scripts/checks/smoke-sw.js",
     "test:header": "node scripts/browser/header-test.js",
+    "test:contrast": "node scripts/browser/contrast/measure.mjs",
     "test:ui": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "wrangler": "4.177.0"
   }
 }

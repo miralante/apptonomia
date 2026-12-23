@@ -34,6 +34,76 @@ const APP_ROOT = path.resolve(__dirname, '..', '..'); // apptonomia
 // starts from (doc/templates/), so it carries every whole-file script.
 const FILES = [
   {
+    // The Node version of CI and of the Cloudflare build.
+    from: 'doc/templates/.node-version',
+    targets: [
+      { app: 'apptonomia', dest: '.node-version' },
+      { app: 'calculia', dest: '.node-version' },
+      { app: 'ludia', dest: '.node-version' },
+      { app: 'memofun', dest: '.node-version' },
+      { app: 'okeymoney', dest: '.node-version' },
+      { app: 'routime', dest: '.node-version' },
+      { app: 'sinonimia', dest: '.node-version' },
+      { app: 'teclatlon', dest: '.node-version' }
+    ]
+  },
+  {
+    // Node, packages and Chromium for the browser jobs of validate.yml.
+    from: 'doc/templates/.github/actions/ui-setup/action.yml',
+    targets: [
+      { app: 'apptonomia', dest: '.github/actions/ui-setup/action.yml' },
+      { app: 'calculia', dest: '.github/actions/ui-setup/action.yml' },
+      { app: 'ludia', dest: '.github/actions/ui-setup/action.yml' },
+      { app: 'memofun', dest: '.github/actions/ui-setup/action.yml' },
+      { app: 'okeymoney', dest: '.github/actions/ui-setup/action.yml' },
+      { app: 'routime', dest: '.github/actions/ui-setup/action.yml' },
+      { app: 'sinonimia', dest: '.github/actions/ui-setup/action.yml' },
+      { app: 'teclatlon', dest: '.github/actions/ui-setup/action.yml' }
+    ]
+  },
+  {
+    // Is the last commit of main what visitors get? smoke-prod.yml runs it in every repository.
+    canonical: 'check-deploy.js',
+    targets: [
+      { app: 'apptonomia', dest: 'scripts/checks/check-deploy.js' },
+      { app: 'calculia', dest: 'scripts/checks/check-deploy.js' },
+      { app: 'ludia', dest: 'scripts/checks/check-deploy.js' },
+      { app: 'memofun', dest: 'scripts/checks/check-deploy.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/check-deploy.js' },
+      { app: 'routime', dest: 'scripts/checks/check-deploy.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/check-deploy.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/check-deploy.js' },
+      { app: 'apptonomia/doc/templates', dest: 'scripts/checks/check-deploy.js' }
+    ]
+  },
+  {
+    // The measured text contrast (npm run test:contrast). apptonomia runs the original.
+    canonical: 'contrast/measure.mjs',
+    targets: [
+      { app: 'calculia', dest: 'scripts/browser/contrast/measure.mjs' },
+      { app: 'ludia', dest: 'scripts/browser/contrast/measure.mjs' },
+      { app: 'memofun', dest: 'scripts/browser/contrast/measure.mjs' },
+      { app: 'okeymoney', dest: 'scripts/browser/contrast/measure.mjs' },
+      { app: 'routime', dest: 'scripts/browser/contrast/measure.mjs' },
+      { app: 'sinonimia', dest: 'scripts/browser/contrast/measure.mjs' },
+      { app: 'teclatlon', dest: 'scripts/browser/contrast/measure.mjs' },
+      { app: 'apptonomia/doc/templates', dest: 'scripts/browser/contrast/measure.mjs' }
+    ]
+  },
+  {
+    canonical: 'contrast/discover-pages.mjs',
+    targets: [
+      { app: 'calculia', dest: 'scripts/browser/contrast/discover-pages.mjs' },
+      { app: 'ludia', dest: 'scripts/browser/contrast/discover-pages.mjs' },
+      { app: 'memofun', dest: 'scripts/browser/contrast/discover-pages.mjs' },
+      { app: 'okeymoney', dest: 'scripts/browser/contrast/discover-pages.mjs' },
+      { app: 'routime', dest: 'scripts/browser/contrast/discover-pages.mjs' },
+      { app: 'sinonimia', dest: 'scripts/browser/contrast/discover-pages.mjs' },
+      { app: 'teclatlon', dest: 'scripts/browser/contrast/discover-pages.mjs' },
+      { app: 'apptonomia/doc/templates', dest: 'scripts/browser/contrast/discover-pages.mjs' }
+    ]
+  },
+  {
     // The sw.js VERSION gate: the live version (origin/main) decides the number of a change, so
     // parallel sessions never publish the same number and a version never goes back under it.
     canonical: 'check-version-bump.js',

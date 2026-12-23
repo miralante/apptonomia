@@ -1,12 +1,13 @@
 {
   "scripts": {
-    "lint": "node scripts/checks/i18n.js --html && node scripts/checks/check.js && npm run lint:markup && node scripts/suite/suite-lock.js --only apptonomia",
+    "lint": "node scripts/checks/i18n.js --html && node scripts/checks/check.js && npm run lint:markup && node scripts/suite/suite-lock.js --only apptonomia && npm run check:secrets",
+    "check:secrets": "node scripts/suite/check-secrets.js",
     "test:i18n": "node scripts/checks/i18n.js --html",
     "lint:suite": "node scripts/suite/lint-suite-sync.js",
     "lint:markup": "node scripts/checks/suite-markup.js && node scripts/checks/suite-branding.js",
     "test:ui": "playwright test",
     "test:picker": "node scripts/browser/picker-smoke.js",
-    "suite:contrast": "node scripts/suite/contrast/measure.mjs",
+    "test:contrast": "node scripts/suite/contrast/measure.mjs",
     "lint:readme": "node scripts/suite/readme-sections.js --check",
     "lint:claude": "node scripts/suite/claude-sections.js --check",
     "lint:docs": "node scripts/suite/check-suite-docs.js",
@@ -23,6 +24,7 @@
     "test:ci-cd-app-md": "node --test scripts/suite/test-ci-cd-app-md.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0"
+    "@playwright/test": "^1.63.0",
+    "wrangler": "4.177.0"
   }
 }

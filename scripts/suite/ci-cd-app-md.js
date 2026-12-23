@@ -38,12 +38,13 @@ const OVERRIDES = {
   apptonomia: {
     domainSource: `${DASHBOARD} (the apex, in the Cloudflare account that owns the zone)`,
     fallback: 'None.',
-    notes: ['The `www` host redirects to the apex with a 308 configured in Cloudflare, not in this repository.'],
+    notes: ['`www.apptonomia.uk` does not exist: it has no DNS record. Only the apex is published.'],
   },
   calculia: {
     notes: ['The canonical URL is also written in `app.config.json`, the page canonical and Open Graph metadata, and `sitemap.xml`. If the two URLs behave differently, check that both point to this Worker.'],
   },
   ludia: {
+    fallback: 'None. The Worker does not answer on `workers.dev`.',
     domainSource: '`wrangler.toml` (`routes` with `custom_domain = true`); the deployment provisions it in the Cloudflare account that owns the zone',
   },
   sinonimia: {

@@ -303,7 +303,7 @@ lives in one app can be found in the same place in the others:
 The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
 `npm run test:sw`, `npm run test:sw-redirects`);
 the folder only says what kind of script it is. Apptonomia itself defines only
-its suite checks (`lint`, `lint:suite`, `lint:markup`, `test:i18n`, `test:ui`, `suite:contrast`); the test names listed here are what every sibling app must provide. An app with an
+its suite checks (`lint`, `lint:suite`, `lint:markup`, `test:i18n`, `test:ui`, `test:contrast`); the test names listed here are what every sibling app must provide. An app with an
 extra check, such as sinonimia's `npm run test:offline`, lists it in its own
 CLAUDE.md. `scripts/ingest/` (the content pipeline), `scripts/download/` (caches)
 and `scripts/suite/` (the canonical kit in apptonomia) are app-specific.

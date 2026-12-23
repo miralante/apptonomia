@@ -431,9 +431,11 @@ write, and where the test runs. Copies are never edited by hand.
 | Deck header contract, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | every app; it runs only for `shape: deck-driven` | `npm run test:ui` | yes |
 | Locale picker smoke, `scripts/browser/picker-smoke.js` | `scripts/suite/picker-smoke.js` | every app except the template | `npm run test:picker` | yes, where the app wires it |
 | UI crawler, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | every app, by `sync-suite-crawler.js`; teclatlon keeps its own | `npm run test:crawl` (CI splits its routes over four jobs, `UI_SMOKE_SHARD=1/4`) | yes |
-| Activity smoke, `scripts/browser/smoke.js` | none: routime only | routime | `npm run test:activities` | yes in routime |
+| Activity tests | none: `scripts/browser/smoke.js` in routime, `scripts/browser/run-activity-tests.js` in calculia | routime, calculia | `npm run test:activities` | yes in both |
+| Text contrast, `scripts/browser/contrast/` | `scripts/suite/contrast/` | every app, by `sync-whole-files.js` | `npm run test:contrast` | yes |
 | Service-worker precache smoke, `scripts/checks/smoke-sw.js` | `doc/templates/scripts/checks/smoke-sw.js` (not synced yet) | each app, forked | `npm run test:sw` | yes |
-| Production smoke, `scripts/checks/smoke-prod.js` and `smoke-prod.yml` | `doc/templates/`, rendered by `sync-ci-cd.js` | each app | every 6 hours | no: it reports only |
+| Production smoke, `scripts/checks/smoke-prod.js` and `smoke-prod.yml` | `doc/templates/`, rendered by `sync-ci-cd.js` | each app | after every push to `main` and every 6 hours | no: it reports only |
+| Publication check, `scripts/checks/check-deploy.js` | `scripts/suite/check-deploy.js` | every app, by `sync-whole-files.js` | in `smoke-prod.yml` | no: it reports only |
 
 Known state at the time of writing:
 

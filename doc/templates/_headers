@@ -11,7 +11,7 @@
 # HSTS has no `preload`: preloading is a one-way commitment for the whole
 # domain; add it only on purpose, from the apex domain's own config.
 /*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

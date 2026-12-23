@@ -387,9 +387,11 @@ nunca se editan a mano.
 | Contrato de cabecera de mazos, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | todas las apps; solo se ejecuta con `shape: deck-driven` | `npm run test:ui` | sí |
 | Humo del selector de idioma, `scripts/browser/picker-smoke.js` | `scripts/suite/picker-smoke.js` | todas las apps menos la plantilla | `npm run test:picker` | sí, donde la app lo conecte |
 | Rastreador de UI, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | todas las apps, con `sync-suite-crawler.js`; teclatlon mantiene la suya | `npm run test:crawl` (la CI reparte sus rutas en cuatro trabajos, `UI_SMOKE_SHARD=1/4`) | sí |
-| Humo de actividades, `scripts/browser/smoke.js` | ninguno: solo routime | routime | `npm run test:activities` | sí en routime |
+| Pruebas de actividades | ninguno: `scripts/browser/smoke.js` en routime, `scripts/browser/run-activity-tests.js` en calculia | routime, calculia | `npm run test:activities` | sí en las dos |
+| Contraste del texto, `scripts/browser/contrast/` | `scripts/suite/contrast/` | todas las apps, con `sync-whole-files.js` | `npm run test:contrast` | sí |
 | Humo de precarga del service worker, `scripts/checks/smoke-sw.js` | `doc/templates/scripts/checks/smoke-sw.js` (aún no se sincroniza) | cada app, bifurcada | `npm run test:sw` | sí |
-| Humo de producción, `scripts/checks/smoke-prod.js` y `smoke-prod.yml` | `doc/templates/`, generado por `sync-ci-cd.js` | cada app | cada 6 horas | no: solo informa |
+| Humo de producción, `scripts/checks/smoke-prod.js` y `smoke-prod.yml` | `doc/templates/`, generado por `sync-ci-cd.js` | cada app | tras cada push a `main` y cada 6 horas | no: solo informa |
+| Comprobación de la publicación, `scripts/checks/check-deploy.js` | `scripts/suite/check-deploy.js` | todas las apps, con `sync-whole-files.js` | en `smoke-prod.yml` | no: solo informa |
 
 Estado conocido en el momento de escribir esto:
 

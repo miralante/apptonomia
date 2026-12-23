@@ -48,7 +48,7 @@ test('the rendering carries the Worker, the canonical URL from app.config.json, 
 
 test('apps with their own values keep them: apptonomia notes, calculia notes, ludia domain, sinonimia override', (t) => {
   assert.match(renderedFor('apptonomia', appFolder(t, 'apptonomia', 'apptonomia.uk')), /Fallback URL \| None\. \|/);
-  assert.match(renderedFor('apptonomia', appFolder(t, 'apptonomia', 'apptonomia.uk')), /308 configured in Cloudflare/);
+  assert.match(renderedFor('apptonomia', appFolder(t, 'apptonomia', 'apptonomia.uk')), /`www\.apptonomia\.uk` does not exist/);
   assert.match(renderedFor('calculia', appFolder(t, 'calculia')), /also written in `app\.config\.json`/);
   assert.match(renderedFor('ludia', appFolder(t, 'ludia')), /Custom domain set in \| `wrangler\.toml` \(`routes` with `custom_domain = true`\)/);
   const sinonimia = renderedFor('sinonimia', appFolder(t, 'sinonimia', 'sinonimia.example.test'));
