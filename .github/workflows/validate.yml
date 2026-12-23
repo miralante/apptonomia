@@ -59,6 +59,7 @@ jobs:
         run: |
           npm run test:ci-cd-doc
           npm run test:lock
+          npm run test:drift
           npm run test:security-md
           npm run test:i18n-engine
           npm run test:ci-cd-app-md

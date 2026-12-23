@@ -101,10 +101,10 @@ function compareBlock(root, rel, name, canonicalRel, problems) {
   }
 }
 
-function render404(project) {
+function render404(project, root) {
   const appId = project === 'template' ? 'apptonomia/doc/templates' : project;
   const spec = TEST_KIT_APPS.find((app) => app.app === appId);
-  return spec ? renderCanonical404(spec) : null;
+  return spec ? renderCanonical404(spec, root) : null;
 }
 
 // Brand tokens are app-owned, but the shared chrome needs both in a root scope
@@ -168,7 +168,7 @@ function check(root, project) {
       if (pickerScript) compareFile(root, pickerScript.replace(/^\//, ''), 'doc/templates/assets/js/locale-picker.js', 'shared language picker', problems);
       if (pickerCss) compareFile(root, pickerCss.replace(/^\//, ''), 'doc/templates/assets/css/locale-picker.css', 'shared language picker styles', problems);
     }
-    const expected404 = render404(project);
+    const expected404 = render404(project, root);
     const current404 = read(path.join(root, '404.html'));
     if (expected404 === null) problems.push('canonical 404-page.html is missing');
     else if (current404 === null) problems.push('404.html: missing (rendered shared 404 scaffold)');

@@ -148,10 +148,11 @@ function readOr(file) {
 /* The pre-paint tag of one app, as its index.html carries it, for the 404 and celebration pages.
    The home page's title and description are dropped, so the page keeps its own title. The
    path is root-absolute, like the other scripts of those pages. The template itself (doc/templates)
-   is not an app and gets no tag. */
-function prepaintTag(spec) {
+   is not an app and gets no tag. appDir is the app's folder when it is not beside apptonomia: the
+   apps' CI checks apptonomia out inside the app. */
+function prepaintTag(spec, appDir = path.join(SUITE_ROOT, spec.app)) {
   if (spec.app.startsWith('apptonomia/doc/templates')) return '';
-  const index = readOr(path.join(SUITE_ROOT, spec.app, 'index.html'));
+  const index = readOr(path.join(appDir, 'index.html'));
   const m = index && index.match(/<script src="[^"]*prepaint\.js"[\s\S]*?><\/script>/);
   if (!m) throw new Error(spec.app + ': index.html has no prepaint.js tag');
   return m[0]
@@ -162,7 +163,7 @@ function prepaintTag(spec) {
 /* The 404 page of one app, rendered from the canonical page. The canonical's
    own comment (the explanation of the rules) is dropped: only what comes
    after the doctype reaches the reader. */
-function render404(spec) {
+function render404(spec, appDir) {
   const canonical = readOr(path.join(SUITE_DIR, '404-page.html'));
   const body = withStars(canonical.slice(canonical.indexOf('<!doctype html>')), spec);
   const css = spec.css.map((href) => `  <link rel="stylesheet" href="${href}">`).join('\n');
@@ -173,7 +174,7 @@ function render404(spec) {
   const shell = shellAttrs(spec);
   return body
     .replace('{{APP_NAME}}', spec.name)
-    .replace('{{PREPAINT}}', prepaintTag(spec))
+    .replace('{{PREPAINT}}', prepaintTag(spec, appDir))
     .replace('{{CSS_LINKS}}', css)
     .replace('{{HEADER_ATTRS}}', shell.header)
     .replace('{{FOOTER_ATTRS}}', shell.footer)

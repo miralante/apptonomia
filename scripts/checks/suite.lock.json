@@ -581,7 +581,7 @@
     },
     "scripts/suite/check-drift.js": {
       "type": "reviewed",
-      "id": "e1ccb67a093e8c01041ad55c6b1aabd3ce08a096"
+      "id": "bea209fcb81fdbeeae5b1d0ccf5d95ff8fc7e238"
     },
     "scripts/suite/check-i18n-contract.js": {
       "type": "reviewed",
@@ -837,11 +837,15 @@
     },
     "scripts/suite/sync-suite-test-kit.js": {
       "type": "reviewed",
-      "id": "d0ace7b819c96a98babbe8707fd0160361d4937c"
+      "id": "65ce15d2806aef80a2952194d9ba95fb5a5bcb9c"
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",
       "id": "5824bf712c75a717abc423eeca691af7c1cacffc"
+    },
+    "scripts/suite/test-check-drift.js": {
+      "type": "reviewed",
+      "id": "f70a07d0d365627880398718838ae5861e552439"
     },
     "scripts/suite/test-ci-cd-app-md.js": {
       "type": "reviewed",
