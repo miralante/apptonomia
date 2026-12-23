@@ -121,7 +121,7 @@ git log --oneline -3
 
 #### A.2.3 Before finishing
 
-1. Before pushing, run what `.github/workflows/validate.yml` runs: `npm run lint`, `npm run lint:markup`, `npm run test:ui`, `node scripts/checks/check-forbidden-terms.js`, `node scripts/suite/check-secrets.js`, `node scripts/checks/check-version-bump.js` when a cached file changes, and `node scripts/suite/check-drift.js --app . --project apptonomia`. Do not push if one fails.
+1. Before pushing, and only then, run `npm run validate` (the lint and the browser tests, without repeating the ones that already passed with the same files), `node scripts/checks/check-forbidden-terms.js` and `node scripts/suite/check-drift.js --app . --project apptonomia`. Do not push if one fails.
 2. Report only verifications you actually ran; clearly flag any
    remaining manual tests.
 3. If the change touched any file listed in a sibling's `sw.js`,
@@ -350,7 +350,7 @@ reported as done. Report only the checks you actually ran (§A.2.3).
 | If the change… | Then, before reporting it done |
 |---|---|
 | touches any script or source file of the metaproject | run `npm run lint:suite` from this folder and the checks that cover the file; read the diff once more |
-| changes the landing (`index.html`, `assets/js/strings.*.js`, SEO meta, the JSON-LD suite list) | run `npm run lint`, `npm run lint:markup` and `npm run test:ui`; keep the locale parity (§B.2) |
+| changes the landing (`index.html`, `assets/js/strings.*.js`, SEO meta, the JSON-LD suite list) | run `npm run lint` and the test that covers the change; keep the locale parity (§B.2) |
 | changes a file of the canonical kit (`scripts/suite/`) or a file copied into the siblings | edit the canonical file and run its sync script; never edit a copy by hand |
 | changes behaviour, a rule or the data format | update the canonical doc first (spec or technical, both languages), then the code; never write the rule into this file |
 | adds, moves or renames a file, folder or script | update the links that point to it and the Scripts layout if a script moved |

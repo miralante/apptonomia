@@ -104,6 +104,34 @@ const FILES = [
     ]
   },
   {
+    // npm run lint: the checks of the app at the same time.
+    canonical: 'run-checks.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/run-checks.js' },
+      { app: 'ludia', dest: 'scripts/checks/run-checks.js' },
+      { app: 'memofun', dest: 'scripts/checks/run-checks.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/run-checks.js' },
+      { app: 'routime', dest: 'scripts/checks/run-checks.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/run-checks.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/run-checks.js' },
+      { app: 'apptonomia/doc/templates', dest: 'scripts/checks/run-checks.js' }
+    ]
+  },
+  {
+    // npm run validate: the one local gate before a push. It never repeats a browser test on the same files.
+    canonical: 'validate.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/validate.js' },
+      { app: 'ludia', dest: 'scripts/checks/validate.js' },
+      { app: 'memofun', dest: 'scripts/checks/validate.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/validate.js' },
+      { app: 'routime', dest: 'scripts/checks/validate.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/validate.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/validate.js' },
+      { app: 'apptonomia/doc/templates', dest: 'scripts/checks/validate.js' }
+    ]
+  },
+  {
     // The sw.js VERSION gate: the live version (origin/main) decides the number of a change, so
     // parallel sessions never publish the same number and a version never goes back under it.
     canonical: 'check-version-bump.js',

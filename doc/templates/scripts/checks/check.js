@@ -34,7 +34,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { execFileSync } = require('node:child_process');
 const { readSwFiles, entryToFile } = require('./sw-files.js');
 const common = require('./check-common.js');
 
@@ -51,11 +50,8 @@ const rel = (file) => common.rel(ROOT, file);
 /* 1. JS syntax */
 for (const file of allFiles.filter((f) => f.endsWith('.js') && !rel(f).startsWith('.claude/'))) {
   report.checks++;
-  try {
-    execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
-  } catch (e) {
-    report.failures.push(`${rel(file)}: node --check failed: ${String(e.stderr).trim()}`);
-  }
+  const problem = common.syntaxError(file);
+  if (problem) report.failures.push(`${rel(file)}: node --check failed: ${problem}`);
 }
 
 /* 2. Required files */

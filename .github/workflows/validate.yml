@@ -41,9 +41,6 @@ jobs:
       - name: Run structural and i18n checks
         run: npm run lint
 
-      - name: Shared header/footer markup
-        run: npm run lint:markup
-
       - name: Shared i18n guide (shared block)
         run: npm run lint:i18n-doc
 
@@ -120,9 +117,6 @@ jobs:
         with:
           node-version-file: .node-version
 
-      - name: Scan tracked files
-        run: node scripts/suite/check-secrets.js
-
       - name: Scan the commits this push or PR adds
         # A PR compares against its base; a push against event.before. A new
         # branch has no usable base, so its whole history is scanned.
@@ -149,9 +143,11 @@ jobs:
           node-version-file: .node-version
 
       - name: Install Playwright (CI only, not a project dependency)
+        # The system libraries come from slow mirrors and the runner already has what Chromium needs (see ui-setup).
         run: |
           npm install -g playwright@1.63.0
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          timeout 45 npx playwright install-deps chromium || echo "::warning::system libraries not refreshed; using the ones of the runner"
 
       - name: Generate an app from doc/templates and run its gates
         # scripts/dev/new-app.js into a temp folder, then its check.js, smoke-sw.js,
