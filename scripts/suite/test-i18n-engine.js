@@ -179,6 +179,16 @@ test('register() merges a second file under the same branch', () => {
   assert.equal(i18n.t('page.body'), 'B');
 });
 
+test('apply() translates the placeholder of data-i18n-placeholder', () => {
+  const { i18n } = makeEngine(['en-US']);
+  i18n.register({ page: { hint: 'Write here' } }, 'en');
+  const input = { attributes: { 'data-i18n-placeholder': 'page.hint' } };
+  input.getAttribute = (name) => input.attributes[name];
+  input.setAttribute = (name, value) => { input.attributes[name] = value; };
+  i18n.apply({ querySelectorAll: (selector) => (selector === '[data-i18n-placeholder]' ? [input] : []) });
+  assert.equal(input.attributes.placeholder, 'Write here');
+});
+
 test('labelOf() returns the language name in its own language, "" for an unknown locale', () => {
   const { i18n } = makeEngine(['en-US']);
   assert.equal(i18n.labelOf('es'), 'Español');

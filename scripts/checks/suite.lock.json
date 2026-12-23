@@ -84,7 +84,7 @@
     "assets/js/i18n.js#i18n-core": {
       "type": "copy",
       "from": "scripts/suite/i18n-core.js",
-      "id": "42efd7b90e65b34b7c531847c14ef5978f651b7e"
+      "id": "8be7326f4174965ecaf0a4229f541bcec55d82a7"
     },
     "assets/js/locale-picker.js": {
       "type": "copy",
@@ -117,7 +117,7 @@
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "4239f55718bc9b6a1a18fb9d3dc6f863a269537c"
+      "id": "e299b8640bb52d7b23c77b55f34b52bd9628d6a6"
     },
     "doc/en/roles.md": {
       "type": "reviewed",
@@ -125,7 +125,7 @@
     },
     "doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "65fa2b81b410490b4a3c1478f5c508c77cd41064"
+      "id": "948d6179c8f9ed0c2e060a63a26c9614832eab5a"
     },
     "doc/es/roles.md": {
       "type": "reviewed",
@@ -329,7 +329,7 @@
     },
     "doc/templates/assets/js/i18n.js": {
       "type": "reviewed",
-      "id": "7ecc90fb91415b2fe9da6503f9f4343f8df63a92"
+      "id": "cc203dc428467672b2fdd3d765201592d4968541"
     },
     "doc/templates/assets/js/locale-picker-config.js": {
       "type": "reviewed",
@@ -377,11 +377,11 @@
     },
     "doc/templates/doc/en/i18n-standard.md": {
       "type": "reviewed",
-      "id": "18d71fc2ee69d109962a1133e42372ce70686a68"
+      "id": "f705fabe935d16c68e1b3aaa3bf11dadef395fc9"
     },
     "doc/templates/doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "b7f584f4751ca6c1a2fd30d62ad3ac61fa9a9878"
+      "id": "b1dca9f1a8f254764065bf2f6b55995884d78524"
     },
     "doc/templates/doc/en/index.md": {
       "type": "reviewed",
@@ -393,11 +393,11 @@
     },
     "doc/templates/doc/es/i18n-standard.md": {
       "type": "reviewed",
-      "id": "4e0350e8672a620bbd9946474ca70546785cf83e"
+      "id": "c342ee46e15871a1cf4726d09ef2ba2332a4e4f5"
     },
     "doc/templates/doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "9b9ce0fcb32fab6dc9e68f501b7ab4b43cf73035"
+      "id": "3b13c2677bfb83ecf1539d1e88eb49efa23c879a"
     },
     "doc/templates/doc/es/indice.md": {
       "type": "reviewed",
@@ -469,7 +469,7 @@
     },
     "doc/templates/scripts/checks/i18n.js": {
       "type": "reviewed",
-      "id": "8889c8e2a3938204c5c271511ad9452d4922fe71"
+      "id": "1df3b9561785c127d8822a9dd634b7e585b5edbe"
     },
     "doc/templates/scripts/checks/smoke-prod.js": {
       "type": "reviewed",
@@ -554,7 +554,7 @@
     "scripts/checks/i18n.js": {
       "type": "copy",
       "from": "scripts/suite/check-i18n.js",
-      "id": "8889c8e2a3938204c5c271511ad9452d4922fe71"
+      "id": "1df3b9561785c127d8822a9dd634b7e585b5edbe"
     },
     "scripts/checks/smoke-prod.js": {
       "type": "rendered",
@@ -641,7 +641,7 @@
     },
     "scripts/suite/check-i18n.js": {
       "type": "reviewed",
-      "id": "8889c8e2a3938204c5c271511ad9452d4922fe71"
+      "id": "1df3b9561785c127d8822a9dd634b7e585b5edbe"
     },
     "scripts/suite/check-secrets.js": {
       "type": "reviewed",
@@ -749,7 +749,7 @@
     },
     "scripts/suite/i18n-core.js": {
       "type": "reviewed",
-      "id": "42efd7b90e65b34b7c531847c14ef5978f651b7e"
+      "id": "8be7326f4174965ecaf0a4229f541bcec55d82a7"
     },
     "scripts/suite/lint-suite-sync.js": {
       "type": "reviewed",
@@ -907,6 +907,10 @@
       "type": "reviewed",
       "id": "9294271eb65a56ef47014ed01a0bae9e75fd57c2"
     },
+    "scripts/suite/test-i18n-check.js": {
+      "type": "reviewed",
+      "id": "ff18e241fc59c760103c409e5710a8b5b7c0b25b"
+    },
     "scripts/suite/test-i18n-contract.js": {
       "type": "reviewed",
       "id": "8fe745c75efa78c3654016812d4a755858659eb1"
@@ -917,7 +921,7 @@
     },
     "scripts/suite/test-i18n-engine.js": {
       "type": "reviewed",
-      "id": "245033737d53cdd4220b56df64b412a3ba8c0ec5"
+      "id": "f910507f380b86f2b1b9b1e627f462b38e288ad4"
     },
     "scripts/suite/test-security-md.js": {
       "type": "reviewed",

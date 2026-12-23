@@ -10,7 +10,7 @@ and its declared deviations.
 
 Sources of truth:
 
-- Shared engine: [`scripts/suite/i18n-core.js`](../../../../scripts/suite/i18n-core.js). Copied into each app as `assets/js/i18n.js` (`assets/js/i18n.js` in Sinonimia and the landing). Its `suite:i18n-core` block is identical in all nine copies, the landing included (see Annex A).
+- Shared engine: [`scripts/suite/i18n-core.js`](../../../../scripts/suite/i18n-core.js). Copied into each app as `assets/js/i18n.js`. Its `suite:i18n-core` block is identical in all nine copies: the seven apps, the landing and the template (see Annex A).
 - Shared checker: [`scripts/suite/check-i18n.js`](../../../../scripts/suite/check-i18n.js). Copied into each app as `scripts/checks/i18n.js`.
 - File lock: `scripts/checks/suite.lock.json` and `scripts/suite/suite-lock.js`.
 
@@ -56,7 +56,7 @@ The engine resolves the active locale in this order. The first valid value wins:
 | `t(key, params)` | shared | looks up a dotted key; replaces `{name}` placeholders from `params`; a plural entry (`one`, `other`…) is chosen by `params.count`; a missing key returns the key itself and logs a warning once |
 | `has(key)` | shared | `true` when the key has a value in the active or the default locale |
 | `pick(key)` | shared | a random entry of an array key (for variants) |
-| `apply(root)` | shared | fills `data-i18n`, `data-i18n-aria`, `data-i18n-meta` and `data-i18n-title` |
+| `apply(root)` | shared | fills `data-i18n`, `data-i18n-aria`, `data-i18n-placeholder`, `data-i18n-meta` and `data-i18n-title` |
 | `locale()`, `setLocale(loc)`, `lang()` | shared | active locale; saves it; BCP-47 tag of the active locale |
 | `data(key)` | shared | the data tree registered under that key in the active locale, not flattened |
 
@@ -69,13 +69,13 @@ The engine resolves the active locale in this order. The first valid value wins:
 - **Parity is checked.** Every locale has the same keys. A value is blank in all locales or in none. Every `{placeholder}` appears in every locale. A page that uses `data-i18n-title` has a `title` key.
 - **Placeholders** are `{name}`. Pass them as an object: `App.i18n.t('maximo', { n: 10 })`. Do not substitute them by hand.
 - **No arrays for position-indexed data.** `t()` joins an array with commas. Use an object with text keys (`{ 0: '', 1: 'miles' }`) and read it with `t('grupo.' + i)`.
-- **The checker** is `scripts/checks/i18n.js` (copy of `check-i18n.js`). It runs as `npm run test:i18n` and first in `npm run lint`. Pass `--html` to also check the static `data-i18n*` keys of pages that load a strings file.
+- **The checker** is `scripts/checks/i18n.js` (copy of `check-i18n.js`). It runs as `npm run test:i18n` and first in `npm run lint`. Every app runs it with `--html`, which also checks the static `data-i18n*` keys of the pages that load a strings file. A file may call `register()` several times: every call is checked.
 
 ## 6. HTML, pre-paint and load order
 
 - **Default content in HTML is Spanish** (the source of truth). The page reads correctly before scripts run, and `apply()` overwrites it on startup.
-- **Attributes.** `data-i18n` sets text, `data-i18n-aria` sets `aria-label`, `data-i18n-meta` sets the `content` of a meta element, and the `data-i18n-title` key on the root `<html>` element sets the document title followed by `TITLE_SUFFIX`. `placeholder` on inputs and textareas is not covered by `apply()` and is set in JavaScript.
-- **Pre-paint.** A synchronous script in `<head>`, `prepaint.js`, sets `<html lang>` before any stylesheet loads, so the first paint is already in the right language. It is an external file because the CSP forbids inline scripts. Every app with a visible selector has one. Only the home page carries `data-title-<locale>` and `data-description-<locale>` on that tag; the other pages leave them out, so their own title is not replaced before the engine loads.
+- **Attributes.** `data-i18n` sets text, `data-i18n-aria` sets `aria-label`, `data-i18n-placeholder` sets `placeholder`, `data-i18n-meta` sets the `content` of a meta element, and the `data-i18n-title` key on the root `<html>` element sets the document title followed by `TITLE_SUFFIX`.
+- **Pre-paint.** A synchronous script in `<head>`, `prepaint.js`, sets `<html lang>` before any stylesheet loads, so the first paint is already in the right language. It is an external file because the CSP forbids inline scripts. Every app with a visible selector has one. Its tag repeats on each page three constants of the engine, which has not loaded yet: `data-locales`, `data-default` and `data-storage-key`; the checker fails when a page does not match `assets/js/i18n.js`. `data-title-<locale>` and `data-description-<locale>` are optional and only for the home page; today only Sinonimia uses them. On other pages they would replace the page's own title before the engine loads.
 - **Load order is mandatory:** engine (`assets/js/i18n.js`), then every registered strings file, then `data.js`, then `app.js`. Use synchronous `<script>` tags only. Do not use `document.write`, because its scripts run after the first render and `t()` would return keys.
 - **Loading.** All locale files of a scope load synchronously. Conditional loading of only the active locale is allowed, but the guide must say so, because the fallback and the selector need the other locale to exist.
 
@@ -87,9 +87,10 @@ The engine resolves the active locale in this order. The first valid value wins:
 
 ## 8. Formats: numbers, money and time are not translated
 
-Translating a number, an amount or a time word by word produces a value that reads wrong or is false. Each app keeps these rules in one formatting module.
+Translating a number, an amount or a time word by word produces a value that reads wrong or is false. The format follows the app's active language (§2): the one the person chose or, if none was chosen, the browser's.
 
-- **Separators** are per locale: Spanish `1.234,50`, English `1,234.50`. The map lives in the app's formatting module (calculia `dinero.js`, okeymoney `money.js`, teclatlon's numpad).
+- **Separators, amounts and dates** come from the browser, through `Intl` with the tag of `App.i18n.lang()`: Spanish `1.234,50`, English `1,234.50`. An app keeps no separator table and needs no formatting module for this. Always pass the tag: without it `Intl` uses the browser's language, which may not be the one chosen in the app.
+- **What `Intl` does not give** (numbers in words, clock phrases) is kept per locale by each app, and its guide lists it.
 - **Numeric scale.** Spanish uses the long scale (`1 000 000 000` is "mil millones", `10¹²` is "un billón"); English uses the short scale (`10⁹` is "one billion"). Translating "billón" as "billion" gives a value one thousand times too small. Read-aloud activities use locale-specific group words, not a translated copy of the same list.
 - **Clock phrases** are a phrase table per locale. "y cuarto", "menos cuarto" and "y media" are "quarter past", "quarter to" and "half past" in English. They are not "and a quarter".
 - **Money** is stored as integer cents. The currency is not a function of the language: an app that adds a currency models it as a `(locale, currency)` pair in a separate map.
@@ -105,8 +106,8 @@ Every app's guide has a table of the places that branch by language, with `file:
 
 ## 11. Adding a language (recipe)
 
-1. **Constants.** Add the code to `SUPPORTED_LOCALES`, its BCP-47 tag to `LOCALE_TAGS` and its name to `NATIVE_NAMES`, in the `i18n.js` of every app, above the shared block. The shared block is not edited.
-2. **Formats.** Add the decimal separator, the clock and money phrases and any group words to the formatting module (§8).
+1. **Constants.** Add the code to `SUPPORTED_LOCALES`, its BCP-47 tag to `LOCALE_TAGS` and its name to `NATIVE_NAMES`, in the `i18n.js` of every app, above the shared block. The shared block is not edited. Also add the code to `data-locales` in the `prepaint.js` tag of **every** page (one replacement across all `.html` files); `npm run test:i18n` reports the ones left out.
+2. **Formats.** Add the clock phrases and the number words of the language, if the app uses them (§8). Separators, amounts and dates come from `Intl`: only check how they look.
 3. **Strings.** Create `strings.<code>.js` for every scope, with the same keys as the existing files. Translate them as a native writer would. `npm run test:i18n` must pass.
 4. **Content.** Add the per-locale content (`data.js` arrays, riddles, stories, words, lessons). Write it for the locale; do not translate it literally (§9).
 5. **Selector.** The selector reads `SUPPORTED_LOCALES`, so the new locale appears once steps 1–4 pass.
@@ -124,7 +125,7 @@ Every app's guide has a table of the places that branch by language, with `file:
   3. Strings files and keys
   4. HTML attributes and load order
   5. Selector
-  6. Numbers, money and time (the app's formatting module)
+  6. Numbers, money and time (only what `Intl` does not give)
   7. Cultural content (which content is per locale)
   8. Binary `es`/`en` spots (the table)
   9. Recipe: adding a language
@@ -143,17 +144,17 @@ An app may deviate from this standard only in its own guide, in a section titled
 
 ## Annex A. Status by app
 
-Verified against the code and the guides on 2026-12-17. The shared engine block is identical in all nine copies, the landing included.
+Verified against the code and the guides on 2026-12-23. The shared engine block is identical in all nine copies, the landing included.
 
 | App | Engine block | Storage key | Default | `test:i18n` in `lint` | Guide | Known deviations |
 |---|---|---|---|---|---|---|
 | Apptonomia (landing) | shared, in `assets/js/i18n.js` (its constants sit above the block). Pre-paint in `assets/js/prepaint.js`, in the head, before the stylesheets and the engine | `apptonomia:locale` | `en` | yes (`test:i18n`, `--html`) | `doc/*/i18n.md` | the pre-paint runs in the head, as in every app of the suite, so the first paint is already translated. The team, project and dev pages use the same engine (Decision 4) |
 | Calculia | shared | `calculia:locale` | `en` | yes | `doc/*/i18n.md` | see Annex B |
-| Ludia | shared | `ludia:locale` | `en` | yes (added 2026-12-17) | `doc/*/i18n.md` | guide in the §12 order (sections 0–10 present); the file is lowercase, unlike the other apps |
+| Ludia | shared | `ludia:locale` | `en` | yes (added 2026-12-17) | `doc/*/i18n.md` | none |
 | Memofun | shared | `memofun:locale` | `en` | yes | `doc/*/i18n.md` | guide in the §12 order (formats in §6, binary spots in §8); deck content is not in the parity rule (declared in its CLAUDE.md) |
-| Okeymoney | shared | `okeymoney:locale` | `en` | yes | `doc/*/i18n.md` | the guide's selector table shows a flag next to each language name (§7 prefers names); the currency is euro only (declared) |
+| Okeymoney | shared | `okeymoney:locale` | `en` | yes | `doc/*/i18n.md` | the currency is euro only (declared) |
 | Routime | shared | `routime:locale` | `en` | yes | `doc/*/i18n.md` | none found in this pass |
-| Sinonimia | shared | `sinonimia:locale` (the language) and `sinonimia:locale:accessibility` (the reading settings). The old keys `sinonimia-idioma`, `sinonimia-idioma:accessibility` and `sinonimia:accessibility` are migrated once (see Annex A) | `en` | yes | `doc/*/i18n.md` | the guide is a how-to for adding languages, not an architecture reference. Its text still names the old keys until it is reviewed (held, see Annex A) |
+| Sinonimia | shared | `sinonimia:locale` (the language) and `sinonimia:locale:accessibility` (the reading settings). The old keys `sinonimia-idioma`, `sinonimia-idioma:accessibility` and `sinonimia:accessibility` are migrated once (see Annex A) | `en` | yes | `doc/*/i18n.md` | the guide also includes a how-to for adding languages. `about/` and `legal/` use `data-lang-block` blocks instead of strings files |
 | Teclatlon | shared | `teclatlon:locale` | `en` | yes | `doc/*/i18n.md` | pre-paint is `assets/js/prepaint.js`, in `<head>`; `assets/js/gate.js` is the device gate, not the language (the guide documents it) |
 
 **Sinonimia's keys follow the standard.** It stores the language under `sinonimia:locale` and the reading settings under `sinonimia:locale:accessibility`, in `assets/js/i18n.js`, `assets/js/locale-picker-config.js`, `assets/js/app.js`, `assets/js/notfound-page.js`, `about/about.js` and `index.html`. The earlier keys `sinonimia-idioma`, `sinonimia-idioma:accessibility` and `sinonimia:accessibility` are copied once to the new keys and then deleted: `assets/js/i18n.js` and `assets/js/locale-picker-config.js` run that migration, and `about/about.js` reads the old key as a fallback because it loads before them. The reset prefix stays `sinonimia`, which covers both the new keys and the progress keys (`sinonimia-…`).

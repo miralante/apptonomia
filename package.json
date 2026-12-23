@@ -15,6 +15,7 @@
     "lint:i18n-sync": "node scripts/suite/sync-i18n-doc.js",
     "test:i18n-doc": "node --test scripts/suite/test-i18n-doc.js",
     "test:i18n-engine": "node --test scripts/suite/test-i18n-engine.js",
+    "test:i18n-check": "node --test scripts/suite/test-i18n-check.js",
     "test:i18n-contract": "node --test scripts/suite/test-i18n-contract.js",
     "test:ci-cd-doc": "node --test scripts/suite/test-ci-cd-doc.js",
     "lint:lock": "node scripts/suite/suite-lock.js",
