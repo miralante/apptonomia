@@ -481,7 +481,7 @@ copy it verbatim and adjust the `name:` field.
 | `check` | `npm run lint` | JS syntax, file anatomy, sw ↔ disk parity, es/en key parity | `scripts/checks/check.js` output |
 | `check` | `npm run lint:markup` | Shared chrome: header and footer on every page | `scripts/checks/suite-markup.js` output |
 | `cache-bump` | `node scripts/checks/check-version-bump.js` (PWA only) | A cached file changed but `VERSION` didn't | Bump `VERSION` in `sw.js` |
-| `secrets-scan` | `node scripts/checks/scan-secrets.js` | No API key / token / PEM in the working tree | Move the secret out of the repo, rotate it |
+| `secrets-scan` | `node scripts/checks/check-secrets.js` | No API key / token / PEM in the working tree | Move the secret out of the repo, rotate it |
 | `ui` | `npm run test:sw` (PWA only) | Every precache entry loads; the 404 does not redirect | `scripts/checks/smoke-sw.js` output |
 | `ui` | `npm run test:ui` | Canonical smoke + the app's specs in Chromium | The failing spec |
 | `ui` | `npm run test:crawl` (optional) | The crawler: it walks every public route and presses every control | The failing route or control |

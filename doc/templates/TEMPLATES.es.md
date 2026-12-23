@@ -38,7 +38,7 @@ despliega. Después sigue [`../es/crear-app.md`](../es/crear-app.md) §3.
 
 **La plantilla está probada.** `node scripts/checks/check-template.js --ui`
 genera una app desechable y ejecuta su `check.js`, `smoke-sw.js`,
-`suite-markup.js`, `scan-secrets.js` y el smoke compartido de Playwright. La CI
+`suite-markup.js`, `check-secrets.js` y el smoke compartido de Playwright. La CI
 del metaproyecto lo ejecuta en cada push: un cambio aquí que rompa una
 app nueva rompe la build.
 
@@ -84,7 +84,7 @@ doc/templates/
 │   ├── check-version-bump.js  ← control de subida de VERSION
 │   ├── sw-files.js            ← el único lector de sw.js, compartido por los tres anteriores
 │   ├── serve.js               ← servidor local que se comporta como Cloudflare
-│   ├── scan-secrets.js
+│   ├── check-secrets.js
 │   └── checks/suite-markup.js ← sincronizado: auditoría de cabecera/pie
 ├── .github/                   ← workflow de CI y plantillas de issues
 └── CLAUDE.md, README*, CONTRIBUTING*, CODE_OF_CONDUCT*, SECURITY*,

@@ -494,7 +494,7 @@ cópiala literal y ajusta el campo `name:`.
 | `check` | `npm run lint` | Sintaxis JS, anatomía de archivos, paridad sw ↔ disco, paridad es/en de claves | Salida de `scripts/checks/check.js` |
 | `check` | `npm run lint:markup` | Chrome compartido: cabecera y pie en todas las páginas | Salida de `scripts/checks/suite-markup.js` |
 | `cache-bump` | `node scripts/checks/check-version-bump.js` (solo PWA) | Un archivo en caché cambió pero `VERSION` no | Bumpea `VERSION` en `sw.js` |
-| `secrets-scan` | `node scripts/checks/scan-secrets.js` | Ninguna API key / token / PEM en el árbol de trabajo | Mueve el secreto fuera del repo, rótalo |
+| `secrets-scan` | `node scripts/checks/check-secrets.js` | Ninguna API key / token / PEM en el árbol de trabajo | Mueve el secreto fuera del repo, rótalo |
 | `ui` | `npm run test:sw` (solo PWA) | Cada entrada del precache carga; el 404 no redirige | Salida de `scripts/checks/smoke-sw.js` |
 | `ui` | `npm run test:ui` | Smoke canónico + specs de la app en Chromium | La spec que falla |
 | `ui` | `npm run test:crawl` (opcional) | El crawler: recorre las rutas públicas y pulsa todos los controles | La ruta o el control que falla |

@@ -121,7 +121,7 @@ git log --oneline -3
 
 #### A.2.3 Before finishing
 
-1. Before pushing, run what `.github/workflows/validate.yml` runs: `npm run lint`, `npm run lint:markup`, `npm run test:ui`, `node scripts/checks/check-forbidden-terms.js`, `node scripts/checks/scan-secrets.js`, `node scripts/checks/check-version-bump.js` when a cached file changes, and `node scripts/suite/check-drift.js --app . --project apptonomia`. Do not push if one fails.
+1. Before pushing, run what `.github/workflows/validate.yml` runs: `npm run lint`, `npm run lint:markup`, `npm run test:ui`, `node scripts/checks/check-forbidden-terms.js`, `node scripts/suite/check-secrets.js`, `node scripts/checks/check-version-bump.js` when a cached file changes, and `node scripts/suite/check-drift.js --app . --project apptonomia`. Do not push if one fails.
 2. Report only verifications you actually ran; clearly flag any
    remaining manual tests.
 3. If the change touched any file listed in a sibling's `sw.js`,
