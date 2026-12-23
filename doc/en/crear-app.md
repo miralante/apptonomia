@@ -132,7 +132,7 @@ git remote add origin git@github.com:miralante/<slug>.git
 
 # 3. Add the graphify skill and check the new app.
 node ../apptonomia/scripts/sync-graphify-skill.js sync --apply
-npm run lint && npm run lint:markup && npm run test:sw && npm run test:ui
+npm run validate
 ```
 
 Do not copy the folder by hand and replace placeholders with `sed`
@@ -194,7 +194,7 @@ viable subset you must have **before** the first deploy:
 - `scripts/checks/check.js` (port from `templates/scripts/checks/check.js`)
 - If PWA: `manifest.json` + `sw.js` + `scripts/checks/check-version-bump.js`
   + `scripts/checks/smoke-sw.js`
-- `package.json` with the canonical gates (`lint`, `lint:markup`,
+- `package.json` with the canonical gates (`lint`, `validate`,
   `test:ui`, and `test:sw` / `test:crawl` when the app ships them) — see
   §4.3
 - `playwright.config.js` + `tests/playwright.js` (the shim) +
@@ -229,8 +229,8 @@ it:
 
 | Gate | What it does | File that implements it | Mandatory |
 |---|---|---|---|
-| `npm run lint` | Structural checks: JS syntax, file anatomy, `sw.js` ↔ disk parity, es/en key parity, leftover placeholders | `scripts/checks/check.js` | Yes |
-| `npm run lint:markup` | The shared chrome audit (header and footer) across every page | `scripts/checks/suite-markup.js` | Yes |
+| `npm run lint` | Every static check, several at the same time: JS syntax, file anatomy, `sw.js` ↔ disk parity, es/en key parity, leftover placeholders, the shared header and footer | `scripts/checks/run-checks.js`, with the list of checks in `package.json` | Yes |
+| `npm run validate` | The one gate before a push: the lint, the `VERSION` check and the browser tests below, leaving out those that already passed with the same files (`-- --all` runs them all) | `scripts/checks/validate.js` | Yes |
 | `npm run test:ui` | The Playwright spec suite (`tests/*.spec.js`) in real Chromium; includes the canonical smoke | `tests/smoke.spec.js` + the app's specs | Yes |
 | `npm run test:crawl` | The crawler: it walks every public route and presses every control | `scripts/browser/ui-smoke.js` | Optional — only if the app ships it |
 | `npm run test:sw` | Service-worker smoke: every precache entry loads and the 404 does not redirect | `scripts/checks/smoke-sw.js` | Yes if the app is a PWA |
@@ -275,7 +275,7 @@ Rules that don't get broken:
 
 To be born with the full test contract, the new app brings:
 
-- [ ] `package.json` with the `lint`, `lint:markup` and `test:ui` gates;
+- [ ] `package.json` with the `lint`, `validate` and `test:ui` gates;
       plus `test:sw` if it is a PWA and `test:crawl` **only** if it ships
       `scripts/browser/ui-smoke.js`.
 - [ ] `playwright.config.js` + `tests/playwright.js` (the shim) +
@@ -285,9 +285,8 @@ To be born with the full test contract, the new app brings:
       `webServer` of `playwright.config.js`.
 - [ ] `404.html` (the canonical page): all root-absolute, no redirect,
       with the shared header and footer.
-- [ ] The CI job that runs the gates
-      (`.github/workflows/validate.yml`): `npm run lint`,
-      `npm run lint:markup`, `npm run test:sw` and `npm run test:ui`.
+- [ ] The workflow that runs the gates in CI
+      (`.github/workflows/validate.yml`), copied verbatim from the template.
 - [ ] No gate in the workflow without its command in `package.json`, and
       no test gate in `package.json` that the workflow never calls
       (except `serve`, which is for manual use).
@@ -458,11 +457,11 @@ new sibling means adding its card there. Files to touch in the
    start" entry that points to the new sibling's own `CLAUDE.md`
    and `README.md`.
 6. **The suite table in each sibling README (EN and ES)** — add the new
-   row to "The Miralante suite" in the seven existing READMEs. Each repo is
-   its own PR, so this step cannot ride in the registration PR; track it as
-   a follow-up.
+   row to "The Miralante suite" in the seven existing READMEs. Each repo has
+   its own commit, so this step cannot ride in the registration commit; track
+   it as a follow-up.
 
-All five changes ride in the same PR; do not split them across
+All five changes ride in the same commit; do not split them across
 siblings (the metaproject rule "Edits to a sibling are scoped to
 that sibling" is reversed for registration — registration IS
 cross-cutting by design).
@@ -471,20 +470,22 @@ cross-cutting by design).
 
 ## 9. CI gates
 
-A new sibling's first PR triggers the jobs of
+A new sibling's first push to `main` triggers the jobs of
 `.github/workflows/validate.yml` (the workflow template lives in
 [`templates/.github/workflows/validate.yml`](../templates/.github/workflows/validate.yml)):
 copy it verbatim and adjust the `name:` field.
 
 | Job | Gate it calls | What it checks | Where to fix |
 |---|---|---|---|
-| `check` | `npm run lint` | JS syntax, file anatomy, sw ↔ disk parity, es/en key parity | `scripts/checks/check.js` output |
-| `check` | `npm run lint:markup` | Shared chrome: header and footer on every page | `scripts/checks/suite-markup.js` output |
+| `check` | `npm run lint` | Every static check, the shared header and footer and the secrets included | The check named in the output |
 | `cache-bump` | `node scripts/checks/check-version-bump.js` (PWA only) | A cached file changed but `VERSION` didn't | Bump `VERSION` in `sw.js` |
-| `secrets-scan` | `node scripts/checks/check-secrets.js` | No API key / token / PEM in the working tree | Move the secret out of the repo, rotate it |
-| `ui` | `npm run test:sw` (PWA only) | Every precache entry loads; the 404 does not redirect | `scripts/checks/smoke-sw.js` output |
-| `ui` | `npm run test:ui` | Canonical smoke + the app's specs in Chromium | The failing spec |
-| `ui` | `npm run test:crawl` (optional) | The crawler: it walks every public route and presses every control | The failing route or control |
+| `secrets-scan` | `node scripts/checks/check-secrets.js` | No API key / token / PEM in the commits of the push | Move the secret out of the repo, rotate it |
+| `changes` | `validate.js --needs-browser` | Whether the push changes more than documents; if not, the browser jobs are skipped | — |
+| `ui-smoke` | `npm run test:ui`, in two parallel parts | Canonical smoke + the app's specs in Chromium | The failing spec |
+| `ui-crawl` | `npm run test:crawl` (optional), in four parallel jobs | The crawler: it walks every public route and presses every control | The failing route or control |
+| `ui-app` | `npm run test:picker`, `test:sw`, `test:sw-redirects` and the tests only this app has | The language picker, the service worker and its redirects | The failing test |
+| `contrast` | `npm run test:contrast` | The contrast of every text in the three themes | The colour named in the output |
+| `suite-drift` | `check-drift.js` and the document checks of apptonomia | The shared files match the template | Fix the canon and replicate it |
 | `i18n-smoke` (optional, not in the template) | `node scripts/checks/i18n-keys-smoke.js` | Every `data-i18n*` key is registered for every locale | Add the missing key to `strings.<locale>.js` |
 
 Rules of that job:
@@ -520,11 +521,9 @@ Rules:
 - `npm run test:contrast` is a gate: CI measures every page of the app in the three themes (`scripts/suite/contrast/README.md`). Gates are the `test:*` scripts that CI calls.
 - A script or workflow that points outside its repo breaks silently when the folder moves. Before moving or deleting anything in the suite root, search the `package.json` scripts, the workflows and the docs of every app for references to it.
 
-The `lint`, `lint:markup` and `test:ui` gates are mandatory: every
-sibling must define them, and CI must run them on each PR and push to the
-production branch. Before pushing, run `npm run lint`,
-`npm run lint:markup` and `npm run test:ui`; for a PWA also run
-`npm run test:sw` and `node scripts/checks/check-version-bump.js`.
+The `lint`, `validate` and `test:ui` gates are mandatory: every sibling
+must define them. While editing, run `npm run lint` and the test that covers
+the change. Before pushing, run `npm run validate` once (see `CI-CD.md`, "Flow").
 Do not push if a required test is missing, fails, or could not be run.
 
 ---

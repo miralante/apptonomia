@@ -308,8 +308,8 @@ cd ../sinonimia  && npm run lint
 cd ../teclatlon  && npm run lint
 ```
 
-En apptonomia, `npm run lint` ejecuta `node scripts/checks/i18n.js --html`, después
-`check.js` y después `lint:markup`. La CI de cada app ejecuta el mismo comando
+En apptonomia, `npm run lint` ejecuta sus checks a la vez con
+`scripts/suite/run-checks.js`: `i18n.js --html`, `check.js`, el marcado compartido, el bloqueo de archivos y los secretos. La CI de cada app ejecuta el mismo comando
 (`.github/workflows/validate.yml`).
 
 `npm run lint:suite`, ejecutado desde apptonomia, lanza

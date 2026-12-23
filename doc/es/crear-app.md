@@ -131,7 +131,7 @@ git remote add origin git@github.com:miralante/<slug>.git
 
 # 3. Añade la skill de graphify y comprueba la app nueva.
 node ../apptonomia/scripts/sync-graphify-skill.js sync --apply
-npm run lint && npm run lint:markup && npm run test:sw && npm run test:ui
+npm run validate
 ```
 
 No copies la carpeta a mano ni sustituyas los marcadores con `sed`
@@ -195,7 +195,7 @@ viable que debes tener **antes** del primer despliegue:
 - `scripts/checks/check.js` (portar de `templates/scripts/checks/check.js`)
 - Si es PWA: `manifest.json` + `sw.js` + `scripts/checks/check-version-bump.js`
   + `scripts/checks/smoke-sw.js`
-- `package.json` con las puertas canónicas (`lint`, `lint:markup`,
+- `package.json` con las puertas canónicas (`lint`, `validate`,
   `test:ui`, y `test:sw` / `test:crawl` si la app las trae) — ver §4.3
 - `playwright.config.js` + `tests/playwright.js` (el shim) +
   `tests/smoke.spec.js` (el smoke canónico) + las specs propias de la
@@ -231,8 +231,8 @@ tecnología que hay detrás:
 
 | Puerta | Qué hace | Fichero que la implementa | Obligatoria |
 |---|---|---|---|
-| `npm run lint` | Checks estructurales: sintaxis JS, anatomía de archivos, paridad `sw.js` ↔ disco, paridad de claves es/en, marcadores pendientes | `scripts/checks/check.js` | Sí |
-| `npm run lint:markup` | Auditoría del chrome compartido (cabecera y pie) en todas las páginas | `scripts/checks/suite-markup.js` | Sí |
+| `npm run lint` | Todos los checks estáticos, varios a la vez: sintaxis JS, anatomía de archivos, paridad `sw.js` ↔ disco, paridad de claves es/en, marcadores pendientes, cabecera y pie compartidos | `scripts/checks/run-checks.js`, con la lista de checks en `package.json` | Sí |
+| `npm run validate` | La única puerta antes de subir: el lint, el check de `VERSION` y los tests de navegador de abajo, sin repetir los que ya pasaron con los mismos archivos (`-- --all` los ejecuta todos) | `scripts/checks/validate.js` | Sí |
 | `npm run test:ui` | La suite de specs de Playwright (`tests/*.spec.js`) en Chromium real; incluye el smoke canónico | `tests/smoke.spec.js` + las specs de la app | Sí |
 | `npm run test:crawl` | El crawler: recorre todas las rutas públicas y pulsa todos los controles | `scripts/browser/ui-smoke.js` | Opcional — solo si la app lo trae |
 | `npm run test:sw` | Smoke del service worker: cada entrada del precache carga y el 404 no redirige | `scripts/checks/smoke-sw.js` | Sí si la app es PWA |
@@ -277,7 +277,7 @@ Reglas que no se rompen:
 
 Para nacer con el contrato de test completo, la app nueva trae:
 
-- [ ] `package.json` con las puertas `lint`, `lint:markup` y `test:ui`;
+- [ ] `package.json` con las puertas `lint`, `validate` y `test:ui`;
       además `test:sw` si es PWA y `test:crawl` **solo** si trae
       `scripts/browser/ui-smoke.js`.
 - [ ] `playwright.config.js` + `tests/playwright.js` (el shim) +
@@ -288,8 +288,7 @@ Para nacer con el contrato de test completo, la app nueva trae:
 - [ ] `404.html` (la página canónica): todo root-absoluto, sin
       redirección, con la cabecera y el pie compartidos.
 - [ ] El job de CI que ejecuta las puertas
-      (`.github/workflows/validate.yml`): `npm run lint`,
-      `npm run lint:markup`, `npm run test:sw` y `npm run test:ui`.
+      (`.github/workflows/validate.yml`), copiado tal cual de la plantilla.
 - [ ] Ninguna puerta del workflow sin su comando en `package.json`, y
       ninguna puerta de test en `package.json` que el workflow no
       invoque (salvo `serve`, que es de uso manual).
@@ -472,10 +471,10 @@ en el repo `apptonomia/`:
    propios del nuevo hermano.
 6. **La tabla de la suite en el README de cada hermano (EN y ES)** — añade la
    fila nueva a "La suite Miralante" en los siete READMEs existentes. Cada repo
-   tiene su propio PR, así que este paso no puede ir en el PR de registro; se
-   deja como seguimiento.
+   tiene su propio commit, así que este paso no puede ir en el commit de
+   registro; se deja como seguimiento.
 
-Los cinco cambios viajan en el mismo PR; no los repartas entre
+Los cinco cambios viajan en el mismo commit; no los repartas entre
 hermanos (la regla del metaproyecto "Las ediciones a un hermano
 están acotadas a ese hermano" se invierte para el registro — el
 registro ES transversal por diseño).
@@ -484,20 +483,22 @@ registro ES transversal por diseño).
 
 ## 9. Gates de CI
 
-El primer PR de un nuevo hermano dispara los jobs de
+La primera subida a `main` de un nuevo hermano dispara los jobs de
 `.github/workflows/validate.yml` (la plantilla de ese workflow está en
 [`templates/.github/workflows/validate.yml`](../templates/.github/workflows/validate.yml)):
 cópiala literal y ajusta el campo `name:`.
 
 | Job | Puerta que invoca | Qué comprueba | Dónde arreglar |
 |---|---|---|---|
-| `check` | `npm run lint` | Sintaxis JS, anatomía de archivos, paridad sw ↔ disco, paridad es/en de claves | Salida de `scripts/checks/check.js` |
-| `check` | `npm run lint:markup` | Chrome compartido: cabecera y pie en todas las páginas | Salida de `scripts/checks/suite-markup.js` |
-| `cache-bump` | `node scripts/checks/check-version-bump.js` (solo PWA) | Un archivo en caché cambió pero `VERSION` no | Bumpea `VERSION` en `sw.js` |
-| `secrets-scan` | `node scripts/checks/check-secrets.js` | Ninguna API key / token / PEM en el árbol de trabajo | Mueve el secreto fuera del repo, rótalo |
-| `ui` | `npm run test:sw` (solo PWA) | Cada entrada del precache carga; el 404 no redirige | Salida de `scripts/checks/smoke-sw.js` |
-| `ui` | `npm run test:ui` | Smoke canónico + specs de la app en Chromium | La spec que falla |
-| `ui` | `npm run test:crawl` (opcional) | El crawler: recorre las rutas públicas y pulsa todos los controles | La ruta o el control que falla |
+| `check` | `npm run lint` | Todos los checks estáticos, incluidos la cabecera y el pie compartidos y los secretos | El check que indique la salida |
+| `cache-bump` | `node scripts/checks/check-version-bump.js` (solo PWA) | Cambió un archivo en caché pero no `VERSION` | Sube `VERSION` en `sw.js` |
+| `secrets-scan` | `node scripts/checks/check-secrets.js` | Ninguna clave / token / PEM en los commits de la subida | Saca el secreto del repo y rótalo |
+| `changes` | `validate.js --needs-browser` | Si la subida cambia algo más que documentos; si no, se saltan los jobs de navegador | — |
+| `ui-smoke` | `npm run test:ui`, en dos partes a la vez | Smoke canónico + specs de la app en Chromium | La spec que falla |
+| `ui-crawl` | `npm run test:crawl` (opcional), en cuatro jobs a la vez | El crawler: recorre las rutas públicas y pulsa todos los controles | La ruta o el control que falla |
+| `ui-app` | `npm run test:picker`, `test:sw`, `test:sw-redirects` y los tests propios de la app | El selector de idioma, el service worker y sus redirecciones | El test que falla |
+| `contrast` | `npm run test:contrast` | El contraste de todos los textos en los tres temas | El color que indique la salida |
+| `suite-drift` | `check-drift.js` y los checks de documentos de apptonomia | Los archivos compartidos coinciden con la plantilla | Corrige el original y replícalo |
 | `i18n-smoke` (opcional, no viene en la plantilla) | `node scripts/checks/i18n-keys-smoke.js` | Cada clave `data-i18n*` está registrada para cada locale | Añade la clave que falta a `strings.<locale>.js` |
 
 Reglas de este job:
@@ -533,11 +534,10 @@ Reglas:
 - `npm run test:contrast` es un gate: la CI mide todas las páginas de la app en los tres temas (`scripts/suite/contrast/README.md`). Los gates son los scripts `test:*` que llama CI.
 - Un script o workflow que apunta fuera de su repo se rompe en silencio si la carpeta se mueve. Antes de mover o borrar algo en la raíz de la suite, busca referencias en los scripts de `package.json`, en los workflows y en los docs de cada app.
 
-Los gates `lint`, `lint:markup` y `test:ui` son obligatorios: cada
-hermano debe definirlos y la CI debe ejecutarlos en cada PR y push a
-la rama de producción. Antes de hacer push, ejecuta `npm run lint`,
-`npm run lint:markup` y `npm run test:ui`; para una PWA ejecuta además
-`npm run test:sw` y `node scripts/checks/check-version-bump.js`.
+Los gates `lint`, `validate` y `test:ui` son obligatorios: cada hermano
+debe definirlos. Mientras editas, ejecuta `npm run lint` y el test que cubre
+el cambio. Antes de hacer push, ejecuta `npm run validate` una vez (ver
+`CI-CD.md`, "Flow").
 No hagas push si una prueba obligatoria falta, falla o no se pudo ejecutar.
 
 ---
