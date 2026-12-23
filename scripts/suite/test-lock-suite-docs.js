@@ -31,6 +31,8 @@ const DOCS = {
   'doc/es/roles.md': '# Roles\n\nEl documento de roles en español.\n',
   'CODE_OF_CONDUCT.md': '# Code of conduct\n\nBe kind.\n',
   'CODE_OF_CONDUCT.es.md': '# Código de conducta\n\nSé amable.\n',
+  'AGENTS.md': '# Agents\n\nSee CLAUDE.md.\n',
+  'agent.md': '# Agent\n\nSee CLAUDE.md.\n',
 };
 // Project documents: each app owns their content, so the app's copy is its own (no canon).
 const PROJECT_DOCS = {
