@@ -30,11 +30,19 @@ function engineBlock(text) {
 }
 
 /* Builds a fresh App.i18n for one fake browser. `languages` is navigator.languages. */
-function makeEngine(languages, storage) {
+function makeEngine(languages, storage, href) {
   const warnings = [];
   const store = storage || {};
   const reloads = { count: 0 };
-  const win = { App: {}, location: { search: '', reload: () => { reloads.count += 1; } }, LocalePicker: undefined };
+  const win = { App: {}, location: { reload: () => { reloads.count += 1; } }, LocalePicker: undefined };
+  const go = (to) => {
+    const url = new URL(to, win.location.href);
+    win.location.href = url.href;
+    win.location.search = url.search;
+  };
+  win.location.href = 'https://app.test/';
+  go(href || '/');
+  win.history = { state: null, replaceState: (state, title, to) => go(to) };
   const consoleStub = { warn: (...args) => warnings.push(args.join(' ')) };
   win.console = consoleStub;
   const documentStub = {
@@ -51,6 +59,7 @@ function makeEngine(languages, storage) {
       getItem: (k) => (k in store ? store[k] : null),
       setItem: (k, v) => { store[k] = String(v); }
     },
+    URL,
     URLSearchParams,
     console: consoleStub
   };
@@ -66,7 +75,7 @@ function makeEngine(languages, storage) {
     engineBlock(fs.readFileSync(FILE, 'utf8'))
   ].join('\n');
   vm.runInContext(source, sandbox, { filename: FILE });
-  return { i18n: win.App.i18n, warnings, reloads };
+  return { i18n: win.App.i18n, warnings, reloads, store, location: win.location };
 }
 
 test('the engine block exists in the file under test', () => {
@@ -138,6 +147,28 @@ test('setLocale() reloads only without an onChange hook, unless opts.reload says
   assert.equal(reloads.count, 1, 'reload: false never reloads');
   i18n.setLocale('es', { reload: true });
   assert.equal(reloads.count, 2, 'reload: true always reloads');
+});
+
+test('setLocale() on a ?lang= page updates the parameter, so the choice wins after the reload', () => {
+  const { i18n, location, reloads } = makeEngine(['en-US'], {}, '/legal/?lang=es&x=1#top');
+  assert.equal(i18n.locale(), 'es');
+  i18n.setLocale('en');
+  assert.equal(i18n.locale(), 'en');
+  assert.equal(location.href, 'https://app.test/legal/?lang=en&x=1#top');
+  assert.equal(reloads.count, 1);
+});
+
+test('setLocale() adds no ?lang= to a URL that has none', () => {
+  const { i18n, location } = makeEngine(['en-US'], {}, '/legal/?x=1');
+  i18n.setLocale('es');
+  assert.equal(location.href, 'https://app.test/legal/?x=1');
+});
+
+test('a ?lang= link is kept for the next pages only when nothing was chosen before', () => {
+  assert.equal(makeEngine(['en-US'], {}, '/?lang=es').store['test:locale'], 'es');
+  assert.equal(makeEngine(['en-US'], { 'test:locale': 'en' }, '/?lang=es').store['test:locale'], 'en');
+  assert.equal(makeEngine(['en-US'], {}, '/?lang=fr').store['test:locale'], undefined);
+  assert.equal(makeEngine(['en-US'], {}, '/').store['test:locale'], undefined);
 });
 
 test('register() merges a second file under the same branch', () => {

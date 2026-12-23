@@ -12,7 +12,7 @@ Sources of truth:
 
 - Shared engine: [`scripts/suite/i18n-core.js`](../../../../scripts/suite/i18n-core.js). Copied into each app as `assets/js/i18n.js` (`assets/js/i18n.js` in Sinonimia and the landing). Its `suite:i18n-core` block is identical in all nine copies, the landing included (see Annex A).
 - Shared checker: [`scripts/suite/check-i18n.js`](../../../../scripts/suite/check-i18n.js). Copied into each app as `scripts/checks/i18n.js`.
-- Modification lock: `scripts/checks/i18n-doc.lock.json` and `scripts/suite/check-suite-i18n-doc.js`.
+- File lock: `scripts/checks/suite.lock.json` and `scripts/suite/suite-lock.js`.
 
 Where this document and the code disagree, the code wins and this document is corrected. Where an app's guide and this standard disagree, the app's guide must either conform or declare the deviation (§13).
 
@@ -36,7 +36,9 @@ The engine resolves the active locale in this order. The first valid value wins:
 4. **Browser language**: the browser's list of languages (`navigator.languages`), scanned in its order. The first entry whose two-letter prefix is supported wins; a list such as `fr-FR, es-ES` gets Spanish (decision 5).
 5. **`DEFAULT_LOCALE`** (`en`).
 
-`setLocale(loc)` stores the preference. It then reloads the page, unless the page has registered a repaint with `window.LocalePicker.repaint(fn)`; in that case the picker repaints in place and must not reload, because a reload would read the URL and not the saved preference. The shared picker (`locale-picker.js`) does the common part of every in-place change: it sets `<html lang>`, calls `App.i18n.apply()`, updates `?lang=` in the address bar only when it is already there, runs each registered `fn(locale)`, and closes the settings drawer. A page registers its repaint after `DOMContentLoaded`, because the picker is deferred. A page with no dynamic text registers an empty function.
+`setLocale(loc)` stores the preference and, when the URL carries `?lang=`, writes the chosen locale there: `?lang=` wins over the preference, so a stale one would undo the choice. It then reloads the page, unless the page has registered a repaint with `window.LocalePicker.repaint(fn)`; in that case the picker repaints in place and must not reload, to keep the page's state. The shared picker (`locale-picker.js`) does the common part of every in-place change: it sets `<html lang>`, updates `?lang=` in the address bar only when it is already there, calls `App.i18n.apply()`, runs each registered `fn(locale)`, and closes the settings drawer. A page registers its repaint after `DOMContentLoaded`, because the picker is deferred. A page with no dynamic text registers an empty function.
+
+**Links with `?lang=`.** Internal links carry no `?lang=`. When a reader arrives with a supported `?lang=` and has no stored preference yet, the engine stores that locale, and the next pages keep it. A stored preference is never overwritten: there the link decides only the page it opens. `npm run test:picker` checks both cases on the landing, `about/` and `legal/`.
 
 ## 3. Storage
 
@@ -49,14 +51,14 @@ The engine resolves the active locale in this order. The first valid value wins:
 | Element | Where it lives | Meaning |
 |---|---|---|
 | `SUPPORTED_LOCALES`, `LOCALE_TAGS`, `NATIVE_NAMES` | each app, above the shared block | the locale catalogue, the BCP-47 tag used for speech and plurals, and the language names for the selector |
-| `STORAGE_KEY`, `DEFAULT_LOCALE`, `TITLE_SUFFIX`, `TEXT_FIELDS`, `DICT` | constants above the block (per app) | app identity and the dictionary |
+| `STORAGE_KEY`, `DEFAULT_LOCALE`, `TITLE_SUFFIX`, `DICT` | constants above the block (per app) | app identity and the dictionary |
 | `register(dict, locale)` | shared | adds a locale's dictionary; the second argument says which locale |
 | `t(key, params)` | shared | looks up a dotted key; replaces `{name}` placeholders from `params`; a plural entry (`one`, `other`…) is chosen by `params.count`; a missing key returns the key itself and logs a warning once |
 | `has(key)` | shared | `true` when the key has a value in the active or the default locale |
 | `pick(key)` | shared | a random entry of an array key (for variants) |
 | `apply(root)` | shared | fills `data-i18n`, `data-i18n-aria`, `data-i18n-meta` and `data-i18n-title` |
 | `locale()`, `setLocale(loc)`, `lang()` | shared | active locale; saves it; BCP-47 tag of the active locale |
-| `data(key)`, `registerStructure()` | shared | locale-split data trees: structure in `data.js`, text in the strings files |
+| `data(key)` | shared | the data tree registered under that key in the active locale, not flattened |
 
 **Catalogue changes.** `SUPPORTED_LOCALES`, `LOCALE_TAGS` and `NATIVE_NAMES` are declared by each app above the shared block, so a new language is a change to each app's `i18n.js` and its strings. The shared block does not change. An app must not ship a locale it has no strings for.
 
@@ -131,7 +133,7 @@ Every app's guide has a table of the places that branch by language, with `file:
   11. History (optional)
 - **Describe the engine by reference, not from memory.** A guide points to `assets/js/i18n.js` and states only what the app adds. Any restatement of the engine's behaviour must match the code. Section 2 of this standard is the reference.
 - **Shared validation.** Every app guide carries the same paragraph, with the heading "Shared validation" (EN) or "Validación compartida" (ES). The paragraph is the canonical one in the suite template, `doc/templates/doc/en/i18n.md` (and `doc/templates/doc/es/i18n.md` for ES), checked by `check-suite-i18n-doc.js`. An app may add an addendum paragraph after it.
-- **Modification lock.** `scripts/checks/i18n-doc.lock.json` records the hash of each reviewed guide. An edited guide fails the check until it is reviewed and recorded with `--lock`.
+- **File lock.** `scripts/checks/suite.lock.json` records each reviewed guide, with the other protected files of the app. An edited guide fails the check until it is restored (`suite-lock.js --restore`) or reviewed and recorded (`suite-lock.js --lock --only <app>`).
 
 ## 13. Deviations
 
@@ -154,7 +156,7 @@ Verified against the code and the guides on 2026-12-17. The shared engine block 
 | Sinonimia | shared | `sinonimia:locale` (the language) and `sinonimia:locale:accessibility` (the reading settings). The old keys `sinonimia-idioma`, `sinonimia-idioma:accessibility` and `sinonimia:accessibility` are migrated once (see Annex A) | `en` | yes | `doc/*/i18n.md` | the guide is a how-to for adding languages, not an architecture reference. Its text still names the old keys until it is reviewed (held, see Annex A) |
 | Teclatlon | shared | `teclatlon:locale` | `en` | yes | `doc/*/i18n.md` | pre-paint is `assets/js/prepaint.js`, in `<head>`; `assets/js/gate.js` is the device gate, not the language (the guide documents it) |
 
-**Sinonimia's keys follow the standard.** It stores the language under `sinonimia:locale` and the reading settings under `sinonimia:accessibility`, in `assets/js/i18n.js`, `assets/js/locale-picker-config.js`, `assets/js/app.js`, `assets/js/notfound-page.js`, `about/about.js` and `index.html`. The earlier keys `sinonimia-idioma` and `sinonimia-idioma:accessibility` are copied once to the new keys and then deleted: `assets/js/i18n.js` and `assets/js/locale-picker-config.js` run that migration, and `about/about.js` reads the old key as a fallback because it loads before them. The reset prefix stays `sinonimia`, which covers both the new keys and the progress keys (`sinonimia-…`).
+**Sinonimia's keys follow the standard.** It stores the language under `sinonimia:locale` and the reading settings under `sinonimia:locale:accessibility`, in `assets/js/i18n.js`, `assets/js/locale-picker-config.js`, `assets/js/app.js`, `assets/js/notfound-page.js`, `about/about.js` and `index.html`. The earlier keys `sinonimia-idioma`, `sinonimia-idioma:accessibility` and `sinonimia:accessibility` are copied once to the new keys and then deleted: `assets/js/i18n.js` and `assets/js/locale-picker-config.js` run that migration, and `about/about.js` reads the old key as a fallback because it loads before them. The reset prefix stays `sinonimia`, which covers both the new keys and the progress keys (`sinonimia-…`).
 
 ## Annex B. Drift between the guides and the code
 
@@ -165,7 +167,7 @@ Found while writing this standard, and corrected in each guide on 2026-12-17. Ke
 - **Engine (later change)**, the rule above was reversed on purpose: a missing key returns the key itself, warns once per key and locale, and a blank label no longer reaches the reader. Code that wrote `t(key) || fallback` now tests `has(key)`. suite-chrome and feedback already tested for the key.
 - **Calculia**, §1.3 said there is no interpolation. The engine's `t(key, params)` fills `{name}`. Corrected.
 - **Calculia**, §1.1 gave the resolution order without resolvers and `?lang=`. Corrected to §2 of this standard.
-- **Calculia**, §1.1 and the recipe used `SOPORTADOS`, `POR_DEFECTO` and `datos()`. The engine names are `SUPPORTED`, `DEFAULT_LOCALE` and `dataByLocale()`. Corrected.
+- **Calculia**, §1.1 and the recipe used `SOPORTADOS`, `POR_DEFECTO` and `datos()`. The engine names are `SUPPORTED`, `DEFAULT_LOCALE` and `data()`. Corrected.
 - **Calculia**, the recipe put the catalogue in `assets/js/i18n.js`. It goes in the canonical engine (§11). Corrected.
 - **Calculia**, §1.7 described two fixed selector buttons. The selector is the shared drawer row. Corrected.
 - **Apptonomia (landing)**, the guide said the default was `es` and the choice was not stored. Corrected to the behaviour in §2.

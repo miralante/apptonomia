@@ -12,9 +12,9 @@
      App.i18n.setLocale(), which saves the choice; because this hook is
      registered, the engine does not reload. We then re-apply the page here.
 
-     ?lang= is resolved by the engine before the saved choice, so it is removed
-     from the address bar first. Otherwise a page opened as ?lang=es would stay
-     Spanish after the reader picks English. */
+     ?lang= is resolved by the engine before the saved choice, so setLocale()
+     updates it in the address bar first. Otherwise a page opened as ?lang=es
+     would stay Spanish after the reader picks English. */
   document.addEventListener('DOMContentLoaded', function () {
     if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
     window.LocalePicker.repaint(function () { /* the picker sets lang, the static text and ?lang */ });

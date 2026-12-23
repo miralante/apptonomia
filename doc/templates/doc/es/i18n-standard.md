@@ -12,7 +12,7 @@ Fuentes de verdad:
 
 - Motor compartido: [`scripts/suite/i18n-core.js`](../../../../scripts/suite/i18n-core.js). Se copia en cada app como `assets/js/i18n.js` (`assets/js/i18n.js` en Sinonimia y en el portal). Su bloque `suite:i18n-core` es idéntico en las nueve copias, la del portal incluida (ver el Anexo A).
 - Comprobador compartido: [`scripts/suite/check-i18n.js`](../../../../scripts/suite/check-i18n.js). Se copia en cada app como `scripts/checks/i18n.js`.
-- Control de modificación: `scripts/checks/i18n-doc.lock.json` y `scripts/suite/check-suite-i18n-doc.js`.
+- Bloqueo de ficheros: `scripts/checks/suite.lock.json` y `scripts/suite/suite-lock.js`.
 
 Si este documento y el código no coinciden, manda el código y este documento se corrige. Si la guía de una app y este estándar no coinciden, la guía debe ajustarse o declarar la desviación (§13).
 
@@ -36,7 +36,9 @@ El motor resuelve el locale activo en este orden. Gana el primer valor válido:
 4. **Idioma del navegador**: la lista de idiomas del navegador (`navigator.languages`), recorrida en orden. Gana la primera entrada cuyo prefijo de dos letras está soportado; una lista como `fr-FR, es-ES` recibe español (decisión 5).
 5. **`DEFAULT_LOCALE`** (`en`).
 
-`setLocale(loc)` guarda la preferencia. Después recarga la página, salvo que la página haya registrado un repintado con `window.LocalePicker.repaint(fn)`; en ese caso el picker repinta en sitio y no debe recargar, porque la recarga leería la URL y no la preferencia guardada. El picker compartido (`locale-picker.js`) hace la parte común de todo cambio en sitio: pone `<html lang>`, llama a `App.i18n.apply()`, actualiza el `?lang=` de la barra de direcciones solo si ya está, ejecuta cada `fn(locale)` registrada y cierra el cajón de ajustes. Una página registra su repintado después de `DOMContentLoaded`, porque el picker es diferido. Una página sin texto dinámico registra una función vacía.
+`setLocale(loc)` guarda la preferencia y, si la URL lleva `?lang=`, pone ahí el idioma elegido: `?lang=` gana a la preferencia, así que uno antiguo desharía la elección. Después recarga la página, salvo que la página haya registrado un repintado con `window.LocalePicker.repaint(fn)`; en ese caso el picker repinta en sitio y no debe recargar, para conservar el estado de la página. El picker compartido (`locale-picker.js`) hace la parte común de todo cambio en sitio: pone `<html lang>`, actualiza el `?lang=` de la barra de direcciones solo si ya está, llama a `App.i18n.apply()`, ejecuta cada `fn(locale)` registrada y cierra el cajón de ajustes. Una página registra su repintado después de `DOMContentLoaded`, porque el picker es diferido. Una página sin texto dinámico registra una función vacía.
+
+**Enlaces con `?lang=`.** Los enlaces internos no llevan `?lang=`. Si la persona llega con un `?lang=` soportado y aún no tiene preferencia guardada, el motor guarda ese idioma, y las páginas siguientes lo mantienen. Una preferencia guardada nunca se sobrescribe: ahí el enlace decide solo la página que abre. `npm run test:picker` comprueba los dos casos en la portada, `about/` y `legal/`.
 
 ## 3. Almacenamiento
 
@@ -49,14 +51,14 @@ El motor resuelve el locale activo en este orden. Gana el primer valor válido:
 | Elemento | Dónde vive | Significado |
 |---|---|---|
 | `SUPPORTED_LOCALES`, `LOCALE_TAGS`, `NATIVE_NAMES` | cada app, encima del bloque compartido | el catálogo de locales, la etiqueta BCP-47 usada para la voz y los plurales, y los nombres de los idiomas para el selector |
-| `STORAGE_KEY`, `DEFAULT_LOCALE`, `TITLE_SUFFIX`, `TEXT_FIELDS`, `DICT` | constantes encima del bloque (por app) | identidad de la app y su diccionario |
+| `STORAGE_KEY`, `DEFAULT_LOCALE`, `TITLE_SUFFIX`, `DICT` | constantes encima del bloque (por app) | identidad de la app y su diccionario |
 | `register(dict, locale)` | compartido | añade el diccionario de un locale; el segundo argumento indica qué locale es |
 | `t(key, params)` | compartido | busca una clave con puntos; sustituye los marcadores `{nombre}` con `params`; una entrada en plural (`one`, `other`…) se elige con `params.count`; una clave inexistente devuelve la propia clave y avisa en consola una vez |
 | `has(key)` | compartido | `true` si la clave tiene valor en el idioma activo o en el por defecto |
 | `pick(key)` | compartido | una entrada al azar de una clave de tipo array (para variantes) |
 | `apply(root)` | compartido | rellena `data-i18n`, `data-i18n-aria`, `data-i18n-meta` y `data-i18n-title` |
 | `locale()`, `setLocale(loc)`, `lang()` | compartido | locale activo; lo guarda; etiqueta BCP-47 del locale activo |
-| `data(key)`, `registerStructure()` | compartido | árboles de datos partidos por idioma: estructura en `data.js`, texto en los ficheros de cadenas |
+| `data(key)` | compartido | el árbol de datos registrado bajo esa clave en el idioma activo, sin aplanar |
 
 **Cambios en el catálogo.** `SUPPORTED_LOCALES`, `LOCALE_TAGS` y `NATIVE_NAMES` los declara cada app encima del bloque compartido: un idioma nuevo es un cambio en el `i18n.js` de cada app y en sus cadenas. El bloque compartido no cambia. Una app no debe publicar un locale del que no tiene cadenas.
 
@@ -131,7 +133,7 @@ La guía de cada app tiene una tabla de los puntos del código que se bifurcan p
   11. Historial (opcional)
 - **Describe el motor por referencia, no de memoria.** Una guía apunta a `assets/js/i18n.js` y dice solo lo que añade la app. Cualquier descripción del comportamiento del motor debe coincidir con el código. La sección 2 de este estándar es la referencia.
 - **Validación compartida.** Cada guía de app lleva el mismo párrafo, bajo el encabezado "Validación compartida" (ES) o "Shared validation" (EN). El párrafo canónico está en la plantilla de la suite, `doc/templates/doc/es/i18n.md` (y `doc/templates/doc/en/i18n.md` para EN), que comprueba `check-suite-i18n-doc.js`. Una app puede añadir después un párrafo de adenda.
-- **Bloqueo de modificación.** `scripts/checks/i18n-doc.lock.json` guarda el hash de cada guía revisada. Una guía editada falla la comprobación hasta que se revisa y se registra con `--lock`.
+- **Bloqueo de ficheros.** `scripts/checks/suite.lock.json` registra cada guía revisada, junto con los demás ficheros protegidos de la app. Una guía editada falla la comprobación hasta que se restaura (`suite-lock.js --restore`) o se revisa y se registra (`suite-lock.js --lock --only <app>`).
 
 ## 13. Desviaciones
 
@@ -154,7 +156,7 @@ Verificado contra el código y las guías el 2026-12-17. El bloque del motor com
 | Sinonimia | compartido | `sinonimia:locale` (el idioma) y `sinonimia:locale:accessibility` (los ajustes de lectura). Las claves antiguas `sinonimia-idioma`, `sinonimia-idioma:accessibility` y `sinonimia:accessibility` se migran una vez (ver Anexo A) | `en` | sí | `doc/*/i18n.md` | la guía es un manual para añadir idiomas, no una referencia de arquitectura. Su texto aún nombra las claves antiguas hasta que se revise (retenida, ver Anexo A) |
 | Teclatlon | compartido | `teclatlon:locale` | `en` | sí | `doc/*/i18n.md` | el arranque previo al pintado es `assets/js/prepaint.js`, cargado en `<head>`; `assets/js/gate.js` es el control del dispositivo, no el idioma (la guía lo documenta) |
 
-**Las claves de Sinonimia siguen la norma.** Guarda el idioma en `sinonimia:locale` y los ajustes de lectura en `sinonimia:accessibility`, en `assets/js/i18n.js`, `assets/js/locale-picker-config.js`, `assets/js/app.js`, `assets/js/notfound-page.js`, `about/about.js` e `index.html`. Las claves anteriores, `sinonimia-idioma` y `sinonimia-idioma:accessibility`, se copian una vez a las nuevas y luego se borran: `assets/js/i18n.js` y `assets/js/locale-picker-config.js` ejecutan esa migración, y `about/about.js` lee la clave antigua como respaldo porque carga antes que ellos. El prefijo de reinicio sigue siendo `sinonimia`, que cubre las claves nuevas y las de progreso (`sinonimia-…`).
+**Las claves de Sinonimia siguen la norma.** Guarda el idioma en `sinonimia:locale` y los ajustes de lectura en `sinonimia:locale:accessibility`, en `assets/js/i18n.js`, `assets/js/locale-picker-config.js`, `assets/js/app.js`, `assets/js/notfound-page.js`, `about/about.js` e `index.html`. Las claves anteriores, `sinonimia-idioma`, `sinonimia-idioma:accessibility` y `sinonimia:accessibility`, se copian una vez a las nuevas y luego se borran: `assets/js/i18n.js` y `assets/js/locale-picker-config.js` ejecutan esa migración, y `about/about.js` lee la clave antigua como respaldo porque carga antes que ellos. El prefijo de reinicio sigue siendo `sinonimia`, que cubre las claves nuevas y las de progreso (`sinonimia-…`).
 
 ## Anexo B. Discrepancias entre las guías y el código
 
@@ -165,7 +167,7 @@ Detectadas al escribir este estándar y corregidas en cada guía el 2026-12-17. 
 - **Motor (cambio posterior)**, la regla de arriba se invirtió a propósito: una clave inexistente devuelve la propia clave, avisa una vez por clave e idioma, y una etiqueta vacía ya no llega al lector. El código que escribía `t(clave) || valor` ahora comprueba `has(clave)`. suite-chrome y feedback ya comprobaban la clave.
 - **Calculia**, §1.3 decía que no hay interpolación. El `t(key, params)` del motor rellena `{nombre}`. Corregido.
 - **Calculia**, §1.1 daba el orden de resolución sin resolvers ni `?lang=`. Corregido según §2 de este estándar.
-- **Calculia**, §1.1 y la receta usaban `SOPORTADOS`, `POR_DEFECTO` y `datos()`. Los nombres del motor son `SUPPORTED`, `DEFAULT_LOCALE` y `dataByLocale()`. Corregido.
+- **Calculia**, §1.1 y la receta usaban `SOPORTADOS`, `POR_DEFECTO` y `datos()`. Los nombres del motor son `SUPPORTED`, `DEFAULT_LOCALE` y `data()`. Corregido.
 - **Calculia**, la receta ponía el catálogo en `assets/js/i18n.js`. Va en el motor canónico (§11). Corregido.
 - **Calculia**, §1.7 describía dos botones fijos de selector. El selector es la fila del cajón compartido. Corregido.
 - **Apptonomia (portal)**, la guía decía que el defecto era `es` y que la elección no se guardaba. Corregido según el comportamiento de §2.
