@@ -453,7 +453,7 @@
     },
     "doc/templates/scripts/checks/check-deploy.js": {
       "type": "reviewed",
-      "id": "08233832fc1933b6ff7e3ff4df91b77424a3e792"
+      "id": "309a1bbbeb73a35f30766b8d247afccffe97d9e2"
     },
     "doc/templates/scripts/checks/check-secrets.js": {
       "type": "reviewed",
@@ -544,7 +544,7 @@
     "scripts/checks/check-deploy.js": {
       "type": "copy",
       "from": "scripts/suite/check-deploy.js",
-      "id": "08233832fc1933b6ff7e3ff4df91b77424a3e792"
+      "id": "309a1bbbeb73a35f30766b8d247afccffe97d9e2"
     },
     "scripts/checks/check-version-bump.js": {
       "type": "copy",
@@ -629,7 +629,7 @@
     },
     "scripts/suite/check-deploy.js": {
       "type": "reviewed",
-      "id": "08233832fc1933b6ff7e3ff4df91b77424a3e792"
+      "id": "309a1bbbeb73a35f30766b8d247afccffe97d9e2"
     },
     "scripts/suite/check-drift.js": {
       "type": "reviewed",

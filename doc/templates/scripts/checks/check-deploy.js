@@ -88,11 +88,13 @@ async function checkHttps() {
   if ([301, 308].includes(plain.status) && plain.location.startsWith('https://' + https.host)) ok('http:// redirects to https://');
   else fail('http:// answers ' + (plain.error || plain.status) + ' instead of a redirect to https:// (Cloudflare: SSL/TLS, Edge Certificates, Always Use HTTPS)');
 
-  const secure = await until(POLL_MS * 2, async () => {
+  // A new _headers file reaches Cloudflare's edge some seconds after the build ends, so wait for it.
+  const sent = (answer) => /max-age=[1-9]/.test(answer.hsts || '');
+  const secure = await until(LIVE_WAIT_MS, async () => {
     const response = await fetch(https, { redirect: 'manual' });
-    return { status: response.status, hsts: response.headers.get('strict-transport-security') };
-  }, (answer) => !answer.error && answer.status < 500);
-  if (/max-age=[1-9]/.test(secure.hsts || '')) ok('Strict-Transport-Security is sent');
+    return { hsts: response.headers.get('strict-transport-security') };
+  }, sent);
+  if (sent(secure)) ok('Strict-Transport-Security is sent');
   else fail('no Strict-Transport-Security: check the /* rule of _headers');
 }
 
