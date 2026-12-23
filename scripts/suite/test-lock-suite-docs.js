@@ -72,28 +72,43 @@ function out(res) {
   return `${res.stdout || ''}${res.stderr || ''}`;
 }
 
+// A minimal home page carrying the pre-paint tag, as each app's index.html does (render404 copies it).
+function prepaintPage(app) {
+  return `<!doctype html><html><head><script src="assets/js/prepaint.js" data-storage-key="${app}:locale" data-locales="es,en" data-default="en"></script></head><body></body></html>\n`;
+}
+
 // A fixture suite: apptonomia (the canon and this tool) and the seven siblings, every copy equal to the canon.
 function makeSuite(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'suite-docs-lock-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const apptonomia = path.join(root, 'apptonomia');
+  write(path.join(apptonomia, 'index.html'), prepaintPage('apptonomia'));
   for (const [rel, text] of Object.entries(DOCS)) write(path.join(apptonomia, rel), text);
   write(path.join(apptonomia, 'scripts', 'suite', 'lock-suite-docs.js'), read(path.join(HERE, 'lock-suite-docs.js')));
   // The rendering of the SECURITY files reads the template from the canon (fixture copies of the real ones).
   write(path.join(apptonomia, 'scripts', 'suite', 'security-md.js'), read(path.join(HERE, 'security-md.js')));
   write(path.join(apptonomia, 'scripts', 'suite', 'ci-cd-app-md.js'), read(path.join(HERE, 'ci-cd-app-md.js')));
   for (const rel of ['sync-suite-test-kit.js', '404-page.html', 'smoke.spec.js', 'shape-smoke.spec.js']) write(path.join(apptonomia, 'scripts', 'suite', rel), read(path.join(HERE, rel)));
+  // The 404 pages are rendered by the fixture's own copy of the kit, so its app roots are the fixture's.
+  const fixtureKit = require(path.join(apptonomia, 'scripts', 'suite', 'sync-suite-test-kit.js'));
   // The rendering of CI-CD.app.md reads the template from the canon too.
   write(path.join(apptonomia, 'doc', 'templates', 'CI-CD.app.md'), read(path.join(HERE, '..', '..', 'doc', 'templates', 'CI-CD.app.md')));
   for (const rel of RENDERED) write(path.join(apptonomia, 'doc', 'templates', rel), read(path.join(HERE, '..', '..', 'doc', 'templates', rel)));
+  // apptonomia locks its own portal documents too: its project documents, rendered SECURITY and CI-CD.app.md, and its 404 page.
+  for (const [rel, text] of Object.entries(PROJECT_DOCS)) write(path.join(apptonomia, rel), text);
+  write(path.join(apptonomia, 'app.config.json'), JSON.stringify({ supportEmail: 'hello@apptonomia.uk', domain: 'apptonomia.uk' }, null, 2));
+  writeRenderedFor('apptonomia', apptonomia);
+  write(path.join(apptonomia, '404.html'), fixtureKit.render404(fixtureKit.APPS.find((spec) => spec.app === 'apptonomia')));
+  write(path.join(apptonomia, 'CI-CD.app.md'), renderedCiAppMd('apptonomia', apptonomia));
   for (const app of SIBLINGS) {
     for (const [rel, text] of Object.entries(DOCS)) write(path.join(root, app, rel), text);
     for (const [rel, text] of Object.entries(PROJECT_DOCS)) write(path.join(root, app, rel), text);
     for (const [rel, text] of Object.entries(ENGINE_DOCS)) write(path.join(root, app, rel), text);
     write(path.join(root, app, 'app.config.json'), JSON.stringify({ supportEmail: 'hello@apptonomia.uk', domain: app + '.apptonomia.uk' }, null, 2));
+    write(path.join(root, app, 'index.html'), prepaintPage(app));
     writeRenderedFor(app, path.join(root, app));
     for (const [rel, canonical] of Object.entries(KIT_FILES)) write(path.join(root, app, rel), read(path.join(HERE, canonical)));
-    write(path.join(root, app, '404.html'), render404(KIT_APPS.find((spec) => spec.app === app)));
+    write(path.join(root, app, '404.html'), fixtureKit.render404(fixtureKit.APPS.find((spec) => spec.app === app)));
     write(path.join(root, app, 'CI-CD.app.md'), renderedCiAppMd(app, path.join(root, app)));
   }
   return {
