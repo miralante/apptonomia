@@ -953,7 +953,7 @@
     },
     "scripts/suite/ui-smoke.js": {
       "type": "reviewed",
-      "id": "1d2e0b64c7246b261ed56289dce7fe6be8c7629b"
+      "id": "1b16dfc25a2602c67b880b606055c58819fbff3d"
     },
     "scripts/suite/validate.js": {
       "type": "reviewed",
