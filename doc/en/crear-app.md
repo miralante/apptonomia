@@ -1,7 +1,7 @@
 # Adding a new app to the suite
 
 This guide is the **recipe** for adding a new sibling to the
-Miralante suite — the seventh app, or any future one. It is the
+Miralante suite — the eighth app, or any future one. It is the
 practical companion to [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md);
 read both before starting, then use [`templates/`](../templates/)
 as the file scaffolds.

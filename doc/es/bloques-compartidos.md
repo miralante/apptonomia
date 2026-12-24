@@ -148,7 +148,7 @@ exactamente esos bloques y en ese orden. Sin el atributo, el check falla.
 
 El hub queda fuera hasta definir su estructura. Ya llevan los bloques la plantilla, las
 páginas generadas (404 y celebración), y las portadas y las páginas de sobre y legal de
-las seis apps de la suite.
+las siete apps de la suite.
 
 El bloque envuelve el contenido de `<main>`. Las clases de maquetado que tenía `<main>`
 (`stack`, `modulos`, `modules`, `stack-list`) pasan al bloque, y `<main>` queda solo con

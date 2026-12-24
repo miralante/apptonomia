@@ -170,9 +170,8 @@ accounts, no cookies, no analytics, no remote backup.
   `@import` from `fonts.googleapis.com`.
 
 This rule mirrors itself in the metaproject's
-[`../../CLAUDE.md`](../../CLAUDE.md) §A.2.2 (rule "Do not introduce
-cross-project dependencies") and §B.5 (graphify sync, the only
-sanctioned cross-project tool). The rationale is the same as in
+[`../../CLAUDE.md`](../../CLAUDE.md) §5.1 (no cross-project
+dependencies; only the sanctioned sync scripts write into siblings). The rationale is the same as in
 §B.7 below: the threat model of an offline static site is
 "whatever a malicious offline page on the same origin could do",
 which the browser already sandboxes.
@@ -334,7 +333,7 @@ sitemap, robots.txt) is already covered by **`app.config.json` +
 [`../../scripts/sync-graphify-skill.js`](../../scripts/sync-graphify-skill.js)
 at the metaproject level. This section documents the three
 additional layers the team has decided to adopt for the metaproject
-and all six siblings — **GEO** (Generative Engine Optimization),
+and all seven siblings — **GEO** (Generative Engine Optimization),
 **AEO** (Answer Engine Optimization) and **LLMO** (Large Language
 Model Optimization) — and the canonical source for each.
 
@@ -365,7 +364,7 @@ a coordinate:
 - **`DC.language`** = `es` or `en` per the current variant; the
   HTML exposes `x-default` for the hreflang convention.
 - **`DC.type`** = `InteractiveResource` for a sibling app, or
-  `Collection` for the portal (which aggregates the six siblings).
+  `Collection` for the portal (which aggregates the seven siblings).
 - **`DC.rights`** = a short note about content licensing (e.g.
   "GNU AGPL v3.0 — content CC BY 4.0, see LICENSE").
 

@@ -9,7 +9,7 @@ la suite para una necesidad, cómo instalarla en un dispositivo, y
 dónde encontrar documentación más profunda por app.
 
 El portal Apptonomia en `https://apptonomia.uk/` es el punto de
-entrada: muestra las seis apps de la suite, una tarjeta por app.
+entrada: muestra las siete apps de la suite, una tarjeta por app.
 Cada tarjeta abre esa app en una pestaña nueva en su propio
 dominio. Desde ahí, cada app es independiente y envía su propio
 `doc/<lang>/equipo.md` con la guía de apoyo específica.
@@ -30,9 +30,10 @@ diferente:
 | **Routime** | Actividades cotidianas para entrenar la mente y habilidades de la vida diaria | <https://routime.apptonomia.uk> |
 | **Sinonimia** | Diccionario en lenguaje llano de palabras difíciles | <https://sinonimia.apptonomia.uk> |
 | **Teclatlon** | Mecanografía táctil con el teclado físico del ordenador | <https://teclatlon.apptonomia.uk> |
+| **Ludia** | Juegos adaptados: aprende, practica y juega a tu ritmo | <https://ludia.apptonomia.uk> |
 
-El **portal Apptonomia** en <https://apptonomia.uk> enlaza con las
-seis. Cada app es **gratis, sin cuentas, sin telemetría** — el
+El **portal Apptonomia** en <https://apptonomia.uk> muestra las
+siete. La tarjeta de Ludia está marcada como "Próximamente" y todavía no abre nada. Cada app es **gratis, sin cuentas, sin telemetría** — el
 progreso vive solo en el `localStorage` del dispositivo.
 
 ---
@@ -51,6 +52,7 @@ tarjeta que coincida con la actividad que quieres apoyar:
 | Practicar rutinas de la vida diaria, juegos de mesa, o reconocer emociones | **Routime** |
 | Buscar el significado en lenguaje llano de una palabra burocrática, legal o médica | **Sinonimia** |
 | Practicar mecanografía táctil con el teclado físico del ordenador | **Teclatlon** |
+| Aprender y jugar a juegos adaptados | **Ludia** (próximamente) |
 
 Si no estás seguro de qué app encaja, abre primero **Calculia** —
 es la herramienta más transversal (15 actividades entre

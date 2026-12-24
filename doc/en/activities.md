@@ -4,7 +4,7 @@
 
 Apptonomia is a **landing + plumbing project**, not a runtime app
 with a fixed grid of activities. This document lists what it
-actually ships — the six landing cards (the "activities" the
+actually ships — the seven landing cards (the "activities" the
 visitor interacts with) plus the cross-project plumbing surfaces
 the maintainers maintain.
 
@@ -14,11 +14,11 @@ the maintainers maintain.
 
 ---
 
-## 1. The landing — the six cards
+## 1. The landing — the seven cards
 
-The landing at `https://apptonomia.uk/` exposes six cards, one
+The landing at `https://apptonomia.uk/` exposes seven cards, one
 per app of the suite. Each card opens that app in a new tab on
-its own domain.
+its own domain. The Ludia card is marked "Coming soon" and does not open anything yet.
 
 | Card | Domain | What it does |
 |---|---|---|
@@ -28,9 +28,10 @@ its own domain.
 | **Routime** | <https://routime.apptonomia.uk> | Everyday activities to train mind and daily-life skills between sessions. |
 | **Sinonimia** | <https://sinonimia.apptonomia.uk> | Easy-read dictionary of difficult words. |
 | **Teclatlon** | <https://teclatlon.apptonomia.uk> | Touch typing on the physical computer keyboard. |
+| **Ludia** | <https://ludia.apptonomia.uk> | Adapted games: learn, practise and play at your own pace. |
 
 The card shape is documented in [`spec.md`](spec.md) §3.1. Adding
-a seventh card means following the recipe in
+an eighth card means following the recipe in
 [`crear-app.md`](crear-app.md) §8.
 
 ### 1.1 What each card contains
@@ -79,7 +80,7 @@ suite. The plumbing surfaces are:
   bilingual file with both languages clearly marked).
 - **Two-step destructive ops.** Every command that touches
   another sibling requires explicit user approval before running
-  (see `CLAUDE.md` §A.3).
+  (see `CLAUDE.md` §5.2).
 
 ---
 
@@ -93,7 +94,7 @@ suite. The plumbing surfaces are:
   assets are served `no-cache`, so a changed bundle is picked up on the next visit.
 - **No per-activity catalogue.** Activity catalogues live in
   each sibling's own `doc/<lang>/activities.md`. Apptonomia's
-  "catalogue" is the six-card grid on the landing, listed in
+  "catalogue" is the seven-card grid on the landing, listed in
   §1 above.
 
 ---
@@ -108,4 +109,4 @@ suite. The plumbing surfaces are:
   suite compliance checklist that all seven siblings (and any
   future addition) must pass.
 - [`crear-app.md`](crear-app.md) — the recipe for adding a
-  seventh card (and a seventh sibling to back it).
+  new card (and the new sibling to back it).

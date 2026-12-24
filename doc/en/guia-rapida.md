@@ -30,7 +30,7 @@ one that fits your situation:
 
 ## 2. The landing
 
-The landing at `https://apptonomia.uk/` shows **six cards**, one
+The landing at `https://apptonomia.uk/` shows **seven cards**, one
 per app of the suite. Each card has:
 
 - The app's display name.
@@ -40,7 +40,7 @@ per app of the suite. Each card has:
 
 Cards are arranged in a 1 / 2 / 3 column responsive grid depending
 on the viewport width. There is no carousel, no autoplaying
-animation, no marketing copy.
+animation, no marketing copy. The Ludia card is marked "Coming soon" and does not open anything yet.
 
 ## 3. Choosing an app
 

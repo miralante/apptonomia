@@ -21,6 +21,5 @@ relationships, prefer `graphify query "<question>"` (uses
 `graphify-out-meta/graph.json` for cross-project questions,
 `<sibling>/graphify-out/graph.json` for per-sibling questions) over
 raw source browsing — this is already documented in `CLAUDE.md`
-§"graphify". For metaproject plumbing, the script
-`scripts/sync-graphify-skill.js` is the only sanctioned cross-project
-mutation tool (read `CLAUDE.md` §"Commands" for the full surface).
+§5.5 (B.4). Only the sync scripts write into sibling apps (read
+`CLAUDE.md` §5.1 and §7).

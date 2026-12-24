@@ -14,7 +14,7 @@ sibling's own `doc/<lang>/technical.md`.
 
 ```
 apptonomia/
-├── index.html                       ← The landing itself (six cards)
+├── index.html                       ← The landing itself (seven cards)
 ├── _headers                         ← Cloudflare HTTP security headers
 ├── wrangler.toml                    ← Cloudflare Workers + static-assets config
 ├── 404.html                         ← Cloudflare fallback for unmatched paths
@@ -74,7 +74,7 @@ apptonomia/
 - The landing `<script>` (`assets/js/script.js`), which handles the
   in-place language change from the picker, the footer injector and
   the back-forward cache reload.
-- The `<body>` with the six cards, each rendered from a data
+- The `<body>` with the seven cards, each rendered from a data
   attribute that maps to the active locale's `strings.<locale>.js`.
 
 The landing does **not** render content from a database. Every
@@ -110,7 +110,8 @@ reload is needed.
 
 ### 3.1 `scripts/sync-graphify-skill.js`
 
-The single sanctioned cross-project mutation tool. It has four
+The sanctioned tool for the graphify skill files of the siblings. Shared code and
+documents have their own sync scripts in `scripts/suite/` (§6.1.1). It has four
 sub-commands:
 
 | Sub-command | What it does |

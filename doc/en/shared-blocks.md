@@ -146,7 +146,7 @@ attribute, the check fails.
 | celebration | `achievement` |
 
 The hub is left out until its structure is defined. The template, the generated pages
-(404 and celebration), and the home and about/legal pages of the six suite apps already
+(404 and celebration), and the home and about/legal pages of the seven suite apps already
 carry the blocks.
 
 The block wraps the content of `<main>`. The layout classes `<main>` had (`stack`,

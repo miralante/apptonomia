@@ -1,7 +1,7 @@
 # Crear una nueva app para la suite
 
 Esta guía es la **receta** para añadir un nuevo hermano a la
-suite Miralante — la séptima app, o cualquier futura. Es la
+suite Miralante — la octava app, o cualquier futura. Es la
 compañera práctica de [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md);
 lee ambas antes de empezar, y luego usa [`templates/`](../templates/)
 como andamios de archivos.

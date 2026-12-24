@@ -31,7 +31,7 @@ Elige la que se ajusta a tu situación:
 
 ## 2. El portal
 
-El portal en `https://apptonomia.uk/` muestra **seis tarjetas**,
+El portal en `https://apptonomia.uk/` muestra **siete tarjetas**,
 una por cada app de la suite. Cada tarjeta tiene:
 
 - El nombre a mostrar de la app.
@@ -42,7 +42,8 @@ una por cada app de la suite. Cada tarjeta tiene:
 Las tarjetas se organizan en una rejilla responsiva de 1 / 2 /
 3 columnas según el ancho del viewport. No hay carrusel, no
 hay animación que se dispare automáticamente, no hay copy de
-marketing.
+marketing. La tarjeta de Ludia está marcada como "Próximamente" y todavía
+no abre nada.
 
 ## 3. Elegir una app
 

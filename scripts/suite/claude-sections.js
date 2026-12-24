@@ -12,12 +12,16 @@
 // Every heading of the template must appear in the app, in the same order (a heading with {{...}} matches any
 // text in its place). The app may add its own headings, which is how project-specific subsections are kept.
 //
+// Apptonomia is the root of the suite, so four of its blocks have their own text (OWN_BLOCKS).
+//
+// The files, commands and document sections that each CLAUDE.md cites must exist (claude-refs.js).
+//
 // MIGRATED lists the apps already on this layout. An app not in the list is reported as PENDING and is not
 // checked, so the template can change before every app is migrated. Remove an app from PENDING by adding it here
 // once its CLAUDE.md is rewritten from the template.
 //
 // Usage (from apptonomia):
-//   node scripts/suite/claude-sections.js --check                      every migrated sibling
+//   node scripts/suite/claude-sections.js --check                      every CLAUDE.md of the suite
 //   node scripts/suite/claude-sections.js --apply                      rewrite drifted fixed blocks
 //   node scripts/suite/claude-sections.js --check --app <dir> [--app-id <id>]
 //
@@ -26,11 +30,14 @@
 
 const fs = require('fs');
 const path = require('path');
+const { brokenRefs } = require('./claude-refs.js');
 
 const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
 const TEMPLATE = path.resolve(__dirname, '..', '..', 'doc', 'templates', 'CLAUDE.md');
-const APPS = ['calculia', 'ludia', 'memofun', 'okeymoney', 'routime', 'sinonimia', 'teclatlon'];
-const MIGRATED = ['calculia', 'ludia', 'memofun', 'okeymoney', 'routime', 'sinonimia', 'teclatlon'];
+const APPS = ['apptonomia', 'calculia', 'ludia', 'memofun', 'okeymoney', 'routime', 'sinonimia', 'teclatlon'];
+const MIGRATED = ['apptonomia', 'calculia', 'ludia', 'memofun', 'okeymoney', 'routime', 'sinonimia', 'teclatlon'];
+// Fixed blocks that an app replaces with its own text under the same heading.
+const OWN_BLOCKS = { apptonomia: ['boundaries', 'do-not', 'suite-policies', 'verification'] };
 
 const FIXED_START = /^<!--\s*fixed:\s*([\w-]+)\s*-->$/;
 const FIXED_END = /^<!--\s*\/fixed\s*-->$/;
@@ -96,6 +103,7 @@ function checkApp(appDir, appId, tpl, apply, report) {
 
   // Fixed blocks: same text as the template.
   for (const [id, block] of tpl.fixed) {
+    if ((OWN_BLOCKS[appId] || []).includes(id)) continue;
     const here = parse(lines.join('\n')).fixed.get(id);
     if (!here) { drift(`fixed block "${id}" missing (by hand)`); continue; }
     const want = tpl.lines.slice(block.start + 1, block.end);
@@ -112,6 +120,9 @@ function checkApp(appDir, appId, tpl, apply, report) {
     if (SLOT.test(line)) drift(`line ${i + 1}: slot comment left, write the app's content in its place (by hand)`);
     if (PLACEHOLDER.test(line)) drift(`line ${i + 1}: placeholder left, fill it in (by hand)`);
   });
+
+  // What the file cites must exist.
+  for (const ref of brokenRefs(lines.join('\n'), appDir)) drift(`line ${ref.line}: ${ref.message} (by hand)`);
 
   if (apply && changed) fs.writeFileSync(file, lines.join('\n').replace(/\n/g, eol), 'utf8');
   return changed;
@@ -132,7 +143,7 @@ function main() {
     if (!fs.existsSync(t.dir)) { report.push(`SKIP ${t.id}: folder not found`); continue; }
     checkApp(t.dir, t.id, tpl, apply, report);
   }
-  console.log(report.join('\n') || 'OK: every migrated CLAUDE.md matches the template');
+  console.log(report.join('\n') || 'OK: every CLAUDE.md matches the template and cites only what exists');
   // After --apply, a DRIFT line is an item that needs a hand edit: it still fails the run.
   const drifted = report.filter((r) => r.startsWith('DRIFT')).length;
   if (drifted) {

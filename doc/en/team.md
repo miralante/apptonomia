@@ -9,7 +9,7 @@ suite for a need, how to install it on a device, and where to find
 deeper per-sibling documentation.
 
 The Apptonomia landing at `https://apptonomia.uk/` is the entry
-point: it shows the six apps of the suite, one card per app. Each
+point: it shows the seven apps of the suite, one card per app. Each
 card opens that app in a new tab on its own domain. From there,
 each app is independent and ships its own `doc/<lang>/team.md` with
 per-app support guidance.
@@ -29,9 +29,10 @@ addressing a different everyday need:
 | **Routime** | Everyday activities to train mind and daily-life skills | <https://routime.apptonomia.uk> |
 | **Sinonimia** | Easy-read dictionary of difficult words | <https://sinonimia.apptonomia.uk> |
 | **Teclatlon** | Touch typing on the physical computer keyboard | <https://teclatlon.apptonomia.uk> |
+| **Ludia** | Adapted games: learn, practise and play at your own pace | <https://ludia.apptonomia.uk> |
 
-The **Apptonomia landing** at <https://apptonomia.uk> links to
-all six. Each app is **free, without accounts, without telemetry**
+The **Apptonomia landing** at <https://apptonomia.uk> shows
+all seven. The Ludia card is marked "Coming soon" and does not open anything yet. Each app is **free, without accounts, without telemetry**
 — progress lives only in the device's `localStorage`.
 
 ---
@@ -50,6 +51,7 @@ the activity you want to support:
 | Practise daily-living routines, board games, or emotion recognition | **Routime** |
 | Look up the meaning of a bureaucratic, legal, or medical word in plain language | **Sinonimia** |
 | Practise touch typing on the physical computer keyboard | **Teclatlon** |
+| Learn and play adapted games | **Ludia** (coming soon) |
 
 If you're not sure which app fits, open **Calculia** first — it
 is the broadest cross-cutting tool (15 activities across math and

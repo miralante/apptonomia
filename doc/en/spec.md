@@ -127,7 +127,7 @@ one app to another.
 
 ### 3.1 Visual shape
 
-The landing has **six cards** — one per app of the suite. Each
+The landing has **seven cards** — one per app of the suite. Each
 card has:
 
 - The app's display name (in the active locale).
@@ -139,7 +139,7 @@ card has:
 
 Cards are arranged in a responsive grid: one column on phones,
 two on tablets, three on desktops. There is no carousel, no
-animation that fires automatically, and no marketing copy.
+animation that fires automatically, and no marketing copy. The Ludia card is marked "Coming soon" and does not open anything yet.
 
 ### 3.2 SEO + accessibility
 
@@ -147,7 +147,7 @@ The landing ships:
 
 - `<title>` + `<meta name="description">` per locale.
 - Open Graph + Twitter Card metadata per locale.
-- JSON-LD `ItemList` of the six products, in `@context:
+- JSON-LD `ItemList` of the seven products, in `@context:
   ItemList` with one `ListItem` per app.
 - Canonical `<link rel="canonical">` to `https://apptonomia.uk/`.
 - `<html lang="es">` (or `en`) set by the i18n bootstrap on first

@@ -175,9 +175,9 @@ copia de seguridad remota.
   CDN, sin `@import` desde `fonts.googleapis.com`.
 
 Esta regla se refleja en el metaproyecto
-[`../../CLAUDE.md`](../../CLAUDE.md) §A.2.2 (regla "No introducir
-dependencias entre proyectos") y §B.5 (sync de graphify, la
-única herramienta de mutación entre proyectos sancionada). El
+[`../../CLAUDE.md`](../../CLAUDE.md) §5.1 (sin dependencias entre
+proyectos; solo los scripts de sincronización autorizados escriben
+en los hermanos). El
 razonamiento es el mismo que en §6: el modelo de amenaza de un
 sitio estático offline es "lo que una página maliciosa offline
 sobre el mismo origen podría hacer", algo que el navegador ya
@@ -349,7 +349,7 @@ robots.txt) está cubierto por **`app.config.json` +
 [`../../scripts/sync-graphify-skill.js`](../../scripts/sync-graphify-skill.js)
 en el metaproyecto. Este apartado recoge las tres capas adicionales
 que el equipo del portal ha decidido adoptar para el metaproyecto y
-los seis hermanos — **GEO** (Generative Engine Optimization), **AEO**
+los siete hermanos — **GEO** (Generative Engine Optimization), **AEO**
 (Answer Engine Optimization) y **LLMO** (Large Language Model
 Optimization) — y la fuente canónica de cada una.
 
@@ -380,7 +380,7 @@ fijar una coordenada:
 - **`DC.language`** = `es` o `en` según la variante actual; el HTML
   expone `x-default` para la convención hreflang.
 - **`DC.type`** = `InteractiveResource` (recurso interactivo) o
-  `Collection` para el portal (que agrega a los seis hermanos).
+  `Collection` para el portal (que agrega a los siete hermanos).
 - **`DC.rights`** = una nota corta sobre la licencia del contenido
   (p. ej. "GNU AGPL v3.0 — contenido CC BY 4.0, ver LICENSE").
 

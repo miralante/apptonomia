@@ -9,6 +9,7 @@
 //   - suite-lock: every locked file of the eight apps matches its record and its original;
 //   - check-suite-css --suite: the two sync lists name the same adopters;
 //   - check-drift for each suite app: its shared blocks, base stylesheet and 404 match the canon;
+//   - claude-sections: apptonomia's own CLAUDE.md, which check-suite-docs does not cover;
 //   - check-suite-docs: roles.md matches the canon whole, README and CLAUDE.md shared sections match the template.
 //
 // Not part of `npm run lint`: CI checks out apptonomia alone and has no sibling folders.
@@ -49,6 +50,7 @@ function main() {
   for (const script of SYNC) results.push(run(`${script} (check)`, script, []));
   results.push(run('check-suite-css --suite (sync lists)', 'check-suite-css.js', ['--suite']));
   results.push(run('check-suite-docs (roles.md whole file, README and CLAUDE.md sections)', 'check-suite-docs.js', []));
+  results.push(run('claude-sections apptonomia (its own CLAUDE.md)', 'claude-sections.js', ['--check', '--app', path.join(SUITE_ROOT, 'apptonomia'), '--app-id', 'apptonomia']));
   results.push(run('suite-lock (every locked file, in every app)', 'suite-lock.js', []));
   results.push(run('check-suite-i18n-doc (shared block and shared validation paragraph)', 'check-suite-i18n-doc.js', []));
   results.push(run('check-i18n-contract (app constants and window.App above the shared block)', 'check-i18n-contract.js', []));

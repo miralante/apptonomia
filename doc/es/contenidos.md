@@ -26,7 +26,7 @@ metaproyecto Apptonomia. El punto de entrada es
 |---|---|---|
 | B.1 | [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) — checklist de cumplimiento de la suite (UNE 153101, WCAG AAA, lenguaje público, sin telemetría, ajustes / borrado de datos, tipografía del portal, contrato de caché) | Todo el mundo |
 | B.2 | [`crear-app.md`](crear-app.md) — receta para añadir un nuevo hermano | Desarrolladores/as de nuevas apps |
-| B.3 | [`actividades.md`](actividades.md) — qué envía el metaproyecto (seis tarjetas + plumbing + plantillas) | Nuevos colaboradores/as |
+| B.3 | [`actividades.md`](actividades.md) — qué envía el metaproyecto (siete tarjetas + plumbing + plantillas) | Nuevos colaboradores/as |
 | B.4 | [`tipos-de-app.md`](tipos-de-app.md) — componentes por tipo de app (matriz tipo × componente, contratos de página y de pruebas) | Desarrolladores/as de cualquier hermano |
 
 ## Plantillas de archivos

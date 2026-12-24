@@ -4,7 +4,7 @@
 
 Apptonomia es un **proyecto de portal + plumbing**, no una app de
 tiempo de ejecución con una rejilla fija de actividades. Este
-documento enumera lo que realmente envía — las seis tarjetas del
+documento enumera lo que realmente envía — las siete tarjetas del
 portal (las "actividades" con las que interactúa la persona
 visitante) más las superficies de plumbing entre proyectos que
 mantiene quien desarrolla.
@@ -15,11 +15,11 @@ mantiene quien desarrolla.
 
 ---
 
-## 1. El portal — las seis tarjetas
+## 1. El portal — las siete tarjetas
 
-El portal en `https://apptonomia.uk/` expone seis tarjetas, una
+El portal en `https://apptonomia.uk/` expone siete tarjetas, una
 por cada app de la suite. Cada tarjeta abre esa app en una
-pestaña nueva en su propio dominio.
+pestaña nueva en su propio dominio. La tarjeta de Ludia está marcada como "Próximamente" y todavía no abre nada.
 
 | Tarjeta | Dominio | Qué hace |
 |---|---|---|
@@ -29,9 +29,10 @@ pestaña nueva en su propio dominio.
 | **Routime** | <https://routime.apptonomia.uk> | Actividades cotidianas para entrenar la mente y habilidades de la vida diaria entre sesiones. |
 | **Sinonimia** | <https://sinonimia.apptonomia.uk> | Diccionario en lenguaje llano de palabras difíciles. |
 | **Teclatlon** | <https://teclatlon.apptonomia.uk> | Mecanografía táctil con el teclado físico del ordenador. |
+| **Ludia** | <https://ludia.apptonomia.uk> | Juegos adaptados: aprende, practica y juega a tu ritmo. |
 
 La forma de cada tarjeta está documentada en [`spec.md`](spec.md)
-§3.1. Añadir una séptima tarjeta significa seguir la receta en
+§3.1. Añadir una octava tarjeta significa seguir la receta en
 [`crear-app.md`](crear-app.md) §8.
 
 ### 1.1 Qué contiene cada tarjeta
@@ -82,7 +83,7 @@ de la suite. Las superficies del plumbing son:
   único archivo bilingüe con ambos idiomas claramente marcados).
 - **Operaciones destructivas en dos pasos.** Cada comando que
   toca a otro hermano requiere aprobación explícita del usuario
-  antes de ejecutarse (ver `CLAUDE.md` §A.3).
+  antes de ejecutarse (ver `CLAUDE.md` §5.2).
 
 ---
 
@@ -97,7 +98,7 @@ de la suite. Las superficies del plumbing son:
 - **Sin catálogo de actividades por app.** Los catálogos de
   actividades viven en el `doc/<lang>/activities.md` propio de
   cada hermano. El "catálogo" de Apptonomia es la rejilla de
-  seis tarjetas del portal, listada en §1 arriba.
+  siete tarjetas del portal, listada en §1 arriba.
 
 ---
 
@@ -111,4 +112,4 @@ de la suite. Las superficies del plumbing son:
   checklist de cumplimiento de la suite que los siete hermanos
   (y cualquier futura adición) deben pasar.
 - [`crear-app.md`](crear-app.md) — la receta para añadir una
-  séptima tarjeta (y un séptimo hermano detrás).
+  tarjeta nueva (y el hermano nuevo detrás).

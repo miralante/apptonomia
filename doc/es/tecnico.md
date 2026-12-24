@@ -14,7 +14,7 @@ el `doc/<lang>/tecnico.md` propio de cada uno.
 
 ```
 apptonomia/
-├── index.html                       ← El propio portal (seis tarjetas)
+├── index.html                       ← El propio portal (siete tarjetas)
 ├── _headers                         ← Cabeceras HTTP de seguridad de Cloudflare
 ├── wrangler.toml                    ← Configuración de Cloudflare Workers + static assets
 ├── 404.html                         ← Fallback de Cloudflare para rutas sin match
@@ -74,7 +74,7 @@ apptonomia/
 - El `<script>` del portal (`assets/js/script.js`), que gestiona el cambio
   de idioma en el sitio desde el selector, el inyector del pie y la
   recarga al volver atrás en el historial.
-- El `<body>` con las seis tarjetas, cada una renderizada desde
+- El `<body>` con las siete tarjetas, cada una renderizada desde
   un atributo data que mapea al `strings.<locale>.js` del locale
   activo.
 
@@ -115,8 +115,9 @@ y el JSON-LD `ItemList`. El portal no escribe en `localStorage` nada más que su
 
 ### 3.1 `scripts/sync-graphify-skill.js`
 
-La única herramienta de mutación entre proyectos sancionada.
-Tiene cuatro sub-comandos:
+La herramienta autorizada para los ficheros del skill graphify de los hermanos.
+El código y los documentos compartidos tienen sus propios scripts de sincronización
+en `scripts/suite/` (§6.1.1). Tiene cuatro sub-comandos:
 
 | Sub-comando | Qué hace |
 |---|---|

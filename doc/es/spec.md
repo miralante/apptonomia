@@ -128,7 +128,7 @@ se premia y con qué hitos. La política no cambia de una app a otra.
 
 ### 3.1 Forma visual
 
-El portal tiene **seis tarjetas** — una por cada app de la
+El portal tiene **siete tarjetas** — una por cada app de la
 suite. Cada tarjeta tiene:
 
 - El nombre a mostrar de la app (en el locale activo).
@@ -141,7 +141,7 @@ suite. Cada tarjeta tiene:
 Las tarjetas se organizan en una rejilla responsiva: una
 columna en móvil, dos en tablet, tres en escritorio. No hay
 carrusel, no hay animación que se dispare automáticamente, y no
-hay copy de marketing.
+hay copy de marketing. La tarjeta de Ludia está marcada como "Próximamente" y todavía no abre nada.
 
 ### 3.2 SEO + accesibilidad
 
@@ -149,7 +149,7 @@ El portal envía:
 
 - `<title>` + `<meta name="description">` por locale.
 - Metadatos Open Graph + Twitter Card por locale.
-- JSON-LD `ItemList` de los seis productos, en `@context:
+- JSON-LD `ItemList` de los siete productos, en `@context:
   ItemList` con un `ListItem` por app.
 - `<link rel="canonical">` a `https://apptonomia.uk/`.
 - `<html lang="es">` (o `en`) establecido por el bootstrap de

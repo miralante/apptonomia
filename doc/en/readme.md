@@ -1,12 +1,12 @@
 # Apptonomia
 
-**Portal page that introduces the six free apps of the Miralante suite — Calculia, Memofun, Okeymoney, Routime, Sinonimia and Teclatlon.**
+**Portal page that introduces the seven free apps of the Miralante suite — Calculia, Memofun, Okeymoney, Routime, Sinonimia, Teclatlon and Ludia.**
 
 ---
 
 ## What is Apptonomia?
 
-Apptonomia is the **landing page** of the Miralante suite. It does not run an app itself — its job is to help you find the right one of the six free apps for what you want to do today, and to link you straight to it.
+Apptonomia is the **landing page** of the Miralante suite. It does not run an app itself — its job is to help you find the right one of the seven free apps for what you want to do today, and to link you straight to it.
 
 Open **[apptonomia.uk](https://apptonomia.uk)** and you will see one card per app. Tap any card to open that app in your browser. Each app is independent: it runs in the browser, free of charge, without accounts and without personal data.
 
@@ -14,7 +14,7 @@ Open **[apptonomia.uk](https://apptonomia.uk)** and you will see one card per ap
 
 ## What you can find here
 
-The landing shows six cards, one for each app of the suite. Each card has a short description and a button that opens the app at its own domain.
+The landing shows seven cards, one for each app of the suite. Each card has a short description and a button that opens the app at its own domain. The Ludia card is marked "Coming soon" and does not open anything yet.
 
 | App | What it does |
 |---|---|
@@ -24,6 +24,7 @@ The landing shows six cards, one for each app of the suite. Each card has a shor
 | **Routime** | Everyday activities to train mind and daily-life skills between sessions. |
 | **Sinonimia** | Easy-read dictionary of difficult words, with synonyms and pictograms. |
 | **Teclatlon** | Touch typing on the physical computer keyboard, finger by finger. |
+| **Ludia** | Adapted games: learn, practise and play at your own pace. |
 
 ---
 
@@ -61,7 +62,7 @@ Visit **[apptonomia.uk](https://apptonomia.uk)** or open `index.html` from a loc
 
 ### 2. Pick the app you want to try
 
-Read the six cards. Each card has a short description of what the app does and a button that opens it in a new tab.
+Read the seven cards. Each card has a short description of what the app does and a button that opens it in a new tab.
 
 ### 3. Install the app you like (optional)
 
@@ -75,7 +76,7 @@ Tap the language button (🇪🇸 or 🇬🇧) at the top of the landing.
 
 ## Example of use
 
-Imagine you want to practise mental arithmetic today. You open **[apptonomia.uk](https://apptonomia.uk)** and you see six cards. The first one says **"Calculia — math and logical reasoning with short, visual activities"**. You tap **Open** and Calculia opens in a new tab. From there, you can install Calculia on your home screen and use it whenever you want.
+Imagine you want to practise mental arithmetic today. You open **[apptonomia.uk](https://apptonomia.uk)** and you see seven cards. The first one says **"Calculia — math and logical reasoning with short, visual activities"**. You tap **Open** and Calculia opens in a new tab. From there, you can install Calculia on your home screen and use it whenever you want.
 
 ---
 
@@ -91,4 +92,4 @@ Imagine you want to practise mental arithmetic today. You open **[apptonomia.uk]
 
 Apptonomia is an open source project, distributed under the GNU AGPL v3.0 licence.
 
-Each of the six apps in the suite has its own repository, its own maintainers (or shared ones) and its own GNU AGPL v3.0 licence. They share the same accessibility-first / no-backend philosophy but no code.
+Each of the seven apps in the suite has its own repository, its own maintainers (or shared ones) and its own GNU AGPL v3.0 licence. They share the same accessibility-first / no-backend philosophy but no code.
