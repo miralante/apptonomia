@@ -348,9 +348,9 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
 - **Stubs**: `apptonomia/project/index.html` (the slide deck, with its own footer)
   and `ludia/refresh.html` and `ludia/legal/index.html` (redirect stubs) are not
   audited.
-- **404 pages** mount the header and the footer like any page. Some of them, for
-  example calculia's, also redirect to the home page with `meta refresh`, so the
-  visitor may not see them for long.
+- **404 pages** mount the header and the footer like any page. They load no
+  dictionary: each text is in the page once per language (`data-suite-lang`), and
+  `locale-picker.css` shows the one of the active language.
 
 ## Related
 

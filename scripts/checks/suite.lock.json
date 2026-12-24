@@ -22,7 +22,7 @@
     },
     "404.html": {
       "type": "rendered",
-      "id": "b48cb80aaffb8acb6c9d2b01aea1f02df88382bf"
+      "id": "97e8b43c3fb75758425ed505b5648d923efbf989"
     },
     "AGENTS.md": {
       "type": "reviewed",
@@ -79,7 +79,7 @@
     "assets/css/locale-picker.css": {
       "type": "copy",
       "from": "doc/templates/assets/css/locale-picker.css",
-      "id": "977ef4df12b4b467327753703ed43a6441dd9a94"
+      "id": "5e6d1387afd34a58f7a96235a8a92e09fe2688bd"
     },
     "assets/js/i18n.js#i18n-core": {
       "type": "copy",
@@ -89,7 +89,7 @@
     "assets/js/locale-picker.js": {
       "type": "copy",
       "from": "doc/templates/assets/js/locale-picker.js",
-      "id": "f05a9e52023566a32e0dd1a075f1d300d5afe51d"
+      "id": "7f5c4d02daf5db17fe91980b1aa9d40551016612"
     },
     "assets/js/locale-settings.js": {
       "type": "copy",
@@ -182,7 +182,7 @@
     },
     "doc/templates/404.html": {
       "type": "reviewed",
-      "id": "0fd86f5b25804e0ba4621e27a7777868a7cb8b6b"
+      "id": "a70d61328e75ae109225a2f72693f37c56796685"
     },
     "doc/templates/AGENTS.md": {
       "type": "reviewed",
@@ -290,7 +290,7 @@
     },
     "doc/templates/assets/css/locale-picker.css": {
       "type": "reviewed",
-      "id": "977ef4df12b4b467327753703ed43a6441dd9a94"
+      "id": "5e6d1387afd34a58f7a96235a8a92e09fe2688bd"
     },
     "doc/templates/assets/css/styles.css": {
       "type": "reviewed",
@@ -342,7 +342,7 @@
     },
     "doc/templates/assets/js/locale-picker.js": {
       "type": "reviewed",
-      "id": "f05a9e52023566a32e0dd1a075f1d300d5afe51d"
+      "id": "7f5c4d02daf5db17fe91980b1aa9d40551016612"
     },
     "doc/templates/assets/js/locale-settings.js": {
       "type": "reviewed",
@@ -538,7 +538,7 @@
     },
     "doc/templates/tests/smoke.spec.js": {
       "type": "reviewed",
-      "id": "36c19f77591a149b4b06ab5d1193457b525e2bdf"
+      "id": "4e7c16c48c0937c19f93e6648d0face905c6359f"
     },
     "doc/templates/wrangler.toml": {
       "type": "reviewed",
@@ -590,7 +590,7 @@
     },
     "scripts/suite/404-page.html": {
       "type": "reviewed",
-      "id": "2854348b9b47b8036cb33ddaf30d08ba1e683c88"
+      "id": "96525e4d0c3acd14d62890918892973473ab4f23"
     },
     "scripts/suite/achievements-engine.js": {
       "type": "reviewed",
@@ -830,7 +830,7 @@
     },
     "scripts/suite/smoke.spec.js": {
       "type": "reviewed",
-      "id": "36c19f77591a149b4b06ab5d1193457b525e2bdf"
+      "id": "4e7c16c48c0937c19f93e6648d0face905c6359f"
     },
     "scripts/suite/stars-engine.js": {
       "type": "reviewed",
@@ -918,7 +918,7 @@
     },
     "scripts/suite/sync-suite-test-kit.js": {
       "type": "reviewed",
-      "id": "85804db018ff282c4d067c4d3492bdf2e4572c88"
+      "id": "07100875a2a69d5538d35fb26ad82aad10698dae"
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",
@@ -1007,7 +1007,7 @@
     "tests/smoke.spec.js": {
       "type": "copy",
       "from": "scripts/suite/smoke.spec.js",
-      "id": "36c19f77591a149b4b06ab5d1193457b525e2bdf"
+      "id": "4e7c16c48c0937c19f93e6648d0face905c6359f"
     }
   }
 }

@@ -5,8 +5,8 @@
   paths, name and scripts.
 
   This comment is NOT part of the rendered page: the renderer keeps only what
-  comes after the doctype. It explains the three rules that make the page work
-  in production, and all three were broken before:
+  comes after the doctype. It explains the four rules that make the page work
+  in production; the first three were broken before:
 
   1. EVERY path is root-absolute. Cloudflare serves this page at the URL that
      was asked for (/a/b/c), so a relative "./" resolves to /a/b/ — another
@@ -21,6 +21,9 @@
      size the reader chose. It only uses the shared chrome's markup, so every
      app's 404 looks the same. (Subpages name their level in the flow block;
      suite-markup.js rejects a back link in the page.)
+  4. EVERY text is in the page once per language, in a <span data-suite-lang lang="…">,
+     and locale-picker.css shows the one of <html lang>, which prepaint.js sets before the
+     first paint. The page loads no dictionary. Without scripts it reads in Spanish.
 -->
 <!doctype html>
 <html lang="es">

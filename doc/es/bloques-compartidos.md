@@ -352,9 +352,9 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   i18n es el de la propia app.
 - **Stubs**: `apptonomia/project/index.html` (la presentación, con su pie propio) y
   `ludia/refresh.html` y `ludia/legal/index.html` (stubs de redirección) no se auditan.
-- **Páginas 404** montan la cabecera y el pie como cualquier página. Algunas, como la de
-  calculia, redirigen además a la portada con `meta refresh`, así que quien llega a ellas
-  puede no verlas durante mucho tiempo.
+- **Páginas 404** montan la cabecera y el pie como cualquier página. No cargan
+  diccionario: cada texto está en la página una vez por idioma (`data-suite-lang`), y
+  `locale-picker.css` muestra el del idioma activo.
 
 ## Relacionado
 

@@ -45,7 +45,7 @@ const APPS = [
     scripts: ['/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-mark="🌱" data-suite-name="Apptonomia"',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}" data-suite-contact="hello@apptonomia.uk"`,
-    back: 'Volver al portal'
+    back: { es: 'Volver al portal', en: 'Back to the portal' }
   },
   {
     app: 'calculia',
@@ -58,7 +58,7 @@ const APPS = [
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
-    back: 'Volver a Calculia'
+    back: { es: 'Volver a Calculia', en: 'Back to Calculia' }
   },
   {
     app: 'ludia',
@@ -67,7 +67,7 @@ const APPS = [
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
-    back: 'Volver a Ludia'
+    back: { es: 'Volver a Ludia', en: 'Back to Ludia' }
   },
   {
     app: 'memofun',
@@ -77,7 +77,7 @@ const APPS = [
     scripts: ['/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
-    back: 'Volver a Memofun'
+    back: { es: 'Volver a Memofun', en: 'Back to Memofun' }
   },
   {
     app: 'okeymoney',
@@ -88,7 +88,7 @@ const APPS = [
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
-    back: 'Volver a Okeymoney'
+    back: { es: 'Volver a Okeymoney', en: 'Back to Okeymoney' }
   },
   {
     app: 'routime',
@@ -101,7 +101,7 @@ const APPS = [
     scripts: ['/assets/js/sw-update.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
-    back: 'Volver a Routime'
+    back: { es: 'Volver a Routime', en: 'Back to Routime' }
   },
   {
     app: 'sinonimia',
@@ -110,7 +110,7 @@ const APPS = [
     scripts: ['/assets/js/sw-register.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ` data-suite-logo="/assets/img/logo.svg" data-suite-name="Sinonimia" data-suite-byline data-suite-portal="${PORTAL}"`,
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}" data-suite-contact="hello@apptonomia.uk"`,
-    back: 'Volver a Sinonimia'
+    back: { es: 'Volver a Sinonimia', en: 'Back to Sinonimia' }
   },
   {
     app: 'teclatlon',
@@ -124,7 +124,7 @@ const APPS = [
     scripts: ['/assets/js/register-sw.js', '/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}"`,
-    back: 'Volver a Teclatlon'
+    back: { es: 'Volver a Teclatlon', en: 'Back to Teclatlon' }
   },
   {
     /* The scaffold of every new app. The placeholders that new-app.js knows
@@ -137,7 +137,7 @@ const APPS = [
       '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-logo="/assets/img/logo.svg" data-suite-byline data-suite-name="{{DISPLAY_ES}}"',
     footer: ' data-suite-base="/"',
-    back: 'Ir a la página principal'
+    back: { es: 'Ir a la página principal', en: 'Go to the home page' }
   }
 ];
 
@@ -160,6 +160,13 @@ function prepaintTag(spec, appDir = path.join(SUITE_ROOT, spec.app)) {
     .replace(/src="[^"]*prepaint\.js"/, 'src="/assets/js/prepaint.js"');
 }
 
+/* One text in every locale, each in its own span. locale-picker.css shows the span of the page's
+   language (<html lang>). */
+function inEveryLocale(texts) {
+  return Object.keys(texts).map((locale) =>
+    `<span data-suite-lang lang="${locale}">${texts[locale]}</span>`).join('');
+}
+
 /* The 404 page of one app, rendered from the canonical page. The canonical's
    own comment (the explanation of the rules) is dropped: only what comes
    after the doctype reaches the reader. */
@@ -178,10 +185,13 @@ function render404(spec, appDir) {
     .replace('{{CSS_LINKS}}', css)
     .replace('{{HEADER_ATTRS}}', shell.header)
     .replace('{{FOOTER_ATTRS}}', shell.footer)
-    .replace('{{HEADING}}', 'Página no encontrada')
-    .replace('{{MESSAGE}}', 'La dirección que has abierto no existe o ya no está disponible.')
+    .replace('{{HEADING}}', inEveryLocale({ es: 'Página no encontrada', en: 'Page not found' }))
+    .replace('{{MESSAGE}}', inEveryLocale({
+      es: 'La dirección que has abierto no existe o ya no está disponible.',
+      en: 'The address you opened does not exist or is no longer available.'
+    }))
     .replace('{{HOME}}', '/')
-    .replace('{{BACK_LABEL}}', spec.back)
+    .replace('{{BACK_LABEL}}', inEveryLocale(spec.back))
     .replace('{{SCRIPTS}}', scripts);
 }
 
