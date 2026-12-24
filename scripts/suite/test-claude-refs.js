@@ -6,6 +6,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const { brokenRefs } = require('./claude-refs.js');
 
 const app = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-refs-'));
@@ -33,4 +34,9 @@ test('reports a missing section number or heading, and ignores code fences', () 
 test('skips wildcards, routes, npm globs and general paths of a fixed block', () => {
   assert.deepStrictEqual(messages('`tools/<slug>/` `x/*.js` `/team/` `npm run test:*`'), []);
   assert.deepStrictEqual(messages('<!-- fixed: x -->\n`scripts/none/`\n<!-- /fixed -->'), []);
+});
+test('accepts a missing path that the repository ignores', () => {
+  spawnSync('git', ['init', '-q'], { cwd: app });
+  fs.writeFileSync(path.join(app, '.gitignore'), 'local/\n');
+  assert.deepStrictEqual(messages('notes in `local/` and `other/`'), ['missing path: other/']);
 });

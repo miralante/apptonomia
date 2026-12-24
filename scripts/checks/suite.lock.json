@@ -38,7 +38,7 @@
     },
     "CLAUDE.md": {
       "type": "reviewed",
-      "id": "dad71ef4946f9512d67f56caa9fa36c1534def74"
+      "id": "28b193ba84a25c2b16846322980ccefeffe7d619"
     },
     "CODE_OF_CONDUCT.es.md": {
       "type": "reviewed",
@@ -198,7 +198,7 @@
     },
     "doc/templates/CLAUDE.md": {
       "type": "reviewed",
-      "id": "6670bdbd4c780ea8b138dce51e5540c9c1b0eaf6"
+      "id": "a649938e16a1fef5149314187677dc4628f9f5ac"
     },
     "doc/templates/CODE_OF_CONDUCT.es.md": {
       "type": "reviewed",
@@ -690,7 +690,7 @@
     },
     "scripts/suite/claude-refs.js": {
       "type": "reviewed",
-      "id": "67c3c793396ed1fbe3c33a588b84fd5c4714adaa"
+      "id": "7d3ebd188f27bad0885092c9123f25b0b3699d05"
     },
     "scripts/suite/claude-sections.js": {
       "type": "reviewed",
@@ -938,7 +938,7 @@
     },
     "scripts/suite/test-claude-refs.js": {
       "type": "reviewed",
-      "id": "c97fad21e5fa4cd060e5d129d522879b8ea69cb9"
+      "id": "f870410c844bfb1d34b7c2f1f24ec78a08b52be0"
     },
     "scripts/suite/test-i18n-check.js": {
       "type": "reviewed",

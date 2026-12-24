@@ -8,7 +8,8 @@
 //   - sections of a document: `file.md` §4.2, or `file.md`, "Heading text".
 //
 // Not checked: paths with a wildcard or a placeholder (*, <...>), URL routes (/team/), generated graphify
-// folders, and files of another app whose folder is not on disk (CI has only the app and apptonomia).
+// folders, files of another app whose folder is not on disk (CI has only the app and apptonomia), and paths
+// that the repository ignores: they are local on purpose, so a clean checkout does not have them.
 //
 // Node only, no dependencies.
 
@@ -16,6 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 
 const CANON_ROOT = path.resolve(__dirname, '..', '..'); // apptonomia
 const APPS = ['apptonomia', 'calculia', 'ludia', 'memofun', 'okeymoney', 'routime', 'sinonimia', 'teclatlon'];
@@ -28,6 +30,9 @@ function locate(appDir, cited) {
   const root = top === 'apptonomia' ? CANON_ROOT : path.resolve(appDir, '..', top);
   return fs.existsSync(root) ? path.join(root, rel.slice(top.length + 1)) : null;
 }
+
+// Does the .gitignore of the app cover this path? Without git the answer is no.
+const isIgnored = (appDir, cited) => spawnSync('git', ['check-ignore', '-q', '--', cited], { cwd: appDir }).status === 0;
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -52,7 +57,7 @@ function brokenRefs(text, appDir) {
     const add = (message) => broken.push({ line: i + 1, message });
     const exists = (cited) => {
       const file = locate(appDir, cited);
-      return file === null || fs.existsSync(file);
+      return file === null || fs.existsSync(file) || isIgnored(appDir, cited);
     };
 
     for (const [, target] of line.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {

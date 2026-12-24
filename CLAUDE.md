@@ -5,12 +5,22 @@ This is the working handbook for AI agents in this repository. It holds what eve
 Blocks marked `fixed` have the same text in every app of the suite and are checked against the template. Everything else holds this repository's own content: apptonomia is the root of the suite, so its boundaries, do-not rules, policies and verification differ from an app's.
 
 ## 1. Overview
-Apptonomia is the metaproject root of the Miralante suite and plays two roles. It is the public landing at `https://apptonomia.uk/`, with one card per app linking to that app's own domain. It also holds the cross-project plumbing: the canonical shared code and templates, their sync scripts, the file lock and the graphify meta-graph. It ships no activities of its own. The landing is defined in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), the source of truth, not this file.
+Apptonomia is the metaproject root of the Miralante suite and plays two roles. It is the public landing at `https://apptonomia.uk/`, with one card per app linking to that app's own domain. It also holds the cross-project plumbing: the canonical shared code and templates, their sync scripts, the file lock and the graphify meta-graph. It ships no activities of its own.
+
+<!-- fixed: product-source -->
+The product definition is in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), the source of truth, not this file.
+<!-- /fixed -->
 
 ## 2. Context
 
 ### 2.1 Stack
-Static HTML, CSS and vanilla JavaScript, with no build step and no runtime dependency. Apptonomia is not a PWA: it has no `sw.js` and no `manifest.json`, and it stores no user data beyond the display settings. Languages: Spanish (`es`), the source of the content, and English (`en`), the default and the fallback. Tests: Node checks and Playwright. Deploy: Cloudflare Workers Builds, see [`CI-CD.md`](CI-CD.md).
+<!-- fixed: stack -->
+- Static HTML, CSS and vanilla JavaScript, with no build step and no runtime dependency. The root `package.json` holds development and test tooling only.
+- Languages: Spanish (`es`), the source of the content, and English (`en`), the default and the fallback.
+- Tests: Node checks and Playwright (§7). Deploy: Cloudflare Workers Builds, see [`CI-CD.md`](CI-CD.md).
+<!-- /fixed -->
+
+Apptonomia is not a PWA: it has no `sw.js` and no `manifest.json`, and it stores no user data beyond the display settings.
 
 ### 2.2 Sibling apps
 <!-- fixed: sibling-apps -->
@@ -69,11 +79,10 @@ Each app is its own git repository, with its own `CLAUDE.md`, service worker, do
 Landing: UI copy (`assets/js/strings.es.js`, `assets/js/strings.en.js`) → page (`index.html`, `assets/js/script.js`) → styles (`css/styles.css`, `assets/css/locale-picker.css`). Plumbing: canonical sources (`scripts/suite/`, `doc/templates/`) → sync scripts (`scripts/suite/sync-*.js`) → copies in the apps → file lock (`scripts/suite/suite-lock.js`). Full architecture: [`doc/en/technical.md`](doc/en/technical.md).
 
 ### 4.2 Folder structure
-- `assets/`, `css/`: the landing's scripts, styles, fonts and icons.
-- `about/`, `legal/`, `team/`, `project/`: information pages.
-- `doc/`: canonical documents. `doc/templates/`: the scaffold of a new app and the templates of the shared documents.
+- `css/`: the landing's own styles.
+- `team/`, `project/`: two information pages that only this site has.
+- `doc/templates/`: the scaffold of a new app and the templates of the shared documents.
 - `scripts/suite/`: the canonical shared code and its sync scripts. Only apptonomia has this folder.
-- `tests/`: Playwright tests.
 - `graphify-out/`, `graphify-out-meta/`: the local graph and the cross-project index. Neither is versioned.
 
 #### 4.2.1 Scripts folder
@@ -94,12 +103,30 @@ The npm script names are the contract (`npm run lint`, `npm run test:ui`, and so
 
 Apptonomia keeps one entry point in the root of `scripts/`: `scripts/sync-graphify-skill.js`.
 
+#### 4.2.2 Common folders and files
+<!-- fixed: common-layout -->
+Every app has these, for the same purpose.
+
+| Path | What it holds |
+|---|---|
+| `index.html`, `404.html` | the entry page and the error page |
+| `about/`, `legal/` | the information pages |
+| `celebration/` | the shared celebration page, rendered from the suite's original; never edit it by hand |
+| `assets/js/`, `assets/css/`, `assets/fonts/`, `assets/img/` | scripts, styles, fonts and images: the suite's shared copies and the app's own files |
+| `doc/en/`, `doc/es/` | the canonical documents, in both languages |
+| `tests/` | the Playwright tests |
+| `app.config.json` | the app's identity and SEO data, read by the build scripts |
+| `robots.txt`, `sitemap.xml`, `_headers`, `wrangler.toml` | crawler, server and deploy configuration |
+| `scripts/checks/check.js` | the app's structural gate; read it before changing the file layout |
+| `scripts/checks/suite.lock.json` | the file lock's record; never edit it by hand |
+
+Every app except Apptonomia is also installable and works offline: `manifest.json` describes it, and `sw.js` is its service worker, whose `VERSION` and file list are the cache contract (B.1).
+<!-- /fixed -->
+
 ### 4.3 File structure
 - `index.html`: the landing, with its SEO metadata and the JSON-LD `ItemList` of the suite.
 - `app.config.json`: the SEO, Dublin Core and FAQ data that the build scripts render.
-- `scripts/checks/check.js`: the structural gate.
-- `scripts/suite/suite-lock-files.js`: the only list of locked files. `scripts/checks/suite.lock.json`: this repository's record.
-- `_headers`, `wrangler.toml`: server and deploy configuration.
+- `scripts/suite/suite-lock-files.js`: the only list of locked files.
 
 ## 5. Rules
 
