@@ -100,7 +100,7 @@ así que la mayoría de contribuciones serán una de estas:
   para los andamios de archivos. **No** es un cambio pequeño —
   necesita un alcance explícito y revisión de un maintainer antes
   de cualquier PR.
-- **Nuevo idioma** — consulta [`doc/es/i18n.md`](doc/es/i18n.md) §5
+- **Nuevo idioma** — consulta [`doc/es/i18n.md`](doc/es/i18n.md) §9
 - **Accesibilidad** — contraste, orden de foco, visibilidad de foco,
   `prefers-reduced-motion`, etiquetas ARIA
 - **SEO / metadatos** — `<meta>`, JSON-LD, tarjetas `og:` / `twitter:`
@@ -129,7 +129,7 @@ toda la suite y se merece su propio hilo.
 
 ### Nuevo idioma
 
-Consulta [`doc/es/i18n.md`](doc/es/i18n.md) §5 para el paso a paso
+Consulta [`doc/es/i18n.md`](doc/es/i18n.md) §9 para el paso a paso
 completo (registrar el locale en `bootstrap.js`, añadir un
 `strings.<locale>.js`, añadir un botón de idioma en `index.html`,
 reflejar en ambos archivos de strings). La arquitectura está lista

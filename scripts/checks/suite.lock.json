@@ -50,11 +50,11 @@
     },
     "CONTRIBUTING.es.md": {
       "type": "reviewed",
-      "id": "0b4f055254be1b31627f9300015783616a90037c"
+      "id": "1c642d0fed2d6c7efee6289b201d32ab8d165a40"
     },
     "CONTRIBUTING.md": {
       "type": "reviewed",
-      "id": "c6308bf88ba794c7d7f8be5e1dd441ccadb177a7"
+      "id": "7dd153ba4eea1dcfc82dc59c0bf67a3d2d1388a9"
     },
     "README.es.md": {
       "type": "reviewed",
@@ -122,7 +122,7 @@
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "2df0d0ef1391d35336a428c856d8899a4146560d"
+      "id": "030c48284fb4b7ceed8fe78dbdfe1e493fa6664f"
     },
     "doc/en/roles.md": {
       "type": "reviewed",
@@ -130,7 +130,7 @@
     },
     "doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "83cb7e39e3c943977b35087e9dc6e9d425cce4e8"
+      "id": "de18dda337bcfaf345f729524171f95808df2094"
     },
     "doc/es/roles.md": {
       "type": "reviewed",
@@ -382,11 +382,11 @@
     },
     "doc/templates/doc/en/i18n-standard.md": {
       "type": "reviewed",
-      "id": "f705fabe935d16c68e1b3aaa3bf11dadef395fc9"
+      "id": "a9b80244821adfe5c4717c47bfc959a8cba98f17"
     },
     "doc/templates/doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "4a858139271c9331369bc93c80c516a564568806"
+      "id": "89fa35bd11f573d715cb4c14f6fa31b9b6f09e5c"
     },
     "doc/templates/doc/en/index.md": {
       "type": "reviewed",
@@ -398,11 +398,11 @@
     },
     "doc/templates/doc/es/i18n-standard.md": {
       "type": "reviewed",
-      "id": "c342ee46e15871a1cf4726d09ef2ba2332a4e4f5"
+      "id": "43225f640d8900670d81d08a3e6526a33a86f3cc"
     },
     "doc/templates/doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "850e716812228bc1e4a85b25cdc07f6d90d3edbd"
+      "id": "be091628bc2ae42dcef8f7a8b38eab510622ce6f"
     },
     "doc/templates/doc/es/indice.md": {
       "type": "reviewed",

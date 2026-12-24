@@ -69,6 +69,10 @@ El motor resuelve el locale activo en este orden. Gana el primer valor válido:
 - **Se comprueba la paridad.** Todos los locales tienen las mismas claves. Un valor está vacío en todos los locales o en ninguno. Todo marcador `{placeholder}` aparece en todos los locales. Una página que usa `data-i18n-title` tiene una clave `title`.
 - **Los marcadores** son `{nombre}`. Se pasan como objeto: `App.i18n.t('maximo', { n: 10 })`. No se sustituyen a mano.
 - **Nada de arrays para datos indexados por posición.** `t()` une un array con comas. Usa un objeto con claves de texto (`{ 0: '', 1: 'miles' }`) y léelo con `t('grupo.' + i)`.
+- **Dónde vive el texto de una actividad.** Hay tres patrones; cada actividad usa el que encaja:
+  1. **Datos por id y texto en los ficheros de cadenas**, cuando casi todo es estructura (coordenadas, colores, importes): `data.js` guarda `{ id: 'casa', … }` y el nombre se lee con `t('dibujo.' + d.id)`.
+  2. **Datos por idioma** (`{ es: […], en: […] }`), cuando casi todo es texto o el contenido cambia con el idioma: adivinanzas, refranes, cuentos.
+  3. **Datos compartidos**, cuando el valor no depende del idioma: importes en céntimos, numerales romanos.
 - **El comprobador** es `scripts/checks/i18n.js` (copia de `check-i18n.js`). Se ejecuta como `npm run test:i18n` y primero en `npm run lint`. Todas las apps lo ejecutan con `--html`, que comprueba también las claves `data-i18n*` estáticas de las páginas que cargan un fichero de cadenas. Un fichero puede llamar a `register()` varias veces: se comprueban todas las llamadas.
 
 ## 6. HTML, arranque previo al pintado y orden de carga
@@ -76,7 +80,7 @@ El motor resuelve el locale activo en este orden. Gana el primer valor válido:
 - **El contenido por defecto del HTML está en español** (la fuente de verdad). La página se lee bien antes de que se ejecuten los scripts, y `apply()` lo sobrescribe al arrancar.
 - **Atributos.** `data-i18n` pone texto, `data-i18n-aria` pone `aria-label`, `data-i18n-placeholder` pone `placeholder`, `data-i18n-meta` pone el `content` de un elemento meta, y la clave `data-i18n-title` en el elemento raíz `<html>` pone el título del documento seguido de `TITLE_SUFFIX`.
 - **Arranque previo al pintado.** Un script síncrono en `<head>`, `prepaint.js`, fija `<html lang>` antes de cargar cualquier hoja de estilo, para que el primer pintado ya esté en el idioma correcto. Es un fichero externo porque la CSP prohíbe los scripts en línea. Toda app con selector visible lo tiene. Su etiqueta repite en cada página tres constantes del motor, que aún no ha cargado: `data-locales`, `data-default` y `data-storage-key`; el comprobador falla si una página no coincide con `assets/js/i18n.js`. `data-title-<locale>` y `data-description-<locale>` son opcionales y solo para la portada; hoy solo los usa Sinonimia. En las demás páginas sustituirían su propio título antes de cargar el motor.
-- **El orden de carga es obligatorio:** motor (`assets/js/i18n.js`), después todos los ficheros de cadenas registrados, después `data.js`, después `app.js`. Usa solo etiquetas `<script>` síncronas. No uses `document.write`, porque sus scripts se ejecutan después del primer render y `t()` devolvería claves.
+- **El orden de carga es obligatorio:** motor (`assets/js/i18n.js`), después todos los ficheros de cadenas registrados, después `data.js`, después `app.js`. El motor va también antes que `tts.js`, `feedback.js` y `money.js`, que leen el idioma activo. Usa solo etiquetas `<script>` síncronas. No uses `document.write`, porque sus scripts se ejecutan después del primer render y `t()` devolvería claves.
 - **Carga.** Todos los ficheros de locale de un ámbito se cargan de forma síncrona. Cargar solo el locale activo es válido, pero la guía debe decirlo, porque la reserva y el selector necesitan que exista el otro locale.
 
 ## 7. Selector de idioma
@@ -98,27 +102,29 @@ Traducir un número, un importe o una palabra de hora palabra por palabra produc
 
 ## 9. El contenido cultural no se traduce literalmente
 
-Las adivinanzas, historias, juegos de palabras, refranes, nombres propios, referencias geográficas y ejemplos que dependen de la expresión o de la cultura se **reescriben** para el idioma de destino, con la misma dificultad y la misma intención didáctica. Una adivinanza traducida palabra por palabra deja de funcionar. Cada app enumera en su guía qué contenido guarda por locale.
+Las adivinanzas, historias, juegos de palabras, refranes, nombres propios, referencias geográficas y ejemplos que dependen de la expresión o de la cultura se **reescriben** para el idioma de destino, con la misma dificultad y la misma intención didáctica. Una adivinanza traducida palabra por palabra deja de funcionar. El vocabulario cotidiano (objetos, comida, medidas) sí admite traducción directa. Cada app enumera en su guía qué contenido guarda por locale.
 
 ## 10. Espacios binarios `es`/`en`
 
 La guía de cada app tiene una tabla de los puntos del código que se bifurcan por idioma, con `fichero:línea` y el cambio que generaliza cada uno. La referencia es una búsqueda como `grep -rn "locale() === 'en'" assets/ tools/`. La tabla se actualiza en el mismo cambio que el código. No se publica un tercer locale mientras quede un espacio binario.
 
+Los puntos comunes a todas las apps no se repiten en cada guía. Son las constantes del motor, `data-locales`, `requiredLocales` y `sw.js`, que cubre la receta (§11), y la tabla `DEFAULTS` de `suite-chrome.js`, que solo tiene `es` y `en` y da la etiqueta cuando falta una clave.
+
 ## 11. Añadir un idioma (receta)
 
-1. **Constantes.** Añade el código a `SUPPORTED_LOCALES`, su etiqueta BCP-47 a `LOCALE_TAGS` y su nombre a `NATIVE_NAMES`, en el `i18n.js` de cada app, encima del bloque compartido. El bloque compartido no se edita. Añade también el código a `data-locales` en la etiqueta de `prepaint.js` de **todas** las páginas (un reemplazo en todos los `.html`); `npm run test:i18n` señala las que falten.
+1. **Constantes.** Añade el código a `SUPPORTED_LOCALES`, su etiqueta BCP-47 a `LOCALE_TAGS` y su nombre a `NATIVE_NAMES`, en el `i18n.js` de cada app, encima del bloque compartido. El bloque compartido no se edita. Añade también el código a `data-locales` en la etiqueta de `prepaint.js` de **todas** las páginas (un reemplazo en todos los `.html`); `npm run test:i18n` señala las que falten. En el mismo `i18n.js`, añade el bloque del idioma al diccionario propio de la app (`core`, `feedback`), si lo tiene.
 2. **Formatos.** Añade las frases de hora y las palabras de números del idioma, si la app las usa (§8). Los separadores, los importes y las fechas salen de `Intl`: solo hay que comprobar cómo se ven.
-3. **Cadenas.** Crea `strings.<código>.js` para cada ámbito, con las mismas claves que los ficheros existentes. Tradúcelas como lo haría un redactor nativo. `npm run test:i18n` debe pasar.
+3. **Cadenas.** Crea `strings.<código>.js` para cada ámbito, con las mismas claves que los ficheros existentes. Tradúcelas como lo haría un redactor nativo. Añade su etiqueta `<script>` a cada página, junto a las de los otros idiomas. `npm run test:i18n` debe pasar.
 4. **Contenido.** Añade el contenido por locale (arrays de `data.js`, adivinanzas, historias, palabras, lecciones). Escríbelo para el locale; no lo traduzcas literalmente (§9).
-5. **Selector.** El selector lee `SUPPORTED_LOCALES`, así que el nuevo locale aparece cuando pasan los pasos 1–4.
+5. **Selector y cabecera.** Añade el código a `requiredLocales` en `assets/js/locale-picker-config.js`, si la app lo declara. El selector toma los idiomas y sus nombres del motor. Añade también la tabla del idioma a `DEFAULTS` en el `suite-chrome.js` canónico y sincronízalo.
 6. **Service worker.** Añade cada fichero de cadenas nuevo a `FILES` de `sw.js` y sube `VERSION`.
-7. **Puertas.** `npm run lint` debe pasar.
+7. **Puertas.** Añade el código a las comprobaciones de la app que tengan una lista fija de idiomas (su guía las enumera). `npm run lint` debe pasar.
 8. **Comprobación funcional.** Lee en voz alta algunos números, horas e importes en el nuevo idioma, cambia el idioma en todas las páginas y pide a un hablante nativo que revise el contenido.
 
 ## 12. Documentación
 
 - **Ficheros.** Cada app tiene `doc/en/i18n.md` y `doc/es/i18n.md`. El portal tiene `doc/en/i18n.md` y `doc/es/i18n.md`. Los ficheros en inglés y en español comparten raíz en la misma carpeta, con el enlace al espejo en la línea 3.
-- **Orden de secciones.** Toda guía de app usa estas secciones en este orden. Una app puede añadir secciones detrás.
+- **Orden de secciones.** Toda guía de app usa estas secciones en este orden. Las secciones 0–10 y la validación son el bloque compartido, idéntico en todas; detrás va "Particularidades del proyecto".
   0. Política de idioma
   1. Piezas del sistema
   2. Resolución del idioma y almacenamiento (la `STORAGE_KEY` de la app y sus resolvers)
@@ -131,8 +137,11 @@ La guía de cada app tiene una tabla de los puntos del código que se bifurcan p
   9. Receta: añadir un idioma
   10. Qué no hacer
   - **Validación compartida** (párrafo fijo, abajo; lo comprueba `check-suite-i18n-doc.js`)
-  11. Historial (opcional)
-- **Describe el motor por referencia, no de memoria.** Una guía apunta a `assets/js/i18n.js` y dice solo lo que añade la app. Cualquier descripción del comportamiento del motor debe coincidir con el código. La sección 2 de este estándar es la referencia.
+- **Particularidades del proyecto.** Recoge solo lo que es cierto en esa app y no en las demás. La prueba: si la frase vale igual para otra app cambiando el nombre, es común y va en este estándar o en el bloque compartido.
+  - Lleva: ficheros de textos y de contenido propios, qué se repinta al cambiar de idioma, contenido escrito para cada idioma, puntos binarios de su código, pasos propios de la receta y desviaciones con su motivo.
+  - No lleva: la API ni las constantes del motor, el orden de resolución, la clave `<app>:locale`, el pre-pintado, el selector, las claves `core.*`, el estado actual de los idiomas ni la receta general.
+  - Cada dato aparece una sola vez: no hay una "guía detallada" detrás. El historial está en git.
+- **Describe el motor por referencia, no de memoria.** Una guía dice solo lo que añade la app. Cualquier descripción del comportamiento del motor debe coincidir con el código. La sección 2 de este estándar es la referencia.
 - **Validación compartida.** Cada guía de app lleva el mismo párrafo, bajo el encabezado "Validación compartida" (ES) o "Shared validation" (EN). El párrafo canónico está en la plantilla de la suite, `doc/templates/doc/es/i18n.md` (y `doc/templates/doc/en/i18n.md` para EN), que comprueba `check-suite-i18n-doc.js`. Una app puede añadir después un párrafo de adenda.
 - **Bloqueo de ficheros.** `scripts/checks/suite.lock.json` registra cada guía revisada, junto con los demás ficheros protegidos de la app. Una guía editada falla la comprobación hasta que se restaura (`suite-lock.js --restore`) o se revisa y se registra (`suite-lock.js --lock --only <app>`).
 

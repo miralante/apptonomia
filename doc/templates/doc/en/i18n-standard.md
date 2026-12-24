@@ -69,6 +69,10 @@ The engine resolves the active locale in this order. The first valid value wins:
 - **Parity is checked.** Every locale has the same keys. A value is blank in all locales or in none. Every `{placeholder}` appears in every locale. A page that uses `data-i18n-title` has a `title` key.
 - **Placeholders** are `{name}`. Pass them as an object: `App.i18n.t('maximo', { n: 10 })`. Do not substitute them by hand.
 - **No arrays for position-indexed data.** `t()` joins an array with commas. Use an object with text keys (`{ 0: '', 1: 'miles' }`) and read it with `t('grupo.' + i)`.
+- **Where the text of an activity lives.** There are three patterns; each activity uses the one that fits:
+  1. **Data by id and text in the strings files**, when almost everything is structure (coordinates, colours, amounts): `data.js` holds `{ id: 'casa', … }` and the name is read with `t('dibujo.' + d.id)`.
+  2. **Data per locale** (`{ es: […], en: […] }`), when almost everything is text or the content changes with the language: riddles, sayings, stories.
+  3. **Shared data**, when the value does not depend on the language: amounts in cents, Roman numerals.
 - **The checker** is `scripts/checks/i18n.js` (copy of `check-i18n.js`). It runs as `npm run test:i18n` and first in `npm run lint`. Every app runs it with `--html`, which also checks the static `data-i18n*` keys of the pages that load a strings file. A file may call `register()` several times: every call is checked.
 
 ## 6. HTML, pre-paint and load order
@@ -98,27 +102,29 @@ Translating a number, an amount or a time word by word produces a value that rea
 
 ## 9. Cultural content is not translated literally
 
-Riddles, stories, puns, sayings, proper names, geographic references and examples that depend on wordplay or culture are **re-written** for the target language, with the same difficulty and teaching intent. A word-for-word translation of a riddle stops working. Each app lists in its guide which of its content is stored per locale.
+Riddles, stories, puns, sayings, proper names, geographic references and examples that depend on wordplay or culture are **re-written** for the target language, with the same difficulty and teaching intent. A word-for-word translation of a riddle stops working. Everyday vocabulary (objects, food, measures) can be translated directly. Each app lists in its guide which of its content is stored per locale.
 
 ## 10. Binary `es`/`en` spots
 
 Every app's guide has a table of the places that branch by language, with `file:line` and the change that generalises each one. A grep such as `grep -rn "locale() === 'en'" assets/ tools/` is the reference. The table is updated in the same change as the code. No third locale ships while a binary spot remains.
 
+The spots common to every app are not repeated in each guide. They are the engine constants, `data-locales`, `requiredLocales` and `sw.js`, covered by the recipe (§11), and the `DEFAULTS` table of `suite-chrome.js`, which has only `es` and `en` and gives the label when a key is missing.
+
 ## 11. Adding a language (recipe)
 
-1. **Constants.** Add the code to `SUPPORTED_LOCALES`, its BCP-47 tag to `LOCALE_TAGS` and its name to `NATIVE_NAMES`, in the `i18n.js` of every app, above the shared block. The shared block is not edited. Also add the code to `data-locales` in the `prepaint.js` tag of **every** page (one replacement across all `.html` files); `npm run test:i18n` reports the ones left out.
+1. **Constants.** Add the code to `SUPPORTED_LOCALES`, its BCP-47 tag to `LOCALE_TAGS` and its name to `NATIVE_NAMES`, in the `i18n.js` of every app, above the shared block. The shared block is not edited. Also add the code to `data-locales` in the `prepaint.js` tag of **every** page (one replacement across all `.html` files); `npm run test:i18n` reports the ones left out. In the same `i18n.js`, add the block of the language to the app's own dictionary (`core`, `feedback`), if it has one.
 2. **Formats.** Add the clock phrases and the number words of the language, if the app uses them (§8). Separators, amounts and dates come from `Intl`: only check how they look.
-3. **Strings.** Create `strings.<code>.js` for every scope, with the same keys as the existing files. Translate them as a native writer would. `npm run test:i18n` must pass.
+3. **Strings.** Create `strings.<code>.js` for every scope, with the same keys as the existing files. Translate them as a native writer would. Add their `<script>` tag to every page, next to those of the other languages. `npm run test:i18n` must pass.
 4. **Content.** Add the per-locale content (`data.js` arrays, riddles, stories, words, lessons). Write it for the locale; do not translate it literally (§9).
-5. **Selector.** The selector reads `SUPPORTED_LOCALES`, so the new locale appears once steps 1–4 pass.
+5. **Selector and header.** Add the code to `requiredLocales` in `assets/js/locale-picker-config.js`, if the app declares it. The selector takes the languages and their names from the engine. Also add the table of the language to `DEFAULTS` in the canonical `suite-chrome.js`, and sync it.
 6. **Service worker.** Add every new strings file to `sw.js` `FILES` and bump `VERSION`.
-7. **Gates.** `npm run lint` must pass.
+7. **Gates.** Add the code to the app's checks that hold a fixed list of locales (its guide lists them). `npm run lint` must pass.
 8. **Functional check.** Read a few numbers, times and amounts aloud in the new locale, switch the language on every page, and have a native speaker review the content.
 
 ## 12. Documentation
 
 - **Files.** Each app has `doc/en/i18n.md` and `doc/es/i18n.md`. The landing has `doc/en/i18n.md` and `doc/es/i18n.md`. The English and Spanish files share the same stem in the same folder, with the link to the mirror on line 3.
-- **Section order.** Every app guide uses these sections in this order. An app may add sections after them.
+- **Section order.** Every app guide uses these sections in this order. Sections 0–10 and the validation are the shared block, identical in every app; "Project specifics" comes after it.
   0. Language policy
   1. Pieces of the system
   2. Locale resolution and storage (the app's `STORAGE_KEY` and its resolvers)
@@ -131,8 +137,11 @@ Every app's guide has a table of the places that branch by language, with `file:
   9. Recipe: adding a language
   10. What not to do
   - **Shared validation** (fixed paragraph, below; checked by `check-suite-i18n-doc.js`)
-  11. History (optional)
-- **Describe the engine by reference, not from memory.** A guide points to `assets/js/i18n.js` and states only what the app adds. Any restatement of the engine's behaviour must match the code. Section 2 of this standard is the reference.
+- **Project specifics.** It holds only what is true in that app and not in the others. The test: if the sentence is just as true for another app with the name changed, it is common, and it goes in this standard or in the shared block.
+  - It holds: the app's own strings and content files, what is repainted on a language change, content written for each language, binary spots in its code, its own recipe steps, and deviations with their reason.
+  - It does not hold: the engine's API or constants, the resolution order, the `<app>:locale` key, the pre-paint, the selector, the `core.*` keys, the current state of the languages, or the general recipe.
+  - Each fact appears once: there is no "detailed guide" after it. The history is in git.
+- **Describe the engine by reference, not from memory.** A guide states only what the app adds. Any restatement of the engine's behaviour must match the code. Section 2 of this standard is the reference.
 - **Shared validation.** Every app guide carries the same paragraph, with the heading "Shared validation" (EN) or "Validación compartida" (ES). The paragraph is the canonical one in the suite template, `doc/templates/doc/en/i18n.md` (and `doc/templates/doc/es/i18n.md` for ES), checked by `check-suite-i18n-doc.js`. An app may add an addendum paragraph after it.
 - **File lock.** `scripts/checks/suite.lock.json` records each reviewed guide, with the other protected files of the app. An edited guide fails the check until it is restored (`suite-lock.js --restore`) or reviewed and recorded (`suite-lock.js --lock --only <app>`).
 
