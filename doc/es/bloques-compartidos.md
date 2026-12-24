@@ -39,6 +39,7 @@ enteros y bloques marcados que tienen una fuente canónica.
 | Bloque | Fuente canónica | Se copia en | Script de sincronización |
 |---|---|---|---|
 | **suite-chrome** (cabecera y pie compartidos) | `scripts/suite/suite-chrome.js` (fichero entero) y `scripts/suite/suite-chrome.css` (bloque marcado) | JS: `assets/js/suite-chrome.js`. CSS: la hoja compartida de la app. Destinos: la plantilla, calculia, routime, memofun, okeymoney, teclatlon | `scripts/suite/sync-suite-chrome.js` |
+| **suite-skin** (el aspecto de cabecera, pie, cuerpo y barra de progreso, en variables; ver [Skin](#skin-el-aspecto-de-cabecera-pie-y-demás-módulos)) | `scripts/suite/suite-skin.css` (bloque marcado) | `assets/css/suite-base.css` de la plantilla, que se copia entera a las siete apps, y `css/styles.css` del portal | `npm run sync:design` |
 | **feedback-messages** (el elogio «¡Muy bien!» con 👍 y el ánimo «Casi. ¡Inténtalo otra vez!» con 👀; la explicación o la pista va en la línea de abajo) | `scripts/suite/feedback-messages.js` (bloque marcado) | `assets/js/feedback.js`. Destinos: calculia, memofun, okeymoney, routime, la plantilla. Cada app define `successSound()` y `encourageSound()` fuera del bloque. Teclatlon conserva los suyos (su firma recibe un paneo estéreo) | `scripts/suite/sync-suite-blocks.js` |
 | **answer-round** (respuesta correcta e incorrecta, pista) | `scripts/suite/answer-round.js` y `.css` (bloques marcados) | `assets/js/feedback.js` y la hoja compartida. Destinos: calculia, memofun, okeymoney, routime, teclatlon, la plantilla (solo JS) | `scripts/suite/sync-suite-blocks.js` |
 | **reward-screen** (estrellas y resumen) | `scripts/suite/reward-screen.js` y `.css` (bloques marcados) | igual que answer-round | `scripts/suite/sync-suite-blocks.js` |
@@ -58,6 +59,77 @@ Hay dos tipos de copia:
   el texto entre `/* suite:<nombre>:begin` y `/* suite:<nombre>:end */` pertenece al
   bloque. El resto del fichero es de la app. Un bloque que falta se inserta (en JS,
   antes del último `})();` del IIFE; en CSS, al final del fichero).
+
+## Skin: el aspecto de cabecera, pie y demás módulos
+
+El aspecto se cambia con variables CSS (`--suite-<módulo>-<propiedad>`), no reescribiendo
+reglas. Están todas en un fichero, `scripts/suite/suite-skin.css`. No hay compilación ni
+JavaScript: el navegador resuelve las variables, así que funciona igual en una web estática.
+
+### Dónde se cambia
+
+| Quiero cambiar… | Lo cambio en | Llega a |
+|---|---|---|
+| el aspecto en toda la suite | `apptonomia/scripts/suite/suite-skin.css` | el portal, la plantilla y todas las apps que no digan otra cosa |
+| el aspecto en una sola app | `<app>/assets/css/brand.css` (en el portal, `css/styles.css`) | esa app |
+| el aspecto en una parte de una app | la misma variable, en el selector de esa parte | esa parte |
+| qué elementos hay o en qué orden | `suite-chrome.js` y `suite-chrome.css` | todas, también Ludia y Sinonimia |
+
+Gana siempre el nivel más concreto. Quitar la variable de `brand.css` devuelve la app al
+aspecto de la suite.
+
+```css
+/* teclatlon/assets/css/brand.css: solo este pie cambia */
+:root { --suite-footer-bg: #E3EEF6; --suite-footer-align: center; }
+[data-theme="dark"] { --suite-footer-bg: #19354D; }
+```
+
+Todo color nuevo se da en los tres temas (claro, oscuro y `contrast`) y se mide con
+`npm run test:contrast`. Un color hecho con las variables de la app (`var(--accent-soft)`) ya
+cambia solo con el tema.
+
+### Publicar un cambio de la suite
+
+Desde `apptonomia/`, después de editar `suite-skin.css`:
+
+```bash
+npm run sync:design                                       # copia a la plantilla, al portal y a las apps
+node scripts/suite/suite-lock.js --lock --only apptonomia # registra el original, ya revisado
+npm run lint:suite
+```
+
+En cada app, `node scripts/checks/check-version-bump.js --align` sube la `VERSION` (el hook
+pre-commit también lo hace). Se publica primero apptonomia, porque el CI de cada app se compara
+con ella.
+
+### Ludia y Sinonimia
+
+Tienen una skin **independiente**: su `brand.css` lleva la marca `suite-skin: independent` y
+fija todas las variables. Llevan los mismos ficheros compartidos que las demás, así que pasan
+los mismos checks, y un cambio de `suite-skin.css` no altera su aspecto. Para cambiarlas, edita
+su `brand.css`. Un cambio de estructura (`suite-chrome.js` o `suite-chrome.css`) sí les llega. La
+lista está en `INDEPENDENT`, en `scripts/suite/sync-suite-skin.js`.
+
+### Añadir una variable o un módulo
+
+1. Añade la variable a `suite-skin.css` con el valor que ese elemento **ya tiene hoy**.
+2. Haz que la regla compartida la lea: `height: var(--suite-progress-height)`. La barra de
+   progreso (`--suite-progress-*`) y el cuerpo (`--suite-main-*`) son los ejemplos.
+3. Ejecuta `npm run sync:design`: copia la variable y la fija en Ludia y Sinonimia con ese valor.
+4. Solo después, dale el valor nuevo y sincroniza otra vez.
+
+Si se cambia el valor antes del paso 3, Ludia y Sinonimia reciben el valor nuevo.
+
+Una variable que usa otra (`var(--accent)`) toma el valor de la página entera. Si una parte
+cambia `--accent` para sí misma, tiene que volver a declarar ahí las variables de skin que lo
+usan; `.activity` de Okeymoney es el ejemplo.
+
+### Qué se comprueba
+
+- `check-suite-css.js` (`npm run lint` de cada app): `brand.css` solo usa variables que existen, así
+  que una errata falla; una skin independiente las fija todas; nadie copia el bloque.
+- `sync-suite-skin.js` (`npm run lint:suite`): las apps independientes son las de la lista.
+- `npm run test:skin`: las reglas compartidas solo leen variables definidas, y las leen todas.
 
 ## Bloques del main
 

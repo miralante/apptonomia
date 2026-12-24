@@ -114,6 +114,9 @@ CI se instala al vuelo.
 - **Código técnico en inglés**; interfaz y documentación bilingües (es/en).
 - **Toda clave de localStorage empieza por `<slug>:`**, para que
   el cajón del ⚙️ borre los datos de la app sin `localStorage.clear()`.
+- **El aspecto de cabecera, pie y barra de progreso** se hereda de la suite. Para
+  variarlo solo en esta app, declara la variable `--suite-*` en `assets/css/brand.css`
+  (la lista está en el bloque `suite-skin` de `suite-base.css`).
 - **El color de la app vive en `assets/css/brand.css`**: `--accent` es el
   color de la app y `--color-on-accent` el texto sobre ese color. Es el único
   color de la interfaz: pinta el botón «← Menú», el «Volver», el título de una

@@ -16,6 +16,8 @@
 //   screen-body.css   -> the app's shared stylesheet     (body of a screen)
 //   screen-menu.css   -> the app's shared stylesheet     (menu of a screen: cards, levels)
 //   carousel.css      -> the app's shared stylesheet     (explanation carousel: card, arrows)
+//   suite-skin.css    -> the template's suite-base.css and the portal's stylesheet  (the look of the
+//                        shared modules, as variables; see sync-suite-skin.js)
 //   recall-card.css   -> the template's shared stylesheet  (recall card: question, reveal, controls)
 //
 // The whole-file scripts (carousel.js, recall-card.js) are synced by sync-whole-files.js.
@@ -42,7 +44,7 @@ const SUITE_DIR = path.join(__dirname);
 // is the single definition. Keep in step with TARGETS in sync-suite-base.js: an app that
 // adopts the template goes in both lists.
 const TEMPLATE_OWNS = ['calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
-const TEMPLATE_BLOCKS = ['celebrate', 'answer-round', 'carousel', 'recall-card'];
+const TEMPLATE_BLOCKS = ['suite-skin', 'celebrate', 'answer-round', 'carousel', 'recall-card'];
 
 // Apps that carry the blocks, with the shared files each one holds.
 const APPS = [
@@ -70,7 +72,9 @@ const APPS = [
   // The scaffold for new apps: its JS carries every block; its stylesheet only the
   // achievement screen (celebrate), the one component a new app starts with.
   { app: 'apptonomia/doc/templates', js: 'assets/js/feedback.js', css: null, only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate'] },
-  { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['celebrate', 'answer-round', 'carousel', 'recall-card'] },
+  { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['suite-skin', 'celebrate', 'answer-round', 'carousel', 'recall-card'] },
+  // The portal has no suite-base.css: it carries the skin in its own stylesheet.
+  { app: 'apptonomia', js: null, css: 'css/styles.css', only: ['suite-skin'] },
   // The scaffold's shared components, as the apps carry them in components.css: the screen
   // body and menu, and the closing screen's styles. Not in TEMPLATE_BLOCKS: an app keeps its own copy.
   { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/components.css', only: ['screen-body', 'screen-menu', 'reward-screen'] }
@@ -78,6 +82,7 @@ const APPS = [
 
 // Canonical block files and the kind of file they are copied into.
 const BLOCKS = [
+  { name: 'suite-skin', canonical: 'suite-skin.css', kind: 'css' },
   { name: 'i18n-core', canonical: 'i18n-core.js', kind: 'js' },
   { name: 'buttons', canonical: 'buttons.js', kind: 'js' },
   { name: 'feedback-messages', canonical: 'feedback-messages.js', kind: 'js' },

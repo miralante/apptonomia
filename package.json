@@ -20,6 +20,8 @@
     "test:i18n-contract": "node --test scripts/suite/test-i18n-contract.js",
     "test:ci-cd-doc": "node --test scripts/suite/test-ci-cd-doc.js",
     "lint:lock": "node scripts/suite/suite-lock.js",
+    "sync:design": "node scripts/suite/sync-suite-blocks.js --apply --only apptonomia,apptonomia/doc/templates && node scripts/suite/sync-suite-base.js --apply && node scripts/suite/sync-suite-chrome.js --apply && node scripts/suite/sync-suite-skin.js --apply",
+    "test:skin": "node --test scripts/suite/test-suite-skin.js",
     "test:drift": "node --test scripts/suite/test-check-drift.js",
     "test:lock": "node --test scripts/suite/test-suite-lock.js",
     "test:security-md": "node --test scripts/suite/test-security-md.js",

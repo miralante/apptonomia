@@ -115,6 +115,9 @@ CI it is installed on the fly.
 - **English technical code**; bilingual (es/en) UI and docs.
 - **Every localStorage key starts with `<slug>:`**, so the gear drawer's reset can
   clear the app's data without `localStorage.clear()`.
+- **The look of the header, the footer and the progress bar** comes from the suite. To
+  vary it in this app only, set the `--suite-*` variable in `assets/css/brand.css` (the
+  list is in the `suite-skin` block of `suite-base.css`).
 - **The app's colour lives in `assets/css/brand.css`**: `--accent` is the
   app's colour and `--color-on-accent` the ink on it. It is the only colour of
   the interface: it paints the "← Menú" button, the "Volver" link, the title

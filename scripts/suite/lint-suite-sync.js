@@ -4,7 +4,7 @@
 //   npm run lint:suite          (from apptonomia; prints one line per check)
 //
 // It runs, in check mode (nothing is changed):
-//   - every sync script (base, blocks, chrome, whole files, test kit, crawler, check-common,
+//   - every sync script (base, blocks, skin, chrome, whole files, test kit, crawler, check-common,
 //     stars and achievements engines), so a canonical change that was not synced is reported;
 //   - suite-lock: every locked file of the eight apps matches its record and its original;
 //   - check-suite-css --suite: the two sync lists name the same adopters;
@@ -23,7 +23,7 @@ const SUITE_ROOT = path.resolve(__dirname, '..', '..', '..');
 const APPS = ['calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
 
 const SYNC = [
-  'sync-suite-base.js', 'sync-suite-blocks.js', 'sync-suite-chrome.js', 'sync-whole-files.js',
+  'sync-suite-base.js', 'sync-suite-blocks.js', 'sync-suite-skin.js', 'sync-suite-chrome.js', 'sync-whole-files.js',
   'sync-suite-test-kit.js', 'sync-suite-crawler.js', 'sync-check-common.js', 'sync-stars-engine.js', 'sync-achievements-engine.js',
   'sync-i18n-doc.js', 'sync-ci-cd-doc.js',
   // The SECURITY files: each app's copy must be the template rendered with its values (security-md.js --apply writes).
