@@ -271,12 +271,9 @@ must keep key parity; `npm run test:i18n` checks it.
 
 ### 4.2 Adding a new locale
 
-A new locale is a suite-wide change. The full recipe, with the
-engine's `SUPPORTED` and `BCP47` and the sync step, is in
-[`i18n.md`](i18n.md) §9. In short: add the locale to the canonical
-engine and sync it, create `assets/js/strings.<locale>.js` with the same keys,
-then add it to `requiredLocales` in `assets/js/locale-picker-config.js`,
-which is where the picker takes its options from. Then run `npm run lint`.
+A new locale is a suite-wide change. Each app declares its languages in the constants
+of its `assets/js/i18n.js`, above the shared block, which is not edited. The common
+recipe is in [`i18n.md`](i18n.md) §9, and the landing's own steps in "Project specifics".
 
 ---
 

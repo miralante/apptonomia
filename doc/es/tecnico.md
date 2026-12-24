@@ -215,15 +215,10 @@ comprueba.
 
 ### 4.2 Añadir un nuevo locale
 
-Un locale nuevo es un cambio para toda la suite. La receta completa,
-con `SUPPORTED` y `BCP47` del motor y el paso de sincronización, está en
-[`i18n.md`](i18n.md) §9. En resumen: añadir el locale al motor canónico y
-sincronizarlo, crear `assets/js/strings.<locale>.js` con las mismas claves y
-ejecutar `npm run lint`. Después añadirlo a `requiredLocales` en
-`assets/js/locale-picker-config.js`, de donde el selector toma sus
-opciones.
-
-Receta completa: ver [`i18n.md`](i18n.md).
+Un locale nuevo es un cambio para toda la suite. Cada app declara sus idiomas en las
+constantes de su `assets/js/i18n.js`, encima del bloque compartido, que no se edita.
+La receta común está en [`i18n.md`](i18n.md) §9, y los pasos propios del portal, en
+«Particularidades del proyecto».
 
 ---
 
