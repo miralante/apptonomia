@@ -147,11 +147,13 @@ function readOr(file) {
 
 /* The pre-paint tag of one app, as its index.html carries it, for the 404 and celebration pages.
    The home page's title and description are dropped, so the page keeps its own title. The
-   path is root-absolute, like the other scripts of those pages. The template itself (doc/templates)
-   is not an app and gets no tag. appDir is the app's folder when it is not beside apptonomia: the
+   path is root-absolute, like the other scripts of those pages. The home page of the template
+   (doc/templates) has no tag, so its tag is written here; new-app.js fills in the slug. appDir is the app's folder when it is not beside apptonomia: the
    apps' CI checks apptonomia out inside the app. */
 function prepaintTag(spec, appDir = path.join(SUITE_ROOT, spec.app)) {
-  if (spec.app.startsWith('apptonomia/doc/templates')) return '';
+  if (spec.app.startsWith('apptonomia/doc/templates')) {
+    return '<script src="/assets/js/prepaint.js" data-storage-key="{{SLUG}}:locale" data-locales="es,en" data-default="en"></script>';
+  }
   const index = readOr(path.join(appDir, 'index.html'));
   const m = index && index.match(/<script src="[^"]*prepaint\.js"[\s\S]*?><\/script>/);
   if (!m) throw new Error(spec.app + ': index.html has no prepaint.js tag');

@@ -182,7 +182,7 @@
     },
     "doc/templates/404.html": {
       "type": "reviewed",
-      "id": "a70d61328e75ae109225a2f72693f37c56796685"
+      "id": "f308479542f1723b02c54191ff41ac6cd33c6c58"
     },
     "doc/templates/AGENTS.md": {
       "type": "reviewed",
@@ -378,7 +378,7 @@
     },
     "doc/templates/celebration/index.html": {
       "type": "reviewed",
-      "id": "9e65f55cbfab8f147eb4b954b93d5ac7601d9acc"
+      "id": "8b18bfd7d9e4ec01577f0540893cefb8a955ee60"
     },
     "doc/templates/doc/en/i18n-standard.md": {
       "type": "reviewed",
@@ -918,7 +918,7 @@
     },
     "scripts/suite/sync-suite-test-kit.js": {
       "type": "reviewed",
-      "id": "1cb55a2cf8c3b102f437e68bd9802914d618d2ca"
+      "id": "9fec4ce9fa0e71a929e729ca9f87e5060d937888"
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",
