@@ -83,28 +83,11 @@ landing is a pure static file.
 
 ### 2.1 i18n engine
 
-The landing uses the suite's shared engine. Its `assets/js/i18n.js` is the
-canonical block (`scripts/suite/i18n-core.js`) with the landing's
-constants above it. The locale resolution is the engine's
-(`apptonomia/doc/en/i18n.md` §2), and it is the same in every app:
+It is the engine of the suite: the `scripts/suite/i18n-core.js` block, with the portal's constants above it. How it chooses the
+language is in [`i18n.md`](i18n.md).
 
-```js
-// Pseudo-code, the engine's detect() in assets/js/i18n.js is canonical.
-function detect(navigatorLanguages, supported, fallback) {
-  for (const lang of navigatorLanguages || []) {
-    const base = lang.toLowerCase().split(/[-_]/)[0];
-    if (supported.indexOf(base) !== -1) return base;
-  }
-  return fallback; // 'en'
-}
-```
-
-The choice is stored under `apptonomia:locale`, and the page reads
-it on the next visit. Changing the language re-applies the page in
-place (`window.LocalePicker.repaint(fn)` in `assets/js/script.js`), so no
-reload is needed.
-
----
+When the language changes, the portal is painted again without reloading (`window.LocalePicker.repaint(fn)`, in
+`assets/js/script.js`). That choice is the only thing it saves.
 
 ## 3. The cross-project plumbing
 
@@ -248,79 +231,14 @@ have been refreshed).
 
 ## 4. i18n
 
-### 4.1 `assets/js/strings.<locale>.js`
-
-Each locale has its own file. It registers one table with the
-engine:
-
-```js
-// assets/js/strings.es.js (shape)
-window.App = window.App || {};
-if (window.App.i18n) {
-  App.i18n.register({
-    meta: { description: '…' },
-    cards: { calculia: { name: 'Calculia', tagline: '…' } }
-    // …
-  }, 'es');
-}
-```
-
-Lookups use dotted keys through `App.i18n.t()`. The engine falls
-back to `en` for a missing key, then to the key itself. The two files
-must keep key parity; `npm run test:i18n` checks it.
-
-### 4.2 Adding a new locale
-
-A new locale is a suite-wide change. Each app declares its languages in the constants
-of its `assets/js/i18n.js`, above the shared block, which is not edited. The common
-recipe is in [`i18n.md`](i18n.md) §9, and the landing's own steps in "Project specifics".
-
----
+It is in [`i18n.md`](i18n.md): how the language is chosen, which files there are and how to add another one. In the portal, the texts are in
+`assets/js/strings.<locale>.js` and `npm run test:i18n` checks their parity.
 
 ## 5. Deploy
 
-Apptonomia deploys to **Cloudflare Workers + static assets** via
-the Cloudflare Git connector — automatic on every push to `main`.
-
-### 5.1 Wrangler config (`wrangler.toml`)
-
-The metaproject's `wrangler.toml` pins the project name
-(`name = "apptonomia"`), the static-assets directory
-(`directory = "."`), and the not-found handling
-(`not_found_handling = "404-page"`, which makes Cloudflare
-serve this repo's own `404.html`).
-
-### 5.2 HTTP security headers (`_headers`)
-
-The `_headers` file is read by Cloudflare at the edge. It sets
-the standard suite-wide headers (HSTS, X-Content-Type-Options,
-X-Frame-Options, Referrer-Policy, Permissions-Policy,
-Cross-Origin-Opener-Policy, Content-Security-Policy) plus
-per-path cache controls.
-
-The `Content-Security-Policy` is intentionally strict:
-`default-src 'self'; script-src 'self'; style-src 'self'
-'unsafe-inline'; img-src 'self' data:; font-src 'self';
-connect-src 'self'; frame-ancestors 'none'; base-uri 'self';
-form-action 'self'`. The `style-src` includes `'unsafe-inline'`
-because the landing inlines a few critical styles for first paint
-(font, focus ring). Inline scripts are not allowed.
-
-### 5.3 Cache control
-
-Apptonomia does not ship a `sw.js`. Every file is served with
-`Cache-Control: no-cache, must-revalidate` (see `_headers`), so browsers revalidate on each
-request and a deploy is visible at once. No `?v=` tokens are used.
-
-### 5.4 First deploy
-
-The first deploy of a brand-new project follows
-[`../../CI-CD.md`](../../CI-CD.md). That file is one document,
-identical in every repository of the suite; the per-app facts (Worker
-name, live URL, gates, service worker) are read from each repository's
-`wrangler.toml`, `validate.yml` and `sw.js`.
-
----
+It is in [`CI-CD.md`](../../CI-CD.md): how it is published, the headers and the cache. The portal has no
+service worker. In its CSP, `style-src` allows `'unsafe-inline'` for the styles of the first paint; inline scripts are not
+allowed.
 
 ## 6. Testing
 
@@ -475,6 +393,61 @@ None of these scripts run automatically in CI. Each one is
 explicit.
 
 ---
+
+<!-- suite:technical:begin -->
+## C. Common technique of the suite
+
+This block is the same in every app and is locked: it is changed in
+`apptonomia/doc/templates/doc/en/technical.md` and replicated. What an app does differently is in the rest of
+this document, with the reason.
+
+### C.1 The shape
+
+- Every app is a **static site**: HTML, CSS and JavaScript with no frameworks and no build step. The root of
+  the repository is what gets published.
+- **Every page is a real address.** Navigation uses `<a>` links. The inner screens of a single-page app follow
+  the contract in `apptonomia/doc/en/single-page-app.md`.
+- `about/`, `legal/`, `celebration/` and `404.html` have the same shape in all of them. There is no settings
+  page: the settings and the data deletion are in the gear drawer.
+- The type of the app is `shape`, in `app.config.json`; `check-shape.js` checks what it requires.
+
+### C.2 The shared code
+
+- A component that two apps use is defined **once** in `apptonomia/scripts/suite/` and copied. The copy is never
+  edited by hand: `scripts/checks/suite.lock.json` holds its record and the lint fails if it changes.
+- There are two kinds of copy: the whole file, and the block between the `suite:<name>:begin` and
+  `suite:<name>:end` markers. What is outside the markers belongs to the app.
+- Scripts are classic and hang from `window.App`. The load order is part of the contract: first the core, then
+  the texts, then the data and last the logic.
+
+### C.3 Data on the device
+
+- Only `localStorage`, `sessionStorage` or IndexedDB. No server, no accounts and no cookies.
+- Every key carries the app's own prefix. The deletion is limited to that prefix;
+  `localStorage.clear()` is never used, because it would delete data of others.
+- What is saved and what is not is decided in [`spec.md`](spec.md) §2.4.
+
+### C.4 What is not done
+
+| No | Why |
+|---|---|
+| Run-time dependencies. `package.json` only has test tools | The app has to keep working without maintenance |
+| Resources from other domains: CDN, fonts, analytics or APIs | Privacy and offline use |
+| ES modules (`<script type="module">`) | The app can be opened from `file://` |
+| Merging `about/` or `legal/` into `index.html` | It was tried and withdrawn: it broke the navigation |
+| Interface text inside the HTML or the logic | It goes in `strings.<locale>.js` |
+| Repeating `i18n.md` or `CI-CD.md` here | Two copies end up saying different things |
+
+### C.5 Browsers
+
+The current versions of Chrome, Edge, Firefox and **Safari, on iPhone and iPad too**. A feature Safari does not
+have needs an alternative that does the same.
+
+### C.6 Before calling a change done
+
+`npm run lint` while editing and `npm run validate` before integrating. Then open in the browser what was
+touched.
+<!-- suite:technical:end -->
 
 ## See also
 

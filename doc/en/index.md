@@ -23,7 +23,10 @@ doc/
 ├── en/
 │   ├── index.md                  ← This file (entry point, EN)
 │   ├── README.md                 ← Easy-read intro (audience-first)
-│   ├── spec.md                   ← Product definition (landing + plumbing)
+│   ├── spec.md                 ← General principles and map of the four documents
+│   ├── product.md              ← What the app is: what belongs to this product
+│   ├── design.md               ← Design and interface
+│   ├── accessibility.md        ← Accessibility and the user (shared by the suite)
 │   ├── roles.md                  ← The three project roles
 │   ├── team.md                   ← Guide for families and support professionals
 │   ├── technical.md              ← Architecture, structure, scripts, deploy
@@ -38,6 +41,9 @@ doc/
     ├── indice.md                 ← Entry point (ES)
     ├── readme.md
     ├── spec.md
+    ├── producto.md
+    ├── diseno.md
+    ├── accesibilidad.md
     ├── roles.md
     ├── equipo.md
     ├── tecnico.md
@@ -87,9 +93,12 @@ How to contribute and other repository-root documents (`CLAUDE.md`,
 
 | If you want to… | Start with |
 |---|---|
-| 👤 End user or family member (what the landing is, how to use it) | [`README.md`](README.md) |
+| 👤 End user or family member (what the landing is, how to use it) | [`readme.md`](readme.md) |
 | Understand the metaproject, the cross-project plumbing and the agent workflow | [`../../CLAUDE.md`](../../CLAUDE.md) |
-| Understand what Apptonomia ships (landing + plumbing) | [`spec.md`](spec.md) |
+| Learn the general principles of the suite | [`spec.md`](spec.md) |
+| Understand what Apptonomia is and who it is for | [`product.md`](product.md) |
+| See the design and the interface | [`design.md`](design.md) |
+| Learn the accessibility rules and who the user is | [`accessibility.md`](accessibility.md) |
 | Find out about the three project roles | [`roles.md`](roles.md) |
 | Help a family member / therapist use an app of the suite | [`team.md`](team.md) |
 | Understand the architecture, scripts and deploy of the metaproject | [`technical.md`](technical.md) |

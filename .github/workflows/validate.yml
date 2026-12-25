@@ -64,7 +64,7 @@ jobs:
 
   forbidden-terms:
     name: forbidden-terms scan
-    # Enforces spec.md §4 ("Mandatory rule: zero mentions in the user-facing
+    # Enforces accessibility.md §6 ("Mandatory rule: zero mentions in the user-facing
     # product") across the public landing. Runs in its own job so it fails fast.
     runs-on: ubuntu-latest
     timeout-minutes: 15

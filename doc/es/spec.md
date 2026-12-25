@@ -1,259 +1,137 @@
-# SPEC — Apptonomia (metaproyecto + portal)
+# Spec — Apptonomia
 
+> Los principios generales y el mapa de la documentación. El bloque entre marcas es el mismo en toda la
+> suite; solo §1 es de esta app.
+>
 > 🌐 **Other language:** [English](../en/spec.md)
 
-Este documento es la **definición de producto** del metaproyecto
-Apptonomia: qué envía el portal, qué hace el plumbing entre
-proyectos, y los principios no negociables que ambos deben
-seguir. Para las definiciones de producto por hermano, lee el
-`doc/<lang>/spec.md` propio de cada uno.
+## 1. Qué es Apptonomia
 
----
+La raíz de la suite Miralante. Aloja el **portal público**, con una tarjeta por cada app, y el **código, las plantillas y las
+herramientas comunes** que usan las siete apps. No tiene actividades propias.
 
-## 1. ¿Qué es Apptonomia?
+La definición completa está en [`producto.md`](producto.md).
 
-Apptonomia es la **raíz del metaproyecto** de la suite Miralante.
-Aloja dos cosas en un solo repo:
+<!-- suite:spec:begin -->
+## 2. Principios generales
 
-1. **El portal público** en `https://apptonomia.uk/` — una tarjeta
-   por app hermana, enlazando al dominio propio de esa app. Los
-   metadatos SEO, Open Graph, JSON-LD `ItemList`, copy
-   multilingüe (`assets/js/strings.es.js`, `assets/js/strings.en.js`) y las
-   cabeceras HTTP de seguridad viven junto al plumbing entre
-   proyectos.
-2. **El plumbing entre proyectos** — el meta-grafo en
-   `graphify-out-meta/`, el script de sincronización
-   (`scripts/sync-graphify-skill.js`), el manual operativo
-   `CLAUDE.md` y el árbol `docs/` que define las políticas de
-   toda la suite que cada hermano debe honrar.
+Valen para todas las apps de la suite Miralante. Si una tarea choca con un principio, gana el
+principio. Lo que es propio de una app se decide en su `producto.md`, nunca en contra de esta lista.
 
-No envía un producto propio — su alcance es la suite en conjunto.
+### 2.1 El error nunca castiga
 
-### 1.1 Los siete hermanos y la raíz
+- Fallar no resta estrellas, progreso ni nada que la persona haya ganado.
+- La respuesta a un fallo es ánimo y una pista, nunca una bronca ni una nota.
+- Se puede volver a intentar sin límite.
 
-| Proyecto | Qué envía | Forma |
+### 2.2 Sin presión
+
+- No hay cronómetros, cuentas atrás ni límites de tiempo.
+- No se mide ni se enseña cuánto tarda la persona. El ritmo lo pone ella.
+- Se puede salir en cualquier momento sin perder lo hecho.
+
+### 2.3 Lectura fácil siempre
+
+- Frases cortas, una idea por frase y palabras cotidianas, según UNE 153101:2018 EX.
+- Comprender manda sobre la precisión técnica.
+- Reglas completas: [`accesibilidad.md`](accesibilidad.md) §2.
+
+### 2.4 Privacidad por defecto
+
+- Sin registro, sin cookies, sin analítica y sin publicidad.
+- El progreso se guarda **solo en el dispositivo** y nunca sale de él.
+- Se guarda lo que se ha ganado. No se guardan fallos, tiempos, comparaciones con otras personas ni
+  perfiles que identifiquen a alguien.
+- La persona puede borrar sus datos desde los ajustes.
+
+### 2.5 Accesibilidad desde el principio
+
+- WCAG AA mínimo, AAA siempre que sea posible.
+- Las 13 reglas de interfaz son obligatorias en cualquier cambio:
+  [`accesibilidad.md`](accesibilidad.md) §4.
+
+### 2.6 Recompensas: una política común
+
+Cada app define solo qué premia y con qué hitos. La política no cambia de una app a otra.
+
+1. **Estrellas.** Se gana una al completar una actividad, baraja o ronda. Nunca se restan. El texto de
+   progreso lo calcula el motor común de estrellas.
+2. **Logros.** Son hitos calculados a partir del progreso guardado. No son una segunda moneda ni obligan
+   a hacer nada extra.
+3. **Sin presión.** Ninguna recompensa usa cronómetros, rachas de días, plazos, vidas ni pérdidas.
+4. **Sin comparación.** No hay clasificaciones ni marcadores entre personas.
+5. **Cuándo se muestran.** Un logro nuevo se anuncia una sola vez, al terminar la actividad que lo
+   consigue, con un aviso neutro de texto e icono. No hay una página para perseguirlos
+   ni aparecen en páginas informativas como "Sobre la app".
+6. **Guardado.** Solo en el dispositivo, con la fecha de la primera vez.
+7. **Motores comunes.** Estrellas y logros usan los motores compartidos de la suite; ninguna app copia
+   su lógica.
+
+### 2.7 Aprender algo que sirva
+
+- **Enseñar antes de preguntar**: primero para qué sirve y cómo se hace, después la práctica.
+- Los ejemplos salen de la vida real y usan solo lo que ya se ha enseñado.
+- Al terminar, cuando aporta, una frase dice dónde se usa lo aprendido fuera de la app.
+- El juego anima a practicar; nunca tapa ni retrasa lo que hay que entender.
+
+### 2.8 Comunicación honesta
+
+La app informa y anima. No empuja. Estos patrones están **prohibidos** en toda la suite, y la lista es
+cerrada:
+
+| Patrón | Ejemplo que no puede aparecer |
+|---|---|
+| **Escasez** | "Solo queda 1", "última oportunidad" |
+| **Falsa urgencia** | "Date prisa", una cuenta atrás |
+| **Prueba social como presión** | Clasificaciones, "otras personas ya lo han hecho" |
+| **Miedo a perderse algo** | "No pierdas tu racha", avisos de "te echamos de menos" |
+| **Engaño** | Registro forzado, casillas ya marcadas, costes ocultos, alertas falsas |
+| **Miedo a perder lo ganado** | "Tenías 5 estrellas y has perdido 2" |
+
+El tono es tranquilo y predecible.
+
+### 2.9 Autonomía
+
+- La persona usa la app sola. Si necesita que alguien se la explique, el diseño ha fallado.
+- Funciona sin cuenta, sin coste y, en las apps, sin conexión.
+- La persona decide qué hace, cuándo para y qué ayudas activa.
+
+### 2.10 Tecnología sobria
+
+- HTML, CSS y JavaScript sin frameworks, sin paso de build y sin dependencias al ejecutarse.
+- Sin llamadas a terceros mientras se usa.
+- Sin IA generativa ni chatbots en el producto: el contenido es fijo y está revisado.
+
+### 2.11 Respeto a quien la usa
+
+- El producto no dice nada sobre quién lo usa: cero menciones a la discapacidad, la terapia o los
+  menores.
+- En público se escribe "usuario/persona tipo". Reglas completas:
+  [`accesibilidad.md`](accesibilidad.md) §6 y §7.
+
+## 3. Los cuatro documentos
+
+Este documento dice **qué principios no se rompen**. El detalle está en cuatro documentos, y cada regla
+vive en uno solo:
+
+| Documento | Pregunta que responde | De quién es |
 |---|---|---|
-| `apptonomia/` | Portal de la suite y catálogo de plantillas, sin producto propio | raíz del metaproyecto (sin actividades) |
-| `calculia/` | Práctica de matemáticas y razonamiento lógico | catálogo multi-actividad |
-| `memofun/` | Entrenador de estudio/recuerdo basado en tarjetas | basado en barajas |
-| `okeymoney/` | Entrenador de finanzas personales y autonomía cotidiana | app de estado compartido único |
-| `sinonimia/` | Diccionario en lenguaje llano | single-page app |
-| `teclatlon/` | Entrenador de mecanografía táctil (solo teclado físico) | app de propósito único |
-| `routime/` | Suite de actividades de habilidades para la vida diaria | catálogo multi-actividad |
-| `ludia/` | Catálogo extensible de ocho juegos con reglas visuales, ejercicios y partidas | catálogo multi-actividad |
+| [`producto.md`](producto.md) | ¿Qué es esta app, qué ofrece y qué no hace? | De cada app |
+| [`diseno.md`](diseno.md) | ¿Cómo son sus pantallas y sus componentes? | De cada app, con un bloque común |
+| [`tecnico.md`](tecnico.md) | ¿Cómo está construida? | De cada app, con un bloque común |
+| [`accesibilidad.md`](accesibilidad.md) | ¿Para quién es y qué exige eso? | Igual en toda la suite |
 
-Cada hermano tiene su propio repo, su propio dominio, su propio
-`CLAUDE.md` y su propio árbol `doc/<lang>/`.
+Dos temas tienen documento propio y no se repiten en los anteriores: los idiomas, en
+[`i18n.md`](i18n.md), y la integración, el despliegue y la caché, en
+[`CI-CD.md`](../../CI-CD.md).
 
----
+## 4. Cuándo un cambio está bien
 
-## 2. Principios no negociables
-
-### 2.1 Lectura fácil siempre (UNE 153101)
-
-Todo el texto que ve la persona usuaria en el portal sigue la
-**UNE 153101:2018 EX** (norma española de lectura fácil) y las
-guías europeas de lectura fácil de Inclusion Europe: frases
-cortas, una idea por frase, vocabulario cotidiano, sin jerga
-clínica ni técnica. Añadir un nuevo idioma o una nueva pieza de
-copy de UI significa seguir UNE 153101 — no parafrasearla.
-
-### 2.2 WCAG AA mínimo, AAA siempre que sea posible
-
-El portal cumple WCAG 2.1 con **AA como mínimo** y adopta los
-**criterios AAA que aplican al público de la suite** siempre que
-sea factible. La conformidad AAA completa no es realista para
-una aplicación web entera; la
-[`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) §2 del
-metaproyecto enumera los criterios AAA que SÍ son aplicables y
-que la suite honra.
-
-### 2.3 Sin telemetría, sin cuentas, sin almacenamiento remoto
-
-El portal es una sola página HTML estática con un pequeño
-arranque de i18n y dos paquetes de idioma. Sin backend, sin base
-de datos, sin telemetría, sin runtime de terceros, sin cuentas,
-sin cookies, sin analítica. Todo funciona en el navegador.
-
-### 2.4 Lenguaje público: eufemismo "usuario/persona tipo"
-
-**Regla de interfaz (para agentes y personas):** la persona usuaria tiene discapacidad intelectual. Las palabras «discapacidad intelectual» y «discapacitado/a intelectual» no pueden aparecer en ningún texto que ella pueda ver u oír: interfaz, `strings.*.js`, páginas `about/` y `legal/`, ajustes, mensajes de error, títulos y metadatos visibles, texto alternativo, lectura en voz alta ni contenido de las actividades. En esas superficies se usa solo el eufemismo «usuario/persona tipo». Esta regla se cumple al crear o cambiar producto; la documentación interna sí usa «discapacidad intelectual».
-
-**Orientación del producto:** el producto se construye para personas con discapacidad intelectual. Cada decisión sobre contenido, navegación, lectura y accesibilidad se evalúa primero según si esa persona la entiende y la puede usar de forma autónoma.
-
-El objetivo real de la suite vive en la documentación interna; el
-portal usa **"usuario/persona tipo"** en cualquier copy que describa al
-público. La regla completa — incluyendo dónde se admite y dónde
-no cada término — está en
-[`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) §3.
-
-### 2.5 Cero build, cero dependencias
-
-Sin `npm install`, sin bundler, sin transpilador. El portal es
-HTML/CSS/JS plano servido como static assets de Cloudflare.
-Añadir un paso de build es una puerta de un solo sentido que
-rompe cada hermano y el portal de golpe.
-
----
-
-### 2.6 Recompensas: una política común, particularidades por app
-
-Todas las apps de la suite que premian el progreso siguen **la misma
-política general**. Cada app define solo sus particularidades: qué
-se premia y con qué hitos. La política no cambia de una app a otra.
-
-1. **Estrellas.** Se gana una estrella al completar una actividad,
-   baraja o ronda. Nunca se restan. El texto de progreso lo calcula
-   el motor común `assets/js/stars-engine.js` (plantilla, sección B.6).
-2. **Logros.** Son hitos calculados a partir del progreso guardado.
-   Cada app define su propio catálogo. Un logro no es una segunda
-   moneda ni obliga a hacer nada extra.
-3. **Sin presión.** Ninguna recompensa usa cronómetros, rachas de
-   días, plazos, vidas ni pérdidas. No existen "rachas rotas" ni
-   logros que se pierden.
-4. **Sin comparación.** No hay clasificaciones ni marcadores entre
-   personas.
-5. **Cuándo se muestran.** Un logro nuevo se anuncia una sola vez,
-   al terminar la actividad que lo consigue, con un aviso neutro
-   (texto e icono; el color nunca es la única pista, y no hay sonido
-   de error). No hay página para perseguirlos, y no aparecen en
-   páginas informativas como "Sobre la app".
-6. **Guardado.** Solo en el dispositivo (`localStorage`), con la fecha
-   de la primera vez. Recalcular el progreso no cambia esa fecha.
-7. **Motor común de logros.** `scripts/suite/achievements-engine.js`
-   (canónico en este repositorio, copia idéntica en cada app que lo
-   use). Las reglas de cada app viven en su propio catálogo.
-
-## 3. Estructura del portal
-
-### 3.1 Forma visual
-
-El portal tiene **siete tarjetas** — una por cada app de la
-suite. Cada tarjeta tiene:
-
-- El nombre a mostrar de la app (en el locale activo).
-- Una tagline de una línea (en el locale activo).
-- Un botón `Abrir` que lanza la app en su propio dominio en una
-  pestaña nueva.
-- Un `aria-label` que describe el mismo contenido para
-  lectores de pantalla.
-
-Las tarjetas se organizan en una rejilla responsiva: una
-columna en móvil, dos en tablet, tres en escritorio. No hay
-carrusel, no hay animación que se dispare automáticamente, y no
-hay copy de marketing. La tarjeta de Ludia está marcada como "Próximamente" y todavía no abre nada.
-
-### 3.2 SEO + accesibilidad
-
-El portal envía:
-
-- `<title>` + `<meta name="description">` por locale.
-- Metadatos Open Graph + Twitter Card por locale.
-- JSON-LD `ItemList` de los siete productos, en `@context:
-  ItemList` con un `ListItem` por app.
-- `<link rel="canonical">` a `https://apptonomia.uk/`.
-- `<html lang="es">` (o `en`) establecido por el bootstrap de
-  i18n en el primer paint.
-- Atkinson Hyperlegible + Nunito como únicas tipografías,
-  empaquetadas bajo `assets/fonts/` (ver
-  [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) §6).
-
-### 3.3 i18n
-
-- Dos locales: `es` (predeterminado) y `en`.
-- Detectado desde `navigator.languages` en el primer paint, con
-  un selector manual como fallback.
-- El locale activo se refleja en `<html lang>` para los lectores
-  de pantalla.
-- El copy de UI vive en `assets/js/strings.<locale>.js`; **nunca** en
-  hardcoded dentro de `index.html` o `app.js`.
-- Ver [`i18n.md`](i18n.md) para la receta para añadir un tercer
-  locale.
-
----
-
-## 4. Plumbing entre proyectos
-
-### 4.1 El script de sincronización
-
-`scripts/sync-graphify-skill.js` es la única herramienta de
-mutación entre proyectos sancionada. Copia
-`~/.claude/skills/graphify/` en el `.claude/skills/graphify/` de
-cada hermano, comparando antes el `sha256` de `SKILL.md`.
-También puede refrescar los grafos por proyecto que estén
-desactualizados y reconstruir el meta-grafo en
-`graphify-out-meta/`. Lee el comentario de cabecera para la
-superficie completa.
-
-### 4.2 El meta-grafo
-
-`graphify-out-meta/graph.json` contiene un índice cross-project
-ligero:
-
-- **Un nodo por proyecto hermano**, con el nombre a mostrar del
-  proyecto, su slug y su dominio.
-- **Aristas de similitud** (no dirigidas): parejas de hermanos
-  que comparten ≥2 nombres normalizados de comunidades entre sus
-  grafos por proyecto.
-- **Aristas de jerarquía** (dirigidas, `parent_of`):
-  `apptonomia → <hermano>`, reflejando que la raíz del
-  metaproyecto carga el plumbing entre proyectos.
-
-`graph.html` es la representación visual.
-
-### 4.3 Grafos profundos por hermano
-
-Cada hermano posee su propio grafo profundo en
-`<hermano>/graphify-out/graph.json`, construido por
-`graphify update .` dentro del repo de ese hermano. La
-[`../../CLAUDE.md`](../../CLAUDE.md) §B.5.2 del metaproyecto
-documenta cuándo consultar el grafo profundo de un hermano
-(por defecto) vs. el meta-grafo (para comparaciones
-cross-project).
-
----
-
-## 5. Despliegue
-
-El portal se despliega a **Cloudflare Workers + static assets**
-vía el conector Git de Cloudflare — automático en cada push a
-`main`. Las cabeceras HTTP de seguridad viven en `_headers`;
-los metadatos del proyecto en `wrangler.toml`. Ver
-[`../../CI-CD.md`](../../CI-CD.md) para el runbook
-completo.
-
-> Apptonomia no envía un `sw.js` (sin service worker, sin
-> instalar en pantalla de inicio). Todos los ficheros se sirven con `no-cache`, así que un
-> bundle de i18n / strings cambiado se ve en la siguiente visita; no se usan tokens `?v=`.
-
----
-
-## 6. Lo que este repo **no es**
-
-- **No es una app de tiempo de ejecución.** El portal no envía
-  actividades, envía enlaces a las apps.
-- **No es la fuente de verdad de ningún hermano.** El
-  `doc/<lang>/spec.md` de cada hermano es la fuente de verdad
-  para ese producto. Este documento es la fuente de verdad
-  solo para el portal + plumbing.
-- **No es un fork de ningún hermano.** Los hermanos pueden
-  copiar desde [`templates/`](../templates/) pero no hacen
-  `git submodule` ni enlazan con workspace a este repo.
-
----
-
-## Ver también
-
-- [`../../CLAUDE.md`](../../CLAUDE.md) — manual operativo para
-  agentes IA y humanos que trabajan en toda la suite.
-- [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) — checklist
-  de cumplimiento de la suite (UNE 153101, WCAG AAA, lenguaje
-  público, sin telemetría, ajustes / borrado de datos,
-  tipografía del portal, contrato de caché).
-- [`crear-app.md`](crear-app.md) — receta para añadir un nuevo
-  hermano, incluidas las plantillas de archivo bajo
-  [`templates/`](../templates/).
-- [`tecnico.md`](tecnico.md) — cómo funciona el plumbing del
-  metaproyecto por dentro.
-- El `doc/<lang>/spec.md` de cada hermano para las definiciones
-  de producto por proyecto.
+1. La persona puede seguir usando la app sola.
+2. Cumple [`accesibilidad.md`](accesibilidad.md): nivel AA y las 13 reglas.
+3. No añade presión, castigos ni ninguno de los patrones de §2.8.
+4. No recoge ningún dato nuevo que identifique a alguien.
+5. El texto nuevo está en todos los idiomas de la app.
+6. Lo que ya funcionaba sigue funcionando, también sin conexión donde la app lo ofrece.
+7. Cumple además lo que pide el `producto.md` de la app.
+<!-- suite:spec:end -->

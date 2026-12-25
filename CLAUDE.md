@@ -8,7 +8,7 @@ Blocks marked `fixed` have the same text in every app of the suite and are check
 Apptonomia is the metaproject root of the Miralante suite and plays two roles. It is the public landing at `https://apptonomia.uk/`, with one card per app linking to that app's own domain. It also holds the cross-project plumbing: the canonical shared code and templates, their sync scripts, the file lock and the graphify meta-graph. It ships no activities of its own.
 
 <!-- fixed: product-source -->
-The product definition is in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), the source of truth, not this file.
+The product definition is in [`doc/en/product.md`](doc/en/product.md) (mirror [`doc/es/producto.md`](doc/es/producto.md)), the source of truth, not this file.
 <!-- /fixed -->
 
 ## 2. Context
@@ -167,7 +167,7 @@ The apps carry the same list in their own §5.5. Here each bullet names the cano
 
 - **B.1 Service worker cache.** Each app's `sw.js` has a `VERSION` that must be bumped in the same change as any edit to a cached file. Contract: `CI-CD.md`, "Cache and service worker". Not applicable to the landing.
 - **B.2 Language.** Code, comments and commit messages are in English. Every visible string exists in `es` and `en`, lives in `assets/js/strings.<locale>.js` and is never hardcoded. No product change ships in one language only. Policy: [`doc/en/i18n.md`](doc/en/i18n.md); suite standard: [`doc/templates/doc/en/i18n-standard.md`](doc/templates/doc/en/i18n-standard.md).
-- **B.3 Accessibility and wording.** Easy-read (UNE 153101); WCAG AA, with AAA where feasible. Public-facing wording is "usuario/persona tipo". Canon: [`doc/en/guia-de-cumplimiento.md`](doc/en/guia-de-cumplimiento.md) §1, §2 and §3.
+- **B.3 Accessibility and wording.** Easy-read (UNE 153101); WCAG AA, with AAA where feasible. Public-facing wording is "usuario/persona tipo". Canon: [`doc/en/accessibility.md`](doc/en/accessibility.md), copied whole into every app.
 - **B.4 graphify.** A question about one app goes to `node scripts/sync-graphify-skill.js ask --refresh-if-stale <slug> "<question>"`. A comparison between apps goes to the meta-graph, `graphify-out-meta/graph.json`, which has one node per project and says nothing about an app's inside. `graphify path` needs two labels: run it from inside the app. Commands and refresh flags: [`doc/en/technical.md`](doc/en/technical.md) §3.
 - **B.5 GEO, AEO and LLMO.** Dublin Core meta tags, FAQPage JSON-LD and `llms.txt`, built from `app.config.json` by `scripts/build/build-head.js` and `scripts/build/build-llms-txt.js`, with the AI-crawler allowlist in `robots.txt`. `scripts/checks/check.js` enforces them. Canon: [`doc/en/guia-de-cumplimiento.md`](doc/en/guia-de-cumplimiento.md) §7.
 - **B.6 Stars.** The landing shows none. The apps use the shared engine, `scripts/suite/stars-engine.js`. Canon: [`doc/en/spec.md`](doc/en/spec.md) §2.6 (policy) and [`doc/en/shared-blocks.md`](doc/en/shared-blocks.md) (engine).
@@ -256,10 +256,13 @@ In this file, §A.1.1 is §2.3 and §A.1.2 is §7.
 
 | Topic | Canonical source |
 |---|---|
-| Landing: product, structure, rewards policy | [`doc/en/spec.md`](doc/en/spec.md) ↔ [`doc/es/spec.md`](doc/es/spec.md) |
+| General principles of the suite, and the map to the four documents below | [`doc/en/spec.md`](doc/en/spec.md) ↔ [`doc/es/spec.md`](doc/es/spec.md) |
+| Product: what this app is and its own rules | [`doc/en/product.md`](doc/en/product.md) ↔ [`doc/es/producto.md`](doc/es/producto.md) |
+| Design and interface | [`doc/en/design.md`](doc/en/design.md) ↔ [`doc/es/diseno.md`](doc/es/diseno.md) |
+| Accessibility and the user (original of the shared file) | [`doc/en/accessibility.md`](doc/en/accessibility.md) ↔ [`doc/es/accesibilidad.md`](doc/es/accesibilidad.md) |
 | Each app's product, architecture, catalogue and rules | that app's own `CLAUDE.md` (§2.2) |
 | Architecture, plumbing, graphify, lock, tests | [`doc/en/technical.md`](doc/en/technical.md) ↔ [`doc/es/tecnico.md`](doc/es/tecnico.md) |
-| Suite compliance: easy-read, WCAG, wording, settings and reset, landing typography, GEO/AEO/LLMO | [`doc/en/guia-de-cumplimiento.md`](doc/en/guia-de-cumplimiento.md) ↔ [`doc/es/guia-de-cumplimiento.md`](doc/es/guia-de-cumplimiento.md) |
+| Suite compliance: settings and reset, landing typography, GEO/AEO/LLMO | [`doc/en/guia-de-cumplimiento.md`](doc/en/guia-de-cumplimiento.md) ↔ [`doc/es/guia-de-cumplimiento.md`](doc/es/guia-de-cumplimiento.md) |
 | Shared blocks and engines copied into the apps | [`doc/en/shared-blocks.md`](doc/en/shared-blocks.md) ↔ [`doc/es/bloques-compartidos.md`](doc/es/bloques-compartidos.md) |
 | Suite i18n standard | [`doc/templates/doc/en/i18n-standard.md`](doc/templates/doc/en/i18n-standard.md) ↔ [`doc/templates/doc/es/i18n-standard.md`](doc/templates/doc/es/i18n-standard.md) |
 | Internationalization of the landing | [`doc/en/i18n.md`](doc/en/i18n.md) ↔ [`doc/es/i18n.md`](doc/es/i18n.md) |

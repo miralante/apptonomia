@@ -24,7 +24,7 @@ const REVIEWED = [
 ];
 // The originals that apptonomia keeps outside its two canon folders.
 const CANON_DOCS = [
-  'CI-CD.md', 'doc/en/roles.md', 'doc/es/roles.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md',
+  'CI-CD.md', 'doc/en/roles.md', 'doc/es/roles.md', 'doc/en/accessibility.md', 'doc/es/accesibilidad.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md',
   'AGENTS.md', 'agent.md',
 ];
 // Every file of these folders is an original (or the scaffold of a new app), so all of them are locked.
@@ -96,6 +96,8 @@ function blocksOf(app) {
   for (const t of require('./sync-suite-chrome.js').TARGETS) {
     if (t.app === app) blocks.push([t.css, 'suite-chrome', 'scripts/suite/suite-chrome.css']);
   }
+  const docs = require('./sync-doc-blocks.js');
+  if (docs.APPS.includes(app)) for (const doc of docs.DOCS) blocks.push([doc.file, doc.name, doc.original]);
   return blocks;
 }
 

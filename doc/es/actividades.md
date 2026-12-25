@@ -31,8 +31,8 @@ pestaña nueva en su propio dominio. La tarjeta de Ludia está marcada como "Pr�
 | **Teclatlon** | <https://teclatlon.apptonomia.uk> | Mecanografía táctil con el teclado físico del ordenador. |
 | **Ludia** | <https://ludia.apptonomia.uk> | Juegos adaptados: aprende, practica y juega a tu ritmo. |
 
-La forma de cada tarjeta está documentada en [`spec.md`](spec.md)
-§3.1. Añadir una octava tarjeta significa seguir la receta en
+La forma de cada tarjeta está documentada en [`producto.md`](producto.md)
+§2.1. Añadir una octava tarjeta significa seguir la receta en
 [`crear-app.md`](crear-app.md) §8.
 
 ### 1.1 Qué contiene cada tarjeta

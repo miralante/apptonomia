@@ -29,120 +29,22 @@ authoritative pointer.
 
 ## 1. Easy-read always (UNE 153101)
 
-All user-facing copy (UI strings, instructions, examples, error
-messages, onboarding flows, settings copy) follows
-**UNE 153101:2018 EX** (Spanish easy-read standard) and Inclusion
-Europe's European easy-read guidelines. Operative rules:
-
-- **One idea per sentence.** If you find yourself writing a
-  semicolon or a long subordinate clause, split the sentence.
-- **Everyday vocabulary.** No clinical, technical, regulatory or
-  jargon terms in the UI. If a word has a simpler synonym, use it.
-  (When the user-facing copy is *content* — e.g. a Sinonimia
-  dictionary entry about a real bureaucratic term — that is
-  content, not labelling; the rule below about clinical terms
-  doesn't apply.)
-- **Short sentences.** A soft ceiling of ~15 words per sentence is a
-  good default; below 12 is better.
-- **Active voice.** "The app shows a celebration" beats "A
-  celebration is shown".
-- **Direct address.** Talk to the user ("you can tap…"), not at
-  them ("the user may tap…").
-- **No acronyms or initialisms** unless the user has seen them
-  expanded before in the same screen.
-- **No sarcasm, irony, wordplay or double meanings.** They break
-  literal comprehension and Easy Read.
-
-Each sibling's `doc/<lang>/spec.md` §3 cites this standard and may
-add project-specific easy-read rules on top.
+The full rule is in [`accessibility.md`](accessibility.md) §2, which is the same file in every app.
+What a dictionary, a deck or other content adds to that rule is in its app's `product.md`.
 
 ---
 
 ## 2. WCAG AA minimum, AAA whenever possible
 
-The whole suite conforms to WCAG 2.1 at **AA minimum** and adopts
-the **AAA criteria that apply to the suite's audience** whenever
-feasible. Full AAA conformance is not realistic for a whole web
-application (the W3C itself states AAA is meant for specific
-contexts); the rule below lists the AAA criteria that ARE
-applicable and that this suite honours.
-
-### 2.1 Adopted AAA criteria
-
-- **1.4.6 Contrast (Enhanced)** — text contrast ≥ 7:1 (large text
-  ≥ 4.5:1). WCAG AA (4.5:1) is the legal floor; AAA is the design
-  target. Verified pairs in Okeymoney:
-  `#F2F4F8` on `#161A21` = 14.6:1, `#B7BDC9` on `#161A21` = 8.4:1.
-  The other siblings aim at the same ratio when their token palette
-  is next touched.
-- **3.1.5 Reading Level** — when content is for the general public
-  it does not require advanced reading ability. Already covered by
-  UNE 153101 (§1) and Inclusion Europe's easy-read guidelines.
-- **1.4.1 Use of Color** — color is never the only channel. Every
-  feedback state (success / hint / error / lock) also uses shape,
-  icon, text or sound. `App.feedback.success()`,
-  `App.feedback.encourage()` and `App.feedback.lockUntilAck()` in
-  the shared core encode this; siblings should reuse them, not
-  reinvent their own feedback channels.
-
-### 2.2 Per-project wording
-
-Every sibling's `doc/<lang>/spec.md` §3.5/§5/§6 references this
-baseline using the literal phrase **"WCAG AA minimum, AAA
-whenever possible"**. Mirroring that phrase in every sibling's
-`spec.md` is what lets the rule survive a single project's docs
-going out of sync.
+The level, the adopted AAA criteria and the reference contrast pairs are in
+[`accessibility.md`](accessibility.md) §3. Other documents link to them and do not repeat them.
 
 ---
 
 ## 3. Public-facing wording: "usuario/persona tipo" euphemism
 
-The suite ships products whose real objective is
-occupational-therapy support for people with intellectual disability,
-but **that framing is not used in public surfaces** — only in
-internal documentation.
-
-### 3.1 Where each term is allowed
-
-- **"Discapacidad intelectual" / "intellectual disability"** is
-  the canonical term and **may only appear in internal
-  documentation** (`CLAUDE.md`, `doc/<lang>/spec.md`,
-  `technical.md` / `tecnico.md`, `roles.md`, `CONTRIBUTING.md`,
-  `CONTRIBUTING.es.md`, the `_test_*.js` and other tooling files in
-  `scripts/`). It is explicitly **forbidden** in public-facing
-  surfaces, the metaproject landing, READMEs that anyone can read
-  without authentication, public talks, social media copy, press
-  notes, and marketing material.
-- **"Usuario/persona tipo"** (plural "usuarios/personas tipo") is the accepted
-  euphemism for the audience in public-facing surfaces. It is used
-  as a generic profile marker, not as a label for any real person.
-  - Applies to `README.md` / `README.es.md`, the public landing
-    (`apptonomia.uk/`), public talks, social media copy, press
-    notes, marketing material, and any contributor-facing document
-    that also doubles as a public description of the project (e.g.
-    `CONTRIBUTING.md`).
-  - Does **not** apply to the UI of the apps themselves: each
-    project's own "Mandatory rule: zero mentions in the
-    user-facing product" (see every sibling's `spec.md` §4)
-    continues to forbid **any** mention, including "usuario/a
-    tipo", in `index.html`, `app.js`, `strings.<locale>.js`,
-    `assets/js/i18n.js`, `about/privacidad.html` and any other
-    user-facing surface. The euphemism is for the outside world,
-    not for what the visitor reads on the site.
-  - Does **not** apply to project content that names a clinical
-    concept by its real-world name (e.g. a Sinonimia dictionary
-    entry about a disability certificate in `sinonimia/assets/js/data.es.js`,
-    or a Routime activity case study about a real bureaucratic
-    procedure): that is content, not labelling of an audience.
-
-### 3.2 Rationale
-
-Presenting the project's real objective in maintainer docs is
-useful and necessary for whoever maintains and contributes to the
-suite. Presenting it in marketing or landing surfaces is neither
-necessary nor respectful of the audience — "usuario/persona tipo" lets
-public material describe what the apps are for (who the typical
-profile is) without publicly naming a clinical group.
+What is written inside the app, in public and in internal documentation is in
+[`accessibility.md`](accessibility.md) §6 (zero mentions in the product) and §7 (how the person is named).
 
 ---
 
@@ -566,7 +468,7 @@ copy-paste file scaffolds.
 | `assets/fonts/*.woff2` | yes | Atkinson Hyperlegible + Nunito, self-hosted. |
 | `scripts/checks/check.js` | yes | Plain-Node structural lint + i18n parity check. |
 | `scripts/checks/check-version-bump.js` | yes (if PWA) | CI gate for `sw.js` cache bump. |
-| `doc/<lang>/{index,spec,roles,team,i18n,technical,quick-guide,readme}.md` | yes | Bilingual docs. |
+| `doc/<lang>/{index,spec,product,design,accessibility,technical,i18n,roles,team,quick-guide,readme}.md` | yes | Bilingual docs. |
 | `doc/<lang>/activities.md` | yes (if catalogue > 1) | Activity catalogue. |
 | `doc/<lang>/creating-elements-guide.md` | yes (if catalogue > 1) | Didactic + gamification + neuromarketing recipes for the audience. |
 | `.claude/skills/graphify/` | yes | Per-project knowledge-graph source (synced from `~/.claude/skills/graphify/`). |
@@ -653,10 +555,10 @@ points at the doc that explains the rule.
 
 | # | Self-check | Where to look |
 |---|---|---|
-| 1 | I have not added any clinical term (e.g. "discapacidad intelectual") to a public surface (README, landing, talks, social copy). | §3 above |
-| 2 | I have not added the term "usuario/persona tipo" to the user-facing UI of any app. | §3 above + each `spec.md` §4 |
-| 3 | Every UI string I touched exists in **both** `strings.es.js` and `strings.en.js`. | each `spec.md` + `scripts/checks/check.js` (es/en parity gate) |
-| 4 | My UI copy follows UNE 153101 (short sentences, one idea per screen, everyday vocabulary). | §1 above + each `spec.md` §3 |
+| 1 | I have not added any clinical term (e.g. "discapacidad intelectual") to a public surface (README, landing, talks, social copy). | `accessibility.md` §7 |
+| 2 | I have not added the term "usuario/persona tipo" to the user-facing UI of any app. | `accessibility.md` §6 |
+| 3 | Every UI string I touched exists in **both** `strings.es.js` and `strings.en.js`. | `i18n.md` + `scripts/checks/check.js` (es/en parity gate) |
+| 4 | My UI copy follows UNE 153101 (short sentences, one idea per screen, everyday vocabulary). | `accessibility.md` §2 |
 | 5 | I have not added any third-party runtime call (`fetch` to an external API, Google Fonts, an analytics beacon). | §4 above |
 | 6 | If I changed a file listed in the sibling's `sw.js` `ARCHIVOS`, I bumped `VERSION` in the same commit. | §8 above + `scripts/checks/check-version-bump.js` |
 | 7 | I have not bundled a `localStorage.clear()` call anywhere; any wipe I added is scoped to the sibling's own prefix. | §5 above |

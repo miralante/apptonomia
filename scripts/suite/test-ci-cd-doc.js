@@ -167,6 +167,8 @@ function makeSibling(t) {
   write(path.join(canon, 'CI-CD.md'), CANON_TEXT);
   write(path.join(canon, 'doc', 'en', 'roles.md'), ROLES);
   write(path.join(canon, 'doc', 'es', 'roles.md'), ROLES);
+  write(path.join(canon, 'doc', 'en', 'accessibility.md'), ROLES);
+  write(path.join(canon, 'doc', 'es', 'accesibilidad.md'), ROLES);
   write(path.join(canon, 'CODE_OF_CONDUCT.md'), COC_EN);
   write(path.join(canon, 'CODE_OF_CONDUCT.es.md'), COC_ES);
   for (const rel of ['AGENTS.md', 'agent.md']) write(path.join(canon, rel), POINTER);
@@ -183,6 +185,8 @@ function makeSibling(t) {
   write(path.join(app, 'CI-CD.md'), CANON_TEXT);
   write(path.join(app, 'doc', 'en', 'roles.md'), ROLES);
   write(path.join(app, 'doc', 'es', 'roles.md'), ROLES);
+  write(path.join(app, 'doc', 'en', 'accessibility.md'), ROLES);
+  write(path.join(app, 'doc', 'es', 'accesibilidad.md'), ROLES);
   fs.mkdirSync(path.join(app, 'scripts', 'checks'), { recursive: true });
   fs.copyFileSync(path.join(HERE, 'check-suite-docs.js'), path.join(app, 'scripts', 'checks', 'check-suite-docs.js'));
   return { app, check: path.join(app, 'scripts', 'checks', 'check-suite-docs.js') };
@@ -216,6 +220,8 @@ function makeLone(t) {
   write(path.join(app, 'CI-CD.md'), CANON_TEXT);
   write(path.join(app, 'doc', 'en', 'roles.md'), ROLES);
   write(path.join(app, 'doc', 'es', 'roles.md'), ROLES);
+  write(path.join(app, 'doc', 'en', 'accessibility.md'), ROLES);
+  write(path.join(app, 'doc', 'es', 'accesibilidad.md'), ROLES);
   fs.mkdirSync(path.join(app, 'scripts', 'checks'), { recursive: true });
   fs.copyFileSync(path.join(HERE, 'check-suite-docs.js'), path.join(app, 'scripts', 'checks', 'check-suite-docs.js'));
   return { app, check: path.join(app, 'scripts', 'checks', 'check-suite-docs.js') };

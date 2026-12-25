@@ -132,7 +132,7 @@ language requires **no changes** to the bootstrap or `script.js`.
 
 ### Accessibility fix
 
-Read [`spec.md`](spec.md) (or `doc/en/spec.md`) §3 first — the
+Read [`doc/en/spec.md`](doc/en/spec.md) §2 and [`doc/en/accessibility.md`](doc/en/accessibility.md) §4 first — the
 non-negotiable product constraints are buttons ≥ 64×64 px, WCAG AA
 contrast, easy-read copy, and no-pressure feedback. Anything that
 breaks them will be rejected.

@@ -1,250 +1,135 @@
-# SPEC — Apptonomia (metaproject + landing portal)
+# Spec — Apptonomia
 
+> The general principles and the map of the documentation. The block between markers is the same in the
+> whole suite; only §1 belongs to this app.
+>
 > 🌐 **Other language:** [Español](../es/spec.md)
 
-This document is the **product definition** for the Apptonomia
-metaproject: what the landing ships, what the cross-project
-plumbing does, and the non-negotiable principles both have to
-follow. For per-sibling product definitions, read each sibling's
-own `doc/<lang>/spec.md`.
+## 1. What Apptonomia is
 
----
+The root of the Miralante suite. It hosts the **public portal**, with one card per app, and the **shared code, templates and
+tools** that the seven apps use. It has no activities of its own.
 
-## 1. What is Apptonomia?
+The full definition is in [`product.md`](product.md).
 
-Apptonomia is the **metaproject root** of the Miralante suite. It
-hosts two things in one repo:
+<!-- suite:spec:begin -->
+## 2. General principles
 
-1. **The public landing** at `https://apptonomia.uk/` — one card per
-   sibling app, linking out to that sibling's own domain. SEO
-   metadata, Open Graph, JSON-LD `ItemList`, multilingual copy
-   (`assets/js/strings.es.js`, `assets/js/strings.en.js`) and the HTTP security
-   headers live alongside the cross-project plumbing.
-2. **The cross-project plumbing** — the meta-graph at
-   `graphify-out-meta/`, the sync script
-   (`scripts/sync-graphify-skill.js`), this `CLAUDE.md` operational
-   handbook, and the `docs/` tree that defines the suite-wide
-   policies every sibling has to honour.
+They hold for every app of the Miralante suite. If a task clashes with a principle, the principle wins.
+What belongs to one app is decided in its `product.md`, never against this list.
 
-It does not ship a product of its own — its scope is the suite as
-a whole.
+### 2.1 Mistakes never punish
 
-### 1.1 The seven siblings and the root
+- A mistake takes away no stars, no progress and nothing else the person has earned.
+- The response to a mistake is encouragement and a hint, never a telling-off or a mark.
+- The person can try again without limit.
 
-| Project | What it ships | Shape |
+### 2.2 No pressure
+
+- There are no timers, countdowns or time limits.
+- How long the person takes is not measured or shown. They set the pace.
+- They can leave at any moment without losing what they have done.
+
+### 2.3 Easy read always
+
+- Short sentences, one idea per sentence and everyday words, following UNE 153101:2018 EX.
+- Understanding comes before technical precision.
+- Full rules: [`accessibility.md`](accessibility.md) §2.
+
+### 2.4 Privacy by default
+
+- No sign-up, no cookies, no analytics and no advertising.
+- Progress is saved **only on the device** and never leaves it.
+- What has been earned is saved. Mistakes, times, comparisons with other people and profiles that
+  identify someone are not.
+- The person can delete their data from the settings.
+
+### 2.5 Accessibility from the start
+
+- WCAG AA minimum, AAA whenever possible.
+- The 13 interface rules are mandatory in any change: [`accessibility.md`](accessibility.md) §4.
+
+### 2.6 Rewards: one common policy
+
+Each app defines only what it rewards and with which milestones. The policy does not change from one app
+to another.
+
+1. **Stars.** One is earned on completing an activity, deck or round. They are never subtracted. The
+   shared stars engine works out the progress text.
+2. **Achievements.** They are milestones worked out from the saved progress. They are not a second
+   currency and do not force anyone to do anything extra.
+3. **No pressure.** No reward uses timers, day streaks, deadlines, lives or losses.
+4. **No comparison.** There are no leaderboards or scores between people.
+5. **When they show.** A new achievement is announced once, at the end of the activity that earns it,
+   with a neutral notice made of text and an icon. There is no page for chasing
+   them, and they do not appear on information pages such as "About the app".
+6. **Storage.** Only on the device, with the date of the first time.
+7. **Shared engines.** Stars and achievements use the shared engines of the suite; no app copies their
+   logic.
+
+### 2.7 Learning something useful
+
+- **Teach before asking**: first what it is for and how it is done, then the practice.
+- Examples come from real life and use only what has already been taught.
+- At the end, when it helps, one sentence says where the learning is used outside the app.
+- The game encourages practice; it never hides or delays what has to be understood.
+
+### 2.8 Honest communication
+
+The app informs and encourages. It does not push. These patterns are **forbidden** in the whole suite,
+and the list is closed:
+
+| Pattern | An example that cannot appear |
+|---|---|
+| **Scarcity** | "Only 1 left", "last chance" |
+| **False urgency** | "Hurry up", a countdown |
+| **Social proof as pressure** | Leaderboards, "other people have already done it" |
+| **Fear of missing out** | "Don't lose your streak", "we miss you" notices |
+| **Deception** | Forced sign-up, pre-ticked boxes, hidden costs, false alerts |
+| **Fear of losing what was earned** | "You had 5 stars and lost 2" |
+
+The tone is calm and predictable.
+
+### 2.9 Autonomy
+
+- The person uses the app on their own. If someone has to explain it, the design has failed.
+- It works without an account, without cost and, in the apps, without a connection.
+- The person decides what to do, when to stop and which aids to turn on.
+
+### 2.10 Sober technology
+
+- HTML, CSS and JavaScript with no frameworks, no build step and no dependencies at run time.
+- No calls to third parties while it is being used.
+- No generative AI or chatbots in the product: the content is fixed and reviewed.
+
+### 2.11 Respect for the person who uses it
+
+- The product says nothing about who uses it: zero mentions of disability, therapy or minors.
+- In public, "usuario/persona tipo" is written. Full rules:
+  [`accessibility.md`](accessibility.md) §6 and §7.
+
+## 3. The four documents
+
+This document says **which principles are not broken**. The detail is in four documents, and each rule
+lives in only one of them:
+
+| Document | The question it answers | Who owns it |
 |---|---|---|
-| `apptonomia/` | Home of the suite: public landing and template catalogue, no product of its own | metaproject root (no activities) |
-| `calculia/` | Math & logical-reasoning practice | multi-activity catalogue |
-| `memofun/` | Card-based study/recall trainer | deck-driven |
-| `okeymoney/` | Personal-finance & everyday-autonomy trainer | shared-state app |
-| `sinonimia/` | Plain-language dictionary | single-page app |
-| `teclatlon/` | Touch-typing trainer (physical keyboard only) | single-purpose app |
-| `routime/` | Life-skills & routines activity suite | multi-activity catalogue |
-| `ludia/` | Extensible catalogue of eight games with rules, exercises and matches | multi-activity catalogue |
+| [`product.md`](product.md) | What is this app, what does it offer and what does it not do? | Each app |
+| [`design.md`](design.md) | What are its screens and components like? | Each app, with a common block |
+| [`technical.md`](technical.md) | How is it built? | Each app, with a common block |
+| [`accessibility.md`](accessibility.md) | Who is it for, and what does that demand? | The same in the whole suite |
 
-Each sibling has its own repo, its own domain, its own
-`CLAUDE.md` and its own `doc/<lang>/` tree.
+Two subjects have their own document and are not repeated in the ones above: languages, in
+[`i18n.md`](i18n.md), and integration, deployment and cache, in [`CI-CD.md`](../../CI-CD.md).
 
----
+## 4. When a change is right
 
-## 2. Non-negotiable principles
-
-### 2.1 Easy-read always (UNE 153101)
-
-All user-facing copy on the landing follows
-**UNE 153101:2018 EX** (Spanish easy-read standard) and Inclusion
-Europe's European easy-read guidelines: short sentences, one idea
-per sentence, everyday vocabulary, no clinical or technical jargon.
-Adding a new language or a new piece of UI copy means following
-UNE 153101 — not paraphrasing it.
-
-### 2.2 WCAG AA minimum, AAA whenever possible
-
-The landing conforms to WCAG 2.1 at **AA minimum** and adopts the
-**AAA criteria that apply to the suite's audience** whenever
-feasible. Full conformance at AAA is not realistic for a whole web
-application; the metaproject's
-[`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) §2 lists the
-AAA criteria that ARE applicable and that the suite honours.
-
-### 2.3 No telemetry, no accounts, no remote storage
-
-The landing is one static HTML page with a tiny i18n bootstrap and
-two language bundles. No backend, no database, no telemetry, no
-third-party runtime, no accounts, no cookies, no analytics.
-Everything runs in the browser.
-
-### 2.4 Public-facing wording: "usuario/persona tipo" euphemism
-
-**Interface rule (for agents and people):** the end user has an intellectual disability. The words "discapacidad intelectual" and "intellectual disability" must not appear in any text the user can see or hear: UI, `strings.*.js`, `about/` and `legal/` pages, settings, error messages, visible titles and metadata, alt text, text-to-speech and activity content. Those surfaces use only the euphemism "usuario/persona tipo". Apply this whenever product is created or changed; internal documentation uses the real term.
-
-**Product orientation:** the product is built for people with intellectual disability. Every decision on content, navigation, reading and accessibility is first judged by whether that person can understand and use it autonomously.
-
-The suite's real objective lives in internal documentation; the
-landing uses **"usuario/persona tipo"** in any copy that describes the
-audience. The full rule — including where each term is and is not
-allowed — is in
-[`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) §3.
-
-### 2.5 Zero build, zero dependencies
-
-No `npm install`, no bundler, no transpiler. The landing is plain
-HTML/CSS/JS served as Cloudflare static assets. Adding a build
-step is a one-way door that breaks every sibling and the landing
-in one go.
-
----
-
-### 2.6 Rewards: one common policy, per-app particularities
-
-Every suite app that rewards progress follows **the same general
-policy**. Each app defines only its own particularities: what is
-rewarded and with which milestones. The policy does not change from
-one app to another.
-
-1. **Stars.** A star is earned for completing an activity, deck or
-   round. Stars are never subtracted. The progress text is computed by
-   the shared engine `assets/js/stars-engine.js` (template, section B.6).
-2. **Achievements.** Milestones computed from saved progress. Each app
-   defines its own catalogue. An achievement is not a second currency
-   and does not require any extra work.
-3. **No pressure.** No reward uses timers, day streaks, deadlines,
-   lives or losses. There are no "broken streaks" and no achievements
-   that can be lost.
-4. **No comparison.** No rankings or scoreboards between people.
-5. **When they are shown.** A new achievement is announced once, when
-   the activity that earns it is finished, with a neutral notice (text
-   and icon; colour is never the only clue, and there is no error
-   sound). There is no page to chase them, and they do not appear on
-   informational pages such as "About the app".
-6. **Storage.** Only on the device (`localStorage`), keeping the date
-   of the first time. Recalculating progress does not change that date.
-7. **Shared achievements engine.** `scripts/suite/achievements-engine.js`
-   (canonical in this repository, identical copy in each app that uses
-   it). Each app's rules live in its own catalogue.
-
-## 3. Landing structure
-
-### 3.1 Visual shape
-
-The landing has **seven cards** — one per app of the suite. Each
-card has:
-
-- The app's display name (in the active locale).
-- A one-line tagline (in the active locale).
-- An `Open` button that launches the app on its own domain in a new
-  tab.
-- An `aria-label` that describes the same content for screen
-  readers.
-
-Cards are arranged in a responsive grid: one column on phones,
-two on tablets, three on desktops. There is no carousel, no
-animation that fires automatically, and no marketing copy. The Ludia card is marked "Coming soon" and does not open anything yet.
-
-### 3.2 SEO + accessibility
-
-The landing ships:
-
-- `<title>` + `<meta name="description">` per locale.
-- Open Graph + Twitter Card metadata per locale.
-- JSON-LD `ItemList` of the seven products, in `@context:
-  ItemList` with one `ListItem` per app.
-- Canonical `<link rel="canonical">` to `https://apptonomia.uk/`.
-- `<html lang="es">` (or `en`) set by the i18n bootstrap on first
-  paint.
-- Atkinson Hyperlegible + Nunito as the only typefaces, bundled
-  under `assets/fonts/` (see
-  [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) §6).
-
-### 3.3 i18n
-
-- Two locales: `es` (default) and `en`.
-- Detected from `navigator.languages` on first paint, with a manual
-  selector as fallback.
-- The active locale is mirrored into `<html lang>` for screen
-  readers.
-- UI copy lives in `assets/js/strings.<locale>.js`; **never** hardcoded in
-  `index.html` or `app.js`.
-- See [`i18n.md`](i18n.md) for the recipe to add a third locale.
-
----
-
-## 4. Cross-project plumbing
-
-### 4.1 The sync script
-
-`scripts/sync-graphify-skill.js` is the only sanctioned
-cross-project mutation tool. It copies `~/.claude/skills/graphify/`
-into each sibling's `.claude/skills/graphify/`, sha256-comparing
-`SKILL.md` first. It can also refresh stale per-project graphs
-and rebuild the meta-graph at `graphify-out-meta/`. Read its
-header comment for the full surface.
-
-### 4.2 The meta-graph
-
-`graphify-out-meta/graph.json` holds a thin cross-project index:
-
-- **One node per sibling project**, with the project's display
-  name, slug and domain.
-- **Similarity edges** (undirected): pairs of siblings that share
-  ≥2 normalised community names across their per-project graphs.
-- **Hierarchy edges** (directed, `parent_of`): `apptonomia →
-  <sibling>`, reflecting that the metaproject root carries the
-  cross-project plumbing.
-
-`graph.html` is the visual rendering.
-
-### 4.3 Per-sibling deep graphs
-
-Each sibling owns its own deep graph at
-`<sibling>/graphify-out/graph.json`, built by `graphify update .`
-inside that sibling's repo. The metaproject's
-[`../../CLAUDE.md`](../../CLAUDE.md) §B.5.2 documents when to query
-a sibling's deep graph (default) vs. the meta-graph (for
-cross-project comparison).
-
----
-
-## 5. Deployment
-
-The landing deploys to **Cloudflare Workers + static assets** via
-the Cloudflare Git connector — automatic on every push to `main`.
-HTTP security headers live in `_headers`; project metadata in
-`wrangler.toml`. See [`../../CI-CD.md`](../../CI-CD.md)
-for the full runbook.
-
-> Apptonomia does not ship a `sw.js` (no service worker, no
-> install-to-home-screen). Every file is served `no-cache`, so a changed i18n /
-> strings bundle is picked up on the next visit; no `?v=` tokens are used.
-
----
-
-## 6. What this repo is **not**
-
-- **Not a runtime app.** The landing doesn't ship activities, it
-  ships links to the apps.
-- **Not the source of truth for any sibling.** Each sibling's
-  `doc/<lang>/spec.md` is the source of truth for that sibling's
-  product. This document is the source of truth for the landing
-  + plumbing only.
-- **Not a fork of any sibling.** Siblings may copy from
-  [`templates/`](../templates/) but they don't `git submodule` or
-  workspace-link to this repo.
-
----
-
-## See also
-
-- [`../../CLAUDE.md`](../../CLAUDE.md) — operational handbook for
-  AI agents and humans working across the suite.
-- [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) — suite
-  compliance checklist (UNE 153101, WCAG AAA, public-facing
-  wording, no telemetry, settings / data-reset, landing
-  typography, cache contract).
-- [`crear-app.md`](crear-app.md) — recipe for adding a new
-  sibling, including the file templates under
-  [`templates/`](../templates/).
-- [`technical.md`](technical.md) — how the metaproject plumbing
-  works under the hood.
-- Each sibling's `doc/<lang>/spec.md` for per-sibling product
-  definitions.
+1. The person can still use the app on their own.
+2. It meets [`accessibility.md`](accessibility.md): level AA and the 13 rules.
+3. It adds no pressure, no punishment and none of the patterns in §2.8.
+4. It collects no new data that identifies someone.
+5. The new text is in every language of the app.
+6. What already worked still works, offline too where the app offers it.
+7. It also meets what the app's `product.md` asks for.
+<!-- suite:spec:end -->

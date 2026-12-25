@@ -33,7 +33,7 @@ device.
 
 ## 📖 About
 
-<!-- Guidance: one paragraph (3–5 sentences): the purpose in plain language, the shape of the app, and the non-negotiable principles. doc/en/spec.md is the source of truth. -->
+<!-- Guidance: one paragraph (3–5 sentences): the purpose in plain language, the shape of the app, and the non-negotiable principles. doc/en/product.md is the source of truth. -->
 {{ABOUT_TEXT}} {{DISPLAY_EN}} is part of the **Miralante** suite; see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite) below.
 
 ---

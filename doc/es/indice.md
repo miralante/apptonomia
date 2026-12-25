@@ -26,6 +26,9 @@ doc/
 │   ├── index.md               ← (espejo en inglés)
 │   ├── README.md
 │   ├── spec.md
+│   ├── product.md
+│   ├── design.md
+│   ├── accessibility.md
 │   ├── roles.md
 │   ├── team.md
 │   ├── technical.md
@@ -40,6 +43,9 @@ doc/
     ├── indice.md              ← Este archivo (punto de entrada, ES)
     ├── readme.md
     ├── spec.md
+    ├── producto.md
+    ├── diseno.md
+    ├── accesibilidad.md
     ├── roles.md
     ├── equipo.md
     ├── tecnico.md
@@ -90,9 +96,12 @@ Cómo contribuir y otros documentos de la raíz del repositorio
 
 | Si quieres… | Empieza por |
 |---|---|
-| 👤 Persona usuaria o familiar (qué es la página, cómo se usa) | [`README.md`](README.md) |
+| 👤 Persona usuaria o familiar (qué es la página, cómo se usa) | [`readme.md`](readme.md) |
 | Entender el metaproyecto, el plumbing entre proyectos y el flujo de los agentes | [`../../CLAUDE.md`](../../CLAUDE.md) |
-| Entender qué envía Apptonomia (portal + plumbing) | [`spec.md`](spec.md) |
+| Conocer los principios generales de la suite | [`spec.md`](spec.md) |
+| Entender qué es Apptonomia y para quién es | [`producto.md`](producto.md) |
+| Ver el diseño y la interfaz | [`diseno.md`](diseno.md) |
+| Conocer las reglas de accesibilidad y a la persona usuaria | [`accesibilidad.md`](accesibilidad.md) |
 | Conocer los tres roles del proyecto | [`roles.md`](roles.md) |
 | Ayudar a una persona usuaria / terapeuta a usar una app de la suite | [`equipo.md`](equipo.md) |
 | Entender la arquitectura, los scripts y el despliegue del metaproyecto | [`tecnico.md`](tecnico.md) |

@@ -8,6 +8,7 @@
 //   recall-card.js  -> memofun assets/js/recall-card.js, the template assets/js/recall-card.js
 //   check-suite-css.js -> scripts/checks/check-suite-css.js of every suite app
 //   doc/<lang>/roles.md -> doc/<lang>/roles.md of every sibling (canon: apptonomia/doc/<lang>/roles.md)
+//   doc/en/accessibility.md, doc/es/accesibilidad.md -> the same path of every sibling and of the template
 //
 // An entry with `from` takes its canonical file from apptonomia's own tree (relative to its root),
 // not from scripts/suite/.
@@ -318,6 +319,33 @@ const FILES = [
       { app: 'routime', dest: 'doc/es/roles.md' },
       { app: 'sinonimia', dest: 'doc/es/roles.md' },
       { app: 'teclatlon', dest: 'doc/es/roles.md' }
+    ]
+  },
+  // Accessibility and the user: one document for the whole suite. Same rules as roles.md; a new app gets it from the template.
+  {
+    from: 'doc/en/accessibility.md',
+    targets: [
+      { app: 'calculia', dest: 'doc/en/accessibility.md' },
+      { app: 'ludia', dest: 'doc/en/accessibility.md' },
+      { app: 'memofun', dest: 'doc/en/accessibility.md' },
+      { app: 'okeymoney', dest: 'doc/en/accessibility.md' },
+      { app: 'routime', dest: 'doc/en/accessibility.md' },
+      { app: 'sinonimia', dest: 'doc/en/accessibility.md' },
+      { app: 'teclatlon', dest: 'doc/en/accessibility.md' },
+      { app: 'apptonomia/doc/templates', dest: 'doc/en/accessibility.md' }
+    ]
+  },
+  {
+    from: 'doc/es/accesibilidad.md',
+    targets: [
+      { app: 'calculia', dest: 'doc/es/accesibilidad.md' },
+      { app: 'ludia', dest: 'doc/es/accesibilidad.md' },
+      { app: 'memofun', dest: 'doc/es/accesibilidad.md' },
+      { app: 'okeymoney', dest: 'doc/es/accesibilidad.md' },
+      { app: 'routime', dest: 'doc/es/accesibilidad.md' },
+      { app: 'sinonimia', dest: 'doc/es/accesibilidad.md' },
+      { app: 'teclatlon', dest: 'doc/es/accesibilidad.md' },
+      { app: 'apptonomia/doc/templates', dest: 'doc/es/accesibilidad.md' }
     ]
   },
   {

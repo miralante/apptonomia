@@ -38,7 +38,7 @@
     },
     "CLAUDE.md": {
       "type": "reviewed",
-      "id": "28b193ba84a25c2b16846322980ccefeffe7d619"
+      "id": "abfc1f91b532342105b4764b437fc530c4e7096b"
     },
     "CODE_OF_CONDUCT.es.md": {
       "type": "reviewed",
@@ -50,19 +50,19 @@
     },
     "CONTRIBUTING.es.md": {
       "type": "reviewed",
-      "id": "1c642d0fed2d6c7efee6289b201d32ab8d165a40"
+      "id": "57558a645ffa2f04d39d9def87f7a6ea7f3f1302"
     },
     "CONTRIBUTING.md": {
       "type": "reviewed",
-      "id": "7dd153ba4eea1dcfc82dc59c0bf67a3d2d1388a9"
+      "id": "95a77924d3215582b52dd8a58f03675d2a351846"
     },
     "README.es.md": {
       "type": "reviewed",
-      "id": "2b9f6e705f53d7ee859aa6efba67045653fc9f27"
+      "id": "2373620ff7c4c7d67d4bf4f5842573306d21c5e1"
     },
     "README.md": {
       "type": "reviewed",
-      "id": "1ea6c6bf65a6edc6b1793468a73da5e3b63499ff"
+      "id": "3931f02fab9d3a159c4f158e0beb90570f4afb9f"
     },
     "SECURITY.es.md": {
       "type": "rendered",
@@ -120,6 +120,15 @@
       "from": "scripts/suite/suite-skin.css",
       "id": "3e494fab1df7e74e9705bb4f7102b6826a3023a6"
     },
+    "doc/en/accessibility.md": {
+      "type": "reviewed",
+      "id": "e27251c65742fee2b34a712916d56cf89d06c2bf"
+    },
+    "doc/en/design.md#design": {
+      "type": "copy",
+      "from": "doc/templates/doc/en/design.md",
+      "id": "6e44988d3668afd688f01b357aebb165b21b924b"
+    },
     "doc/en/i18n.md": {
       "type": "reviewed",
       "id": "030c48284fb4b7ceed8fe78dbdfe1e493fa6664f"
@@ -128,6 +137,25 @@
       "type": "reviewed",
       "id": "da730f6f86d5b4fa68418e1d43fba3f39be75b87"
     },
+    "doc/en/spec.md#spec": {
+      "type": "copy",
+      "from": "doc/templates/doc/en/spec.md",
+      "id": "b1892704dd7fb7e2c5b6bf339bfcb44e877843ab"
+    },
+    "doc/en/technical.md#technical": {
+      "type": "copy",
+      "from": "doc/templates/doc/en/technical.md",
+      "id": "b87e3172c561de40fc1a2bea242453ea5f3aa9c6"
+    },
+    "doc/es/accesibilidad.md": {
+      "type": "reviewed",
+      "id": "faccd4e4cba4d0f6104cb2456f2059285473093c"
+    },
+    "doc/es/diseno.md#design": {
+      "type": "copy",
+      "from": "doc/templates/doc/es/diseno.md",
+      "id": "0ce33cb235c7f13538790a59a32d2b3201b62853"
+    },
     "doc/es/i18n.md": {
       "type": "reviewed",
       "id": "de18dda337bcfaf345f729524171f95808df2094"
@@ -135,6 +163,16 @@
     "doc/es/roles.md": {
       "type": "reviewed",
       "id": "d513027aaaab8313a83811329a708e97a2f6a99a"
+    },
+    "doc/es/spec.md#spec": {
+      "type": "copy",
+      "from": "doc/templates/doc/es/spec.md",
+      "id": "2c648ed9be991b6acac480d9cabf31fd3aad75dc"
+    },
+    "doc/es/tecnico.md#technical": {
+      "type": "copy",
+      "from": "doc/templates/doc/es/tecnico.md",
+      "id": "0fb0d5352b02f994422a4a45186ad74e9aa097c7"
     },
     "doc/templates/.assetsignore": {
       "type": "reviewed",
@@ -198,7 +236,7 @@
     },
     "doc/templates/CLAUDE.md": {
       "type": "reviewed",
-      "id": "a649938e16a1fef5149314187677dc4628f9f5ac"
+      "id": "003215fc74e4010d349ad21822b5c76a49fa3aa1"
     },
     "doc/templates/CODE_OF_CONDUCT.es.md": {
       "type": "reviewed",
@@ -210,11 +248,11 @@
     },
     "doc/templates/CONTRIBUTING.es.md": {
       "type": "reviewed",
-      "id": "abb354108f9f2601697a799e91b6dfdc2ad1c7ab"
+      "id": "d1f3456ed7b9bee86ce878df7a0b6ac1c43738ca"
     },
     "doc/templates/CONTRIBUTING.md": {
       "type": "reviewed",
-      "id": "4256acf707198ceb8a101867bfb8772b3160dc86"
+      "id": "b7a7e5ff574aa5449b99ebf18af76a46cc4eedb5"
     },
     "doc/templates/LICENSE": {
       "type": "reviewed",
@@ -222,11 +260,11 @@
     },
     "doc/templates/README.es.md": {
       "type": "reviewed",
-      "id": "741e6ff2ec417e75415cd6a29c7e4fa1132b0109"
+      "id": "c344b0d8e7840ba9cdeb7b8c4eb75ab84574f49f"
     },
     "doc/templates/README.md": {
       "type": "reviewed",
-      "id": "ae762e2bb8ab3641cd4604539b0e2d252ac48740"
+      "id": "a7c75ad7ee7fd41f8e6460f88b925977ab784bd2"
     },
     "doc/templates/SECURITY.es.md": {
       "type": "reviewed",
@@ -380,6 +418,14 @@
       "type": "reviewed",
       "id": "8b18bfd7d9e4ec01577f0540893cefb8a955ee60"
     },
+    "doc/templates/doc/en/accessibility.md": {
+      "type": "reviewed",
+      "id": "e27251c65742fee2b34a712916d56cf89d06c2bf"
+    },
+    "doc/templates/doc/en/design.md": {
+      "type": "reviewed",
+      "id": "3185f8f6ceeb0cd03556de21ecbe3fd3a0b2db38"
+    },
     "doc/templates/doc/en/i18n-standard.md": {
       "type": "reviewed",
       "id": "a9b80244821adfe5c4717c47bfc959a8cba98f17"
@@ -390,11 +436,31 @@
     },
     "doc/templates/doc/en/index.md": {
       "type": "reviewed",
-      "id": "9609f2d80a6b796ca689c9cdae4a4ad2e1e3dee3"
+      "id": "208b3efb494fe2f80abfaf801f2b1d848ab0b944"
+    },
+    "doc/templates/doc/en/product.md": {
+      "type": "reviewed",
+      "id": "22daee5ff23a94fdcfccdf2cd5750b749f80fa14"
     },
     "doc/templates/doc/en/readme.md": {
       "type": "reviewed",
       "id": "e236bf4f6c33ce25095c483945bf7ceaf60503fc"
+    },
+    "doc/templates/doc/en/spec.md": {
+      "type": "reviewed",
+      "id": "775e3dfbd916168adc8cddbd5d574ec872109284"
+    },
+    "doc/templates/doc/en/technical.md": {
+      "type": "reviewed",
+      "id": "96d591d998a95549a91a0c75a5548927a6892c73"
+    },
+    "doc/templates/doc/es/accesibilidad.md": {
+      "type": "reviewed",
+      "id": "faccd4e4cba4d0f6104cb2456f2059285473093c"
+    },
+    "doc/templates/doc/es/diseno.md": {
+      "type": "reviewed",
+      "id": "b79a2f8b0af5437241083078fe2b01d98c935c9c"
     },
     "doc/templates/doc/es/i18n-standard.md": {
       "type": "reviewed",
@@ -406,7 +472,19 @@
     },
     "doc/templates/doc/es/indice.md": {
       "type": "reviewed",
-      "id": "124049a2eb33a36f3dba8b31d74758e4a5ae8c00"
+      "id": "a54c6be6b21fb3f7dbbf5ea1a20177fdefa4b0e0"
+    },
+    "doc/templates/doc/es/producto.md": {
+      "type": "reviewed",
+      "id": "bd822398a8b25af27d3cab43876bd0e83770b89c"
+    },
+    "doc/templates/doc/es/spec.md": {
+      "type": "reviewed",
+      "id": "d9a1433aad47d48608f7f5bb1d66e94c2ec026d2"
+    },
+    "doc/templates/doc/es/tecnico.md": {
+      "type": "reviewed",
+      "id": "99879f671708d46d43732c4424f54effa58d19d4"
     },
     "doc/templates/hub/index.html": {
       "type": "reviewed",
@@ -450,7 +528,7 @@
     },
     "doc/templates/scripts/checks/check-common.js": {
       "type": "reviewed",
-      "id": "8b02ce3a2342ac4b3acf1e79354638f6f5cc7b47"
+      "id": "3ade4967137088edd745c1f619d8d090895a4374"
     },
     "doc/templates/scripts/checks/check-config.js": {
       "type": "reviewed",
@@ -634,7 +712,7 @@
     },
     "scripts/suite/check-common.js": {
       "type": "reviewed",
-      "id": "8b02ce3a2342ac4b3acf1e79354638f6f5cc7b47"
+      "id": "3ade4967137088edd745c1f619d8d090895a4374"
     },
     "scripts/suite/check-config.js": {
       "type": "reviewed",
@@ -670,7 +748,7 @@
     },
     "scripts/suite/check-suite-docs.js": {
       "type": "reviewed",
-      "id": "3d22ab198e106341dfdbd0b029e288f8ba5d9735"
+      "id": "6c0fe8f725db14d6c400820877aaaf878942f020"
     },
     "scripts/suite/check-suite-i18n-doc.js": {
       "type": "reviewed",
@@ -770,7 +848,7 @@
     },
     "scripts/suite/lint-suite-sync.js": {
       "type": "reviewed",
-      "id": "c3a73d9ed2a25fe2699d20e57abfeba058226c2a"
+      "id": "4c8ebbeaad4db4a4db3ebfa5dd182c7f3cd04d52"
     },
     "scripts/suite/picker-smoke.js": {
       "type": "reviewed",
@@ -854,11 +932,11 @@
     },
     "scripts/suite/suite-lock-files.js": {
       "type": "reviewed",
-      "id": "435d770d62c3ae495874047c343ab6123f45b67b"
+      "id": "996181a56b198d54d401a17c7ffa3cd23a9762e5"
     },
     "scripts/suite/suite-lock.js": {
       "type": "reviewed",
-      "id": "5b15023ef36fa6f13c19d6e48537eb023d516e25"
+      "id": "6226f5104537b46fadf7b1d34a01db15c8a051f0"
     },
     "scripts/suite/suite-markup.js": {
       "type": "reviewed",
@@ -887,6 +965,10 @@
     "scripts/suite/sync-cloudflare-skills.js": {
       "type": "reviewed",
       "id": "97fdc5be17c34c3e5d357dce13da0117175efb20"
+    },
+    "scripts/suite/sync-doc-blocks.js": {
+      "type": "reviewed",
+      "id": "ea987c60a9ae94b40c249dcfb9cfd5c39395e921"
     },
     "scripts/suite/sync-i18n-doc.js": {
       "type": "reviewed",
@@ -922,7 +1004,7 @@
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",
-      "id": "105e4fb3c6da8950d6ba8303f9999252b2998677"
+      "id": "029d356ded6f3699667481151bfe3522388514b2"
     },
     "scripts/suite/test-check-drift.js": {
       "type": "reviewed",
@@ -934,11 +1016,15 @@
     },
     "scripts/suite/test-ci-cd-doc.js": {
       "type": "reviewed",
-      "id": "9294271eb65a56ef47014ed01a0bae9e75fd57c2"
+      "id": "a65ddf66a54bd50989824fb195160a28090b20a7"
     },
     "scripts/suite/test-claude-refs.js": {
       "type": "reviewed",
       "id": "f870410c844bfb1d34b7c2f1f24ec78a08b52be0"
+    },
+    "scripts/suite/test-doc-blocks.js": {
+      "type": "reviewed",
+      "id": "b7a23940c21840eb13343e77a4140ab7bd676811"
     },
     "scripts/suite/test-i18n-check.js": {
       "type": "reviewed",

@@ -14,6 +14,8 @@
     "test:claude": "node --test scripts/suite/test-claude-refs.js",
     "lint:docs": "node scripts/suite/check-suite-docs.js",
     "lint:i18n-doc": "node scripts/suite/check-suite-i18n-doc.js",
+    "lint:doc-blocks": "node scripts/suite/sync-doc-blocks.js",
+    "test:doc-blocks": "node --test scripts/suite/test-doc-blocks.js",
     "lint:i18n-sync": "node scripts/suite/sync-i18n-doc.js",
     "test:i18n-doc": "node --test scripts/suite/test-i18n-doc.js",
     "test:i18n-engine": "node --test scripts/suite/test-i18n-engine.js",

@@ -139,7 +139,7 @@ para multi-idioma desde el inicio: la página va a través de
 
 ### Mejora de accesibilidad
 
-Lee primero [`doc/es/spec.md`](doc/es/spec.md) §3 — las restricciones
+Lee primero [`doc/es/spec.md`](doc/es/spec.md) §2 — las restricciones
 innegociables son botones ≥ 64×64 px, contraste WCAG AA, copy en
 lectura fácil y feedback sin presión. Cualquier cosa que las rompa
 será rechazada.

@@ -34,7 +34,7 @@ none of their code.
 The suite is made for our typical user profile: short, visual apps that work in
 the browser, with no accounts, no telemetry and no personal data. What this
 repository is, and what it is not, is defined in
-[`doc/en/spec.md`](doc/en/spec.md) §1 and §6.
+[`doc/en/product.md`](doc/en/product.md) §1 and §4.
 
 Apptonomia is part of the **Miralante** suite; see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite) below.
 
@@ -81,7 +81,10 @@ Start from this index and open the document that answers your question.
 
 | I want to… | Read |
 |---|---|
-| Understand what the suite and this repo are | [`doc/en/spec.md`](doc/en/spec.md) |
+| Learn the general principles of the suite | [`doc/en/spec.md`](doc/en/spec.md) |
+| Understand what Apptonomia is and who it is for | [`doc/en/product.md`](doc/en/product.md) |
+| See the design and the interface | [`doc/en/design.md`](doc/en/design.md) |
+| Learn the accessibility rules and who the user is | [`doc/en/accessibility.md`](doc/en/accessibility.md) |
 | Know who does what | [`doc/en/roles.md`](doc/en/roles.md) |
 | See how the landing and the shared tooling work | [`doc/en/technical.md`](doc/en/technical.md) |
 | Add or change a language | [`doc/en/i18n.md`](doc/en/i18n.md) |

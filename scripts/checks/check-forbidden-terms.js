@@ -21,7 +21,7 @@
  *   - graphs (graphify-out-meta/, scripts/sync-graphify-skill.js)
  *
  * Term list mirrors calculia / okeymoney / teclatlon: the suite-wide
- * blocklist that enforces spec.md §4 ("Mandatory rule: zero mentions
+ * blocklist that enforces accessibility.md §6 ("Mandatory rule: zero mentions
  * in the user-facing product"). Sinonimia has the same rule in
  * scripts/validar.js (with assets/js/data.*.js excluded — dictionary entries
  * may legitimately name a real bureaucratic concept; apptonomia ships

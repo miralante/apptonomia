@@ -60,6 +60,18 @@ Hay dos tipos de copia:
   bloque. El resto del fichero es de la app. Un bloque que falta se inserta (en JS,
   antes del último `})();` del IIFE; en CSS, al final del fichero).
 
+### Documentos compartidos
+
+| Documento | Fuente canónica | Se copia en | Script de sincronización |
+|---|---|---|---|
+| **accesibilidad** (accesibilidad y persona usuaria, archivo entero) | `doc/es/accesibilidad.md` y `doc/en/accessibility.md` | la misma ruta de las siete apps y de la plantilla | `scripts/suite/sync-whole-files.js` |
+| **spec** (principios generales y mapa de documentos, bloque marcado) | `doc/templates/doc/es/spec.md` y `en/spec.md` | `spec.md` del portal y de las siete apps | `scripts/suite/sync-doc-blocks.js` |
+| **design** (diseño común, bloque marcado) | `doc/templates/doc/es/diseno.md` y `en/design.md` | `diseno.md` y `design.md`, los mismos destinos | `scripts/suite/sync-doc-blocks.js` |
+| **technical** (reglas técnicas comunes, bloque marcado) | `doc/templates/doc/es/tecnico.md` y `en/technical.md` | `tecnico.md` y `technical.md`, los mismos destinos | `scripts/suite/sync-doc-blocks.js` |
+
+El bloque va entre `<!-- suite:<nombre>:begin -->` y `<!-- suite:<nombre>:end -->`. Lo de fuera es de la app. Se
+cambia el original, se ejecuta el script con `--apply` y se registra con `suite-lock.js --lock --only <app>`.
+
 ## Skin: el aspecto de cabecera, pie y demás módulos
 
 El aspecto se cambia con variables CSS (`--suite-<módulo>-<propiedad>`), no reescribiendo

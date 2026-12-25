@@ -84,32 +84,11 @@ el portal es un archivo estático puro.
 
 ### 2.1 Motor i18n
 
-El portal usa el motor compartido de la suite. Su `assets/js/i18n.js` es el
-bloque canónico (`scripts/suite/i18n-core.js`) con las constantes del
-portal encima. La resolución del idioma es la del motor
-(`apptonomia/doc/es/i18n.md` §2), la misma en todas las apps:
+Es el motor de la suite: el bloque `scripts/suite/i18n-core.js`, con las constantes del portal encima. Cómo elige el idioma
+está en [`i18n.md`](i18n.md).
 
-```js
-// Pseudo-código, el detect() del motor en assets/js/i18n.js es el canónico.
-function detect(navigatorLanguages, supported, fallback) {
-  for (const lang of navigatorLanguages || []) {
-    const base = lang.toLowerCase().split(/[-_]/)[0];
-    if (supported.indexOf(base) !== -1) return base;
-  }
-  return fallback; // 'en'
-}
-```
-
-La elección se guarda en `apptonomia:locale` y la página la lee en
-la siguiente visita. Cambiar de idioma vuelve a aplicar la página en
-el sitio (`window.LocalePicker.repaint(fn)` en `assets/js/script.js`), sin
-recargar.
-
-El locale activo se refleja en `<html lang>`, se escribe en
-`<title>`, `<meta name="description">`, `<meta property="og:*">`
-y el JSON-LD `ItemList`. El portal no escribe en `localStorage` nada más que su elección de idioma.
-
----
+Al cambiar de idioma, el portal se vuelve a pintar sin recargar (`window.LocalePicker.repaint(fn)`, en
+`assets/js/script.js`). Solo guarda esa elección.
 
 ## 3. El plumbing entre proyectos
 
@@ -192,83 +171,14 @@ Estos flags solo tocan `graphify-out/` del hermano. El meta-grafo de `graphify-o
 
 ## 4. i18n
 
-### 4.1 `assets/js/strings.<locale>.js`
-
-Cada locale tiene su propio archivo, que registra una tabla en el motor:
-
-```js
-// assets/js/strings.es.js (forma)
-window.App = window.App || {};
-if (window.App.i18n) {
-  App.i18n.register({
-    meta: { description: '…' },
-    cards: { calculia: { name: 'Calculia', tagline: '…' } }
-    // …
-  }, 'es');
-}
-```
-
-Las búsquedas usan claves con puntos mediante `App.i18n.t()`. El motor
-cae a `en` si falta una clave y, después, a la propia clave. Los dos
-archivos deben mantener la paridad de claves; `npm run test:i18n` lo
-comprueba.
-
-### 4.2 Añadir un nuevo locale
-
-Un locale nuevo es un cambio para toda la suite. Cada app declara sus idiomas en las
-constantes de su `assets/js/i18n.js`, encima del bloque compartido, que no se edita.
-La receta común está en [`i18n.md`](i18n.md) §9, y los pasos propios del portal, en
-«Particularidades del proyecto».
-
----
+Está en [`i18n.md`](i18n.md): cómo se elige el idioma, qué archivos hay y cómo se añade otro. En el portal, los textos están en
+`assets/js/strings.<idioma>.js` y `npm run test:i18n` comprueba su paridad.
 
 ## 5. Despliegue
 
-Apptonomia se despliega a **Cloudflare Workers + static assets**
-vía el conector Git de Cloudflare — automático en cada push a
-`main`.
-
-### 5.1 Configuración de Wrangler (`wrangler.toml`)
-
-El `wrangler.toml` del metaproyecto pinea el nombre del proyecto
-(`name = "apptonomia"`), el directorio de static assets
-(`directory = "."`) y el manejo de rutas no encontradas
-(`not_found_handling = "404-page"`, que hace que Cloudflare
-sirva el propio `404.html` de este repo).
-
-### 5.2 Cabeceras HTTP de seguridad (`_headers`)
-
-El archivo `_headers` lo lee Cloudflare en el edge. Establece las
-cabeceras estándar transversales de la suite (HSTS,
-X-Content-Type-Options, X-Frame-Options, Referrer-Policy,
-Permissions-Policy, Cross-Origin-Opener-Policy,
-Content-Security-Policy) más controles de caché por ruta.
-
-El `Content-Security-Policy` es intencionalmente estricto:
-`default-src 'self'; script-src 'self'; style-src 'self'
-'unsafe-inline'; img-src 'self' data:; font-src 'self';
-connect-src 'self'; frame-ancestors 'none'; base-uri 'self';
-form-action 'self'`. El `style-src` incluye `'unsafe-inline'`
-porque el portal inline algunos estilos críticos para el primer
-paint (tipografía, anillo de foco). Los scripts inline no
+Está en [`CI-CD.md`](../../CI-CD.md): cómo se publica, las cabeceras y la caché. El portal no tiene
+service worker. En su CSP, `style-src` admite `'unsafe-inline'` por los estilos del primer dibujo; los scripts en línea no
 están permitidos.
-
-### 5.3 Control de caché
-
-Apptonomia no envía un `sw.js`. Todos los ficheros se sirven con
-`Cache-Control: no-cache, must-revalidate` (ver `_headers`), así que el navegador revalida
-en cada petición y un despliegue se ve de inmediato. No se usan tokens `?v=`.
-
-### 5.4 Primer despliegue
-
-El primer despliegue de un proyecto nuevo sigue
-[`../../CI-CD.md`](../../CI-CD.md). El
-`CI-CD.md` es un único documento, idéntico en todos los
-repositorios de la suite; los datos de cada app (nombre del Worker,
-URL, gates, service worker) se leen de su `wrangler.toml`, su
-`validate.yml` y su `sw.js`.
-
----
 
 ## 6. Testing
 
@@ -433,6 +343,61 @@ Ninguno de estos scripts se ejecuta automáticamente en CI. Cada
 uno es explícito.
 
 ---
+
+<!-- suite:technical:begin -->
+## C. Técnica común de la suite
+
+Este bloque es el mismo en todas las apps y está bloqueado: se cambia en
+`apptonomia/doc/templates/doc/es/tecnico.md` y se replica. Lo que una app hace de otra manera está en el resto
+de este documento, con su motivo.
+
+### C.1 La forma
+
+- Cada app es un **sitio estático**: HTML, CSS y JavaScript sin frameworks y sin paso de build. La raíz del
+  repositorio es lo que se publica.
+- **Cada página es una dirección real.** Se navega con enlaces `<a>`. Las pantallas internas de una app de una
+  sola página siguen el contrato de `apptonomia/doc/es/app-una-pagina.md`.
+- `about/`, `legal/`, `celebration/` y `404.html` tienen la misma forma en todas. No hay página de ajustes: los
+  ajustes y el borrado de datos están en el cajón del engranaje.
+- El tipo de la app está en `shape`, dentro de `app.config.json`; `check-shape.js` comprueba lo que exige.
+
+### C.2 El código compartido
+
+- Un componente que usan dos apps se define **una vez** en `apptonomia/scripts/suite/` y se copia. La copia
+  nunca se edita a mano: `scripts/checks/suite.lock.json` guarda su registro y el lint falla si cambia.
+- Hay dos tipos de copia: el fichero entero y el bloque entre las marcas `suite:<nombre>:begin` y
+  `suite:<nombre>:end`. Lo que queda fuera de las marcas es de la app.
+- Los scripts son clásicos y cuelgan de `window.App`. El orden de carga es parte del contrato: primero el
+  núcleo, luego los textos, luego los datos y al final la lógica.
+
+### C.3 Datos en el dispositivo
+
+- Solo `localStorage`, `sessionStorage` o IndexedDB. Sin servidor, sin cuentas y sin cookies.
+- Todas las claves llevan el prefijo propio de la app. El borrado se limita a ese prefijo; nunca se usa
+  `localStorage.clear()`, porque borraría datos de otras.
+- Qué se guarda y qué no lo decide [`spec.md`](spec.md) §2.4.
+
+### C.4 Qué no se hace
+
+| No | Por qué |
+|---|---|
+| Dependencias de ejecución. `package.json` solo tiene herramientas de prueba | La app tiene que seguir funcionando sin mantenimiento |
+| Recursos de otros dominios: CDN, letras, analítica o API | Privacidad y uso sin conexión |
+| Módulos ES (`<script type="module">`) | La app se puede abrir desde `file://` |
+| Fundir `about/` o `legal/` dentro de `index.html` | Se probó y se retiró: rompía la navegación |
+| Textos de interfaz dentro del HTML o de la lógica | Van en `strings.<idioma>.js` |
+| Repetir aquí `i18n.md` o `CI-CD.md` | Dos copias acaban diciendo cosas distintas |
+
+### C.5 Navegadores
+
+Las versiones actuales de Chrome, Edge, Firefox y **Safari, también en iPhone y iPad**. Una función que
+Safari no tenga necesita una alternativa que haga lo mismo.
+
+### C.6 Antes de dar un cambio por bueno
+
+`npm run lint` mientras se edita y `npm run validate` antes de integrar. Después se abre en el navegador lo que
+se ha tocado.
+<!-- suite:technical:end -->
 
 ## Ver también
 

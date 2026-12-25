@@ -34,7 +34,7 @@ You need:
   you can't say it in one sentence, the scope is too big — split
   it.
 - **The audience profile** the app is for (read
-  [`guia-de-cumplimiento.md` §1](guia-de-cumplimiento.md#1-easy-read-always-une-153101)
+  [`accessibility.md` §2](accessibility.md)
   for the easy-read contract; §2 for the WCAG AAA target).
 - **One existing sibling** as the closest architectural reference.
   Pick from `routime/` (multi-activity catalogue),
@@ -56,7 +56,7 @@ is not a one-person surprise.
 ## 2. Decide the basics
 
 Before touching files, write these decisions down in a one-pager
-(saved as `doc/<lang>/spec.md` §1 once the docs are written):
+(saved as `doc/en/product.md` §1 once the docs are written):
 
 | Decision | What to choose | Where to look for guidance |
 |---|---|---|
@@ -378,7 +378,10 @@ doc/
 ├── en/
 │   ├── index.md          ← entry point, links to the others
 │   ├── readme.md         ← easy-read intro for end users / families
-│   ├── spec.md           ← product definition, audience, non-negotiables
+│   ├── spec.md          ← general principles (shared block) and map of the documents
+│   ├── product.md       ← what belongs to this app
+│   ├── design.md        ← design and interface (with a shared block)
+│   ├── accessibility.md ← accessibility and the user (a copy, never edited)
 │   ├── roles.md          ← the three project roles
 │   ├── team.md           ← guide for families / therapists / teachers
 │   ├── technical.md      ← architecture, structure, APIs, deploy
@@ -390,6 +393,9 @@ doc/
     ├── indice.md
     ├── readme.md
     ├── spec.md
+    ├── producto.md
+    ├── diseno.md
+    ├── accesibilidad.md
     ├── roles.md
     ├── equipo.md
     ├── tecnico.md
@@ -411,9 +417,12 @@ metaproject and is what `scripts/checks/check.js` checks.
 - `index.md` / `indice.md` — entry point with the directory tree
   and "where to start by profile" table.
 - `readme.md` — easy-read intro mirroring the routime shape (see
-  [`guia-de-cumplimiento.md` §1](guia-de-cumplimiento.md#1-easy-read-always-une-153101)).
-- `spec.md` / `spec.md` — what the app is, who it's for, the
-  non-negotiable principles.
+  [`accessibility.md` §2](accessibility.md)).
+- `spec.md` — general principles of the suite (shared block) and map of the
+  documents.
+- `product.md` / `producto.md` — what the app is, who it is for and what it does not do.
+- `design.md` / `diseno.md` — what its screens are like, with the shared design block.
+- `accessibility.md` / `accesibilidad.md` — a copy from the suite: never edited, it comes with the template.
 - `roles.md` — the three project roles (end user / support / build).
 - `team.md` / `equipo.md` — guide for families and support
   professionals (when, why, how).
@@ -423,7 +432,7 @@ metaproject and is what `scripts/checks/check.js` checks.
 - `quick-guide.md` / `guia-rapida.md` — four ways to open the
   app (internet, ZIP, Python, Node).
 - `activities.md` / `actividades.md` — only if the catalogue has
-  more than one activity; otherwise `spec.md` §2 covers it.
+  more than one activity; otherwise `product.md` covers it.
 - `creating-elements-guide.md` / `guia-crear-elementos.md` —
   didactic + gamification + neuromarketing recipes for the
   audience; only if the catalogue has more than one activity.
@@ -606,7 +615,7 @@ touch `git`, doesn't `npm install`, doesn't open the browser.
 - [`guia-de-cumplimiento.md`](guia-de-cumplimiento.md) — the
   cross-project compliance checklist that every new sibling must
   pass before merging.
-- [`tecnico.md`](tecnico.md) — how the metaproject plumbing
+- [`technical.md`](technical.md) — how the metaproject plumbing
   (`scripts/sync-graphify-skill.js`, the meta-graph) ties the
   siblings together.
 - [`templates/`](../templates/) — copy-paste file scaffolds for

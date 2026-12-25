@@ -29,123 +29,22 @@ puntero autoritativo.
 
 ## 1. Lectura fácil siempre (UNE 153101)
 
-Todo el texto que ve la persona usuaria (cadenas de la UI,
-instrucciones, ejemplos, mensajes de error, flujos de onboarding,
-textos de ajustes) sigue la **UNE 153101:2018 EX** (norma española
-de lectura fácil) y las guías europeas de lectura fácil de
-Inclusion Europe. Reglas operativas:
-
-- **Una idea por frase.** Si te ves escribiendo un punto y coma o
-  una subordinada larga, parte la frase.
-- **Vocabulario cotidiano.** Nada de términos clínicos, técnicos,
-  regulatorios o jerga en la UI. Si una palabra tiene un sinónimo
-  más sencillo, úsalo. (Cuando el texto es *contenido* — p. ej.
-  una entrada del diccionario de Sinonimia sobre un trámite real
-  — eso es contenido, no etiquetado; la regla de términos
-  clínicos de más abajo no aplica.)
-- **Frases cortas.** Un techo blando de ~15 palabras por frase es
-  un buen comienzo; por debajo de 12 es mejor.
-- **Voz activa.** "La aplicación muestra una celebración" gana a
-  "Una celebración es mostrada".
-- **Tú directo.** Háblale a la persona usuaria ("puedes tocar…"),
-  no sobre ella ("el usuario puede tocar…").
-- **Sin acrónimos ni siglas** a menos que la persona los haya visto
-  expandidos antes en la misma pantalla.
-- **Sin sarcasmo, ironía, juegos de palabras ni dobles sentidos.**
-  Rompen la comprensión literal y la Lectura Fácil.
-
-Cada hermano cita esta norma en su `doc/<lang>/spec.md` §3 y puede
-añadir reglas de lectura fácil específicas del proyecto encima.
+La regla completa está en [`accesibilidad.md`](accesibilidad.md) §2, que es el mismo archivo en todas las apps.
+Lo que un diccionario, una baraja u otro contenido añade a esa regla está en el `producto.md` de su app.
 
 ---
 
 ## 2. WCAG AA mínimo, AAA siempre que sea posible
 
-Toda la suite cumple WCAG 2.1 con **AA como mínimo** y adopta los
-**criterios AAA que aplican al público de la suite** siempre que
-sea factible. La conformidad AAA completa no es realista para una
-aplicación web entera (el propio W3C señala que AAA está pensado
-para contextos específicos); la lista de abajo enumera los
-criterios AAA que SÍ son aplicables y que esta suite honra.
-
-### 2.1 Criterios AAA adoptados
-
-- **1.4.6 Contraste (mejorado)** — contraste de texto ≥ 7:1
-  (texto grande ≥ 4.5:1). WCAG AA (4.5:1) es el suelo legal; AAA es
-  el objetivo de diseño. Pares verificados en Okeymoney:
-  `#F2F4F8` sobre `#161A21` = 14.6:1, `#B7BDC9` sobre `#161A21` =
-  8.4:1. Los demás hermanos apuntan al mismo ratio cuando se
-  vuelva a tocar su paleta de tokens.
-- **3.1.5 Nivel de lectura** — cuando el contenido es para el
-  público general no requiere capacidad lectora avanzada. Ya
-  cubierto por UNE 153101 (§1) y las guías de lectura fácil de
-  Inclusion Europe.
-- **1.4.1 Uso del color** — el color nunca es el único canal.
-  Cada estado de feedback (éxito / pista / error / bloqueo)
-  combina forma, icono, texto o sonido. `App.feedback.success()`,
-  `App.feedback.encourage()` y `App.feedback.lockUntilAck()` del
-  núcleo compartido codifican esto; los hermanos deben reutilizar
-  estos métodos, no reinventar canales de feedback propios.
-
-### 2.2 Redacción por proyecto
-
-El `doc/<lang>/spec.md` §3.5/§5/§6 de cada hermano referencia este
-mínimo usando la frase literal **"WCAG AA mínimo, AAA siempre
-que sea posible"**. Mantener esa frase en cada `spec.md` es lo
-que permite que la regla sobreviva a que los docs de un solo
-proyecto se desactualicen.
+El nivel, los criterios AAA adoptados y los pares de contraste de referencia están en
+[`accesibilidad.md`](accesibilidad.md) §3. No se repiten en los demás documentos: se enlazan.
 
 ---
 
 ## 3. Lenguaje público: eufemismo "usuario/persona tipo"
 
-La suite envía productos cuyo objetivo real es el apoyo de
-terapia ocupacional a personas con discapacidad intelectual, pero
-**ese encuadre no se usa en las superficies públicas** — solo en
-la documentación interna.
-
-### 3.1 Dónde se admite cada término
-
-- **"Discapacidad intelectual"** es el término canónico y **solo
-  puede aparecer en documentación interna** (`CLAUDE.md`,
-  `doc/<lang>/spec.md`, `technical.md` / `tecnico.md`, `roles.md`,
-  `CONTRIBUTING.md`, `CONTRIBUTING.es.md`, los `_test_*.js` y otros
-  ficheros de tooling en `scripts/`). Está explícitamente
-  **prohibido** en superficies públicas, el portal del
-  metaproyecto, READMEs que cualquiera pueda leer sin
-  autenticación, charlas públicas, copy de redes sociales, notas
-  de prensa y material de marketing.
-- **"Usuario/persona tipo"** (plural "usuarios/personas tipo") es el eufemismo
-  aceptado para el público en las superficies públicas. Se usa
-  como marcador genérico de perfil, no como etiqueta para ninguna
-  persona real.
-  - Aplica a `README.md` / `README.es.md`, el portal público
-    (`apptonomia.uk/`), charlas públicas, copy de redes sociales,
-    notas de prensa, marketing, y cualquier documento de
-    colaborador que también funcione como descripción pública del
-    proyecto (p. ej. `CONTRIBUTING.md`).
-  - **No** aplica a la UI de las apps en sí: la "Regla
-    obligatoria: cero menciones en el producto que ve la persona
-    usuaria" (ver `spec.md` §4 de cada hermano) sigue
-    prohibiendo **cualquier** mención, incluido "usuario/persona tipo",
-    en `index.html`, `app.js`, `strings.<locale>.js`,
-    `assets/js/i18n.js`, `about/privacidad.html` y cualquier otra
-    superficie de usuario. El eufemismo es para el mundo
-    exterior, no para lo que la persona visitante lee en el sitio.
-  - **No** aplica al contenido del proyecto que nombra un concepto
-    clínico por su nombre real (p. ej. una entrada del
-    diccionario de Sinonimia sobre un certificado de discapacidad,
-    o un caso de estudio de Routime sobre un trámite
-    burocrático): eso es contenido, no etiquetado del público.
-
-### 3.2 Razón de ser
-
-Presentar el objetivo real del proyecto en docs de mantenimiento
-es útil y necesario para quien mantiene y contribuye a la suite.
-Presentarlo en marketing o en el portal no es necesario ni
-respetuoso con el público — "usuario/persona tipo" permite al material
-público describir para qué son las apps (cuál es el perfil
-habitual) sin nombrar públicamente a un grupo clínico.
+Qué se escribe en la app, de cara al público y en la documentación interna está en
+[`accesibilidad.md`](accesibilidad.md) §6 (cero menciones en el producto) y §7 (cómo se nombra a la persona).
 
 ---
 
@@ -556,7 +455,7 @@ cambió pero `VERSION` no.
 
 ---
 
-## 8. Anatomía de archivos obligatoria por hermano
+## 9. Anatomía de archivos obligatoria por hermano
 
 Cada hermano (Calculia, Memofun, Okeymoney, Sinonimia, Teclatlon,
 Routime) envía el mismo conjunto base de archivos. Los hermanos
@@ -585,7 +484,7 @@ para andamios de archivo para copiar y pegar.
 | `assets/fonts/*.woff2` | sí | Atkinson Hyperlegible + Nunito, auto-alojadas. |
 | `scripts/checks/check.js` | sí | Lint estructural Node plano + check de paridad i18n. |
 | `scripts/checks/check-version-bump.js` | sí (si PWA) | Gate CI para el bump de caché del `sw.js`. |
-| `doc/<lang>/{index,spec,roles,team,i18n,technical,quick-guide,readme}.md` | sí | Docs bilingües. |
+| `doc/<lang>/{index,spec,product,design,accessibility,technical,i18n,roles,team,quick-guide,readme}.md` | sí | Docs bilingües. |
 | `doc/<lang>/activities.md` | sí (si catálogo > 1) | Catálogo de actividades. |
 | `doc/<lang>/creating-elements-guide.md` | sí (si catálogo > 1) | Recetas didácticas + gamificación + neuromarketing para el público. |
 | `.claude/skills/graphify/` | sí | Fuente del knowledge graph por proyecto (sincronizada desde `~/.claude/skills/graphify/`). |
@@ -674,10 +573,10 @@ fila apunta al doc que explica la regla.
 
 | # | Auto-check | Dónde mirar |
 |---|---|---|
-| 1 | No he añadido ningún término clínico (p. ej. "discapacidad intelectual") a una superficie pública (README, portal, charlas, copy de redes). | §3 arriba |
-| 2 | No he añadido el término "usuario/persona tipo" a la UI de usuario de ninguna app. | §3 arriba + cada `spec.md` §4 |
-| 3 | Cada cadena de UI que he tocado existe en **ambos** `strings.es.js` y `strings.en.js`. | cada `spec.md` + `scripts/checks/check.js` (gate de paridad es/en) |
-| 4 | Mi copy de UI sigue UNE 153101 (frases cortas, una idea por pantalla, vocabulario cotidiano). | §1 arriba + cada `spec.md` §3 |
+| 1 | No he añadido ningún término clínico (p. ej. "discapacidad intelectual") a una superficie pública (README, portal, charlas, copy de redes). | `accesibilidad.md` §7 |
+| 2 | No he añadido el término "usuario/persona tipo" a la UI de usuario de ninguna app. | `accesibilidad.md` §6 |
+| 3 | Cada cadena de UI que he tocado existe en **ambos** `strings.es.js` y `strings.en.js`. | `i18n.md` + `scripts/checks/check.js` (gate de paridad es/en) |
+| 4 | Mi copy de UI sigue UNE 153101 (frases cortas, una idea por pantalla, vocabulario cotidiano). | `accesibilidad.md` §2 |
 | 5 | No he añadido ninguna llamada a runtime de terceros (`fetch` a una API externa, Google Fonts, beacon de analítica). | §4 arriba |
 | 6 | Si he cambiado un archivo listado en `ARCHIVOS` del `sw.js` del hermano, he bumpeado `VERSION` en el mismo commit. | §8 arriba + `scripts/checks/check-version-bump.js` |
 | 7 | No he empaquetado ninguna llamada a `localStorage.clear()`; cualquier borrado que haya añadido está acotado al prefijo propio del hermano. | §5 arriba |

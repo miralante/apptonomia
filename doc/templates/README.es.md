@@ -49,7 +49,7 @@ de uso, no en claims de marketing:
   siempre honra (sin cuentas, sin telemetría, accesibilidad por
   defecto, lenguaje llano, etc.).
 
-Usa [`doc/es/spec.md`](doc/es/spec.md) como fuente de verdad
+Usa [`doc/es/producto.md`](doc/es/producto.md) como fuente de verdad
 para las decisiones de producto — nunca las reformules en este
 README de forma que pueda divergir de la especificación.
 
@@ -75,7 +75,7 @@ Ejemplos de buena formulación:
 - "El progreso sobrevive a un recarga, a una sesión sin
   conexión y a cerrar la pestaña, sin cuenta."
 
-Compara cada objetivo con [`doc/es/spec.md`](doc/es/spec.md):
+Compara cada objetivo con [`doc/es/producto.md`](doc/es/producto.md):
 si un objetivo no está en la especificación, añádelo allí o
 sácalo de la lista. Objetivos que se separan de la
 especificación se vuelven responsabilidades.
@@ -126,7 +126,7 @@ Según tu rol y perfil, te interesa una u otra documentación:
 |---|---|
 | 👤 Persona usuaria o familiar | [`doc/es/readme.md`](doc/es/readme.md) |
 | ❤️ Terapeuta, familiar o profesional de apoyo | [`doc/es/equipo.md`](doc/es/equipo.md) |
-| 🤔 Quiero entender qué es {{DISPLAY_ES}} y por qué | [`doc/es/spec.md`](doc/es/spec.md) |
+| 🤔 Quiero entender qué es {{DISPLAY_ES}} y por qué | [`doc/es/producto.md`](doc/es/producto.md) |
 | 💻 Desarrollador/a | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 
 ### 📄 Otros documentos del repo
@@ -269,7 +269,7 @@ Las issues y las pull requests son bienvenidas. Consulta [`CONTRIBUTING.es.md`](
   `spec.md` de Apptonomia. El contenido de las barajas lo escribe
   directamente el agente de IA de programación que trabaja en este
   repositorio — ver `CLAUDE.md` §"Generating deck content" para
-  las reglas, y [`doc/es/spec.md`](doc/es/spec.md) §2.5 para el
+  las reglas, y [`doc/es/accesibilidad.md`](doc/es/accesibilidad.md) §2 para el
   tono y los requisitos de lectura fácil.
 
   La biblioteca `decks/curriculum/` se construye a partir del

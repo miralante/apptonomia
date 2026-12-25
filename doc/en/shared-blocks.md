@@ -60,6 +60,18 @@ Two kinds of copy exist:
   owned by the block. The rest of the file belongs to the app. A missing block
   is inserted (JS: before the IIFE's last `})();`; CSS: at the end of the file).
 
+### Shared documents
+
+| Document | Canonical source | Copied to | Sync script |
+|---|---|---|---|
+| **accessibility** (accessibility and the user, whole file) | `doc/en/accessibility.md` and `doc/es/accesibilidad.md` | the same path of the seven apps and of the template | `scripts/suite/sync-whole-files.js` |
+| **spec** (general principles and map of the documents, marked block) | `doc/templates/doc/en/spec.md` and `es/spec.md` | `spec.md` of the landing and of the seven apps | `scripts/suite/sync-doc-blocks.js` |
+| **design** (common design, marked block) | `doc/templates/doc/en/design.md` and `es/diseno.md` | `design.md` and `diseno.md`, the same targets | `scripts/suite/sync-doc-blocks.js` |
+| **technical** (common technical rules, marked block) | `doc/templates/doc/en/technical.md` and `es/tecnico.md` | `technical.md` and `tecnico.md`, the same targets | `scripts/suite/sync-doc-blocks.js` |
+
+The block goes between `<!-- suite:<name>:begin -->` and `<!-- suite:<name>:end -->`. What is outside belongs to the
+app. Change the original, run the script with `--apply` and record it with `suite-lock.js --lock --only <app>`.
+
 ## Skin: the look of the header, the footer and the other modules
 
 The look changes through CSS variables (`--suite-<module>-<property>`), not by rewriting rules.

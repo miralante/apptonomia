@@ -30,7 +30,7 @@ its own domain. The Ludia card is marked "Coming soon" and does not open anythin
 | **Teclatlon** | <https://teclatlon.apptonomia.uk> | Touch typing on the physical computer keyboard. |
 | **Ludia** | <https://ludia.apptonomia.uk> | Adapted games: learn, practise and play at your own pace. |
 
-The card shape is documented in [`spec.md`](spec.md) §3.1. Adding
+The card shape is documented in [`product.md`](product.md) §2.1. Adding
 an eighth card means following the recipe in
 [`crear-app.md`](crear-app.md) §8.
 

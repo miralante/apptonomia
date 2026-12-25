@@ -26,7 +26,7 @@ const APPS = ['calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia
 const SYNC = [
   'sync-suite-base.js', 'sync-suite-blocks.js', 'sync-suite-skin.js', 'sync-suite-chrome.js', 'sync-whole-files.js',
   'sync-suite-test-kit.js', 'sync-suite-crawler.js', 'sync-check-common.js', 'sync-stars-engine.js', 'sync-achievements-engine.js',
-  'sync-i18n-doc.js', 'sync-ci-cd-doc.js',
+  'sync-i18n-doc.js', 'sync-doc-blocks.js', 'sync-ci-cd-doc.js',
   // The SECURITY files: each app's copy must be the template rendered with its values (security-md.js --apply writes).
   'security-md.js',
   // The CI-CD.app.md file: each app's copy must be the template rendered with its values (ci-cd-app-md.js --apply writes).
@@ -49,7 +49,7 @@ function main() {
   const results = [];
   for (const script of SYNC) results.push(run(`${script} (check)`, script, []));
   results.push(run('check-suite-css --suite (sync lists)', 'check-suite-css.js', ['--suite']));
-  results.push(run('check-suite-docs (roles.md whole file, README and CLAUDE.md sections)', 'check-suite-docs.js', []));
+  results.push(run('check-suite-docs (roles and accessibility whole files, README and CLAUDE.md sections)', 'check-suite-docs.js', []));
   results.push(run('claude-sections apptonomia (its own CLAUDE.md)', 'claude-sections.js', ['--check', '--app', path.join(SUITE_ROOT, 'apptonomia'), '--app-id', 'apptonomia']));
   results.push(run('suite-lock (every locked file, in every app)', 'suite-lock.js', []));
   results.push(run('check-suite-i18n-doc (shared block and shared validation paragraph)', 'check-suite-i18n-doc.js', []));

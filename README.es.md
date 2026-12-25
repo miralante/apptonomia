@@ -34,7 +34,7 @@ aplicaciones son independientes: la landing no incluye su código.
 La suite está pensada para el usuario/persona tipo: aplicaciones cortas y
 visuales que funcionan en el navegador, sin cuentas, sin telemetría y sin datos
 personales. Qué es este repositorio y qué no es se define en
-[`doc/es/spec.md`](doc/es/spec.md) §1 y §6.
+[`doc/es/producto.md`](doc/es/producto.md) §1 y §4.
 
 ---
 
@@ -80,7 +80,10 @@ Empieza por este índice y abre el documento que responde a tu pregunta.
 
 | Quiero… | Leer |
 |---|---|
-| Entender qué son la suite y este repo | [`doc/es/spec.md`](doc/es/spec.md) |
+| Conocer los principios generales de la suite | [`doc/es/spec.md`](doc/es/spec.md) |
+| Entender qué es Apptonomia y para quién es | [`doc/es/producto.md`](doc/es/producto.md) |
+| Ver el diseño y la interfaz | [`doc/es/diseno.md`](doc/es/diseno.md) |
+| Conocer las reglas de accesibilidad y a la persona usuaria | [`doc/es/accesibilidad.md`](doc/es/accesibilidad.md) |
 | Saber quién hace qué | [`doc/es/roles.md`](doc/es/roles.md) |
 | Ver cómo funcionan la landing y las herramientas comunes | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 | Añadir o cambiar un idioma | [`doc/es/i18n.md`](doc/es/i18n.md) |

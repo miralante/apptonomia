@@ -34,7 +34,7 @@ Necesitas:
   puedes decirlo en una frase, el alcance es demasiado grande —
   divídelo.
 - **El perfil de público** al que va dirigida la app (lee
-  [`guia-de-cumplimiento.md` §1](guia-de-cumplimiento.md#1-lectura-fácil-siempre-une-153101)
+  [`accesibilidad.md` §2](accesibilidad.md)
   para el contrato de lectura fácil; §2 para el objetivo WCAG AAA).
 - **Un hermano existente** como referencia arquitectónica más
   cercana. Elige entre `routime/` (catálogo multi-actividad),
@@ -56,7 +56,7 @@ hermano no es una sorpresa de una sola persona.
 ## 2. Decide lo básico
 
 Antes de tocar archivos, escribe estas decisiones en un one-pager
-(guardado como `doc/<lang>/spec.md` §1 cuando los docs estén
+(guardado como `doc/en/producto.md` §1 cuando los docs estén
 escritos):
 
 | Decisión | Qué elegir | Dónde mirar la guía |
@@ -384,7 +384,10 @@ doc/
 ├── en/
 │   ├── index.md          ← punto de entrada, enlaza con los demás
 │   ├── readme.md         ← intro en lectura fácil para personas usuarias / familias
-│   ├── spec.md           ← definición de producto, público, no negociables
+│   ├── spec.md          ← principios generales (bloque común) y mapa de documentos
+│   ├── product.md       ← lo propio de la app
+│   ├── design.md        ← diseño e interfaz (con bloque común)
+│   ├── accessibility.md ← accesibilidad y persona usuaria (copia, no se edita)
 │   ├── roles.md          ← los tres roles del proyecto
 │   ├── team.md           ← guía para familias / terapeutas / docentes
 │   ├── technical.md      ← arquitectura, estructura, APIs, despliegue
@@ -396,6 +399,9 @@ doc/
     ├── indice.md
     ├── readme.md
     ├── spec.md
+    ├── producto.md
+    ├── diseno.md
+    ├── accesibilidad.md
     ├── roles.md
     ├── equipo.md
     ├── tecnico.md
@@ -418,9 +424,12 @@ es lo que `scripts/checks/check.js` verifica.
   directorio y la tabla "por dónde empezar según perfil".
 - `readme.md` — intro en lectura fácil reflejando la forma de
   Routime (ver
-  [`guia-de-cumplimiento.md` §1](guia-de-cumplimiento.md#1-lectura-fácil-siempre-une-153101)).
-- `spec.md` / `spec.md` — qué es la app, para quién, los
-  principios no negociables.
+  [`accesibilidad.md` §2](accesibilidad.md)).
+- `spec.md` — principios generales de la suite (bloque común) y mapa de los
+  documentos.
+- `product.md` / `producto.md` — qué es la app, para quién y lo que no hace.
+- `design.md` / `diseno.md` — cómo son sus pantallas, con el bloque común de diseño.
+- `accessibility.md` / `accesibilidad.md` — copia de la suite: no se edita, llega con la plantilla.
 - `roles.md` — los tres roles del proyecto (persona usuaria /
   apoyo / construcción).
 - `team.md` / `equipo.md` — guía para familias y profesionales de
@@ -432,7 +441,7 @@ es lo que `scripts/checks/check.js` verifica.
 - `quick-guide.md` / `guia-rapida.md` — cuatro formas de abrir la
   app (internet, ZIP, Python, Node).
 - `activities.md` / `actividades.md` — solo si el catálogo tiene
-  más de una actividad; si no, lo cubre `spec.md` §2.
+  más de una actividad; si no, lo cubre `producto.md`.
 - `creating-elements-guide.md` / `guia-crear-elementos.md` —
   recetas didácticas + de gamificación + neuromarketing para el
   público; solo si el catálogo tiene más de una actividad.
