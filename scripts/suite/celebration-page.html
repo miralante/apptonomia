@@ -17,13 +17,15 @@
      stylesheets, through the shared celebration classes.
   4. NO flow block and NO progress bar, and the button is a plain button: the achievement
      screen is the end of the way, so the header draws no menu row for it.
+  5. EVERY text is in the page once per language, as on the 404 page (its rule 4). The title
+     of the tab comes from the data-title-<locale> attributes of the prepaint.js tag.
 -->
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{MESSAGE}} — {{APP_NAME}}</title>
+  <title>{{TITLE}}</title>
   <meta name="robots" content="noindex">
 {{PREPAINT}}
 {{CSS_LINKS}}
@@ -40,7 +42,7 @@
         <div class="emoji" aria-hidden="true">⭐</div>
         <h1 class="message" id="app-celebration-message">{{MESSAGE}}</h1>
         <p class="goal hidden"></p>
-        <p><a class="btn celebration-more" href="{{HOME}}">A por más</a></p>
+        <p><a class="btn celebration-more" href="{{HOME}}">{{MORE}}</a></p>
       </div>
     </div>
   </main>

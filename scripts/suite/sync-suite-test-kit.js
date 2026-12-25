@@ -232,14 +232,19 @@ function renderCelebration(spec) {
     const defer = /suite-chrome\.js$|locale-picker\.js$/.test(src) ? ' defer' : '';
     return `  <script src="${src}"${defer}></script>`;
   }).join('\n');
-  const message = '¡Ronda completada!';
+  const message = { es: '¡Ronda completada!', en: 'Round complete!' };
+  const title = (locale) => `${message[locale]} — ${spec.name}`;
+  /* prepaint.js puts the title of the page's language in the tab. */
+  const titles = Object.keys(message).map((locale) => ` data-title-${locale}="${title(locale)}"`).join('');
   const shell = shellAttrs(spec);
   const header = shell.header;
   const footer = shell.footer.split('data-suite-base="/"').join('data-suite-base="../"');
   return body
     .split('{{APP_NAME}}').join(spec.name)
-    .split('{{PREPAINT}}').join(prepaintTag(spec))
-    .split('{{MESSAGE}}').join(message)
+    .split('{{PREPAINT}}').join(prepaintTag(spec).replace('></script>', `${titles}></script>`))
+    .split('{{TITLE}}').join(title('es'))
+    .split('{{MESSAGE}}').join(inEveryLocale(message))
+    .split('{{MORE}}').join(inEveryLocale({ es: 'A por más', en: 'Go for more' }))
     .split('{{CSS_LINKS}}').join(css)
     .split('{{HEADER_ATTRS}}').join(header)
     .split('{{FOOTER_ATTRS}}').join(footer)
