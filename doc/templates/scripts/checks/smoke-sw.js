@@ -24,7 +24,7 @@ const { readSwFiles, entryToFile } = require('./sw-files.js');
 
 async function main() {
   const sw = readSwFiles(ROOT);
-  assert.ok(sw, 'sw.js must declare VERSION and a FILES (or ARCHIVOS) list');
+  assert.ok(sw, 'sw.js must declare VERSION and a FILES list');
   assert.ok(sw.files.length > 0, 'the FILES list of sw.js is empty');
   for (const entry of sw.files) {
     assert.ok(fs.existsSync(entryToFile(ROOT, entry)), `FILES lists ${entry}, which is not on disk`);

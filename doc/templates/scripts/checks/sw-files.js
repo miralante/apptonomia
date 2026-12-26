@@ -15,7 +15,7 @@ const path = require('node:path');
    Returns null when the file has no VERSION or no list. */
 function parseSw(src) {
   const version = src.match(/^\s*(?:var|let|const)\s+VERSION\s*=\s*['"]([^'"]+)['"]/m);
-  const list = src.match(/^\s*(?:var|let|const)\s+(?:FILES|ARCHIVOS)\s*=\s*\[([\s\S]*?)\]/m);
+  const list = src.match(/^\s*(?:var|let|const)\s+FILES\s*=\s*\[([\s\S]*?)\]/m);
   if (!version || !list) return null;
   const body = list[1].replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
   const files = Array.from(body.matchAll(/['"]([^'"]+)['"]/g), (m) => m[1]);

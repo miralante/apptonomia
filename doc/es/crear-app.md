@@ -232,7 +232,7 @@ tecnología que hay detrás:
 | Puerta | Qué hace | Fichero que la implementa | Obligatoria |
 |---|---|---|---|
 | `npm run lint` | Todos los checks estáticos, varios a la vez: sintaxis JS, anatomía de archivos, paridad `sw.js` ↔ disco, paridad de claves es/en, marcadores pendientes, cabecera y pie compartidos | `scripts/checks/run-checks.js`, con la lista de checks en `package.json` | Sí |
-| `npm run validate` | La única puerta antes de subir: el lint, el check de `VERSION` y los tests de navegador de abajo, sin repetir los que ya pasaron con los mismos archivos (`-- --all` los ejecuta todos) | `scripts/checks/validate.js` | Sí |
+| `npm run validate` | La única puerta antes de subir: el lint, el check de `VERSION`, lo que añade CI (secretos en los commits nuevos y desviaciones de suite contra la apptonomia local) y los tests de navegador de abajo, sin repetir los que ya pasaron con los mismos archivos (`-- --all` los ejecuta todos) | `scripts/checks/validate.js` | Sí |
 | `npm run test:ui` | La suite de specs de Playwright (`tests/*.spec.js`) en Chromium real; incluye el smoke canónico | `tests/smoke.spec.js` + las specs de la app | Sí |
 | `npm run test:crawl` | El crawler: recorre todas las rutas públicas y pulsa todos los controles | `scripts/browser/ui-smoke.js` | Opcional — solo si la app lo trae |
 | `npm run test:sw` | Smoke del service worker: cada entrada del precache carga y el 404 no redirige | `scripts/checks/smoke-sw.js` | Sí si la app es PWA |
@@ -346,13 +346,13 @@ de Apptonomia y elimina las funciones que el hermano no usa.
 ## 6. Contrato de caché para hermanos PWA
 
 Si el hermano es una PWA, envía un `sw.js` con una cadena
-`VERSION` y un array `ARCHIVOS` (o `FILES`) que liste cada archivo
+`VERSION` y un array `FILES` que liste cada archivo
 que el SW pre-cachea:
 
 ```js
 // sw.js (forma canónica; ver templates/sw.js)
 var VERSION = '<slug>-v1';
-var ARCHIVOS = [
+var FILES = [
   './',
   './index.html',
   './manifest.json',
@@ -361,10 +361,10 @@ var ARCHIVOS = [
 ```
 
 Entonces en **cada** commit que toque un archivo listado en
-`ARCHIVOS`:
+`FILES`:
 
 1. Bumpea `VERSION` (p. ej. `<slug>-v1` → `<slug>-v2`).
-2. Añade el nuevo archivo a `ARCHIVOS` si es un archivo nuevo.
+2. Añade el nuevo archivo a `FILES` si es un archivo nuevo.
 3. Ejecuta `node scripts/checks/check-version-bump.js` — falla en CI
    cuando un archivo en caché cambió pero `VERSION` no, así que
    este es el gate automático que atrapa el error de "olvidé

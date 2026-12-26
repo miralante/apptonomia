@@ -146,7 +146,7 @@ Según tu rol y perfil, te interesa una u otra documentación:
 <If the sibling has a catalogue: describe the catalogue parity
 rule that ties tools/<slug>/ on disk, the cards in
 index.html, the rows in settings/index.html, and the
-ARCHIVOS list in sw.js.>
+FILES list in sw.js.>
 
 Para añadir una actividad nueva:
 
@@ -154,7 +154,7 @@ Para añadir una actividad nueva:
    actividad existente como plantilla).
 2. Registra la actividad: añade su tarjeta a `index.html` (+
    las claves en `strings.<locale>.js`), y sus seis archivos a
-   `ARCHIVOS` en `sw.js`.
+   `FILES` en `sw.js`.
 3. Bumpea `VERSION` en `sw.js` (p. ej. `{{SLUG}}-vN` →
    `{{SLUG}}-vN+1`).
 4. Lee primero `doc/es/guia-crear-elementos.md` — técnicas

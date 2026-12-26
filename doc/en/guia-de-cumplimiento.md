@@ -142,7 +142,7 @@ per app.
    `App.i18n.t('key')`.
 
 5. **Cache contract.** If the new strings / button live in a file
-   listed in `sw.js` `ARCHIVOS`, bump `VERSION` in the project's
+   listed in `sw.js` `FILES`, bump `VERSION` in the project's
    `sw.js`. Apptonomia does not ship a `sw.js` and is exempt;
    sinonimia ships one (cache-first) as of 2026-09-01.
 
@@ -410,7 +410,7 @@ to the portal.
 
 Every PWA-shipping sibling exposes `sw.js` with a `VERSION` string
 (e.g. `routime-v3`, `calculia-v22`, `teclatlon-v30`, `sinonimia-v1`, …).
-A change to any file listed in that sibling's `ARCHIVOS` /
+A change to any file listed in that sibling's
 `FILES` requires bumping `VERSION` in that same sibling.
 
 ### 7.1 Why the bump matters
@@ -430,7 +430,7 @@ app's own facts are in its `CI-CD.app.md`.
 ### 7.2 The rule, in one line
 
 > Any commit that touches a file listed in the sibling's
-> `sw.js` `ARCHIVOS` / `FILES` MUST bump `VERSION` in the same
+> `sw.js` `FILES` MUST bump `VERSION` in the same
 > commit.
 
 `scripts/checks/check-version-bump.js` enforces this in CI by diffing
@@ -459,7 +459,7 @@ copy-paste file scaffolds.
 | `CI-CD.md` | yes | Canonical deploy runbook (Cloudflare Workers + static assets). |
 | `_headers`, `wrangler.toml`, `404.html` | yes | Cloudflare static-asset host config. |
 | `manifest.json` (PWA) | yes (if PWA) | PWA install metadata. |
-| `sw.js` (PWA) | yes (if PWA) | Service worker with `VERSION` + `ARCHIVOS`. |
+| `sw.js` (PWA) | yes (if PWA) | Service worker with `VERSION` + `FILES`. |
 | `index.html` | yes | The app itself (or a landing that links to `tools/`). |
 | `app.js` (or `tools/<slug>/app.js`) | yes | Application code (English identifiers, `App.*` core). |
 | `strings.es.js` + `strings.en.js` | yes | UI copy (es + en parity enforced). |
@@ -560,7 +560,7 @@ points at the doc that explains the rule.
 | 3 | Every UI string I touched exists in **both** `strings.es.js` and `strings.en.js`. | `i18n.md` + `scripts/checks/check.js` (es/en parity gate) |
 | 4 | My UI copy follows UNE 153101 (short sentences, one idea per screen, everyday vocabulary). | `accessibility.md` §2 |
 | 5 | I have not added any third-party runtime call (`fetch` to an external API, Google Fonts, an analytics beacon). | §4 above |
-| 6 | If I changed a file listed in the sibling's `sw.js` `ARCHIVOS`, I bumped `VERSION` in the same commit. | §8 above + `scripts/checks/check-version-bump.js` |
+| 6 | If I changed a file listed in the sibling's `sw.js` `FILES`, I bumped `VERSION` in the same commit. | §8 above + `scripts/checks/check-version-bump.js` |
 | 7 | I have not bundled a `localStorage.clear()` call anywhere; any wipe I added is scoped to the sibling's own prefix. | §5 above |
 | 8 | I ran the sibling's `node scripts/checks/check.js` and it passed. | §9 above |
 | 9 | I have not edited another sibling from this PR. | metaproject `CLAUDE.md` §A.2.2 |
@@ -606,11 +606,11 @@ to simplify your task; integrate them or explain the conflict").
 ### 11.2 The bump-VERSION rule
 
 Because each service worker answers from the cache when offline and re-installs only when `sw.js` changes, a returning visitor who is offline, or whose worker did not re-install, keeps seeing the old code until `VERSION` in `sw.js` is incremented. The `cache-bump` job in `.github/workflows/validate.yml`
-fails the PR if a file in `ARCHIVOS` / `FILES` changed in the
+fails the PR if a file in `FILES` changed in the
 diff but `VERSION` did not. The corresponding local gate is
 `scripts/checks/check-version-bump.js`.
 
-**Rule**: every commit that touches any file in `ARCHIVOS` /
+**Rule**: every commit that touches any file in
 `FILES` must bump `VERSION` in the same commit. The bump is
 manual — there is no auto-bumper yet — so whoever closes the PR
 or the push is responsible for it.

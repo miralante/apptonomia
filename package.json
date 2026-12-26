@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "lint": "node scripts/suite/run-checks.js \"i18n --html\" check suite-markup suite-branding \"scripts/suite/suite-lock.js --only apptonomia\" scripts/suite/check-secrets.js",
+    "lint": "node scripts/suite/run-checks.js \"i18n --html\" check suite-markup suite-branding check-forbidden-terms \"scripts/suite/suite-lock.js --only apptonomia\" scripts/suite/check-secrets.js",
     "validate": "node scripts/suite/validate.js",
     "check:secrets": "node scripts/suite/check-secrets.js",
     "test:i18n": "node scripts/checks/i18n.js --html",

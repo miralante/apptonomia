@@ -230,7 +230,7 @@ it:
 | Gate | What it does | File that implements it | Mandatory |
 |---|---|---|---|
 | `npm run lint` | Every static check, several at the same time: JS syntax, file anatomy, `sw.js` ↔ disk parity, es/en key parity, leftover placeholders, the shared header and footer | `scripts/checks/run-checks.js`, with the list of checks in `package.json` | Yes |
-| `npm run validate` | The one gate before a push: the lint, the `VERSION` check and the browser tests below, leaving out those that already passed with the same files (`-- --all` runs them all) | `scripts/checks/validate.js` | Yes |
+| `npm run validate` | The one gate before a push: the lint, the `VERSION` check, the checks CI adds (secrets in new commits, suite drift against the local apptonomia) and the browser tests below, leaving out those that already passed with the same files (`-- --all` runs them all) | `scripts/checks/validate.js` | Yes |
 | `npm run test:ui` | The Playwright spec suite (`tests/*.spec.js`) in real Chromium; includes the canonical smoke | `tests/smoke.spec.js` + the app's specs | Yes |
 | `npm run test:crawl` | The crawler: it walks every public route and presses every control | `scripts/browser/ui-smoke.js` | Optional — only if the app ships it |
 | `npm run test:sw` | Service-worker smoke: every precache entry loads and the 404 does not redirect | `scripts/checks/smoke-sw.js` | Yes if the app is a PWA |
@@ -341,13 +341,13 @@ remove functions the sibling doesn't use.
 ## 6. Cache contract for PWA siblings
 
 If the sibling is a PWA, ship a `sw.js` with a `VERSION` string
-and an `ARCHIVOS` (or `FILES`) array listing every file the SW
+and a `FILES` array listing every file the SW
 pre-caches:
 
 ```js
 // sw.js (canonical shape; see templates/sw.js)
 var VERSION = '<slug>-v1';
-var ARCHIVOS = [
+var FILES = [
   './',
   './index.html',
   './manifest.json',
@@ -356,10 +356,10 @@ var ARCHIVOS = [
 ```
 
 Then on **every** commit that touches a file listed in
-`ARCHIVOS`:
+`FILES`:
 
 1. Bump `VERSION` (e.g. `<slug>-v1` → `<slug>-v2`).
-2. Add the new file to `ARCHIVOS` if it is a new file.
+2. Add the new file to `FILES` if it is a new file.
 3. Run `node scripts/checks/check-version-bump.js` — it fails CI when
    a cached file changed but `VERSION` didn't, so this is the
    automated gate that catches the "forgot to bump" mistake.

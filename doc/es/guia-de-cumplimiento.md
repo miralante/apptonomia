@@ -148,7 +148,7 @@ contribuye no lo reinvente por app.
    de botón en menú usa `App.i18n.t('key')`.
 
 5. **Contrato de caché.** Si las cadenas o el botón nuevos viven
-   en un archivo listado en `sw.js` `ARCHIVOS`, bumpea `VERSION`
+   en un archivo listado en `sw.js` `FILES`, bumpea `VERSION`
    en el `sw.js` del proyecto. Apptonomia no envía `sw.js` y está
    exento; sinonimia envía uno (cache-first) desde 2026-09-01.
 
@@ -424,7 +424,7 @@ cuatro gates adaptados al portal.
 Cada hermano que envía una PWA expone `sw.js` con una cadena
 `VERSION` (p. ej. `routime-v3`, `calculia-v22`, `teclatlon-v30`,
 `sinonimia-v1`, …). Un cambio en cualquier archivo listado en el
-`ARCHIVOS` / `FILES` de ese hermano requiere bumpear `VERSION` en
+`FILES` de ese hermano requiere bumpear `VERSION` en
 ese mismo hermano.
 
 ### 7.1 Por qué importa el bump
@@ -445,7 +445,7 @@ generosidad, no con cautela. El runbook de despliegue es el
 
 ### 7.2 La regla, en una línea
 
-> Cualquier commit que toque un archivo listado en `ARCHIVOS` /
+> Cualquier commit que toque un archivo listado en
 > `FILES` del `sw.js` del hermano DEBE bumpear `VERSION` en el
 > mismo commit.
 
@@ -475,7 +475,7 @@ para andamios de archivo para copiar y pegar.
 | `CI-CD.md` | sí | Runbook canónico de despliegue (Cloudflare Workers + static assets). |
 | `_headers`, `wrangler.toml`, `404.html` | sí | Configuración del host Cloudflare static-asset. |
 | `manifest.json` (PWA) | sí (si PWA) | Metadata de instalación PWA. |
-| `sw.js` (PWA) | sí (si PWA) | Service worker con `VERSION` + `ARCHIVOS`. |
+| `sw.js` (PWA) | sí (si PWA) | Service worker con `VERSION` + `FILES`. |
 | `index.html` | sí | La app misma (o un portal que enlace a `tools/`). |
 | `app.js` (o `tools/<slug>/app.js`) | sí | Código de aplicación (identificadores en inglés, núcleo `App.*`). |
 | `strings.es.js` + `strings.en.js` | sí | Copy de UI (paridad es/en aplicada). |
@@ -578,7 +578,7 @@ fila apunta al doc que explica la regla.
 | 3 | Cada cadena de UI que he tocado existe en **ambos** `strings.es.js` y `strings.en.js`. | `i18n.md` + `scripts/checks/check.js` (gate de paridad es/en) |
 | 4 | Mi copy de UI sigue UNE 153101 (frases cortas, una idea por pantalla, vocabulario cotidiano). | `accesibilidad.md` §2 |
 | 5 | No he añadido ninguna llamada a runtime de terceros (`fetch` a una API externa, Google Fonts, beacon de analítica). | §4 arriba |
-| 6 | Si he cambiado un archivo listado en `ARCHIVOS` del `sw.js` del hermano, he bumpeado `VERSION` en el mismo commit. | §8 arriba + `scripts/checks/check-version-bump.js` |
+| 6 | Si he cambiado un archivo listado en `FILES` del `sw.js` del hermano, he bumpeado `VERSION` en el mismo commit. | §8 arriba + `scripts/checks/check-version-bump.js` |
 | 7 | No he empaquetado ninguna llamada a `localStorage.clear()`; cualquier borrado que haya añadido está acotado al prefijo propio del hermano. | §5 arriba |
 | 8 | He ejecutado `node scripts/checks/check.js` del hermano y ha pasado. | §9 arriba |
 | 9 | No he editado otro hermano desde este PR. | metaproyecto `CLAUDE.md` §A.2.2 |
@@ -625,10 +625,10 @@ to simplify your task; integrate them or explain the conflict").
 
 Como cada service worker responde desde la caché cuando no hay red y solo se reinstala cuando cambia `sw.js`, una persona visitante recurrente que está sin red, o cuyo worker no se reinstaló, sigue viendo el código antiguo hasta que se incrementa `VERSION` en `sw.js`. El job `cache-bump` en
 `.github/workflows/validate.yml` falla el PR si un archivo en
-`ARCHIVOS` / `FILES` cambió en el diff pero `VERSION` no. El
+`FILES` cambió en el diff pero `VERSION` no. El
 gate local equivalente es `scripts/checks/check-version-bump.js`.
 
-**Regla**: cada commit que toca un archivo en `ARCHIVOS` /
+**Regla**: cada commit que toca un archivo en
 `FILES` debe bumpear `VERSION` en el mismo commit. El bump es
 manual — todavía no hay auto-bump — así que quien cierra el PR
 o el push es responsable de hacerlo.
