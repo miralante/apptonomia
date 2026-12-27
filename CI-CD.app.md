@@ -8,7 +8,7 @@ Rendered from the suite template `apptonomia/doc/templates/CI-CD.app.md` with th
 |---|---|
 | Worker name | `apptonomia` (`wrangler.toml`) |
 | Canonical URL | `https://apptonomia.uk` |
-| Fallback URL | None. |
+| Fallback URL | None. The Worker does not answer on `workers.dev`. |
 | Custom domain set in | Cloudflare dashboard, Workers & Pages, the Worker, Custom domains (the apex, in the Cloudflare account that owns the zone) |
 
 ## Notes

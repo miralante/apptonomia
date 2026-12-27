@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/suite/ci-cd-app-md.js — CI-CD.app.md of every app is the suite template (apptonomia/doc/templates/CI-CD.app.md),
 // rendered with that app's values: its Worker (the repository name), its canonical URL (app.config.json > domain, unless
-// overridden here), its workers.dev fallback, where its custom domain is set, and its notes.
+// overridden here), its fallback, where its custom domain is set, and its notes.
 //
 //   node scripts/suite/ci-cd-app-md.js                     check every app (and apptonomia) against the rendering; changes nothing
 //   node scripts/suite/ci-cd-app-md.js --apply             write the rendered copies
@@ -30,27 +30,22 @@ const SIBLINGS = ['calculia', 'ludia', 'memofun', 'okeymoney', 'routime', 'sinon
 const APPS = ['apptonomia', ...SIBLINGS];
 
 const DASHBOARD = 'Cloudflare dashboard, Workers & Pages, the Worker, Custom domains';
-const workersDev = (name) => `\`https://${name}.miralante.workers.dev\`, the same Worker on \`workers.dev\``;
+const NO_FALLBACK = 'None. The Worker does not answer on `workers.dev`.';
 
-// Per-app values. Anything not set here takes the default: the workers.dev fallback, the dashboard as the place of
+// Per-app values. Anything not set here takes the default: no fallback, the dashboard as the place of
 // the custom domain, and no notes ("None.").
 const OVERRIDES = {
   apptonomia: {
     domainSource: `${DASHBOARD} (the apex, in the Cloudflare account that owns the zone)`,
-    fallback: 'None.',
     notes: ['`www.apptonomia.uk` does not exist: it has no DNS record. Only the apex is published.'],
   },
   calculia: {
     notes: ['The canonical URL is also written in `app.config.json`, the page canonical and Open Graph metadata, and `sitemap.xml`. If the two URLs behave differently, check that both point to this Worker.'],
   },
   ludia: {
-    fallback: 'None. The Worker does not answer on `workers.dev`.',
     domainSource: '`wrangler.toml` (`routes` with `custom_domain = true`); the deployment provisions it in the Cloudflare account that owns the zone',
   },
   sinonimia: {
-    // The canonical URL is the custom domain from app.config.json (the default). The site answers
-    // there and its own page canonical says so; the workers.dev origin serves the same app.
-    fallback: workersDev('sinonimia'),
     domainSource: `${DASHBOARD}; the custom domain \`sinonimia.apptonomia.uk\` is attached there`,
     notes: [
       'The production smoke test uses `PRODUCTION_URL` when set, otherwise `https://sinonimia.apptonomia.uk` (`.github/workflows/smoke-prod.yml`).',
@@ -60,7 +55,7 @@ const OVERRIDES = {
 
 const REPOS = Object.fromEntries(APPS.map((id) => [id, {
   domainSource: DASHBOARD,
-  fallback: workersDev(id),
+  fallback: NO_FALLBACK,
   notes: [],
   ...(OVERRIDES[id] || {}),
 }]));

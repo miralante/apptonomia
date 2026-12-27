@@ -42,17 +42,16 @@ test('the rendering carries the Worker, the canonical URL from app.config.json, 
   const text = renderedFor('memofun', appFolder(t, 'memofun', 'memofun.example.test'));
   assert.match(text, /\| Worker name \| `memofun` \(`wrangler\.toml`\) \|/);
   assert.match(text, /\| Canonical URL \| `https:\/\/memofun\.example\.test` \|/);
-  assert.match(text, /\| Fallback URL \| `https:\/\/memofun\.miralante\.workers\.dev`, the same Worker on `workers\.dev` \|/);
+  assert.match(text, /\| Fallback URL \| None\. The Worker does not answer on `workers\.dev`\. \|/);
   assert.match(text, /\n## Notes\n\nNone\.\n$/);
 });
 
 test('apps with their own values keep them: apptonomia notes, calculia notes, ludia domain, sinonimia override', (t) => {
-  assert.match(renderedFor('apptonomia', appFolder(t, 'apptonomia', 'apptonomia.uk')), /Fallback URL \| None\. \|/);
   assert.match(renderedFor('apptonomia', appFolder(t, 'apptonomia', 'apptonomia.uk')), /`www\.apptonomia\.uk` does not exist/);
   assert.match(renderedFor('calculia', appFolder(t, 'calculia')), /also written in `app\.config\.json`/);
   assert.match(renderedFor('ludia', appFolder(t, 'ludia')), /Custom domain set in \| `wrangler\.toml` \(`routes` with `custom_domain = true`\)/);
   const sinonimia = renderedFor('sinonimia', appFolder(t, 'sinonimia', 'sinonimia.example.test'));
-  assert.match(sinonimia, /\| Canonical URL \| `https:\/\/sinonimia\.example\.test` \|/, 'the canonical URL is the app.config.json domain, not the workers.dev fallback');
+  assert.match(sinonimia, /\| Canonical URL \| `https:\/\/sinonimia\.example\.test` \|/, 'the canonical URL is the app.config.json domain');
   assert.match(sinonimia, /PRODUCTION_URL/);
 });
 

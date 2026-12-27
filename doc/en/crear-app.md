@@ -551,8 +551,8 @@ A first-deploy checklist:
 - [ ] Cloudflare dashboard project created with framework preset
       "None", `wrangler.toml` pinned (project name), `[assets]
       directory = "."`, `not_found_handling = "404-page"`.
-- [ ] Custom domain `<slug>.apptonomia.uk` set up in Cloudflare
-      DNS (CNAME to the workers.dev subdomain).
+- [ ] Custom domain `<slug>.apptonomia.uk` attached to the
+      Worker in Cloudflare (Settings, Domains & Routes).
 - [ ] Git connector enabled in Cloudflare (or Workers Builds
       pointed at the repo).
 - [ ] First push → Cloudflare builds → first preview URL.

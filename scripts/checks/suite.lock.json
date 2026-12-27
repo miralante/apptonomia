@@ -30,11 +30,11 @@
     },
     "CI-CD.app.md": {
       "type": "rendered",
-      "id": "88a24a7540f638e63b69d27a6a0788d6384163d8"
+      "id": "c5f978e698fce8ecb3383dc9039e92622fa26647"
     },
     "CI-CD.md": {
       "type": "reviewed",
-      "id": "553eb6e396e7b8baac28af87b34375654fe8aa41"
+      "id": "c2a0dc86be31a6b57148ffabe0aec9ef33a923c5"
     },
     "CLAUDE.md": {
       "type": "reviewed",
@@ -232,7 +232,7 @@
     },
     "doc/templates/CI-CD.md": {
       "type": "reviewed",
-      "id": "553eb6e396e7b8baac28af87b34375654fe8aa41"
+      "id": "c2a0dc86be31a6b57148ffabe0aec9ef33a923c5"
     },
     "doc/templates/CLAUDE.md": {
       "type": "reviewed",
@@ -288,7 +288,7 @@
     },
     "doc/templates/_headers": {
       "type": "reviewed",
-      "id": "e636c58b4fdd657e5432d8e0cf23466428305e92"
+      "id": "50081ab2ecd677b3159854965f30e1b93c6deca5"
     },
     "doc/templates/about/index.html": {
       "type": "reviewed",
@@ -620,7 +620,7 @@
     },
     "doc/templates/wrangler.toml": {
       "type": "reviewed",
-      "id": "2f178afcf190ee9bb00f472ee47e49cd0f05e7d3"
+      "id": "78913cd9563e072b8d0bf3be3950f0a773152dad"
     },
     "scripts/browser/header-test.js": {
       "type": "copy",
@@ -760,7 +760,7 @@
     },
     "scripts/suite/ci-cd-app-md.js": {
       "type": "reviewed",
-      "id": "f3225c4155fa91ad293baa4b45db5859a4d02d85"
+      "id": "059e0668c3f31b052e55e55c2b462e3916044c7a"
     },
     "scripts/suite/ci-cd-config.json": {
       "type": "reviewed",
@@ -1012,7 +1012,7 @@
     },
     "scripts/suite/test-ci-cd-app-md.js": {
       "type": "reviewed",
-      "id": "788ba04dfb3b5cf1234e7edd8545be50bdbdc582"
+      "id": "0432aae872a95dde6fe36cb4dccb229ee1612ef2"
     },
     "scripts/suite/test-ci-cd-doc.js": {
       "type": "reviewed",
