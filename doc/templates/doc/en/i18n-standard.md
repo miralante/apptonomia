@@ -72,7 +72,7 @@ The engine resolves the active locale in this order. The first valid value wins:
 - **Keys are English, dotted and namespaced** (`core.back`, `nivel.c1`).
 - **The engine gives the default text of the shared keys** (`core.*`, `feedback.*`, `ui.*`, money keys). A strings file may register one of them only to change its text in that app or activity. Repeating the same text in every locale is an error, and the checker rejects it.
 - **Parity is checked.** Every locale has the same keys. A value is blank in all locales or in none. Every `{placeholder}` appears in every locale. The rule has no exception for `core.*`, `feedback.*` or `ui.*`.
-- **Placeholders** are `{name}`. Pass them as an object: `App.i18n.t('maximo', { n: 10 })`. Do not substitute them by hand.
+- **Placeholders** are `{name}`. Pass them as an object: `App.i18n.t('maximo', { n: 10 })`. Do not substitute them by hand: the checker rejects a `.replace('{n}', …)` on what `t()` returns. A shared module that receives a text already read, such as `stars-engine.js`, fills the one it is given.
 - **No arrays for position-indexed data.** `t()` joins an array with commas. Use an object with text keys (`{ 0: '', 1: 'miles' }`) and read it with `t('grupo.' + i)`.
 - **Where the text of an activity lives.** There are three patterns; each activity uses the one that fits:
   1. **Data by id and text in the strings files**, when almost everything is structure (coordinates, colours, amounts): `data.js` holds `{ id: 'casa', … }` and the name is read with `t('dibujo.' + d.id)`.

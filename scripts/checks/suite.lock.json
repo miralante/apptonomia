@@ -356,7 +356,7 @@
     },
     "doc/templates/assets/js/achievements-engine.js": {
       "type": "reviewed",
-      "id": "c3760998dc7911345c75ba731c3f32615b7639eb"
+      "id": "f0f204475f25cc7683a153b0f7fdc82dfda9821d"
     },
     "doc/templates/assets/js/app.js": {
       "type": "reviewed",
@@ -428,7 +428,7 @@
     },
     "doc/templates/doc/en/i18n-standard.md": {
       "type": "reviewed",
-      "id": "ce8d023dc43d5c5d6739523d5234639b9dde76e8"
+      "id": "997c9217c612475d0111a3a1b7436b2e902eed7c"
     },
     "doc/templates/doc/en/i18n.md": {
       "type": "reviewed",
@@ -464,7 +464,7 @@
     },
     "doc/templates/doc/es/i18n-standard.md": {
       "type": "reviewed",
-      "id": "39ea5e2e46591179d2309214198b383b02b90ef4"
+      "id": "ced53cd6f9a083d37ecadbc52f4711fea4e02def"
     },
     "doc/templates/doc/es/i18n.md": {
       "type": "reviewed",
@@ -552,7 +552,7 @@
     },
     "doc/templates/scripts/checks/i18n.js": {
       "type": "reviewed",
-      "id": "8cf5f5a128cb60e9b459acce7d5357dc9b499366"
+      "id": "e8eced633a3a25096ff4bc320f32173ba13b30e9"
     },
     "doc/templates/scripts/checks/run-checks.js": {
       "type": "reviewed",
@@ -645,7 +645,7 @@
     "scripts/checks/i18n.js": {
       "type": "copy",
       "from": "scripts/suite/check-i18n.js",
-      "id": "8cf5f5a128cb60e9b459acce7d5357dc9b499366"
+      "id": "e8eced633a3a25096ff4bc320f32173ba13b30e9"
     },
     "scripts/checks/smoke-prod.js": {
       "type": "rendered",
@@ -672,7 +672,7 @@
     },
     "scripts/suite/achievements-engine.js": {
       "type": "reviewed",
-      "id": "c3760998dc7911345c75ba731c3f32615b7639eb"
+      "id": "f0f204475f25cc7683a153b0f7fdc82dfda9821d"
     },
     "scripts/suite/answer-round.css": {
       "type": "reviewed",
@@ -732,7 +732,7 @@
     },
     "scripts/suite/check-i18n.js": {
       "type": "reviewed",
-      "id": "8cf5f5a128cb60e9b459acce7d5357dc9b499366"
+      "id": "e8eced633a3a25096ff4bc320f32173ba13b30e9"
     },
     "scripts/suite/check-secrets.js": {
       "type": "reviewed",
@@ -1028,7 +1028,7 @@
     },
     "scripts/suite/test-i18n-check.js": {
       "type": "reviewed",
-      "id": "4a90c49f07838b5fac7a8eb45ce843b4ab3747af"
+      "id": "426e436b32d200e50d9ca4742e192e56da6f7766"
     },
     "scripts/suite/test-i18n-contract.js": {
       "type": "reviewed",

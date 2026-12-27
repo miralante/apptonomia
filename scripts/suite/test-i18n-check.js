@@ -122,11 +122,21 @@ test('--html finds a key built from a start that no text has', (t) => {
 
 test('--html finds a placeholder that the script and the text name differently', (t) => {
   const out = (call) => run(t, app('', { script: "App.i18n.register({ own: { a: 'Hi {name}' } }, 'es');" + call }), '--html').out;
-  assert.match(out("App.i18n.t('own.a').replace('{nombre}', x);"), /fills \{nombre\}, which the text of "own\.a" does not have/);
+  assert.match(out("App.i18n.t('own.a', { name: x, nombre: x });"), /fills \{nombre\}, which the text of "own\.a" does not have/);
   assert.match(out("App.i18n.t('own.a', { nombre: f(x, { y: 1 }) });"), /leaves \{name\} of "own\.a" unfilled/);
-  assert.match(out("App.i18n.t('own.a').replace('{name}', x);"), /OK/);
-  assert.match(out("App.i18n.t('own.a', { n: 1, 'name': f(x) });"), /OK/);
+  assert.match(out("App.i18n.t('own.a', { count: 1, 'name': f(x) });"), /OK/, 'count chooses the plural');
   assert.match(out("App.i18n.t('own.a', { ...rest });"), /OK/, 'a spread cannot be read');
+});
+
+test('--html finds a placeholder that a script replaces by hand', (t) => {
+  const out = (call) => run(t, app('', { script: "App.i18n.register({ own: { a: 'Hi {name}' } }, 'es');" + call }), '--html').out;
+  const byHand = /app\.js replaces a placeholder by hand, give it to t\(\) as a parameter/;
+  assert.match(out("App.i18n.t('own.a').replace('{name}', x);"), byHand);
+  assert.match(out("App.i18n.t('own.' + id)\n  .replace(/\\{name\\}/g, x);"), byHand, 'a built key and a regular expression');
+  assert.match(out("var s = (a ? t('own.a') : t('own.a')).replace('{name}', x);"), byHand);
+  assert.match(out("groupsT('own.a').replace('{name}', x);"), byHand, 'a helper of the app');
+  assert.match(out("function fill(text, k, v) { return text.split('{' + k + '}').join(v); } App.i18n.t('title');"), byHand, 'an own filler');
+  assert.match(out("App.i18n.t('own.a', { name: x }).replace(/ /g, '-');"), /OK/, 'another replacement is fine');
 });
 
 test('a strings file changes a text of the engine, and does not repeat it', (t) => {
