@@ -131,6 +131,8 @@ const APPS = [
        ({{DISPLAY_ES}}) stay in the rendered file: it fills them when the app
        is created, and fails if one is left empty. */
     app: 'apptonomia/doc/templates',
+    /* These two pages load the i18n engine, so their titles have a key in the scaffold's dictionary. */
+    titleKeys: { notFound: 'notFound.title', celebration: 'celebration.title' },
     name: '{{DISPLAY_ES}}',
     css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/assets/css/components.css', '/assets/css/styles.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/i18n.js', '/strings.es.js', '/strings.en.js', '/assets/js/suite-chrome.js',
@@ -169,6 +171,11 @@ function inEveryLocale(texts) {
     `<span data-suite-lang lang="${locale}">${texts[locale]}</span>`).join('');
 }
 
+/* The <html> tag of a page: with the key of its title when the page loads the i18n engine. */
+function htmlTag(spec, page) {
+  return spec.titleKeys ? `<html lang="es" data-i18n-title="${spec.titleKeys[page]}">` : '<html lang="es">';
+}
+
 /* The 404 page of one app, rendered from the canonical page. The canonical's
    own comment (the explanation of the rules) is dropped: only what comes
    after the doctype reaches the reader. */
@@ -182,6 +189,7 @@ function render404(spec, appDir) {
   }).join('\n');
   const shell = shellAttrs(spec);
   return body
+    .replace('<html lang="es">', htmlTag(spec, 'notFound'))
     .replace('{{APP_NAME}}', spec.name)
     .replace('{{PREPAINT}}', prepaintTag(spec, appDir))
     .replace('{{CSS_LINKS}}', css)
@@ -243,6 +251,7 @@ function renderCelebration(spec) {
   const footer = shell.footer.split('data-suite-base="/"').join('data-suite-base="../"');
   return body
     .split('{{APP_NAME}}').join(spec.name)
+    .replace('<html lang="es">', htmlTag(spec, 'celebration'))
     .split('{{PREPAINT}}').join(prepaintTag(spec).replace('></script>', `${titles}></script>`))
     .split('{{TITLE}}').join(title('es'))
     .split('{{MESSAGE}}').join(inEveryLocale(message))

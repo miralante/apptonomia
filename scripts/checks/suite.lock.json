@@ -220,7 +220,7 @@
     },
     "doc/templates/404.html": {
       "type": "reviewed",
-      "id": "f308479542f1723b02c54191ff41ac6cd33c6c58"
+      "id": "3b2884aa91d64c6797c1808e2baaa7febb1d43c0"
     },
     "doc/templates/AGENTS.md": {
       "type": "reviewed",
@@ -412,11 +412,11 @@
     },
     "doc/templates/celebration-activity/index.html": {
       "type": "reviewed",
-      "id": "831325261f3b87f8a3137fea8869109ad9717539"
+      "id": "4b48c7c80f21fae462ce437e17ed5d11dd276b87"
     },
     "doc/templates/celebration/index.html": {
       "type": "reviewed",
-      "id": "8b18bfd7d9e4ec01577f0540893cefb8a955ee60"
+      "id": "5391e2ec1a52541d93f085d3a6f3960a583d4d51"
     },
     "doc/templates/doc/en/accessibility.md": {
       "type": "reviewed",
@@ -588,11 +588,11 @@
     },
     "doc/templates/strings.en.js": {
       "type": "reviewed",
-      "id": "4f2c43164e14b0c7fc8c8b922a6adc3b3d91f4a1"
+      "id": "833b0a1e39f3a41a866739e95bf300c359e533c9"
     },
     "doc/templates/strings.es.js": {
       "type": "reviewed",
-      "id": "b1ec573ae3f381ef56f7ccd2d3216c782e84c0d9"
+      "id": "b9d3b94934cdddb168d5f094384f848d4ba1033f"
     },
     "doc/templates/sw.js": {
       "type": "reviewed",
@@ -1000,7 +1000,7 @@
     },
     "scripts/suite/sync-suite-test-kit.js": {
       "type": "reviewed",
-      "id": "9fec4ce9fa0e71a929e729ca9f87e5060d937888"
+      "id": "85491609e8f68867903edc2501c067359316ec76"
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",

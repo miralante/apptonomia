@@ -40,6 +40,9 @@ if (window.App.i18n) {
       goal: 'Go for {n} stars'
     },
     achievementNew: 'New achievement: {name}.',
+    celebration: {
+      title: 'Round complete!'
+    },
     notFound: {
       title: 'Page not found',
       body: 'This page does not exist. The home page is still available.',

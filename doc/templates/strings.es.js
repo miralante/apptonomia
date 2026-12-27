@@ -41,6 +41,9 @@ if (window.App.i18n) {
       goal: 'A por las {n} estrellas'
     },
     achievementNew: 'Nuevo logro: {name}.',
+    celebration: {
+      title: '¡Ronda completada!'
+    },
     notFound: {
       title: 'Página no encontrada',
       body: 'Esta página no existe. La página principal sigue disponible.',
