@@ -3,8 +3,9 @@
 //
 //   npm run lint:suite          (runs this check with the other suite checks)
 //
-// The block (suite:i18n-core) reads four names that each app declares above it:
-// STORAGE_KEY, DEFAULT_LOCALE, TITLE_SUFFIX and DICT. It also needs window.App to
+// The block (suite:i18n-core) reads seven names that each app declares above it:
+// STORAGE_KEY, DEFAULT_LOCALE, TITLE_SUFFIX, DICT, SUPPORTED_LOCALES, LOCALE_TAGS and
+// NATIVE_NAMES. It also needs window.App to
 // exist before it assigns window.App.i18n. Nothing inside the block declares
 // them, so a copy that forgets one fails at load time, far from the cause.
 // This check reads each i18n copy and fails when one of them is missing above the

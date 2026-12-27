@@ -30,18 +30,18 @@
     <span class="deck-divider" aria-hidden="true">·</span>
     <span class="deck-context" data-i18n="deck.contextLabel">Deck institucional</span>
   </div>
-  <nav class="deck-toolbar" aria-label="Controles de la presentación">
+  <nav class="deck-toolbar" data-i18n-aria="deck.ariaToolbar" aria-label="Controles de la presentación">
     <div class="suite-controls" data-suite-header data-suite-brand="off" data-suite-portal="https://apptonomia.uk/"></div>
-    <button type="button" class="deck-btn deck-btn-ghost" id="btnPrev" aria-label="Diapositiva anterior">
+    <button type="button" class="deck-btn deck-btn-ghost" id="btnPrev" data-i18n-aria="deck.ariaPrev" aria-label="Diapositiva anterior">
       <span aria-hidden="true">⇐</span>
     </button>
     <span class="deck-counter" aria-live="polite" aria-atomic="true">
       <span id="slideNum">1</span><span class="deck-counter-sep">/</span><span id="slideTotal">12</span>
     </span>
-    <button type="button" class="deck-btn deck-btn-ghost" id="btnNext" aria-label="Siguiente diapositiva">
+    <button type="button" class="deck-btn deck-btn-ghost" id="btnNext" data-i18n-aria="deck.ariaNext" aria-label="Siguiente diapositiva">
       <span aria-hidden="true">⇒</span>
     </button>
-    <button type="button" class="deck-btn deck-btn-primary" id="btnPrint" aria-label="Imprimir o guardar como PDF">
+    <button type="button" class="deck-btn deck-btn-primary" id="btnPrint" data-i18n-aria="deck.ariaPrint" aria-label="Imprimir o guardar como PDF">
       <span aria-hidden="true">⎙</span>
       <span data-i18n="deck.print">Imprimir / PDF</span>
     </button>
@@ -54,13 +54,13 @@
 <main id="deck-stage" class="suite-main deck-stage" tabindex="-1">
 
   <!-- Slide 1 · Portada ----------------------------------------------- -->
-  <section class="slide slide-cover" data-slide="cover" aria-roledescription="slide" aria-label="Portada">
+  <section class="slide slide-cover" data-slide="cover" aria-roledescription="slide" data-i18n-aria="deck.ariaCover" aria-label="Portada">
     <div class="slide-cover-grid">
       <div class="slide-cover-left">
         <p class="slide-eyebrow" data-i18n="deck.coverEyebrow">Proyecto de impacto social</p>
         <h1 class="slide-cover-title">Apptonomia</h1>
       <p class="slide-cover-tagline" data-i18n="deck.coverTagline">Aplicaciones web para que cada persona aprenda a su propio ritmo.</p>
-        <ul class="slide-cover-chips" aria-label="Características principales">
+        <ul class="slide-cover-chips" data-i18n-aria="deck.ariaFeatures" aria-label="Características principales">
           <li><span aria-hidden="true">✓</span> <span data-i18n="deck.coverChip1">Gratis y sin registro</span></li>
           <li><span aria-hidden="true">✓</span> <span data-i18n="deck.coverChip2">Privacidad por defecto</span></li>
           <li><span aria-hidden="true">✓</span> <span data-i18n="deck.coverChip3">Accesibilidad cognitiva</span></li>
@@ -108,7 +108,7 @@
   </section>
 
   <!-- Slide 2 · El problema ------------------------------------------- -->
-  <section class="slide" data-slide="problem" aria-roledescription="slide" aria-label="El problema">
+  <section class="slide" data-slide="problem" aria-roledescription="slide" data-i18n-aria="deck.problemEyebrow" aria-label="El problema">
     <header class="slide-head">
       <p class="slide-eyebrow" data-i18n="deck.problemEyebrow">El problema</p>
       <h2 class="slide-title" data-i18n="deck.problemTitle">Aprender entre sesiones es casi imposible</h2>
@@ -131,7 +131,7 @@
   </section>
 
   <!-- Slide 3 · La solución ------------------------------------------- -->
-  <section class="slide" data-slide="solution" aria-roledescription="slide" aria-label="La solución">
+  <section class="slide" data-slide="solution" aria-roledescription="slide" data-i18n-aria="deck.solutionEyebrow" aria-label="La solución">
     <header class="slide-head">
       <p class="slide-eyebrow" data-i18n="deck.solutionEyebrow">La solución</p>
       <h2 class="slide-title" data-i18n="deck.solutionTitle">Una suite de aplicaciones autónomas, accesibles y respetuosas</h2>
@@ -174,7 +174,7 @@
   </section>
 
   <!-- Slide 4 · Objetivos --------------------------------------------- -->
-  <section class="slide" data-slide="objectives" aria-roledescription="slide" aria-label="Objetivos">
+  <section class="slide" data-slide="objectives" aria-roledescription="slide" data-i18n-aria="deck.objEyebrow" aria-label="Objetivos">
     <header class="slide-head">
       <p class="slide-eyebrow" data-i18n="deck.objEyebrow">Objetivos</p>
       <h2 class="slide-title" data-i18n="deck.objTitle">Cinco objetivos, medibles y públicos</h2>
@@ -221,7 +221,7 @@
   </section>
 
   <!-- Slide 5 · Producto ---------------------------------------------- -->
-  <section class="slide" data-slide="product" aria-roledescription="slide" aria-label="El producto">
+  <section class="slide" data-slide="product" aria-roledescription="slide" data-i18n-aria="deck.productEyebrow" aria-label="El producto">
     <header class="slide-head">
       <p class="slide-eyebrow" data-i18n="deck.productEyebrow">El producto</p>
       <h2 class="slide-title" data-i18n="deck.productTitle">Aplicaciones, un mismo lenguaje</h2>
@@ -275,7 +275,7 @@
   </section>
 
   <!-- Slide 6 · Multilingüe y ampliable ----------------------------- -->
-  <section class="slide" data-slide="multilang" aria-roledescription="slide" aria-label="Multilingüe y ampliable">
+  <section class="slide" data-slide="multilang" aria-roledescription="slide" data-i18n-aria="deck.ariaMultilang" aria-label="Multilingüe y ampliable">
     <header class="slide-head">
       <p class="slide-eyebrow" data-i18n="deck.langEyebrow">Idioma</p>
       <h2 class="slide-title" data-i18n="deck.langTitle">Multilingüe por defecto, ampliable por colaboración</h2>
@@ -304,7 +304,7 @@
   </section>
 
   <!-- Slide 7 · Organización y código abierto ------------------------ -->
-  <section class="slide" data-slide="organization" aria-roledescription="slide" aria-label="Organización y código abierto">
+  <section class="slide" data-slide="organization" aria-roledescription="slide" data-i18n-aria="deck.ariaOrg" aria-label="Organización y código abierto">
     <header class="slide-head">
       <p class="slide-eyebrow" data-i18n="deck.orgEyebrow">Organización</p>
       <h2 class="slide-title" data-i18n="deck.orgTitle">Una suite, varios repositorios, código abierto</h2>
@@ -341,7 +341,7 @@
   </section>
 
   <!-- Slide 8 · Tecnología -------------------------------------------- -->
-  <section class="slide" data-slide="tech" aria-roledescription="slide" aria-label="Tecnología">
+  <section class="slide" data-slide="tech" aria-roledescription="slide" data-i18n-aria="deck.techEyebrow" aria-label="Tecnología">
     <header class="slide-head">
       <p class="slide-eyebrow" data-i18n="deck.techEyebrow">Tecnología</p>
       <h2 class="slide-title" data-i18n="deck.techTitle">Lo aburrido, bien hecho</h2>
@@ -351,37 +351,37 @@
         <article class="slide-tech-card">
           <h3 data-i18n="deck.techStackTitle">Stack</h3>
           <ul class="slide-tech-list">
-            <li><span aria-hidden="true">▸</span> HTML, CSS y JavaScript puros.</li>
-            <li><span aria-hidden="true">▸</span> Cero frameworks, cero bundlers, cero npm en producción.</li>
-            <li><span aria-hidden="true">▸</span> Tipografías autoalojadas (Atkinson Hyperlegible + Nunito).</li>
-            <li><span aria-hidden="true">▸</span> Cloudflare Workers (static assets) como hosting.</li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techStack1">HTML, CSS y JavaScript puros.</span></li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techStack2">Cero frameworks, cero bundlers, cero npm en producción.</span></li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techStack3">Tipografías autoalojadas (Atkinson Hyperlegible + Nunito).</span></li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techStack4">Cloudflare Workers (static assets) como hosting.</span></li>
           </ul>
         </article>
         <article class="slide-tech-card">
           <h3 data-i18n="deck.techOfflineTitle">Funciona sin conexión</h3>
           <ul class="slide-tech-list">
-            <li><span aria-hidden="true">▸</span> Service Worker cache-first en cada app.</li>
-            <li><span aria-hidden="true">▸</span> Instalable como PWA (Add to Home Screen).</li>
-            <li><span aria-hidden="true">▸</span> Datos persistidos en <code>localStorage</code>.</li>
-            <li><span aria-hidden="true">▸</span> Sin backend, sin cola, sin servidor que mantener.</li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techOffline1">Service Worker cache-first en cada app.</span></li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techOffline2">Instalable como PWA (Add to Home Screen).</span></li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techOffline3">Datos persistidos en localStorage.</span></li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techOffline4">Sin backend, sin cola, sin servidor que mantener.</span></li>
           </ul>
         </article>
         <article class="slide-tech-card">
           <h3 data-i18n="deck.techAccTitle">Accesibilidad y lectura fácil</h3>
           <ul class="slide-tech-list">
-            <li><span aria-hidden="true">▸</span> WCAG 2.1 AA mínimo; AAA en lo aplicable al público.</li>
-            <li><span aria-hidden="true">▸</span> UNE 153101:2018 EX (Lectura Fácil) en toda la comunicación escrita.</li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techAcc1">WCAG 2.1 AA mínimo; AAA en lo aplicable al público.</span></li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techAcc2">UNE 153101:2018 EX (Lectura Fácil) en toda la comunicación escrita.</span></li>
             <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techAccLFText">La lectura fácil no es solo un estilo: es la condición que hace posible que el contenido sea comprensible y, por tanto, aprendible.</span></li>
-            <li><span aria-hidden="true">▸</span> Bilingüe es/en, con arquitectura preparada para más idiomas.</li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techAcc3">Bilingüe es/en, con arquitectura preparada para más idiomas.</span></li>
             <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techColorText">El color siempre se combina con texto, iconos o formas; nunca es la única forma de transmitir información.</span></li>
           </ul>
         </article>
         <article class="slide-tech-card">
           <h3 data-i18n="deck.techSecurityTitle">Seguridad y privacidad</h3>
           <ul class="slide-tech-list">
-            <li><span aria-hidden="true">▸</span> Cabeceras CSP estrictas en cada despliegue.</li>
-            <li><span aria-hidden="true">▸</span> Cero cookies, cero telemetría, cero servicios externos.</li>
-            <li><span aria-hidden="true">▸</span> GNU AGPL v3.0 para el código de todos los repositorios.</li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techSec1">Cabeceras CSP estrictas en cada despliegue.</span></li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techSec2">Cero cookies, cero telemetría, cero servicios externos.</span></li>
+            <li><span aria-hidden="true">▸</span> <span data-i18n="deck.techSec3">GNU AGPL v3.0 para el código de todos los repositorios.</span></li>
           </ul>
         </article>
       </div>
@@ -389,7 +389,7 @@
   </section>
 
   <!-- Slide 9 · Auditorías y normas ----------------------------------- -->
-  <section class="slide" data-slide="standards" aria-roledescription="slide" aria-label="Normas y auditoría">
+  <section class="slide" data-slide="standards" aria-roledescription="slide" data-i18n-aria="deck.stdEyebrow" aria-label="Normas y auditoría">
     <header class="slide-head">
       <p class="slide-eyebrow" data-i18n="deck.stdEyebrow">Normas y auditoría</p>
       <h2 class="slide-title" data-i18n="deck.stdTitle">Diseñado para ellos, escrito en código</h2>
@@ -431,7 +431,7 @@
 
 
   <!-- Slide 10 · Casos de uso ----------------------------------------- -->
-  <section class="slide" data-slide="use-cases" aria-roledescription="slide" aria-label="Casos de uso">
+  <section class="slide" data-slide="use-cases" aria-roledescription="slide" data-i18n-aria="deck.ariaUse" aria-label="Casos de uso">
     <header class="slide-head">
       <p class="slide-eyebrow" data-i18n="deck.useEyebrow">Dónde encaja</p>
       <h2 class="slide-title" data-i18n="deck.useTitle">Casos de uso reales</h2>
@@ -457,7 +457,7 @@
   </section>
 
   <!-- Slide 11 · Colaboración ----------------------------------------- -->
-  <section class="slide" data-slide="collaboration" aria-roledescription="slide" aria-label="Cómo colaborar">
+  <section class="slide" data-slide="collaboration" aria-roledescription="slide" data-i18n-aria="deck.collabEyebrow" aria-label="Cómo colaborar">
     <header class="slide-head">
       <p class="slide-eyebrow" data-i18n="deck.collabEyebrow">Cómo colaborar</p>
       <h2 class="slide-title" data-i18n="deck.collabTitle">Equipos, roles y formas de participar</h2>
@@ -510,14 +510,14 @@
   </section>
 
   <!-- Slide 12 · Cierre y contacto ------------------------------------ -->
-  <section class="slide slide-closing" data-slide="closing" aria-roledescription="slide" aria-label="Cierre y contacto">
+  <section class="slide slide-closing" data-slide="closing" aria-roledescription="slide" data-i18n-aria="deck.ariaClose" aria-label="Cierre y contacto">
     <div class="slide-closing-inner">
       <p class="slide-eyebrow" data-i18n="deck.closeEyebrow">Gracias por llegar hasta aquí</p>
       <h2 class="slide-title" data-i18n="deck.closeTitle">Construyamos juntos un proyecto que respete a quien la usa</h2>
       <p class="slide-lead slide-lead-center" data-i18n="deck.closeLead">Si tu organización quiere explorar una colaboración, escribidnos..</p>
       <p class="slide-closing-cta-label" data-i18n="deck.closeCtaLabel">Visita el portal</p>
       <a class="slide-closing-cta" href="https://apptonomia.uk/" target="_blank" rel="noreferrer">apptonomia.uk</a>
-      <ul class="slide-closing-contact" aria-label="Datos de contacto">
+      <ul class="slide-closing-contact" data-i18n-aria="deck.ariaContact" aria-label="Datos de contacto">
         <li>
           <span class="slide-closing-label" data-i18n="deck.closeEmailLabel">Email</span>
           <a href="mailto:hello@apptonomia.uk">hello@apptonomia.uk</a>

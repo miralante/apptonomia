@@ -5,6 +5,13 @@
 window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({
+    /* Names for screen readers. */
+    aria: {
+      index: 'Índice de esta página',
+      suite: 'Suite de proyectos',
+      okeymoneySoon: 'Okeymoney — Próximamente',
+      ludiaSoon: 'Ludia — Próximamente'
+    },
     /* The browser tab, from data-i18n-title on <html>. The Spanish ones equal the static <title>. */
     docTitle: {
       home: 'Apptonomia — Suite de apps para aprender a tu ritmo',

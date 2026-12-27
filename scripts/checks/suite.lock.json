@@ -104,7 +104,7 @@
     "assets/js/suite-chrome.js": {
       "type": "copy",
       "from": "scripts/suite/suite-chrome.js",
-      "id": "90b564b7d76406d5a853476d5b8387d17ef1de55"
+      "id": "ec154ff9bdc28a006d92cbad9ac52ff21b7070c9"
     },
     "celebration/index.html": {
       "type": "rendered",
@@ -368,7 +368,7 @@
     },
     "doc/templates/assets/js/feedback.js": {
       "type": "reviewed",
-      "id": "f7e5a6a8f06fb0f9da147959d7eaf578736cb77a"
+      "id": "56429cab5fc784222eefb761bb2fc5c7efada887"
     },
     "doc/templates/assets/js/i18n.js": {
       "type": "reviewed",
@@ -404,7 +404,7 @@
     },
     "doc/templates/assets/js/suite-chrome.js": {
       "type": "reviewed",
-      "id": "90b564b7d76406d5a853476d5b8387d17ef1de55"
+      "id": "ec154ff9bdc28a006d92cbad9ac52ff21b7070c9"
     },
     "doc/templates/assets/js/sw-register.js": {
       "type": "reviewed",
@@ -428,7 +428,7 @@
     },
     "doc/templates/doc/en/i18n-standard.md": {
       "type": "reviewed",
-      "id": "a9b80244821adfe5c4717c47bfc959a8cba98f17"
+      "id": "ce8d023dc43d5c5d6739523d5234639b9dde76e8"
     },
     "doc/templates/doc/en/i18n.md": {
       "type": "reviewed",
@@ -464,7 +464,7 @@
     },
     "doc/templates/doc/es/i18n-standard.md": {
       "type": "reviewed",
-      "id": "43225f640d8900670d81d08a3e6526a33a86f3cc"
+      "id": "39ea5e2e46591179d2309214198b383b02b90ef4"
     },
     "doc/templates/doc/es/i18n.md": {
       "type": "reviewed",
@@ -552,7 +552,7 @@
     },
     "doc/templates/scripts/checks/i18n.js": {
       "type": "reviewed",
-      "id": "1df3b9561785c127d8822a9dd634b7e585b5edbe"
+      "id": "8cf5f5a128cb60e9b459acce7d5357dc9b499366"
     },
     "doc/templates/scripts/checks/run-checks.js": {
       "type": "reviewed",
@@ -616,7 +616,7 @@
     },
     "doc/templates/tests/smoke.spec.js": {
       "type": "reviewed",
-      "id": "c389831dc9ae3cf92da0eb8932b63bc56a86e50d"
+      "id": "7eb66ec243d031108236b0fca2e30821698a7f82"
     },
     "doc/templates/wrangler.toml": {
       "type": "reviewed",
@@ -645,7 +645,7 @@
     "scripts/checks/i18n.js": {
       "type": "copy",
       "from": "scripts/suite/check-i18n.js",
-      "id": "1df3b9561785c127d8822a9dd634b7e585b5edbe"
+      "id": "8cf5f5a128cb60e9b459acce7d5357dc9b499366"
     },
     "scripts/checks/smoke-prod.js": {
       "type": "rendered",
@@ -700,7 +700,7 @@
     },
     "scripts/suite/celebrate.js": {
       "type": "reviewed",
-      "id": "ba2bb15a714957db2e30014a528f22f347348cf8"
+      "id": "eaf0783ae65f966f636cfa6043ac6c80890b3e44"
     },
     "scripts/suite/celebration-page.html": {
       "type": "reviewed",
@@ -728,11 +728,11 @@
     },
     "scripts/suite/check-i18n-contract.js": {
       "type": "reviewed",
-      "id": "3361750108c6e9276c1a0c7c231cd95a4fce9bbb"
+      "id": "cc7c5e6500067f5fa65a5c6262e7eb7099c42b79"
     },
     "scripts/suite/check-i18n.js": {
       "type": "reviewed",
-      "id": "1df3b9561785c127d8822a9dd634b7e585b5edbe"
+      "id": "8cf5f5a128cb60e9b459acce7d5357dc9b499366"
     },
     "scripts/suite/check-secrets.js": {
       "type": "reviewed",
@@ -908,7 +908,7 @@
     },
     "scripts/suite/smoke.spec.js": {
       "type": "reviewed",
-      "id": "c389831dc9ae3cf92da0eb8932b63bc56a86e50d"
+      "id": "7eb66ec243d031108236b0fca2e30821698a7f82"
     },
     "scripts/suite/stars-engine.js": {
       "type": "reviewed",
@@ -924,7 +924,7 @@
     },
     "scripts/suite/suite-chrome.js": {
       "type": "reviewed",
-      "id": "90b564b7d76406d5a853476d5b8387d17ef1de55"
+      "id": "ec154ff9bdc28a006d92cbad9ac52ff21b7070c9"
     },
     "scripts/suite/suite-header-test.js": {
       "type": "reviewed",
@@ -1028,7 +1028,7 @@
     },
     "scripts/suite/test-i18n-check.js": {
       "type": "reviewed",
-      "id": "ff18e241fc59c760103c409e5710a8b5b7c0b25b"
+      "id": "4a90c49f07838b5fac7a8eb45ce843b4ab3747af"
     },
     "scripts/suite/test-i18n-contract.js": {
       "type": "reviewed",
@@ -1093,7 +1093,7 @@
     "tests/smoke.spec.js": {
       "type": "copy",
       "from": "scripts/suite/smoke.spec.js",
-      "id": "c389831dc9ae3cf92da0eb8932b63bc56a86e50d"
+      "id": "7eb66ec243d031108236b0fca2e30821698a7f82"
     }
   }
 }
