@@ -145,10 +145,7 @@
      congratulates. */
   function starLine() {
     if (!window.ApptonomiaStars) return '';
-    return window.ApptonomiaStars.line(readStars(), {
-      reached: App.i18n.t('stars.reached'),
-      goal: App.i18n.t('stars.goal')
-    });
+    return window.ApptonomiaStars.line(readStars(), { t: App.i18n.t, reached: 'stars.reached', goal: 'stars.goal' });
   }
 
   function finish() {

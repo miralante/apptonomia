@@ -28,10 +28,7 @@
     if (!counter || !window.ApptonomiaStars) return;
     var total = readStars();
     App.chrome.paintStars(total, counter);
-    window.ApptonomiaStars.goal(counter, total, {
-      reached: App.i18n.t('stars.reached'),
-      goal: App.i18n.t('stars.goal')
-    });
+    window.ApptonomiaStars.goal(counter, total, { t: App.i18n.t, reached: 'stars.reached', goal: 'stars.goal' });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

@@ -130,12 +130,14 @@ test('--html finds a placeholder that the script and the text name differently',
 
 test('--html finds a placeholder that a script replaces by hand', (t) => {
   const out = (call) => run(t, app('', { script: "App.i18n.register({ own: { a: 'Hi {name}' } }, 'es');" + call }), '--html').out;
+  assert.match(out("App.i18n.t('own.a');"), /leaves \{name\} of "own\.a" unfilled/, 'a text read without its values');
   const byHand = /app\.js replaces a placeholder by hand, give it to t\(\) as a parameter/;
   assert.match(out("App.i18n.t('own.a').replace('{name}', x);"), byHand);
   assert.match(out("App.i18n.t('own.' + id)\n  .replace(/\\{name\\}/g, x);"), byHand, 'a built key and a regular expression');
   assert.match(out("var s = (a ? t('own.a') : t('own.a')).replace('{name}', x);"), byHand);
   assert.match(out("groupsT('own.a').replace('{name}', x);"), byHand, 'a helper of the app');
   assert.match(out("function fill(text, k, v) { return text.split('{' + k + '}').join(v); } App.i18n.t('title');"), byHand, 'an own filler');
+  assert.match(out("function fill(text, v) { return text.replace(/\\{(\\w+)\\}/g, (m, k) => v[k]); } App.i18n.t('title');"), byHand, 'an own t()');
   assert.match(out("App.i18n.t('own.a', { name: x }).replace(/ /g, '-');"), /OK/, 'another replacement is fine');
 });
 

@@ -300,7 +300,7 @@
     },
     "doc/templates/activity/app.js": {
       "type": "reviewed",
-      "id": "52ff120962f551eb926cd05c2a9aeb3c8bc62883"
+      "id": "778c3c0ec423535ff5f4ba012acc4cd5383873e0"
     },
     "doc/templates/activity/data.js": {
       "type": "reviewed",
@@ -360,7 +360,7 @@
     },
     "doc/templates/assets/js/app.js": {
       "type": "reviewed",
-      "id": "9984158f77a5da23000ef0bc4b111fc4403fb1db"
+      "id": "ef87474df15560e70b35b01241c6126887a4723d"
     },
     "doc/templates/assets/js/carousel.js": {
       "type": "reviewed",
@@ -400,7 +400,7 @@
     },
     "doc/templates/assets/js/stars-engine.js": {
       "type": "reviewed",
-      "id": "aebad2d10638e97bb0236e504088615cf4fe0ff7"
+      "id": "787fd5bf3eb3adc7031c0a9763438f4fe940cce5"
     },
     "doc/templates/assets/js/suite-chrome.js": {
       "type": "reviewed",
@@ -428,7 +428,7 @@
     },
     "doc/templates/doc/en/i18n-standard.md": {
       "type": "reviewed",
-      "id": "997c9217c612475d0111a3a1b7436b2e902eed7c"
+      "id": "0cac1436839fcbdf2e71da3aff40f2d197384a14"
     },
     "doc/templates/doc/en/i18n.md": {
       "type": "reviewed",
@@ -464,7 +464,7 @@
     },
     "doc/templates/doc/es/i18n-standard.md": {
       "type": "reviewed",
-      "id": "ced53cd6f9a083d37ecadbc52f4711fea4e02def"
+      "id": "1a38dc46f9a7e2e6f81161805b139b58ff894904"
     },
     "doc/templates/doc/es/i18n.md": {
       "type": "reviewed",
@@ -552,7 +552,7 @@
     },
     "doc/templates/scripts/checks/i18n.js": {
       "type": "reviewed",
-      "id": "e8eced633a3a25096ff4bc320f32173ba13b30e9"
+      "id": "1e25df574f090ec8418bcc43cd16f8838f3999e4"
     },
     "doc/templates/scripts/checks/run-checks.js": {
       "type": "reviewed",
@@ -645,7 +645,7 @@
     "scripts/checks/i18n.js": {
       "type": "copy",
       "from": "scripts/suite/check-i18n.js",
-      "id": "e8eced633a3a25096ff4bc320f32173ba13b30e9"
+      "id": "1e25df574f090ec8418bcc43cd16f8838f3999e4"
     },
     "scripts/checks/smoke-prod.js": {
       "type": "rendered",
@@ -732,7 +732,7 @@
     },
     "scripts/suite/check-i18n.js": {
       "type": "reviewed",
-      "id": "e8eced633a3a25096ff4bc320f32173ba13b30e9"
+      "id": "1e25df574f090ec8418bcc43cd16f8838f3999e4"
     },
     "scripts/suite/check-secrets.js": {
       "type": "reviewed",
@@ -912,7 +912,7 @@
     },
     "scripts/suite/stars-engine.js": {
       "type": "reviewed",
-      "id": "aebad2d10638e97bb0236e504088615cf4fe0ff7"
+      "id": "787fd5bf3eb3adc7031c0a9763438f4fe940cce5"
     },
     "scripts/suite/suite-branding.js": {
       "type": "reviewed",
@@ -1028,7 +1028,7 @@
     },
     "scripts/suite/test-i18n-check.js": {
       "type": "reviewed",
-      "id": "426e436b32d200e50d9ca4742e192e56da6f7766"
+      "id": "893c1eb301458d323d29890a2a37a1a5765c67bf"
     },
     "scripts/suite/test-i18n-contract.js": {
       "type": "reviewed",
