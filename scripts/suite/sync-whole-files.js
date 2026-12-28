@@ -190,6 +190,21 @@ const FILES = [
     ]
   },
   {
+    // Commit subject limit. A new hook file, so sinonimia and apptonomia take it too.
+    canonical: 'git-hooks/commit-msg',
+    targets: [
+      { app: 'calculia', dest: '.githooks/commit-msg' },
+      { app: 'memofun', dest: '.githooks/commit-msg' },
+      { app: 'okeymoney', dest: '.githooks/commit-msg' },
+      { app: 'routime', dest: '.githooks/commit-msg' },
+      { app: 'teclatlon', dest: '.githooks/commit-msg' },
+      { app: 'ludia', dest: '.githooks/commit-msg' },
+      { app: 'sinonimia', dest: '.githooks/commit-msg' },
+      { app: 'apptonomia', dest: '.githooks/commit-msg' },
+      { app: 'apptonomia/doc/templates', dest: '.githooks/commit-msg' }
+    ]
+  },
+  {
     // The one shuffle of the suite (App.shuffle): questions and options of every test.
     canonical: 'shuffle-engine.js',
     targets: [

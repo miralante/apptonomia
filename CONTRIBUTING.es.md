@@ -3,12 +3,12 @@
 > 🌐 **Otros idiomas:** [English](CONTRIBUTING.md)
 >
 > **Parte de la suite [Miralante](https://apptonomia.uk)** —
-> Apptonomia es uno de los siete proyectos hermanos (Apptonomia,
-> Calculia, Memofun, Okeymoney, Routime, Sinonimia, Teclatlon) que
+> Apptonomia es uno de los ocho proyectos hermanos (Apptonomia,
+> Calculia, Ludia, Memofun, Okeymoney, Routime, Sinonimia, Teclatlon) que
 > comparten el mismo flujo de trabajo, las mismas reglas de
 > accesibilidad y el mismo código de conducta. Este repo aloja
-> **únicamente el portal de la suite**; el hermano que publica la
-> app de terapia ocupacional es **Apptonomia** (este mismo repo).
+> **únicamente el portal de la suite**; cada app
+> vive en su propio repositorio.
 
 Gracias por tu interés en contribuir. Esta guía cubre el flujo de
 trabajo en GitHub que seguimos en toda la suite, los roles del
@@ -58,10 +58,12 @@ Ejemplos:
 - Mensaje en **inglés** (convención del repo), resumen en imperativo
 - Una cosa por commit — commits grandes se pueden pedir trocear
 - Si cierran un issue, incluir `Closes #123` al final
+- El asunto tiene 72 caracteres como máximo; el hook `commit-msg` rechaza los más largos.
+- Activa los hooks de Git una vez en cada clon: `git config core.hooksPath .githooks`.
 
 ---
 
-## � Roles del proyecto
+## 👥 Roles del proyecto
 
 La mayoría de proyectos Miralante comparten tres roles. La división
 exacta depende del hermano; consulta el `doc/es/roles.md` del

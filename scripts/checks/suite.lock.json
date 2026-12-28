@@ -6,6 +6,11 @@
       "from": "doc/templates/.assetsignore",
       "id": "3e69256650208bd7ea00f9635c370b9c49b344c0"
     },
+    ".githooks/commit-msg": {
+      "type": "copy",
+      "from": "scripts/suite/git-hooks/commit-msg",
+      "id": "2ee50469f175d751826994ae018a1a77e08a121a"
+    },
     ".github/actions/ui-setup/action.yml": {
       "type": "copy",
       "from": "doc/templates/.github/actions/ui-setup/action.yml",
@@ -50,11 +55,11 @@
     },
     "CONTRIBUTING.es.md": {
       "type": "reviewed",
-      "id": "57558a645ffa2f04d39d9def87f7a6ea7f3f1302"
+      "id": "2a3a971ee5dbd1074c573b2dea4a03d8f1e0e922"
     },
     "CONTRIBUTING.md": {
       "type": "reviewed",
-      "id": "95a77924d3215582b52dd8a58f03675d2a351846"
+      "id": "662ef9dbbfac859cf54b32043365d01921a2137f"
     },
     "README.es.md": {
       "type": "reviewed",
@@ -182,6 +187,10 @@
       "type": "reviewed",
       "id": "29d4fc5e45f4af51565c42034f56458b771c3482"
     },
+    "doc/templates/.githooks/commit-msg": {
+      "type": "reviewed",
+      "id": "2ee50469f175d751826994ae018a1a77e08a121a"
+    },
     "doc/templates/.githooks/pre-commit": {
       "type": "reviewed",
       "id": "78df9871faee26cdaf8e76cc13a0c2b33e4f31d9"
@@ -248,11 +257,11 @@
     },
     "doc/templates/CONTRIBUTING.es.md": {
       "type": "reviewed",
-      "id": "d1f3456ed7b9bee86ce878df7a0b6ac1c43738ca"
+      "id": "1336454df110ab710e9a84fd45196e1ac2fee94b"
     },
     "doc/templates/CONTRIBUTING.md": {
       "type": "reviewed",
-      "id": "b7a7e5ff574aa5449b99ebf18af76a46cc4eedb5"
+      "id": "94ec122f8c11a3b1057b5a82c6abe56e2e53a431"
     },
     "doc/templates/LICENSE": {
       "type": "reviewed",
@@ -826,6 +835,10 @@
       "type": "reviewed",
       "id": "a1fc73bb5dcab850166c60cac083783b13665f41"
     },
+    "scripts/suite/git-hooks/commit-msg": {
+      "type": "reviewed",
+      "id": "2ee50469f175d751826994ae018a1a77e08a121a"
+    },
     "scripts/suite/git-hooks/pre-commit": {
       "type": "reviewed",
       "id": "78df9871faee26cdaf8e76cc13a0c2b33e4f31d9"
@@ -1000,7 +1013,7 @@
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",
-      "id": "d13f3ef5e24f0a9317bfbf67a187ec13fd92ded3"
+      "id": "208ee2dbf8ccf643e9369eb577b2a6d34857dfd3"
     },
     "scripts/suite/test-check-drift.js": {
       "type": "reviewed",
