@@ -149,6 +149,18 @@ changes `--accent` for itself must set again there the skin variables that use i
 - `sync-suite-skin.js` (`npm run lint:suite`): the independent apps are the ones in the list.
 - `npm run test:skin`: the shared rules read only variables that are defined, and read all of them.
 
+### The same names in pages, scripts and stylesheets
+
+`check-suite-css.js` also compares the names of the whole app, in each app's `npm run lint` and in the
+portal's. It fails when a stylesheet uses a variable nobody sets, a script looks up an id nobody
+creates, an element has a class with no style that no script reads, or a stylesheet has a rule for a
+name nobody uses.
+
+Before you delete an "unused" rule, look for the element it was written for: a rule and a class that
+both fail are usually one name, renamed on one side only. The app's `app.config.json` holds the
+exceptions: `"checkNames": { "allow": ["name"], "data": ["assets/js/data."] }`, with the names that must
+stay and the start of the paths of scripts that hold content.
+
 ## Main blocks
 
 Each kind of page has its `main` made of named blocks, in a fixed order. A block is a

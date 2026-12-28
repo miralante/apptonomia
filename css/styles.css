@@ -210,35 +210,6 @@
          viewport. */
     }
 
-
-    .lang-switch {
-      display: inline-flex;
-      gap: 6px;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 999px;
-      padding: 4px;
-    }
-
-    .app-hero {
-      text-align: center;
-      padding-top: 32px;
-      flex-shrink: 0;
-    }
-    .app-hero h1 {
-      max-width: 18ch;
-      margin: 0 auto var(--space);
-      font-size: calc(var(--text-scale, 1) * 56px);
-    }
-    .app-hero .hero-tagline {
-      margin: 0 auto;
-      max-width: 38ch;
-      font-size: calc(var(--text-scale, 1) * 24px);
-      line-height: 1.45;
-      color: var(--color-text-soft);
-      letter-spacing: -0.01em;
-    }
-
     /* ===== Suite grid ===== */
     main {
       /* Plain block, not flex: WebKit (Safari/iOS) refuses to grow a
@@ -430,17 +401,13 @@
       word-break: break-word;
     }
 
-
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
-      .app-hero { padding-top: 16px; }
-      .app-hero h1 { font-size: clamp(calc(34px * var(--text-scale, 1)), calc(10vw * var(--text-scale, 1)), calc(46px * var(--text-scale, 1))); }
-      .app-hero .hero-tagline { font-size: calc(var(--text-scale, 1) * 19px); }
       main { padding: 16px 0; }
       .suite { grid-template-columns: 1fr; gap: 14px; align-content: start; }
       .suite-card { min-height: 150px; padding: 18px; }
     }
-    
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;

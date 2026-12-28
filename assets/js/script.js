@@ -45,7 +45,7 @@
       var i18nKey = footer.getAttribute('data-footer-key') || 'about.footerPortal';
       var extraClass = footer.getAttribute('data-footer-class');
       if (extraClass) footer.className = (footer.className ? footer.className + ' ' : '') + extraClass;
-      footer.innerHTML = '<a class="btn btn-secondary-alt" href="../index.html" data-i18n="' + i18nKey + '"></a>';
+      footer.innerHTML = '<a class="btn" href="../index.html" data-i18n="' + i18nKey + '"></a>';
       /* Re-apply the active locale's text to the freshly inserted node. */
       var a = footer.querySelector('[data-i18n]');
       if (a) {

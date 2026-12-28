@@ -109,7 +109,7 @@
     "assets/js/locale-settings.js": {
       "type": "copy",
       "from": "doc/templates/assets/js/locale-settings.js",
-      "id": "c361806c0b63689741d3cbfbec815277b7183b56"
+      "id": "9ed473f858d6e9142279141a679427190352ffe3"
     },
     "assets/js/prepaint.js": {
       "type": "copy",
@@ -393,7 +393,7 @@
     },
     "doc/templates/assets/js/locale-settings.js": {
       "type": "reviewed",
-      "id": "c361806c0b63689741d3cbfbec815277b7183b56"
+      "id": "9ed473f858d6e9142279141a679427190352ffe3"
     },
     "doc/templates/assets/js/prepaint.js": {
       "type": "reviewed",
@@ -749,7 +749,7 @@
     },
     "scripts/suite/check-suite-css.js": {
       "type": "reviewed",
-      "id": "54ef9b7b65fff00816a7be55431f389b15e2f532"
+      "id": "5f95fd4eb7d9c8f2e54d57f19ad9dcf8d6ec6d46"
     },
     "scripts/suite/check-suite-docs.js": {
       "type": "reviewed",

@@ -150,6 +150,18 @@ usan; `.activity` de Okeymoney es el ejemplo.
 - `sync-suite-skin.js` (`npm run lint:suite`): las apps independientes son las de la lista.
 - `npm run test:skin`: las reglas compartidas solo leen variables definidas, y las leen todas.
 
+### Los mismos nombres en páginas, scripts y hojas de estilo
+
+`check-suite-css.js` compara también los nombres de toda la app, en el `npm run lint` de cada app y en
+el del portal. Falla cuando una hoja usa una variable que nadie fija, un script busca un id que nadie
+crea, un elemento lleva una clase sin estilo que ningún script lee, o una hoja tiene una regla para un
+nombre que nadie usa.
+
+Antes de borrar una regla «sin uso», busca el elemento para el que se escribió: una regla y una clase
+que fallan a la vez suelen ser un mismo nombre, cambiado solo en un lado. El `app.config.json` de la app
+guarda las excepciones: `"checkNames": { "allow": ["nombre"], "data": ["assets/js/data."] }`, con los
+nombres que deben quedarse y el principio de las rutas de los scripts que guardan contenido.
+
 ## Bloques del main
 
 Cada tipo de página tiene su `main` hecho de bloques con nombre, en un orden fijo. Un
