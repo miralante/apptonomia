@@ -57,7 +57,7 @@ test('the first --apply writes the mark and every variable', (t) => {
 test('the shared rules read only variables that the skin defines, and read all of them', () => {
   const base = fs.readFileSync(path.join(__dirname, '../../doc/templates/assets/css/suite-base.css'), 'utf8')
     .replace(/\/\* suite:suite-skin:begin[\s\S]*?suite:suite-skin:end \*\//, '');
-  const rules = (fs.readFileSync(path.join(__dirname, 'suite-chrome.css'), 'utf8') + base).replace(/\/\*[\s\S]*?\*\//g, '');
+  const rules = base.replace(/\/\*[\s\S]*?\*\//g, '');
   const read = new Set([...rules.matchAll(/var\(\s*(--suite-[\w-]+)/g)].map((m) => m[1]));
   assert.deepEqual([...read].sort(), [...skinVariables(SKIN).keys()].sort());
 });

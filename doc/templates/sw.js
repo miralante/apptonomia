@@ -66,7 +66,6 @@ var FILES = [
   './about/styles.css',
   './legal/',
   './legal/index.html',
-  './legal/styles.css',
   // Add every shipped file here. scripts/checks/check.js fails when a shipped file is
   // missing from this list or a listed file is missing on disk.
 ];

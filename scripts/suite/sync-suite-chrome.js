@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // scripts/suite/sync-suite-chrome.js
 //
-// Keeps the shared header and footer identical in every suite app. Canonical
-// sources live in scripts/suite/:
+// Keeps the script of the shared header and footer, and the checks that go with it, identical in
+// every suite app. Canonical sources live in scripts/suite/:
 //
-//   suite-chrome.js   -> the app's assets/js/ file        (whole file, copied as is)
-//   suite-chrome.css  -> the app's shared stylesheet (marked block, between the
-//                        "suite:suite-chrome:begin" and "suite:suite-chrome:end" markers)
+//   suite-chrome.js      -> assets/js/suite-chrome.js           (whole file)
+//   suite-markup.js      -> scripts/checks/suite-markup.js      (whole file)
+//   suite-branding.js    -> scripts/checks/suite-branding.js    (whole file)
+//   suite-header-test.js -> scripts/browser/header-test.js      (whole file)
 //
-// Nothing outside the CSS markers is touched. A missing CSS block is appended
-// at the end of the stylesheet, which must already exist. A missing JS file is
-// created.
+// The styles (suite-chrome.css) are a block of suite-base.css: sync-suite-blocks.js writes them.
 //
 //   node scripts/suite/sync-suite-chrome.js            # --check (default): report drift, change nothing
 //   node scripts/suite/sync-suite-chrome.js --apply    # copy the canonical sources where they differ
@@ -32,46 +31,19 @@ const SUITE_DIR = path.join(__dirname);
 const NAME = 'suite-chrome';
 
 const TARGETS = [
-  { app: 'apptonomia/doc/templates', js: 'assets/js/suite-chrome.js', css: 'assets/css/styles.css' },
-  { app: 'calculia', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
-  { app: 'routime', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
-  { app: 'memofun', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
-  { app: 'okeymoney', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
-  { app: 'teclatlon', js: 'assets/js/suite-chrome.js', css: 'assets/css/components.css' },
-  { app: 'ludia', js: 'assets/js/suite-chrome.js', css: 'assets/css/styles.css' },
-  { app: 'apptonomia', js: 'assets/js/suite-chrome.js', css: 'css/styles.css' },
-  { app: 'sinonimia', js: 'assets/js/suite-chrome.js', css: 'assets/css/styles.css' }
+  { app: 'apptonomia/doc/templates', js: 'assets/js/suite-chrome.js' },
+  { app: 'calculia', js: 'assets/js/suite-chrome.js' },
+  { app: 'routime', js: 'assets/js/suite-chrome.js' },
+  { app: 'memofun', js: 'assets/js/suite-chrome.js' },
+  { app: 'okeymoney', js: 'assets/js/suite-chrome.js' },
+  { app: 'teclatlon', js: 'assets/js/suite-chrome.js' },
+  { app: 'ludia', js: 'assets/js/suite-chrome.js' },
+  { app: 'apptonomia', js: 'assets/js/suite-chrome.js' },
+  { app: 'sinonimia', js: 'assets/js/suite-chrome.js' }
 ];
-
-function beginMarker() { return '/* suite:' + NAME + ':begin'; }
-function endMarker() { return '/* suite:' + NAME + ':end */'; }
 
 function canonicalJs() {
   return fs.readFileSync(path.join(SUITE_DIR, 'suite-chrome.js'), 'utf8');
-}
-
-function canonicalCssBlock() {
-  return fs.readFileSync(path.join(SUITE_DIR, 'suite-chrome.css'), 'utf8').replace(/\s+$/, '') + '\n';
-}
-
-// { start, end } (end exclusive) of the CSS block in `text`, or null.
-function locate(text) {
-  const marker = text.indexOf(beginMarker());
-  if (marker === -1) return null;
-  const endAt = text.indexOf(endMarker(), marker);
-  if (endAt === -1) return null;
-  const lineStart = text.lastIndexOf('\n', marker) + 1;
-  const lineEnd = text.indexOf('\n', endAt);
-  return { start: lineStart, end: lineEnd === -1 ? text.length : lineEnd + 1 };
-}
-
-// Replaces the block, or appends it. The block takes the line endings of the file.
-function placeCss(text, lfContent) {
-  const eol = text.includes('\r\n') ? '\r\n' : '\n';
-  const content = lfContent.replace(/\n/g, eol);
-  const at = locate(text);
-  if (at) return text.slice(0, at.start) + content + text.slice(at.end);
-  return text.replace(/\s*$/, '') + eol + eol + content;
 }
 
 function readOr(file) {
@@ -91,12 +63,10 @@ function main() {
   const doApply = process.argv.includes('--apply');
   const wanted = onlyFilter();
   const expectedJs = canonicalJs();
-  const expectedCss = canonicalCssBlock();
   let drift = 0;
 
   for (const t of TARGETS) {
     if (!wanted(t.app)) continue;
-    // JS: the whole file is the block.
     const jsRel = path.join(t.app, t.js);
     const jsDest = path.join(SUITE_ROOT, t.app, t.js);
     const jsCurrent = readOr(jsDest);
@@ -111,29 +81,6 @@ function main() {
       } else {
         console.log(`${jsCurrent === null ? 'missing ' : 'drift   '} ${jsRel}  [${NAME} (js)]`);
       }
-    }
-
-    // CSS: only the marked block is owned here; the rest of the stylesheet is the app's.
-    const cssRel = path.join(t.app, t.css);
-    const cssDest = path.join(SUITE_ROOT, t.app, t.css);
-    const cssText = readOr(cssDest);
-    if (cssText === null) {
-      drift += 1;
-      console.log(`missing  ${cssRel}  [${NAME} (css), the stylesheet must exist]`);
-      continue;
-    }
-    const at = locate(cssText);
-    const current = at ? cssText.slice(at.start, at.end).replace(/\r\n/g, '\n').replace(/\s+$/, '') + '\n' : null;
-    if (current === expectedCss) {
-      console.log(`ok       ${cssRel}  [${NAME} (css)]`);
-      continue;
-    }
-    drift += 1;
-    if (doApply) {
-      fs.writeFileSync(cssDest, placeCss(cssText, expectedCss), 'utf8');
-      console.log(`${at ? 'updated ' : 'inserted'} ${cssRel}  [${NAME} (css)]`);
-    } else {
-      console.log(`${at ? 'drift   ' : 'no block'} ${cssRel}  [${NAME} (css)]`);
     }
   }
 

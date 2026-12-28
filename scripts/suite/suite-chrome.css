@@ -1,8 +1,9 @@
 /* suite:suite-chrome:begin
    Shared header and footer of every suite app, styles. ONE definition for the
    whole suite. Canonical source: apptonomia/scripts/suite/suite-chrome.css. The
-   block between the markers is copied byte for byte into the app's shared
-   stylesheet by apptonomia/scripts/suite/sync-suite-chrome.js. Never edit a copy by hand.
+   block between the markers is copied byte for byte by sync-suite-blocks.js into the
+   template's suite-base.css, which sync-suite-base.js copies to every app, and into the
+   portal's stylesheet. Never edit a copy by hand.
 
    The header row reads left to right: brand (logo, name, byline), the activity
    block of a subpage (back link, icon, title) in the centre, then the controls
@@ -355,8 +356,10 @@
    (so nothing pushes the page sideways). It never sets a grid, a flex or a
    vertical rhythm: each app keeps its own inner layout (stack, pila, modulos,
    cards, decks). An app sets its width with --suite-main-max (see suite-skin.css).
-   A body placed directly inside a .container takes no gutters of its own, since
-   the container already provides them for the header, the body and the footer. */
+   Inside a .container, at any depth, these rows take no gutters of their own, since
+   the container already provides them for the header, the body and the footer.
+   To change the width or the gutters, an app sets the variables in :root (brand.css):
+   set on a list of these classes, they miss the row that the list forgets. */
 .suite-main,
 .suite-chrome-instruction,
 .suite-chrome-progress,
@@ -370,21 +373,44 @@
   min-width: 0;
 }
 
-:where(.container) > .suite-main,
-:where(.container) > .suite-chrome-instruction,
-:where(.container) > .suite-chrome-progress,
-:where(.container) > .suite-chrome-flow {
+:where(.container) .suite-main,
+:where(.container) .suite-chrome-instruction,
+:where(.container) .suite-chrome-progress,
+:where(.container) .suite-chrome-flow {
   padding-inline: 0;
+}
+
+/* A page with no .container (the 404 and the celebration page): the header and the footer
+   take the width and the gutters of the body, so nothing touches the edge of the screen. */
+body > header > .suite-chrome-header,
+body > .suite-chrome-footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--suite-main-max);
+  margin-inline: auto;
+  padding-inline: var(--suite-main-gutter);
 }
 
 /* The page progress bar and the instruction, components of their own like the header
    and the footer. The script moves them out of the body, between the header and the
    body, each in a row with the body's width and gutters. The nodes keep their ids and
    their updates. The size, the colours and the space come from the skin
-   (--suite-progress-*), whose colours are the app's own tokens. */
+   (--suite-progress-* and --suite-instruction-*), whose colours are the app's own tokens. */
 .suite-chrome-instruction,
 .suite-chrome-progress {
   padding-block: 0;
+}
+
+/* The text of the instruction, moved out by the script or still in the body: always aligned
+   to the start and across its row. The look comes from the skin (--suite-instruction-*). */
+.instruction {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 var(--suite-instruction-gap);
+  font-size: var(--suite-instruction-size);
+  font-weight: var(--suite-instruction-weight);
+  color: var(--suite-instruction-color);
+  text-align: start;
 }
 
 .suite-chrome-instruction-item.hidden,
@@ -410,8 +436,8 @@
   height: 100%;
 }
 
-/* The flow block: the row above the footer. The "← Menú" button comes first; the buttons of the
-   screen that the page marks (data-suite-flow-button) follow it, moved here by the script. The
+/* The flow block: the row above the footer. The buttons of the screen that the page marks
+   (data-suite-flow-button) come first, moved here by the script; the exit ("Salir") is the last. The
    moved buttons keep their own look; the row only sets their place and the gap between them. */
 .suite-chrome-flow {
   display: flex;

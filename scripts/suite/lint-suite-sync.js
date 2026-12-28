@@ -49,6 +49,7 @@ function main() {
   const results = [];
   for (const script of SYNC) results.push(run(`${script} (check)`, script, []));
   results.push(run('check-suite-css --suite (sync lists)', 'check-suite-css.js', ['--suite']));
+  results.push(run('check-about-css (class names of the about and legal pages)', '../checks/check-about-css.js', []));
   results.push(run('check-suite-docs (roles and accessibility whole files, README and CLAUDE.md sections)', 'check-suite-docs.js', []));
   results.push(run('claude-sections apptonomia (its own CLAUDE.md)', 'claude-sections.js', ['--check', '--app', path.join(SUITE_ROOT, 'apptonomia'), '--app-id', 'apptonomia']));
   results.push(run('suite-lock (every locked file, in every app)', 'suite-lock.js', []));

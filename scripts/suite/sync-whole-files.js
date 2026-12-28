@@ -7,6 +7,7 @@
 //   carousel.js     -> calculia assets/js/carousel.js, the template assets/js/carousel.js
 //   recall-card.js  -> memofun assets/js/recall-card.js, the template assets/js/recall-card.js
 //   check-suite-css.js -> scripts/checks/check-suite-css.js of every suite app
+//   doc/templates/about/styles.css -> about/styles.css of the portal and of every app (about/ and legal/)
 //   doc/<lang>/roles.md -> doc/<lang>/roles.md of every sibling (canon: apptonomia/doc/<lang>/roles.md)
 //   doc/en/accessibility.md, doc/es/accesibilidad.md -> the same path of every sibling and of the template
 //
@@ -34,6 +35,20 @@ const APP_ROOT = path.resolve(__dirname, '..', '..'); // apptonomia
 // sinonimia and ludia do not use these. The template is the file-scaffold every new sibling
 // starts from (doc/templates/), so it carries every whole-file script.
 const FILES = [
+  {
+    // The stylesheet of the information pages (about/ and legal/).
+    from: 'doc/templates/about/styles.css',
+    targets: [
+      { app: 'apptonomia', dest: 'about/styles.css' },
+      { app: 'calculia', dest: 'about/styles.css' },
+      { app: 'ludia', dest: 'about/styles.css' },
+      { app: 'memofun', dest: 'about/styles.css' },
+      { app: 'okeymoney', dest: 'about/styles.css' },
+      { app: 'routime', dest: 'about/styles.css' },
+      { app: 'sinonimia', dest: 'about/styles.css' },
+      { app: 'teclatlon', dest: 'about/styles.css' }
+    ]
+  },
   {
     // The Node version of CI and of the Cloudflare build.
     from: 'doc/templates/.node-version',

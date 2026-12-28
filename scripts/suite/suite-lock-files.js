@@ -93,9 +93,6 @@ function blocksOf(app) {
   const { APPS: targets, blocksFor, targetFor } = require('./sync-suite-blocks.js');
   const blocks = targets.filter((t) => t.app === app)
     .flatMap((t) => blocksFor(t).map((block) => [targetFor(t, block), block.name, `scripts/suite/${block.canonical}`]));
-  for (const t of require('./sync-suite-chrome.js').TARGETS) {
-    if (t.app === app) blocks.push([t.css, 'suite-chrome', 'scripts/suite/suite-chrome.css']);
-  }
   const docs = require('./sync-doc-blocks.js');
   if (docs.APPS.includes(app)) for (const doc of docs.DOCS) blocks.push([doc.file, doc.name, doc.original]);
   return blocks;

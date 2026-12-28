@@ -69,8 +69,8 @@ doc/templates/
 ├── assets/
 │   ├── css/suite-base.css     ← synced: design tokens (canonical copy lives here)
 │   ├── css/brand.css          ← the app's own colour (--accent, --color-on-accent)
-│   ├── css/components.css     ← synced: the shared components (screen body, screen menu, closing-screen styles)
-│   ├── css/styles.css         ← synced suite-chrome block + the app's own rules
+│   ├── css/components.css     ← synced: the shared components (screen menu, closing-screen styles)
+│   ├── css/styles.css         ← the app's own rules (the shared header and footer are in suite-base.css)
 │   ├── css/locale-picker.css
 │   ├── fonts/                 ← Atkinson Hyperlegible, Nunito (OFL)
 │   └── img/logo.svg         ← placeholder logo / PWA icon

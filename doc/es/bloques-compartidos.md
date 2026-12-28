@@ -38,13 +38,14 @@ enteros y bloques marcados que tienen una fuente canónica.
 
 | Bloque | Fuente canónica | Se copia en | Script de sincronización |
 |---|---|---|---|
-| **suite-chrome** (cabecera y pie compartidos) | `scripts/suite/suite-chrome.js` (fichero entero) y `scripts/suite/suite-chrome.css` (bloque marcado) | JS: `assets/js/suite-chrome.js`. CSS: la hoja compartida de la app. Destinos: la plantilla, calculia, routime, memofun, okeymoney, teclatlon | `scripts/suite/sync-suite-chrome.js` |
-| **suite-skin** (el aspecto de cabecera, pie, cuerpo y barra de progreso, en variables; ver [Skin](#skin-el-aspecto-de-cabecera-pie-y-demás-módulos)) | `scripts/suite/suite-skin.css` (bloque marcado) | `assets/css/suite-base.css` de la plantilla, que se copia entera a las siete apps, y `css/styles.css` del portal | `npm run sync:design` |
+| **suite-chrome** (cabecera, pie y filas de instrucción y progreso compartidos) | `scripts/suite/suite-chrome.js` (fichero entero) y `scripts/suite/suite-chrome.css` (bloque marcado) | JS: `assets/js/suite-chrome.js`. CSS: `assets/css/suite-base.css` de la plantilla, que se copia entera a las siete apps, y `css/styles.css` del portal | `scripts/suite/sync-suite-chrome.js` (JS) y `npm run sync:design` (CSS) |
+| **suite-skin** (el aspecto de cabecera, pie, cuerpo, instrucción y barra de progreso, en variables; ver [Skin](#skin-el-aspecto-de-cabecera-pie-y-demás-módulos)) | `scripts/suite/suite-skin.css` (bloque marcado) | `assets/css/suite-base.css` de la plantilla, que se copia entera a las siete apps, y `css/styles.css` del portal | `npm run sync:design` |
 | **feedback-messages** (el elogio «¡Muy bien!» con 👍 y el ánimo «Casi. ¡Inténtalo otra vez!» con 👀; la explicación o la pista va en la línea de abajo) | `scripts/suite/feedback-messages.js` (bloque marcado) | `assets/js/feedback.js`. Destinos: calculia, memofun, okeymoney, routime, la plantilla. Cada app define `successSound()` y `encourageSound()` fuera del bloque. Teclatlon conserva los suyos (su firma recibe un paneo estéreo) | `scripts/suite/sync-suite-blocks.js` |
 | **answer-round** (respuesta correcta e incorrecta, pista) | `scripts/suite/answer-round.js` y `.css` (bloques marcados) | `assets/js/feedback.js` y la hoja compartida. Destinos: calculia, memofun, okeymoney, routime, teclatlon, la plantilla (solo JS) | `scripts/suite/sync-suite-blocks.js` |
 | **reward-screen** (estrellas y resumen) | `scripts/suite/reward-screen.js` y `.css` (bloques marcados) | igual que answer-round | `scripts/suite/sync-suite-blocks.js` |
 | **celebrate** (pantalla de logros: felicitación, "Ya tienes X · A por las Y", botón "A por más"; se muestra en la propia página, no como capa; sin temporizador ni pantalla final) | `scripts/suite/celebrate.js` y `.css` (bloques marcados) | igual que answer-round; también `assets/css/suite-base.css` de la plantilla de app nueva | `scripts/suite/sync-suite-blocks.js` |
-| **screen-body** (el cuerpo de una pantalla: columna a todo el ancho; el hueco lo pone el `.stack` de cada app) | `scripts/suite/screen-body.css` (bloque marcado) | la hoja compartida de cada app; no la plantilla de app nueva | `scripts/suite/sync-suite-blocks.js` |
+| **screen-body** (el cuerpo de una pantalla: columna a todo el ancho; el hueco lo pone el `.stack` de cada app) | `scripts/suite/screen-body.css` (bloque marcado) | `assets/css/suite-base.css` de la plantilla, que se copia entera a las siete apps | `npm run sync:design` |
+| **páginas de información** (about/ y legal/: una hoja para las dos, con los mismos nombres de clase en todas las apps; `scripts/checks/check-about-css.js` comprueba los nombres) | `doc/templates/about/styles.css` (fichero entero) | `about/styles.css` del portal y de las siete apps | `scripts/suite/sync-whole-files.js` |
 | **carousel** (explicación con ← y →: tarjeta, flechas y cableado) | `scripts/suite/carousel.css` (bloque marcado) y `scripts/suite/carousel.js` (archivo entero) | calculia (`assets/css/components.css`, `assets/js/carousel.js`); la plantilla (`assets/css/suite-base.css`, `assets/js/carousel.js`) | `scripts/suite/sync-suite-blocks.js` (CSS) y `scripts/suite/sync-whole-files.js` (JS) |
 | **recall-card** (una pregunta, la respuesta oculta hasta pedirla; ← y → o deslizar; `App.utils.recallCard`) | `scripts/suite/recall-card.css` (bloque marcado) y `scripts/suite/recall-card.js` (archivo entero) | solo la plantilla (`assets/css/suite-base.css`, `assets/js/recall-card.js`); las apps hermanas aún no son destino | `scripts/suite/sync-suite-blocks.js` (CSS) y `scripts/suite/sync-whole-files.js` (JS) |
 | **stars-engine** (`window.MiralanteStars`) | `scripts/suite/stars-engine.js` (fichero entero) | `assets/js/stars-engine.js` (sinonimia: `assets/js/stars-engine.js`). Destinos: calculia, memofun, routime, sinonimia, teclatlon, la plantilla | `scripts/suite/sync-stars-engine.js` |
@@ -87,6 +88,11 @@ JavaScript: el navegador resuelve las variables, así que funciona igual en una 
 | el aspecto en una parte de una app | la misma variable, en el selector de esa parte | esa parte |
 | qué elementos hay o en qué orden | `suite-chrome.js` y `suite-chrome.css` | todas, también Ludia y Sinonimia |
 
+El ancho y los márgenes de la página (`--suite-main-max`, `--suite-main-gutter`) se fijan en `:root`,
+nunca en una lista de clases (`.suite-main, .suite-chrome-progress…`): el cuerpo, la instrucción, la barra
+y la fila de botones leen el mismo valor, y una lista que olvida una la deja descolocada.
+`smoke.spec.js` comprueba que la fila de botones y el cuerpo comparten sus bordes.
+
 Gana siempre el nivel más concreto. Quitar la variable de `brand.css` devuelve la app al
 aspecto de la suite.
 
@@ -126,7 +132,8 @@ lista está en `INDEPENDENT`, en `scripts/suite/sync-suite-skin.js`.
 
 1. Añade la variable a `suite-skin.css` con el valor que ese elemento **ya tiene hoy**.
 2. Haz que la regla compartida la lea: `height: var(--suite-progress-height)`. La barra de
-   progreso (`--suite-progress-*`) y el cuerpo (`--suite-main-*`) son los ejemplos.
+   progreso (`--suite-progress-*`), el cuerpo (`--suite-main-*`) y la instrucción
+   (`--suite-instruction-*`) son los ejemplos.
 3. Ejecuta `npm run sync:design`: copia la variable y la fija en Ludia y Sinonimia con ese valor.
 4. Solo después, dale el valor nuevo y sincroniza otra vez.
 
@@ -236,12 +243,12 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   marcado propio de la app y el nombre es siempre texto.
   El nombre nunca va en `main`.
 - **Bloque de flujo.** Toda página que no es de inicio declara un `<div data-suite-flow-block></div>`
-  vacío entre `<main>` y el pie. La cabecera lo llena con el botón `← Menú` (el de la barra
-  superior de teclatlon, el primero de la fila), que enlaza un nivel arriba: el "Volver" de la
+  vacío entre `<main>` y el pie. La cabecera lo llena con el botón de salida («Salir»),
+  siempre el último de la fila, que enlaza un nivel arriba: el "Volver" de la
   actividad o el `data-suite-base` del pie. Los botones de siguiente y de "a por más" de la
   pantalla, y los botones de etapa (empezar a practicar, ejemplos de la vida real, empezar
   otra vez), marcados `data-suite-flow-button` dentro de `<main>`, se mueven a la misma fila,
-  después del menú. La comprobación (`suite-markup.js`) solo acepta esos botones en el bloque
+  antes de la salida. La comprobación (`suite-markup.js`) solo acepta esos botones en el bloque
   de flujo; un botón de la actividad (repetir, borrar, la respuesta) se queda en `<main>`. Conservan sus ids y sus escuchas, y se ocultan con la pantalla de la que
   salieron. La cabecera no dibuja ningún botón de menú, y una página de inicio no tiene bloque
   de flujo (es el propio menú). `suite-markup.js` comprueba el bloque en toda página que no es
@@ -323,7 +330,9 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   cabecera, antes de `<main>`. Se mueve, no se copia. La fila de la barra sigue a la
   pantalla que está en pantalla: la que dice que tiene barra (`data-suite-bar`). Una
   página con una sola pantalla no necesita la marca: la fila sigue a la pantalla en la
-  que estaba la barra (su `<section>`), se oculta y se muestra con ella. Una actividad
+  que estaba la barra (su `<section>`), se oculta y se muestra con ella. Si la barra no está en
+  ninguna `<section>` y la página no marca pantallas, la fila sigue a la propia barra y al sitio
+  del que salió. Una actividad
   con varias pantallas que necesitan barra las marca, y la barra se muestra con la que
   está en pantalla. Dos barras en una página se verían las dos a la vez, una encima de
   la otra: por eso `suite-markup.js` (marcado) y el smoke (en ejecución) comprueban

@@ -68,8 +68,8 @@ doc/templates/
 ├── assets/
 │   ├── css/suite-base.css     ← sincronizado: tokens de diseño (la copia canónica vive aquí)
 │   ├── css/brand.css          ← el color de la app (--accent, --color-on-accent)
-│   ├── css/components.css     ← sincronizado: los componentes compartidos (cuerpo de pantalla, menú de pantalla, estilos de la pantalla de cierre)
-│   ├── css/styles.css         ← bloque suite-chrome sincronizado + reglas propias
+│   ├── css/components.css     ← sincronizado: los componentes compartidos (menú de pantalla, estilos de la pantalla de cierre)
+│   ├── css/styles.css         ← reglas propias (la cabecera y el pie compartidos están en suite-base.css)
 │   ├── css/locale-picker.css
 │   ├── fonts/                 ← Atkinson Hyperlegible, Nunito (OFL)
 │   └── img/logo.svg         ← logo / icono PWA provisional

@@ -221,13 +221,13 @@ function withAttr(attrs, name, value) {
   return new RegExp('\\b' + name + '\\b').test(attrs) ? attrs : `${attrs} ${name}="${value}"`;
 }
 
-/* The attributes the shared shell asks of every non-home page (404 and celebration): the portal
-   on the header and the contact on the footer. The template writes its placeholder, the apps
+/* The attributes the shared shell asks of every non-home page (404 and celebration): the app'+String.fromCharCode(39)+'s name (these
+   pages load no strings, so the header has no other source for it) and the portal on the header and the contact on the footer. The template writes its placeholder, the apps
    the suite address. */
 function shellAttrs(spec) {
   const contact = spec.app.startsWith('apptonomia/doc/templates') ? '{{SUPPORT_EMAIL}}' : 'hello@apptonomia.uk';
   return {
-    header: withAttr(spec.header, 'data-suite-portal', PORTAL),
+    header: withAttr(withAttr(spec.header, 'data-suite-name', spec.name), 'data-suite-portal', PORTAL),
     footer: withAttr(spec.footer, 'data-suite-contact', contact),
   };
 }

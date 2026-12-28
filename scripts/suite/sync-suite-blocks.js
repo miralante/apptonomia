@@ -13,7 +13,10 @@
 //   answer-round.css  -> the app's shared stylesheet     (styles of the answer round)
 //   reward-screen.css -> the app's shared stylesheet     (styles of the closing screen)
 //   celebrate.css     -> the app's shared stylesheet     (styles of the achievement screen)
-//   screen-body.css   -> the app's shared stylesheet     (body of a screen)
+//   suite-chrome.css  -> the template's suite-base.css and the portal's stylesheet  (header, footer, body,
+//                        instruction and progress rows; the script suite-chrome.js is synced by
+//                        sync-suite-chrome.js)
+//   screen-body.css   -> the template's suite-base.css   (body of a screen)
 //   screen-menu.css   -> the app's shared stylesheet     (menu of a screen: cards, levels)
 //   carousel.css      -> the app's shared stylesheet     (explanation carousel: card, arrows)
 //   suite-skin.css    -> the template's suite-base.css and the portal's stylesheet  (the look of the
@@ -44,7 +47,7 @@ const SUITE_DIR = path.join(__dirname);
 // is the single definition. Keep in step with TARGETS in sync-suite-base.js: an app that
 // adopts the template goes in both lists.
 const TEMPLATE_OWNS = ['calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
-const TEMPLATE_BLOCKS = ['suite-skin', 'celebrate', 'answer-round', 'carousel', 'recall-card'];
+const TEMPLATE_BLOCKS = ['suite-skin', 'celebrate', 'answer-round', 'carousel', 'recall-card', 'suite-chrome', 'screen-body'];
 
 // Apps that carry the blocks, with the shared files each one holds.
 const APPS = [
@@ -59,25 +62,25 @@ const APPS = [
   { app: 'ludia', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'apptonomia/doc/templates', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
   { app: 'apptonomia', js: 'assets/js/i18n.js', css: null, only: ['i18n-core'] },
-  { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu', 'carousel'] },
-  { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
-  { app: 'okeymoney', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
-  { app: 'routime', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
+  { app: 'calculia', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-menu', 'carousel'] },
+  { app: 'memofun', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-menu'] },
+  { app: 'okeymoney', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-menu'] },
+  { app: 'routime', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate', 'screen-menu'] },
   // teclatlon keeps its own success and encouragement: its praise takes the stereo pan and its
   // encouragement a forced sound, so its signature differs from the shared block.
-  { app: 'teclatlon', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-body', 'screen-menu'] },
+  { app: 'teclatlon', js: 'assets/js/feedback.js', css: 'assets/css/components.css', only: ['buttons', 'answer-round', 'reward-screen', 'celebrate', 'screen-menu'] },
   // sinonimia has no answer round or reward screen: it carries only the achievement
   // screen (celebrate), for the sentence star. Its own i18n, so no other block.
   { app: 'sinonimia', js: 'assets/js/feedback.js', css: 'assets/css/styles.css', only: ['buttons', 'celebrate'] },
   // The scaffold for new apps: its JS carries every block; its stylesheet only the
   // achievement screen (celebrate), the one component a new app starts with.
   { app: 'apptonomia/doc/templates', js: 'assets/js/feedback.js', css: null, only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate'] },
-  { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['suite-skin', 'celebrate', 'answer-round', 'carousel', 'recall-card'] },
-  // The portal has no suite-base.css: it carries the skin in its own stylesheet.
-  { app: 'apptonomia', js: null, css: 'css/styles.css', only: ['suite-skin'] },
+  { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['suite-skin', 'celebrate', 'answer-round', 'carousel', 'recall-card', 'suite-chrome', 'screen-body'] },
+  // The portal has no suite-base.css: it carries the skin and the shared header and footer in its own stylesheet.
+  { app: 'apptonomia', js: null, css: 'css/styles.css', only: ['suite-skin', 'suite-chrome'] },
   // The scaffold's shared components, as the apps carry them in components.css: the screen
-  // body and menu, and the closing screen's styles. Not in TEMPLATE_BLOCKS: an app keeps its own copy.
-  { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/components.css', only: ['screen-body', 'screen-menu', 'reward-screen'] }
+  // menu and the closing screen's styles. Not in TEMPLATE_BLOCKS: an app keeps its own copy.
+  { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/components.css', only: ['screen-menu', 'reward-screen'] }
 ];
 
 // Canonical block files and the kind of file they are copied into.
@@ -92,10 +95,11 @@ const BLOCKS = [
   { name: 'answer-round', canonical: 'answer-round.css', kind: 'css' },
   { name: 'reward-screen', canonical: 'reward-screen.css', kind: 'css' },
   { name: 'celebrate', canonical: 'celebrate.css', kind: 'css' },
-  { name: 'screen-body', canonical: 'screen-body.css', kind: 'css' },
   { name: 'screen-menu', canonical: 'screen-menu.css', kind: 'css' },
   { name: 'carousel', canonical: 'carousel.css', kind: 'css' },
-  { name: 'recall-card', canonical: 'recall-card.css', kind: 'css' }
+  { name: 'recall-card', canonical: 'recall-card.css', kind: 'css' },
+  { name: 'suite-chrome', canonical: 'suite-chrome.css', kind: 'css' },
+  { name: 'screen-body', canonical: 'screen-body.css', kind: 'css' }
 ];
 
 function beginMarker(name) { return '/* suite:' + name + ':begin'; }

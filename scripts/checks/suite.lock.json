@@ -72,6 +72,11 @@
       "type": "rendered",
       "id": "17da9a447b1fa14914f2db0c5beb5563589e9b2a"
     },
+    "about/styles.css": {
+      "type": "copy",
+      "from": "doc/templates/about/styles.css",
+      "id": "a9438306fda12267832a4f813f4302d7aa1400d7"
+    },
     "agent.md": {
       "type": "reviewed",
       "id": "1094a4b7a71ef8f50ff08a3535a007e0cc7e011e"
@@ -104,7 +109,7 @@
     "assets/js/suite-chrome.js": {
       "type": "copy",
       "from": "scripts/suite/suite-chrome.js",
-      "id": "ec154ff9bdc28a006d92cbad9ac52ff21b7070c9"
+      "id": "3a95135440792089802243748c60582fe239b8cf"
     },
     "celebration/index.html": {
       "type": "rendered",
@@ -113,12 +118,12 @@
     "css/styles.css#suite-chrome": {
       "type": "copy",
       "from": "scripts/suite/suite-chrome.css",
-      "id": "11397a10cc3d6d22d2d8577dcd328d8de2e50b52"
+      "id": "94dd1c7a42ac27b69aef9195240a5963d5f1671c"
     },
     "css/styles.css#suite-skin": {
       "type": "copy",
       "from": "scripts/suite/suite-skin.css",
-      "id": "3e494fab1df7e74e9705bb4f7102b6826a3023a6"
+      "id": "08fc26341758289e350181623b44e3694c8f5a56"
     },
     "doc/en/accessibility.md": {
       "type": "reviewed",
@@ -276,11 +281,11 @@
     },
     "doc/templates/TEMPLATES.es.md": {
       "type": "reviewed",
-      "id": "4e9f610f436f820175e0c97514bd314a4accf6e8"
+      "id": "3551b12785d70f2165b1101979a5421f1b059cea"
     },
     "doc/templates/TEMPLATES.md": {
       "type": "reviewed",
-      "id": "97ef633e5a8aacf4199d688d1bdee38858ebd814"
+      "id": "e8bbb42bcef273df9636a5b1486ac2f1ca607684"
     },
     "doc/templates/THIRD_PARTY_LICENSES.md": {
       "type": "reviewed",
@@ -296,7 +301,7 @@
     },
     "doc/templates/about/styles.css": {
       "type": "reviewed",
-      "id": "3bfe738c476752397765f9f18f8b9a4badc1e2c8"
+      "id": "a9438306fda12267832a4f813f4302d7aa1400d7"
     },
     "doc/templates/activity/app.js": {
       "type": "reviewed",
@@ -324,7 +329,7 @@
     },
     "doc/templates/assets/css/components.css": {
       "type": "reviewed",
-      "id": "4e6194b7260bbc8d533c8e7f827f12b9e6bde330"
+      "id": "80ed126c18714839c5a27a72ea8b22085d8dbfd7"
     },
     "doc/templates/assets/css/locale-picker.css": {
       "type": "reviewed",
@@ -332,11 +337,11 @@
     },
     "doc/templates/assets/css/styles.css": {
       "type": "reviewed",
-      "id": "aed02ce7658e268dbcd3fcea98a4fd366d400405"
+      "id": "7c85a645f6377aa8e471226e86afcf768cc8e58c"
     },
     "doc/templates/assets/css/suite-base.css": {
       "type": "reviewed",
-      "id": "afa38008fd537bd7ca9d62cbfc4e8dceb910ba58"
+      "id": "3da4ef534775a935360db5dcbc369a8c03ef44e6"
     },
     "doc/templates/assets/fonts/atkinson-hyperlegible-400.woff2": {
       "type": "reviewed",
@@ -404,7 +409,7 @@
     },
     "doc/templates/assets/js/suite-chrome.js": {
       "type": "reviewed",
-      "id": "ec154ff9bdc28a006d92cbad9ac52ff21b7070c9"
+      "id": "3a95135440792089802243748c60582fe239b8cf"
     },
     "doc/templates/assets/js/sw-register.js": {
       "type": "reviewed",
@@ -496,11 +501,7 @@
     },
     "doc/templates/legal/index.html": {
       "type": "reviewed",
-      "id": "38262b5fc4de2bf138d931b57ae09c80d662f2af"
-    },
-    "doc/templates/legal/styles.css": {
-      "type": "reviewed",
-      "id": "defb8b2ac9f2a60cc8155336991f513d72e2c247"
+      "id": "b569596030c89b1ee968c7d7b76b98b10699c83e"
     },
     "doc/templates/manifest.json": {
       "type": "reviewed",
@@ -572,7 +573,7 @@
     },
     "doc/templates/scripts/checks/suite-markup.js": {
       "type": "reviewed",
-      "id": "c2f4eb24d67f0c15501718a409dc4b136ba085a8"
+      "id": "794da58bcea2a3fbf19eb325cfd1b019fbf073e5"
     },
     "doc/templates/scripts/checks/sw-files.js": {
       "type": "reviewed",
@@ -596,7 +597,7 @@
     },
     "doc/templates/sw.js": {
       "type": "reviewed",
-      "id": "feec58145dc002a953aabdd00b74c6a047866624"
+      "id": "98f7fe2b80c1c7996c0590465fbbf82b8329c19f"
     },
     "doc/templates/tests/config.spec.js": {
       "type": "reviewed",
@@ -616,7 +617,7 @@
     },
     "doc/templates/tests/smoke.spec.js": {
       "type": "reviewed",
-      "id": "7eb66ec243d031108236b0fca2e30821698a7f82"
+      "id": "3df165421f1f8a01caad522b569d90ef2119683b"
     },
     "doc/templates/wrangler.toml": {
       "type": "reviewed",
@@ -659,7 +660,7 @@
     "scripts/checks/suite-markup.js": {
       "type": "copy",
       "from": "scripts/suite/suite-markup.js",
-      "id": "c2f4eb24d67f0c15501718a409dc4b136ba085a8"
+      "id": "794da58bcea2a3fbf19eb325cfd1b019fbf073e5"
     },
     "scripts/dev/serve.js": {
       "type": "copy",
@@ -724,7 +725,7 @@
     },
     "scripts/suite/check-drift.js": {
       "type": "reviewed",
-      "id": "bea209fcb81fdbeeae5b1d0ccf5d95ff8fc7e238"
+      "id": "4a9d843cf44b298a60eff9581e636e47ae2707b7"
     },
     "scripts/suite/check-i18n-contract.js": {
       "type": "reviewed",
@@ -744,7 +745,7 @@
     },
     "scripts/suite/check-suite-css.js": {
       "type": "reviewed",
-      "id": "33f0535d028786a22f95a4cf7af5e9bdfd3a610f"
+      "id": "a38d0f1d9c36c5b6e817289440e018e95b679ebf"
     },
     "scripts/suite/check-suite-docs.js": {
       "type": "reviewed",
@@ -848,7 +849,7 @@
     },
     "scripts/suite/lint-suite-sync.js": {
       "type": "reviewed",
-      "id": "4c8ebbeaad4db4a4db3ebfa5dd182c7f3cd04d52"
+      "id": "d2f9bc140db9782ca4009344a5321f399c690aeb"
     },
     "scripts/suite/picker-smoke.js": {
       "type": "reviewed",
@@ -884,7 +885,7 @@
     },
     "scripts/suite/screen-body.css": {
       "type": "reviewed",
-      "id": "7f83025f7f309cb007055cf93a62a7c8f18838e2"
+      "id": "ace1670c3b0d31253ae475252bbef9082b118555"
     },
     "scripts/suite/screen-menu.css": {
       "type": "reviewed",
@@ -908,7 +909,7 @@
     },
     "scripts/suite/smoke.spec.js": {
       "type": "reviewed",
-      "id": "7eb66ec243d031108236b0fca2e30821698a7f82"
+      "id": "3df165421f1f8a01caad522b569d90ef2119683b"
     },
     "scripts/suite/stars-engine.js": {
       "type": "reviewed",
@@ -920,11 +921,11 @@
     },
     "scripts/suite/suite-chrome.css": {
       "type": "reviewed",
-      "id": "11397a10cc3d6d22d2d8577dcd328d8de2e50b52"
+      "id": "94dd1c7a42ac27b69aef9195240a5963d5f1671c"
     },
     "scripts/suite/suite-chrome.js": {
       "type": "reviewed",
-      "id": "ec154ff9bdc28a006d92cbad9ac52ff21b7070c9"
+      "id": "3a95135440792089802243748c60582fe239b8cf"
     },
     "scripts/suite/suite-header-test.js": {
       "type": "reviewed",
@@ -932,7 +933,7 @@
     },
     "scripts/suite/suite-lock-files.js": {
       "type": "reviewed",
-      "id": "996181a56b198d54d401a17c7ffa3cd23a9762e5"
+      "id": "86fd074b9c056aa1a4b4d67acd269f0bbe2a2dc5"
     },
     "scripts/suite/suite-lock.js": {
       "type": "reviewed",
@@ -940,11 +941,11 @@
     },
     "scripts/suite/suite-markup.js": {
       "type": "reviewed",
-      "id": "c2f4eb24d67f0c15501718a409dc4b136ba085a8"
+      "id": "794da58bcea2a3fbf19eb325cfd1b019fbf073e5"
     },
     "scripts/suite/suite-skin.css": {
       "type": "reviewed",
-      "id": "3e494fab1df7e74e9705bb4f7102b6826a3023a6"
+      "id": "08fc26341758289e350181623b44e3694c8f5a56"
     },
     "scripts/suite/sync-achievements-engine.js": {
       "type": "reviewed",
@@ -984,11 +985,11 @@
     },
     "scripts/suite/sync-suite-blocks.js": {
       "type": "reviewed",
-      "id": "a3c7b0df99e71a59dd8a13357e9da25cd5248620"
+      "id": "2b7dfdd6fca48269478ff9d2ed53d5f981dd7801"
     },
     "scripts/suite/sync-suite-chrome.js": {
       "type": "reviewed",
-      "id": "88c0d50048059eb2cf907288b62fc410f5ca9e04"
+      "id": "6754319c8c4540ce08b30dfa4099cb8f6dd5e22c"
     },
     "scripts/suite/sync-suite-crawler.js": {
       "type": "reviewed",
@@ -1000,11 +1001,11 @@
     },
     "scripts/suite/sync-suite-test-kit.js": {
       "type": "reviewed",
-      "id": "85491609e8f68867903edc2501c067359316ec76"
+      "id": "8d7eb692d14b72e799973abbbab2bba3e2072981"
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",
-      "id": "029d356ded6f3699667481151bfe3522388514b2"
+      "id": "d13f3ef5e24f0a9317bfbf67a187ec13fd92ded3"
     },
     "scripts/suite/test-check-drift.js": {
       "type": "reviewed",
@@ -1052,7 +1053,7 @@
     },
     "scripts/suite/test-suite-skin.js": {
       "type": "reviewed",
-      "id": "09443dd1eb5ba0a17b8c4147f5ac19ed8ad747e3"
+      "id": "c5b3db09e61f778eaa69c470a6d96a051056e4fe"
     },
     "scripts/suite/tests-playwright.js": {
       "type": "reviewed",
@@ -1093,7 +1094,7 @@
     "tests/smoke.spec.js": {
       "type": "copy",
       "from": "scripts/suite/smoke.spec.js",
-      "id": "7eb66ec243d031108236b0fca2e30821698a7f82"
+      "id": "3df165421f1f8a01caad522b569d90ef2119683b"
     }
   }
 }

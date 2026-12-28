@@ -18,18 +18,10 @@ const BEGIN = (name) => `/* suite:${name}:begin`;
 const END = (name) => `/* suite:${name}:end */`;
 const { APPS: TEST_KIT_APPS, render404: renderCanonical404 } = require('./sync-suite-test-kit.js');
 
-// Paths for suite-chrome (the shared header AND footer component).
-const CHROME = {
-  apptonomia: ['assets/js/suite-chrome.js', 'css/styles.css'],
-  calculia: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
-  ludia: ['assets/js/suite-chrome.js', 'assets/css/styles.css'],
-  memofun: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
-  okeymoney: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
-  routime: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
-  sinonimia: ['assets/js/suite-chrome.js', 'assets/css/styles.css'],
-  teclatlon: ['assets/js/suite-chrome.js', 'assets/css/components.css'],
-  template: ['assets/js/suite-chrome.js', 'assets/css/styles.css'],
-};
+// The script of the shared header and footer, the same path in every app. Its styles are a block of
+// suite-base.css, compared whole (suiteBase); the portal and the template hold the block itself.
+const CHROME_JS = 'assets/js/suite-chrome.js';
+const CHROME_CSS = { apptonomia: 'css/styles.css', template: 'assets/css/suite-base.css' };
 
 // The rest of the canonical, synchronized suite kit, by app.
 const PROJECTS = {
@@ -150,9 +142,8 @@ function check(root, project) {
   const config = PROJECTS[project];
   if (!config) throw new Error(`unknown project "${project}"`);
 
-  const [chromeJs, chromeCss] = CHROME[project];
-  compareFile(root, chromeJs, 'scripts/suite/suite-chrome.js', 'shared header/footer JavaScript', problems);
-  compareBlock(root, chromeCss, 'suite-chrome', 'suite-chrome.css', problems);
+  compareFile(root, CHROME_JS, 'scripts/suite/suite-chrome.js', 'shared header/footer JavaScript', problems);
+  if (CHROME_CSS[project]) compareBlock(root, CHROME_CSS[project], 'suite-chrome', 'suite-chrome.css', problems);
   auditBrand(root, problems);
 
   if (config.testKit) {

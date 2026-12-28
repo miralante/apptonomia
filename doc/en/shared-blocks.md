@@ -38,13 +38,14 @@ blocks with a canonical source are compared.
 
 | Block | Canonical source | Copied into | Sync script |
 |---|---|---|---|
-| **suite-chrome** (shared header and footer) | `scripts/suite/suite-chrome.js` (whole file) and `scripts/suite/suite-chrome.css` (marked block) | JS: `assets/js/suite-chrome.js`. CSS: the app's shared stylesheet. Targets: the scaffold, calculia, routime, memofun, okeymoney, teclatlon | `scripts/suite/sync-suite-chrome.js` |
-| **suite-skin** (the look of the header, the footer, the body and the progress bar, as variables; see [Skin](#skin-the-look-of-the-header-the-footer-and-the-other-modules)) | `scripts/suite/suite-skin.css` (marked block) | the template's `assets/css/suite-base.css`, which is copied whole to the seven apps, and the portal's `css/styles.css` | `npm run sync:design` |
+| **suite-chrome** (shared header, footer, instruction and progress rows) | `scripts/suite/suite-chrome.js` (whole file) and `scripts/suite/suite-chrome.css` (marked block) | JS: `assets/js/suite-chrome.js`. CSS: the template's `assets/css/suite-base.css`, which is copied whole to the seven apps, and the portal's `css/styles.css` | `scripts/suite/sync-suite-chrome.js` (JS) and `npm run sync:design` (CSS) |
+| **suite-skin** (the look of the header, the footer, the body, the instruction and the progress bar, as variables; see [Skin](#skin-the-look-of-the-header-the-footer-and-the-other-modules)) | `scripts/suite/suite-skin.css` (marked block) | the template's `assets/css/suite-base.css`, which is copied whole to the seven apps, and the portal's `css/styles.css` | `npm run sync:design` |
 | **feedback-messages** (the praise "¡Muy bien!" with 👍 and the encouragement "Casi. ¡Inténtalo otra vez!" with 👀; the explanation or hint goes on the line below) | `scripts/suite/feedback-messages.js` (marked block) | `assets/js/feedback.js`. Targets: calculia, memofun, okeymoney, routime, the scaffold. Each app defines `successSound()` and `encourageSound()` outside the block. Teclatlon keeps its own (its signature takes a stereo pan) | `scripts/suite/sync-suite-blocks.js` |
 | **answer-round** (right and wrong answer, hint) | `scripts/suite/answer-round.js` and `.css` (marked blocks) | `assets/js/feedback.js` and the shared stylesheet. Targets: calculia, memofun, okeymoney, routime, teclatlon, the scaffold (JS only) | `scripts/suite/sync-suite-blocks.js` |
 | **reward-screen** (stars and summary) | `scripts/suite/reward-screen.js` and `.css` (marked blocks) | same as answer-round | `scripts/suite/sync-suite-blocks.js` |
 | **celebrate** (achievement screen: congratulation, "Ya tienes X · A por las Y", button "A por más"; shown in the page, not as a layer; no timer, no end screen) | `scripts/suite/celebrate.js` and `.css` (marked blocks) | same as answer-round; also the new-app template's `assets/css/suite-base.css` | `scripts/suite/sync-suite-blocks.js` |
-| **screen-body** (the body of a screen: a column at full width; the gap comes from the app's own `.stack`) | `scripts/suite/screen-body.css` (marked block) | the app's shared stylesheet; not the new-app template | `scripts/suite/sync-suite-blocks.js` |
+| **screen-body** (the body of a screen: a column at full width; the gap comes from the app's own `.stack`) | `scripts/suite/screen-body.css` (marked block) | the template's `assets/css/suite-base.css`, which is copied whole to the seven apps | `npm run sync:design` |
+| **information pages** (about/ and legal/: one stylesheet for both, with the same class names in every app; `scripts/checks/check-about-css.js` checks the names) | `doc/templates/about/styles.css` (whole file) | `about/styles.css` of the portal and of the seven apps | `scripts/suite/sync-whole-files.js` |
 | **carousel** (explanation carousel: card, ← and → arrows, wiring) | `scripts/suite/carousel.css` (marked block) and `scripts/suite/carousel.js` (whole file) | calculia (`assets/css/components.css`, `assets/js/carousel.js`); the template (`assets/css/suite-base.css`, `assets/js/carousel.js`) | `scripts/suite/sync-suite-blocks.js` (CSS) and `scripts/suite/sync-whole-files.js` (JS) |
 | **recall-card** (one question, the answer hidden until revealed; ← and → or swipe; `App.utils.recallCard`) | `scripts/suite/recall-card.css` (marked block) and `scripts/suite/recall-card.js` (whole file) | the template only (`assets/css/suite-base.css`, `assets/js/recall-card.js`); sibling apps are not targets yet | `scripts/suite/sync-suite-blocks.js` (CSS) and `scripts/suite/sync-whole-files.js` (JS) |
 | **stars-engine** (`window.MiralanteStars`) | `scripts/suite/stars-engine.js` (whole file) | `assets/js/stars-engine.js` (sinonimia: `assets/js/stars-engine.js`). Targets: calculia, memofun, routime, sinonimia, teclatlon, the scaffold | `scripts/suite/sync-stars-engine.js` |
@@ -87,6 +88,11 @@ the browser resolves the variables, so it works the same on a static site.
 | the look of one part of an app | the same variable, on the selector of that part | that part |
 | which elements there are, or their order | `suite-chrome.js` and `suite-chrome.css` | all of them, Ludia and Sinonimia too |
 
+The width and the gutters of the page (`--suite-main-max`, `--suite-main-gutter`) are set in `:root`,
+never on a list of classes (`.suite-main, .suite-chrome-progress…`): the body, the instruction, the bar
+and the row of buttons read the same value, and a list that forgets one leaves it out of line.
+`smoke.spec.js` checks that the row of buttons and the body share their edges.
+
 The most specific level always wins. Removing the variable from `brand.css` takes the app back to
 the look of the suite.
 
@@ -125,7 +131,8 @@ A change of structure (`suite-chrome.js` or `suite-chrome.css`) does reach them.
 
 1. Add the variable to `suite-skin.css` with the value that element **already has today**.
 2. Make the shared rule read it: `height: var(--suite-progress-height)`. The progress bar
-   (`--suite-progress-*`) and the body (`--suite-main-*`) are the examples.
+   (`--suite-progress-*`), the body (`--suite-main-*`) and the instruction (`--suite-instruction-*`)
+   are the examples.
 3. Run `npm run sync:design`: it copies the variable and sets it in Ludia and Sinonimia with that value.
 4. Only then give it the new value, and sync again.
 
@@ -233,11 +240,11 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   the app's own trusted markup, and a name is always text. The name never goes in `main`.
 - **Flow block.** Every page that is not a home page declares one empty
   `<div data-suite-flow-block></div>` between `<main>` and the footer. The header fills
-  it with the `← Menu` button (teclatlon's top-bar button, first in the row), which links
+  it with the exit button ("Salir" / "Exit"), always the last of the row, which links
   one level up: the flow block's `data-suite-up` (the page names its level above), or the footer's `data-suite-base`. The screen's
   own next and "more" buttons, and the stage buttons (start of practice, real-life examples,
-  restart), marked `data-suite-flow-button` inside `<main>`, are moved into the same row after
-  the menu button. The check (`suite-markup.js`) accepts only those buttons in the flow block;
+  restart), marked `data-suite-flow-button` inside `<main>`, are moved into the same row,
+  before the exit. The check (`suite-markup.js`) accepts only those buttons in the flow block;
   an activity button (repeat, clear, the answer) stays in `<main>`. They keep their ids and listeners, and they are
   hidden with the screen they came from. The header draws no menu button, and a home page
   has no flow block (it is the menu itself). `suite-markup.js` checks the block on every
@@ -319,7 +326,8 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   header, before `<main>`. It is moved, not copied. The row of the bar follows the
   screen that is on: the one that says it has a bar (`data-suite-bar`). A page with
   one screen needs no mark: the row follows the screen the bar sat in (its
-  `<section>`), hidden and shown with that screen. An activity with several screens
+  `<section>`), hidden and shown with that screen. With no `<section>` around the bar and no
+  mark in the page, the row follows the bar itself and the place it came from. An activity with several screens
   that need a bar marks them, and the bar is shown with the one that is on. Two bars
   in a page would show both at once, one on top of the other: that is why
   `suite-markup.js` (markup) and the smoke (at run time) check that there is one and

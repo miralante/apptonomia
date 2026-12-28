@@ -1,11 +1,12 @@
 /* suite:suite-skin:begin
-   The skin of the suite: how the shared modules LOOK (header, footer, body, progress bar).
+   The skin of the suite: how the shared modules LOOK (header, footer, body, instruction,
+   progress bar).
    ONE place for the whole suite. Canonical source: apptonomia/scripts/suite/suite-skin.css.
    sync-suite-blocks.js copies it, between its markers, into the template's suite-base.css, which
    sync-suite-base.js copies to every app. Never edit a copy by hand.
 
    It holds only variables. The rules that read them are in suite-chrome.css (header, footer,
-   body, progress row) and in suite-base.css (progress track).
+   body, instruction, progress row) and in suite-base.css (progress track).
 
    Order of precedence, from less to more specific:
      1. this file               a change here reaches every app that does not say otherwise
@@ -79,6 +80,12 @@
   --suite-main-pad-block: 0;
   --suite-flow-gap: 12px;
   --suite-button-width: 160px;
+
+  /* Instruction: the line that says what to do, above the body. */
+  --suite-instruction-size: 1em;
+  --suite-instruction-weight: 400;
+  --suite-instruction-color: currentColor;
+  --suite-instruction-gap: 0;              /* room under the instruction */
 
   /* Progress bar. */
   --suite-progress-height: 6px;

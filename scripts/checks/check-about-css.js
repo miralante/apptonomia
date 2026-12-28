@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 /* ============================================================
-   check-about-css.js — guards the suite-wide About stylesheet.
+   check-about-css.js — the information pages (about/ and legal/) of the suite share one
+   stylesheet, about/styles.css, so they must use its class names. A page with another name
+   loses its style without any error.
 
-   The canonical file is doc/templates/about/styles.css. Every app's
-   about/styles.css must be byte-identical to it, and every about/index.html
-   must use the standard class names (no legacy names, no data-hue).
+   For every app and the template it checks that:
+     - about/ and legal/ load about/styles.css, and their wrapper has the class "about";
+     - they use no old class name (LEGACY) and no data-hue;
+     - there is no legal/styles.css.
+   The stylesheet itself is copied and compared by scripts/suite/sync-whole-files.js.
 
-   Usage (from the Apptonomia root or from apptonomia/):
-     node apptonomia/scripts/checks/check-about-css.js          # report only
-     node apptonomia/scripts/checks/check-about-css.js --apply  # copy canonical to drifted apps
-   Exit code 1 when drift is found in check mode.
+   Usage: node scripts/checks/check-about-css.js        (npm run lint:suite runs it)
+   Exit code 1 when a page fails. Node only, no dependencies.
    ============================================================ */
 'use strict';
 
@@ -17,44 +19,59 @@ const fs = require('fs');
 const path = require('path');
 
 const SUITE = path.resolve(__dirname, '..', '..', '..');
-const CANON = path.join(SUITE, 'apptonomia', 'doc', 'templates', 'about', 'styles.css');
-const CANON_LEGAL = path.join(SUITE, 'apptonomia', 'doc', 'templates', 'legal', 'styles.css');
-const APPS = ['apptonomia', 'calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'sinonimia'];
-// Pages that follow the legal template (Protección de datos) instead of about/.
-const LEGAL_PAGES = [['teclatlon', 'legal']];
-const LEGACY = ['cabecera-about', 'entradilla', 'lema', 'pila', 'cabecera-about-app', 'about-app'];
+const APPS = ['apptonomia', 'apptonomia/doc/templates', 'calculia', 'ludia', 'memofun', 'okeymoney', 'routime', 'sinonimia', 'teclatlon'];
 
-const apply = process.argv.includes('--apply');
-const canon = fs.readFileSync(CANON, 'utf8');
-let problems = 0;
+// Old name -> the name in about/styles.css (null: no longer used).
+const LEGACY = {
+  'cabecera-about': null, 'cabecera-about-app': null, 'about-app': null, entradilla: null, lema: null, pila: 'stack',
+  'aviso-ruta': 'route-notice',
+  'notice-route': 'route-notice',
+  'indice': 'index',
+  'pasos': 'steps',
+  'lista': 'list',
+  'principios-grid': 'principles-grid',
+  'principio': 'principle',
+  'area-cifra': 'area-figure',
+  'area-count': 'area-figure',
+  'nota-cifras': 'figures-note',
+  'note-figures': 'figures-note',
+  'note-counts': 'figures-note',
+  'pie-about': 'footer-about',
+  'page-footer': 'footer-about',
+  'volver-portada': 'back-to-cover',
+  'back-home': 'back-to-cover',
+  'back-to-home': 'back-to-cover',
+};
 
-const PAGES = APPS.map(a => [a, 'about']).concat(LEGAL_PAGES);
-for (const [app, folder] of PAGES) {
-  const canonFile = folder === 'legal' ? CANON_LEGAL : CANON;
-  const canonText = fs.readFileSync(canonFile, 'utf8');
-  const dir = path.join(SUITE, app, folder);
-  const cssFile = path.join(dir, 'styles.css');
-  const htmlFile = path.join(dir, 'index.html');
-  if (!fs.existsSync(htmlFile)) { console.log(`- ${app}/${folder}: no page`); continue; }
-
-  const css = fs.existsSync(cssFile) ? fs.readFileSync(cssFile, 'utf8') : null;
-  if (css !== canonText) {
-    problems++;
-    if (apply) {
-      fs.writeFileSync(cssFile, canonText, 'utf8');
-      console.log(`  copied canonical -> ${app}/about/styles.css`);
-    } else {
-      console.log(`✗ ${app}/about/styles.css differs from doc/templates/about/styles.css`);
-    }
+function problemsOf(html, folder) {
+  const out = [];
+  const sheet = folder === 'about' ? 'styles.css' : '../about/styles.css';
+  if (!html.includes(`<link rel="stylesheet" href="${sheet}">`)) out.push(`does not load ${sheet}`);
+  const lists = [...html.matchAll(/class="([^"]*)"/g)].map((m) => m[1].split(/\s+/));
+  if (!lists.some((list) => list.includes('about'))) out.push('no element has the class "about", the scope of the stylesheet');
+  for (const name of new Set(lists.flat())) {
+    if (Object.hasOwn(LEGACY, name)) out.push(`class "${name}"${LEGACY[name] ? `: use "${LEGACY[name]}"` : ' is no longer used'}`);
   }
-
-  const html = fs.readFileSync(htmlFile, 'utf8');
-  const classes = new Set();
-  for (const m of html.matchAll(/class="([^"]*)"/g)) m[1].split(/\s+/).forEach(c => c && classes.add(c));
-  const bad = [...classes].filter(c => LEGACY.includes(c));
-  if (bad.length) { problems++; console.log(`✗ ${app}/about/index.html legacy classes: ${bad.join(', ')}`); }
-  if (/data-hue=/.test(html)) { problems++; console.log(`✗ ${app}/about/index.html uses data-hue (use style="--accent: …")`); }
+  if (/data-hue=/.test(html)) out.push('uses data-hue (use style="--accent: …")');
+  return out;
 }
 
-if (problems === 0) console.log('✓ about/ stylesheets and class names match the suite template');
-process.exit(problems && !apply ? 1 : 0);
+function main() {
+  let problems = 0;
+  for (const app of APPS) {
+    for (const folder of ['about', 'legal']) {
+      const file = path.join(SUITE, app, folder, 'index.html');
+      const found = fs.existsSync(file) ? problemsOf(fs.readFileSync(file, 'utf8'), folder) : ['is missing'];
+      for (const why of found) console.log(`✗ ${app}/${folder}/index.html: ${why}`);
+      problems += found.length;
+    }
+    if (fs.existsSync(path.join(SUITE, app, 'legal', 'styles.css'))) {
+      problems += 1;
+      console.log(`✗ ${app}/legal/styles.css: remove it, legal/ loads about/styles.css`);
+    }
+  }
+  if (problems === 0) console.log('✓ about/ and legal/ use the shared stylesheet and its class names');
+  process.exitCode = problems === 0 ? 0 : 1;
+}
+
+main();
