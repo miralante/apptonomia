@@ -297,6 +297,7 @@ nunca se editan a mano.
 | Contrato de cabecera de mazos, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | todas las apps; solo se ejecuta con `shape: deck-driven` | `npm run test:ui` | sí |
 | Cajón de ajustes y selector de idioma en la app, `tests/config.spec.js` | `scripts/suite/config.spec.js` | todas las apps, con `sync-suite-test-kit.js` | `npm run test:ui` | sí |
 | Cajón de ajustes y selector de idioma, completo | `scripts/suite/settings.spec.js`, `scripts/suite/picker-smoke.js` y la parte de ajustes de `ui-smoke.js` | ninguna: se ejecutan una vez, sobre la app de la plantilla | `node scripts/checks/check-template.js --ui` en apptonomia | sí, en apptonomia |
+| Cabecera, pie, 404 y página de celebración, completo | `scripts/suite/page-parts.spec.js` | ninguna: se ejecuta una vez, sobre la app de la plantilla | `node scripts/checks/check-template.js --ui` en apptonomia | sí, en apptonomia |
 | Rastreador de UI, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | todas las apps, con `sync-suite-crawler.js`; teclatlon mantiene la suya | `npm run test:crawl` (la CI reparte sus rutas en cuatro trabajos, `UI_SMOKE_SHARD=1/4`; cada uno recorre dos a la vez, `UI_SMOKE_WORKERS`) | sí |
 | Pruebas de actividades | ninguno: `scripts/browser/smoke.js` en routime, `scripts/browser/run-activity-tests.js` en calculia | routime, calculia | `npm run test:activities` | sí en las dos |
 | Contraste del texto, `scripts/browser/contrast/` | `scripts/suite/contrast/` | todas las apps, con `sync-whole-files.js` | `npm run test:contrast` | sí |
@@ -341,7 +342,9 @@ Esta es la norma para las partes y las pruebas nuevas, en todas las apps de la s
 5. **Un fallo que solo aparece en una app** lleva su prueba en esa app. Si la causa está en la parte compartida, la
    prueba va también a la plantilla.
 
-El cajón de ajustes y el selector de idioma ya siguen esta norma. El rastreador sigue probando en cada app sus
+El cajón de ajustes, el selector de idioma, la cabecera, el pie, el 404 y la página de celebración ya siguen esta
+norma. `tests/smoke.spec.js` abre en cada app las páginas que todas tienen y comprueba que las partes están, en su
+orden y sin errores; también comprueba lo que declara cada app: sus actividades, sus menús y sus estrellas. El rastreador sigue probando en cada app sus
 sonidos, el tamaño de letra que guardó una versión anterior de la app y sus propios datos: cada app tiene su
 código para eso.
 

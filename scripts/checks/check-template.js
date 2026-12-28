@@ -11,9 +11,9 @@
  * runs, inside it: scripts/checks/check.js, scripts/checks/i18n.js, scripts/checks/smoke-sw.js,
  * scripts/checks/suite-markup.js and scripts/checks/check-secrets.js. Any failure fails this script.
  *
- * With --ui it also runs the smoke suite of the app and the full test of the settings drawer and the
- * language picker: settings.spec.js, picker-smoke.js and the settings part of the crawler. Those shared
- * parts are tested in full here and nowhere else (doc/en/technical.md §6.2.1). It needs
+ * With --ui it also runs the smoke suite of the app and the full test of the shared parts: the header, the
+ * footer, the 404 and the celebration page (page-parts.spec.js), and the settings drawer and the language
+ * picker (settings.spec.js, picker-smoke.js and the settings part of the crawler). Those shared parts are tested in full here and nowhere else (doc/en/technical.md §6.2.1). It needs
  * @playwright/test, a devDependency of apptonomia (`npm ci`).
  * The template can no longer break without CI noticing.
  */
@@ -64,6 +64,7 @@ function runBrowserTests() {
   const env = { NODE_PATH: MODULES };
   const put = (from, to) => fs.copyFileSync(path.join(SUITE, from), path.join(app, to));
   put('settings.spec.js', 'tests/settings.spec.js');
+  put('page-parts.spec.js', 'tests/page-parts.spec.js');
   put('ui-smoke.js', 'scripts/browser/ui-smoke.js');
   const results = [
     run('playwright test', process.execPath, [path.join(MODULES, '@playwright', 'test', 'cli.js'), 'test'], env),

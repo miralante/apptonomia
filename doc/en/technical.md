@@ -351,6 +351,7 @@ write, and where the test runs. Copies are never edited by hand.
 | Deck header contract, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | every app; it runs only for `shape: deck-driven` | `npm run test:ui` | yes |
 | Settings drawer and language picker in the app, `tests/config.spec.js` | `scripts/suite/config.spec.js` | every app, by `sync-suite-test-kit.js` | `npm run test:ui` | yes |
 | Settings drawer and language picker, in full | `scripts/suite/settings.spec.js`, `scripts/suite/picker-smoke.js` and the settings part of `ui-smoke.js` | none: they run once, on the app of the template | `node scripts/checks/check-template.js --ui` in apptonomia | yes, in apptonomia |
+| Header, footer, 404 and celebration page, in full | `scripts/suite/page-parts.spec.js` | none: it runs once, on the app of the template | `node scripts/checks/check-template.js --ui` in apptonomia | yes, in apptonomia |
 | UI crawler, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | every app, by `sync-suite-crawler.js`; teclatlon keeps its own | `npm run test:crawl` (CI splits its routes over four jobs, `UI_SMOKE_SHARD=1/4`; each walks two at a time, `UI_SMOKE_WORKERS`) | yes |
 | Activity tests | none: `scripts/browser/smoke.js` in routime, `scripts/browser/run-activity-tests.js` in calculia | routime, calculia | `npm run test:activities` | yes in both |
 | Text contrast, `scripts/browser/contrast/` | `scripts/suite/contrast/` | every app, by `sync-whole-files.js` | `npm run test:contrast` | yes |
@@ -395,7 +396,9 @@ This is the rule for new parts and new tests, in every app of the suite.
 5. **A fault that only one app shows** gets its test in that app. If the cause is in the shared part, the test goes
    to the template too.
 
-The settings drawer and the language picker follow this rule. The crawler still tests in each app its sounds,
+The settings drawer, the language picker, the header, the footer, the 404 and the celebration page follow this
+rule. `tests/smoke.spec.js` opens in each app the pages that every app has and checks that the parts are there, in
+order and with no error; it also checks what each app declares: its activities, its menus and its stars. The crawler still tests in each app its sounds,
 the text size that an older version of the app saved, and its own data: each app has its own code for them.
 
 Before adding a test, ask what could make it fail in one app and not in the others. If the answer is
