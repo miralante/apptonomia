@@ -19,13 +19,13 @@ const END = (name) => `/* suite:${name}:end */`;
 const { APPS: TEST_KIT_APPS, render404: renderCanonical404 } = require('./sync-suite-test-kit.js');
 
 // The script of the shared header and footer, the same path in every app. Its styles are a block of
-// suite-base.css, compared whole (suiteBase); the portal and the template hold the block itself.
+// suite-base.css, compared whole (suiteBase); the template holds the block itself.
 const CHROME_JS = 'assets/js/suite-chrome.js';
-const CHROME_CSS = { apptonomia: 'css/styles.css', template: 'assets/css/suite-base.css' };
+const CHROME_CSS = { template: 'assets/css/suite-base.css' };
 
 // The rest of the canonical, synchronized suite kit, by app.
 const PROJECTS = {
-  apptonomia: { testKit: true, markup: true, i18n: true },
+  apptonomia: { testKit: true, markup: true, i18n: true, suiteBase: true },
   calculia: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
   ludia: { testKit: true, markup: true, common: true, i18n: true, suiteBase: true },
   memofun: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },

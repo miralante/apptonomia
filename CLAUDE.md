@@ -76,7 +76,7 @@ Each app is its own git repository, with its own `CLAUDE.md`, service worker, do
 ## 4. Layout
 
 ### 4.1 Layers
-Landing: UI copy (`assets/js/strings.es.js`, `assets/js/strings.en.js`) → page (`index.html`, `assets/js/script.js`) → styles (`css/styles.css`, `assets/css/locale-picker.css`). Plumbing: canonical sources (`scripts/suite/`, `doc/templates/`) → sync scripts (`scripts/suite/sync-*.js`) → copies in the apps → file lock (`scripts/suite/suite-lock.js`). Full architecture: [`doc/en/technical.md`](doc/en/technical.md).
+Landing: UI copy (`assets/js/strings.es.js`, `assets/js/strings.en.js`) → page (`index.html`, `assets/js/script.js`) → styles (`assets/css/suite-base.css`, `assets/css/brand.css`, `css/styles.css`, `assets/css/locale-picker.css`). Plumbing: canonical sources (`scripts/suite/`, `doc/templates/`) → sync scripts (`scripts/suite/sync-*.js`) → copies in the apps → file lock (`scripts/suite/suite-lock.js`). Full architecture: [`doc/en/technical.md`](doc/en/technical.md).
 
 ### 4.2 Folder structure
 - `css/`: the landing's own styles.

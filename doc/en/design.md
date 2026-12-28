@@ -71,7 +71,8 @@ in `apptonomia/doc/en/page-structure.md`; the navigation, in `apptonomia/doc/en/
 
 - **A single screen.** The grid of cards adapts to the width and becomes one column on a phone.
 - **The whole card is the link.** A "Coming soon" card looks different, says so with text and is announced as not available.
-- The colours and sizes are in [`css/styles.css`](../../css/styles.css).
+- The common styles are the suite's, [`assets/css/suite-base.css`](../../assets/css/suite-base.css), as in the apps. The accent
+  colours are in [`assets/css/brand.css`](../../assets/css/brand.css) and the rest in [`css/styles.css`](../../css/styles.css).
 
 ## 2. The look of the suite
 

@@ -24,8 +24,12 @@ apptonomia/
 │   ├── script.js                    ← Comportamiento del portal sobre el motor
 │   ├── strings.es.js                ← Copy de UI en es
 │   └── strings.en.js                ← Copy de UI en en
+├── assets/css/
+│   ├── suite-base.css               ← Base compartida de la suite, la que cargan las apps (sincronizada)
+│   ├── brand.css                    ← Colores de acento del portal y sus valores --suite-*
+│   └── locale-picker.css            ← Panel de ajustes compartido
 ├── css/
-│   └── styles.css                   ← Tokens de diseño + componentes
+│   └── styles.css                   ← Tokens y componentes propios del portal
 ├── assets/
 │   ├── fonts/                       ← Atkinson Hyperlegible + Nunito (woff2)
 │   ├── icons/                       ← Favicon, iconos PWA

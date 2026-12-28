@@ -71,7 +71,8 @@ tipo de página, en `apptonomia/doc/es/estructura-de-pagina.md`; la navegación,
 - **Una sola pantalla.** La rejilla de tarjetas se adapta al ancho y pasa a una columna en el móvil.
 - **Toda la tarjeta es el enlace.** Una tarjeta "Próximamente" se ve distinta, lo dice con texto y se anuncia como no
   disponible.
-- Los colores y tamaños están en [`css/styles.css`](../../css/styles.css).
+- Los estilos comunes son los de la suite, [`assets/css/suite-base.css`](../../assets/css/suite-base.css), como en las apps. Los
+  colores de acento están en [`assets/css/brand.css`](../../assets/css/brand.css) y el resto en [`css/styles.css`](../../css/styles.css).
 
 ## 2. El aspecto de la suite
 

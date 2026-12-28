@@ -13,13 +13,13 @@
 //   answer-round.css  -> the app's shared stylesheet     (styles of the answer round)
 //   reward-screen.css -> the app's shared stylesheet     (styles of the closing screen)
 //   celebrate.css     -> the app's shared stylesheet     (styles of the achievement screen)
-//   suite-chrome.css  -> the template's suite-base.css and the portal's stylesheet  (header, footer, body,
+//   suite-chrome.css  -> the template's suite-base.css   (header, footer, body,
 //                        instruction and progress rows; the script suite-chrome.js is synced by
 //                        sync-suite-chrome.js)
 //   screen-body.css   -> the template's suite-base.css   (body of a screen)
 //   screen-menu.css   -> the app's shared stylesheet     (menu of a screen: cards, levels)
 //   carousel.css      -> the app's shared stylesheet     (explanation carousel: card, arrows)
-//   suite-skin.css    -> the template's suite-base.css and the portal's stylesheet  (the look of the
+//   suite-skin.css    -> the template's suite-base.css   (the look of the
 //                        shared modules, as variables; see sync-suite-skin.js)
 //   recall-card.css   -> the template's shared stylesheet  (recall card: question, reveal, controls)
 //
@@ -46,7 +46,7 @@ const SUITE_DIR = path.join(__dirname);
 // For these apps the block's CSS is NOT copied into the app's own stylesheet: the template
 // is the single definition. Keep in step with TARGETS in sync-suite-base.js: an app that
 // adopts the template goes in both lists.
-const TEMPLATE_OWNS = ['calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
+const TEMPLATE_OWNS = ['apptonomia', 'calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia', 'sinonimia'];
 const TEMPLATE_BLOCKS = ['suite-skin', 'celebrate', 'answer-round', 'carousel', 'recall-card', 'suite-chrome', 'screen-body'];
 
 // Apps that carry the blocks, with the shared files each one holds.
@@ -76,8 +76,6 @@ const APPS = [
   // achievement screen (celebrate), the one component a new app starts with.
   { app: 'apptonomia/doc/templates', js: 'assets/js/feedback.js', css: null, only: ['buttons', 'feedback-messages', 'answer-round', 'reward-screen', 'celebrate'] },
   { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/suite-base.css', only: ['suite-skin', 'celebrate', 'answer-round', 'carousel', 'recall-card', 'suite-chrome', 'screen-body'] },
-  // The portal has no suite-base.css: it carries the skin and the shared header and footer in its own stylesheet.
-  { app: 'apptonomia', js: null, css: 'css/styles.css', only: ['suite-skin', 'suite-chrome'] },
   // The scaffold's shared components, as the apps carry them in components.css: the screen
   // menu and the closing screen's styles. Not in TEMPLATE_BLOCKS: an app keeps its own copy.
   { app: 'apptonomia/doc/templates', js: null, css: 'assets/css/components.css', only: ['screen-menu', 'reward-screen'] }

@@ -1,0 +1,32 @@
+/* Apptonomia (the portal) — brand colours. Loads AFTER suite-base.css and only fills its brand
+   slots; the portal's own styles are in css/styles.css.
+   --color-on-accent is the ink on the solid accent: in dark and contrast the accent is light, so
+   a fixed white would be unreadable. */
+:root {
+  --accent: #1B6CA8;
+  --accent-soft: #E3EEF6;
+  --color-on-accent: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --accent: #6BB4F2;
+  --accent-soft: #19354D;
+  --color-on-accent: #14161E;
+}
+
+[data-theme="contrast"] {
+  --accent: #FFFF00;
+  --accent-soft: #000000;
+  --color-on-accent: #000000;
+}
+
+/* Skin of the portal: the variables --suite-* it wants different from the suite. The list is in
+   the suite-skin block of suite-base.css. Everything not set here follows the suite. */
+:root {
+  --suite-main-max: 1400px;
+  --suite-main-gutter: 48px;
+}
+
+@media (max-width: 640px) {
+  :root { --suite-main-gutter: 16px; }
+}

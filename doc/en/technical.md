@@ -24,8 +24,12 @@ apptonomia/
 │   ├── script.js                    ← Landing behaviour on top of the engine
 │   ├── strings.es.js                ← es UI copy
 │   └── strings.en.js                ← en UI copy
+├── assets/css/
+│   ├── suite-base.css               ← Shared base of the suite, the one the apps load (synced)
+│   ├── brand.css                    ← The portal's accent colours and its --suite-* values
+│   └── locale-picker.css            ← Shared settings drawer
 ├── css/
-│   └── styles.css                   ← Design tokens + components
+│   └── styles.css                   ← The portal's own tokens and components
 ├── assets/
 │   ├── fonts/                       ← Atkinson Hyperlegible + Nunito (woff2)
 │   ├── icons/                       ← Favicon, PWA icons

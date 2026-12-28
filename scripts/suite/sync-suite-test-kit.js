@@ -41,7 +41,7 @@ const APPS = [
   {
     app: 'apptonomia',
     name: 'Apptonomia',
-    css: ['/css/styles.css', '/assets/css/locale-picker.css'],
+    css: ['/assets/css/suite-base.css', '/assets/css/brand.css', '/css/styles.css', '/assets/css/locale-picker.css'],
     scripts: ['/assets/js/suite-chrome.js', '/assets/js/locale-picker-config.js', '/assets/js/locale-picker.js'],
     header: ' data-suite-mark="🌱" data-suite-name="Apptonomia"',
     footer: ` data-suite-base="/" data-suite-portal="${PORTAL}" data-suite-contact="hello@apptonomia.uk"`,

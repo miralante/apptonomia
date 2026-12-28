@@ -29,7 +29,7 @@ const BRAND = 'assets/css/brand.css';
 
 // The apps with a skin of their own, and the apps that follow the suite.
 const INDEPENDENT = ['ludia', 'sinonimia'];
-const FOLLOWERS = ['calculia', 'memofun', 'okeymoney', 'routime', 'teclatlon'];
+const FOLLOWERS = ['apptonomia', 'calculia', 'memofun', 'okeymoney', 'routime', 'teclatlon'];
 
 function addMissing(css, missing, values) {
   const eol = css.includes('\r\n') ? '\r\n' : '\n';
