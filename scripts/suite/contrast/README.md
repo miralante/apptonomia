@@ -4,8 +4,8 @@ Real text-contrast measurement for the suite. `check.js` and `ui-smoke.js` do no
 assert colour; a token overwritten by a hard-coded colour passes every structural
 check and still ships unreadable. This folder measures what the eye sees.
 
-- `measure.mjs`: opens each page of an app in Chromium under the light, dark and
-  contrast themes, measures the computed colour of every text against its effective
+- `measure.mjs`: opens each page of an app once in Chromium, puts it in the light, dark and
+  contrast themes in turn, measures the computed colour of every text against its effective
   background, and reports the texts below WCAG 2.1 (4.5:1 normal, 3:1 large).
 - `discover-pages.mjs`: lists the app's HTML pages (used by `measure.mjs`).
 - `diagnostics/`: one-off probes for a specific failure: `orphan-tokens.mjs` (custom

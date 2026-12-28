@@ -516,7 +516,7 @@
     },
     "doc/templates/scripts/browser/contrast/measure.mjs": {
       "type": "reviewed",
-      "id": "5c828e46578e150c1262cfe4ea075cdf279eeb7f"
+      "id": "85e03cef6d5e0ec0ce2c46e0f18bf16f0a3ea2de"
     },
     "doc/templates/scripts/browser/header-test.js": {
       "type": "reviewed",
@@ -776,7 +776,7 @@
     },
     "scripts/suite/contrast/README.md": {
       "type": "reviewed",
-      "id": "7c9fc02d1cdcd57b78072b457c3faef7efe0adfb"
+      "id": "71cbb4866fc44e8f5a46ae8f234fea577e4a02cd"
     },
     "scripts/suite/contrast/diagnostics/find-css-brace.mjs": {
       "type": "reviewed",
@@ -820,7 +820,7 @@
     },
     "scripts/suite/contrast/measure.mjs": {
       "type": "reviewed",
-      "id": "5c828e46578e150c1262cfe4ea075cdf279eeb7f"
+      "id": "85e03cef6d5e0ec0ce2c46e0f18bf16f0a3ea2de"
     },
     "scripts/suite/feedback-messages.js": {
       "type": "reviewed",
