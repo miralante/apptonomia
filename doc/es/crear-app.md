@@ -272,6 +272,8 @@ Reglas que no se rompen:
   de ajustes con la fila de idioma, sin scroll horizontal a 320 px, y
   el 404 con estado 404). Está sincronizado; los flujos propios de la
   app van en `tests/app.spec.js`.
+- **Lo compartido se prueba una sola vez**, en apptonomia. La app no repite esa prueba: ver
+  [`tecnico.md`](tecnico.md) §6.2.1.
 
 ### 4.4 Checklist de una app nueva
 

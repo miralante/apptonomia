@@ -325,6 +325,29 @@ Disparadores:
 - Un cambio en el comportamiento de un humo: ejecutar el comando `npm run`
   correspondiente de la app antes de dar el cambio por hecho.
 
+### 6.2.1 Lo compartido se prueba una sola vez
+
+Esta es la norma para las partes y las pruebas nuevas, en todas las apps de la suite.
+
+1. **La prueba completa de una parte compartida se ejecuta una vez, en apptonomia**, sobre la app que genera la
+   plantilla (`node scripts/checks/check-template.js --ui`, que ejecuta su CI). Es compartida la parte que copia un
+   script de sincronización o que genera la plantilla: la cabecera, el pie, el cajón de ajustes, el selector de
+   idioma, los premios, los motores.
+2. **Una app no repite esa prueba.** Conserva tres cosas:
+   - la comprobación de que su copia es la original (`suite-lock.js`, `check-drift.js`), sin navegador;
+   - una prueba corta de que la parte funciona allí: se abre, hace su función principal y no da errores;
+   - las pruebas de lo que es solo suyo: actividades, contenido, rutas, sus colores y sus ajustes.
+3. **Lo que depende de la app se prueba en la app**, aunque la herramienta sea compartida: el contraste (cada app
+   tiene sus colores), el rastreador (cada app tiene sus rutas), el service worker (cada app tiene su lista de
+   ficheros) y la pantalla estrecha (cada app tiene sus textos).
+4. **Una prueba repetida se quita solo cuando su prueba completa pasa en la plantilla.** Antes se rompe la parte a
+   propósito: la prueba de la plantilla tiene que fallar.
+5. **Un fallo que solo aparece en una app** lleva su prueba en esa app. Si la causa está en la parte compartida, la
+   prueba va también a la plantilla.
+
+Antes de añadir una prueba, pregunta qué podría hacerla fallar en una app y no en las demás. Si la respuesta es
+«nada», su sitio es la plantilla.
+
 ---
 
 ## 7. Scripts de housekeeping

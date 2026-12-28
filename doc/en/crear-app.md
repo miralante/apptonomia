@@ -270,6 +270,8 @@ Rules that don't get broken:
   settings drawer with the language row, no horizontal scroll at 320 px,
   and the 404 with its status). It is synced; the app's own flows go in
   `tests/app.spec.js`.
+- **A shared part is tested once**, in apptonomia. The app does not repeat that test: see
+  [`technical.md`](technical.md) §6.2.1.
 
 ### 4.4 New-app checklist
 

@@ -378,6 +378,29 @@ Triggers:
 - A change to a smoke's behaviour: run the app's `npm run` command for it before
   reporting the change done.
 
+### 6.2.1 A shared part is tested once
+
+This is the rule for new parts and new tests, in every app of the suite.
+
+1. **The full test of a shared part runs once, in apptonomia**, on the app that the template builds
+   (`node scripts/checks/check-template.js --ui`, which its CI runs). A shared part is one that a sync script
+   copies or that the template renders: the header, the footer, the settings drawer, the language picker,
+   the rewards, the engines.
+2. **An app does not repeat that test.** It keeps three things:
+   - the check that its copy is the original (`suite-lock.js`, `check-drift.js`), with no browser;
+   - one short test that the part works there: it opens, it does its main job and it raises no error;
+   - the tests of what is only its own: activities, content, routes, its colours and its settings.
+3. **What depends on the app is tested in the app**, even when the tool is shared: the contrast (each app has its
+   colours), the crawler (each app has its routes), the service worker (each app has its list of files) and
+   the narrow screen (each app has its texts).
+4. **A repeated test is removed only after its full test passes on the template.** Break the part on purpose first:
+   the template test must fail.
+5. **A fault that only one app shows** gets its test in that app. If the cause is in the shared part, the test goes
+   to the template too.
+
+Before adding a test, ask what could make it fail in one app and not in the others. If the answer is
+"nothing", it belongs to the template.
+
 ---
 
 ## 7. Housekeeping scripts

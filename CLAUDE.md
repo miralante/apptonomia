@@ -178,7 +178,7 @@ The apps carry the same list in their own §5.5. Here each bullet names the cano
 
 ### 5.6 Project-specific rules
 - **File lock.** `scripts/suite/suite-lock.js` detects unreviewed changes in protected files, in every app. In this repository every file of `scripts/suite/` and `doc/templates/` is locked too, because they are the originals. Before `--restore`, look at the change: it may be another session's work. After an intended and reviewed change, run the sync script of the original, then record it with `node scripts/suite/suite-lock.js --lock --only <app>`. Commit a change together with its record. Full description: [`doc/en/technical.md`](doc/en/technical.md) §6.1.1.
-- **Smoke tests.** A smoke file is changed in its canonical file and then synced. Files, runners and known gaps: [`doc/en/technical.md`](doc/en/technical.md) §6.2. Report the known gaps as they stand, not as fixed.
+- **Smoke tests.** A smoke file is changed in its canonical file and then synced. Files, runners and known gaps: [`doc/en/technical.md`](doc/en/technical.md) §6.2. Report the known gaps as they stand, not as fixed. A shared part is tested in full once, here; an app only proves that it works there (§6.2.1 of that document).
 - **New app.** Follow [`doc/en/crear-app.md`](doc/en/crear-app.md) and start from [`doc/templates/`](doc/templates/). Add the app to §2.3, to the template's sibling list and to the landing.
 - **This file and the template.** The `fixed` blocks come from [`doc/templates/CLAUDE.md`](doc/templates/CLAUDE.md). Edit them there and run `node scripts/suite/claude-sections.js --apply`.
 
