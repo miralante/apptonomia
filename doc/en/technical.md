@@ -350,7 +350,7 @@ write, and where the test runs. Copies are never edited by hand.
 | Page-structure smoke, `tests/smoke.spec.js` | `scripts/suite/smoke.spec.js` | every app, by `sync-suite-test-kit.js` | `npm run test:ui` in `validate.yml` | yes |
 | Deck header contract, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | every app; it runs only for `shape: deck-driven` | `npm run test:ui` | yes |
 | Locale picker smoke, `scripts/browser/picker-smoke.js` | `scripts/suite/picker-smoke.js` | every app except the template | `npm run test:picker` | yes, where the app wires it |
-| UI crawler, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | every app, by `sync-suite-crawler.js`; teclatlon keeps its own | `npm run test:crawl` (CI splits its routes over four jobs, `UI_SMOKE_SHARD=1/4`) | yes |
+| UI crawler, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | every app, by `sync-suite-crawler.js`; teclatlon keeps its own | `npm run test:crawl` (CI splits its routes over four jobs, `UI_SMOKE_SHARD=1/4`; each walks two at a time, `UI_SMOKE_WORKERS`) | yes |
 | Activity tests | none: `scripts/browser/smoke.js` in routime, `scripts/browser/run-activity-tests.js` in calculia | routime, calculia | `npm run test:activities` | yes in both |
 | Text contrast, `scripts/browser/contrast/` | `scripts/suite/contrast/` | every app, by `sync-whole-files.js` | `npm run test:contrast` | yes |
 | Service-worker precache smoke, `scripts/checks/smoke-sw.js` | `doc/templates/scripts/checks/smoke-sw.js` (not synced yet) | each app, forked | `npm run test:sw` | yes |
