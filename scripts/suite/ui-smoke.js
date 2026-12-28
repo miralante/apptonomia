@@ -815,6 +815,7 @@ async function exerciseControls(page) {
             href: node.getAttribute('href') || '',
             disabled: node.disabled === true || node.getAttribute('aria-disabled') === 'true',
             language: Boolean(node.matches('[data-locale], [data-lang], [data-locale-switch]')),
+            inDrawer: Boolean(node.closest('#accessibility-settings')),
           };
           if (item.tag === 'BUTTON') item.index = buttonIndex++;
           else if (item.tag === 'SUMMARY') item.index = summaryIndex++;
@@ -829,6 +830,9 @@ async function exerciseControls(page) {
       const identity = state + '|' + control.tag + '|' + control.id + '|' +
         control.href + '|' + control.text;
       if (seen.has(identity)) continue;
+      /* The gear leaves the drawer open, and its backdrop covers the page: the next click would close the
+         drawer and never reach its control. */
+      if (!control.inDrawer) await closeSettingsDrawer(page);
       const selector = control.tag === 'BUTTON' ? 'button:visible' :
         control.tag === 'SUMMARY' ? 'summary:visible' : 'a[href^="#"]:visible';
       const locator = page.locator(selector).nth(control.index);
