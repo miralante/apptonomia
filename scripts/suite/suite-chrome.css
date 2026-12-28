@@ -145,7 +145,7 @@
   /* The title may start with an emoji (the activity's picto). The text font has no
      colour emoji glyphs, so the emoji fonts are listed after it: otherwise the picto
      can render as a blank square. */
-  font-family: var(--font-text), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-family: var(--font-text, system-ui), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
 }
 
 
@@ -200,7 +200,7 @@
   line-height: 1.3;
   text-align: start;
   color: var(--suite-subtitle-color);
-  font-family: var(--font-text), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-family: var(--font-text, system-ui), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
   min-width: 0;
   overflow-wrap: anywhere;
 }

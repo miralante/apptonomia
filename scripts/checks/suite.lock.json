@@ -94,7 +94,7 @@
     "assets/css/suite-base.css": {
       "type": "copy",
       "from": "doc/templates/assets/css/suite-base.css",
-      "id": "f16bdb4769dbfb70c2404d47a5e45882f6ccdd21"
+      "id": "521e62116c445d71b1334cfaeabafdeb85bb0f8b"
     },
     "assets/js/i18n.js#i18n-core": {
       "type": "copy",
@@ -345,7 +345,7 @@
     },
     "doc/templates/assets/css/suite-base.css": {
       "type": "reviewed",
-      "id": "f16bdb4769dbfb70c2404d47a5e45882f6ccdd21"
+      "id": "521e62116c445d71b1334cfaeabafdeb85bb0f8b"
     },
     "doc/templates/assets/fonts/atkinson-hyperlegible-400.woff2": {
       "type": "reviewed",
@@ -693,7 +693,7 @@
     },
     "scripts/suite/carousel.css": {
       "type": "reviewed",
-      "id": "6328446cb04d94d9bd85080be823974f15ced864"
+      "id": "ce45ae5b09a02a0abb4557e0276e8a184bb2fa30"
     },
     "scripts/suite/carousel.js": {
       "type": "reviewed",
@@ -933,7 +933,7 @@
     },
     "scripts/suite/suite-chrome.css": {
       "type": "reviewed",
-      "id": "94dd1c7a42ac27b69aef9195240a5963d5f1671c"
+      "id": "1260960ac86c6b1cc766d333fc49efc96ef72464"
     },
     "scripts/suite/suite-chrome.js": {
       "type": "reviewed",

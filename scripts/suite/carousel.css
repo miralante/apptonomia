@@ -3,7 +3,8 @@
    Canonical source: apptonomia/scripts/suite/carousel.css. Copied byte for byte
    into each app's shared stylesheet by apptonomia/scripts/suite/sync-suite-blocks.js.
    Never edit a copy by hand. The card of one idea at a time, with ← and → under it
-   (doc/es/diseno.md §3.3). */
+   (doc/es/diseno.md §3.3). It uses only the brand slots and the base tokens of the suite,
+   so it looks right in any app. */
 /* The carousel arrows keep the plain look: they only move through the slides.
    The start and end buttons of the activity carry the progress bar's colour. */
 .carousel-controls .btn-secondary {
@@ -21,7 +22,7 @@
    specific to one card (a month grid, a symbol, a row of balls) gets its own
    class in the activity's styles.css. The engine (assets/js/activity-flow.js)
    draws the same arrows. Guarded by scripts/checks/design.js. */
-.carousel-card { border-color: var(--mod-razonamiento-suave); align-items: center; }
+.carousel-card { border-color: var(--accent-soft); align-items: center; }
 .carousel-display {
   display: flex;
   flex-direction: column;
@@ -31,8 +32,8 @@
   min-height: 160px;
   width: 100%;
   max-width: 480px;
-  padding: var(--espacio);
-  border: 2px dashed var(--mod-razonamiento-suave);
+  padding: 16px;
+  border: 2px dashed var(--accent-soft);
   border-radius: var(--radius);
   background: var(--color-surface);
   cursor: pointer;
@@ -40,26 +41,26 @@
   transition: transform 0.15s ease;
 }
 .carousel-display:active { transform: scale(0.97); }
-.carousel-display:focus-visible { outline: 3px solid var(--mod-razonamiento); outline-offset: 2px; }
+.carousel-display:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .carousel-figure { font-size: 56px; line-height: 1.1; }
 .carousel-name {
   font-size: clamp(1.6rem, 5vw, 2.75rem);
   font-weight: 800;
   line-height: 1.1;
   text-align: center;
-  color: var(--mod-razonamiento);
+  color: var(--accent);
 }
 .carousel-caption {
   margin: 0;
   min-height: 1.2em;
-  font-size: var(--text-small);
+  font-size: var(--text-small, 1rem);
   color: var(--color-text);
   text-align: center;
 }
 .gallery-note {
   margin: 0;
   max-width: 480px;
-  font-size: var(--text-large);
+  font-size: var(--text-large, 1.5rem);
   line-height: 1.4;
   text-align: center;
 }
@@ -67,10 +68,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: var(--espacio);
+  gap: 16px;
   width: 100%;
 }
 .carousel-controls .btn { min-width: 44px; min-height: 44px; }
 .carousel-controls .btn[disabled] { opacity: 0.4; cursor: not-allowed; }
-.intro-buttons { flex-wrap: wrap; justify-content: center; gap: var(--espacio); }
+.intro-buttons { flex-wrap: wrap; justify-content: center; gap: 16px; }
 /* suite:carousel:end */
