@@ -171,7 +171,7 @@ Verified against the code and the guides on 2026-12-26. The shared engine block 
 | Ludia | shared | `ludia:locale` | `en` | yes | `doc/*/i18n.md` | none |
 | Memofun | shared | `memofun:locale` | `en` | yes | `doc/*/i18n.md` | deck content is not in the parity rule (declared) |
 | Okeymoney | shared | `okeymoney:locale` | `en` | yes | `doc/*/i18n.md` | the currency is euro only (declared) |
-| Routime | shared | `routime:locale` | `en` | yes | `doc/*/i18n.md` | `tools/vocabulary/` has its 440 words only in Spanish; the English is still to be written (declared) |
+| Routime | shared | `routime:locale` | `en` | yes | `doc/*/i18n.md` | none |
 | Sinonimia | shared | `sinonimia:locale` (the language) and `sinonimia:locale:accessibility` (the reading settings). The old keys `sinonimia-idioma`, `sinonimia-idioma:accessibility` and `sinonimia:accessibility` are migrated once (see Annex A) | `en` | yes | `doc/*/i18n.md` | `about/` and `legal/` use `data-lang-block` blocks instead of strings files; the title and the description of the home are also in its `prepaint.js` tag (both declared). It has its own how-to for adding languages, `doc/*/` |
 | Teclatlon | shared | `teclatlon:locale` | `en` | yes | `doc/*/i18n.md` | `data.js` holds arrays per locale (declared). `assets/js/gate.js` is the device gate, not the language |
 

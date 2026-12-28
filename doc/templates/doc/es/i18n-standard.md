@@ -171,7 +171,7 @@ Verificado contra el código y las guías el 2026-12-26. El bloque del motor com
 | Ludia | compartido | `ludia:locale` | `en` | sí | `doc/*/i18n.md` | ninguna |
 | Memofun | compartido | `memofun:locale` | `en` | sí | `doc/*/i18n.md` | el contenido de las barajas queda fuera de la regla de paridad (declarado) |
 | Okeymoney | compartido | `okeymoney:locale` | `en` | sí | `doc/*/i18n.md` | la moneda es solo el euro (declarado) |
-| Routime | compartido | `routime:locale` | `en` | sí | `doc/*/i18n.md` | `tools/vocabulary/` tiene sus 440 palabras solo en español; falta escribir el inglés (declarado) |
+| Routime | compartido | `routime:locale` | `en` | sí | `doc/*/i18n.md` | ninguna |
 | Sinonimia | compartido | `sinonimia:locale` (el idioma) y `sinonimia:locale:accessibility` (los ajustes de lectura). Las claves antiguas `sinonimia-idioma`, `sinonimia-idioma:accessibility` y `sinonimia:accessibility` se migran una vez (ver Anexo A) | `en` | sí | `doc/*/i18n.md` | `about/` y `legal/` usan bloques `data-lang-block` en lugar de ficheros de cadenas; el título y la descripción de la portada están también en su etiqueta `prepaint.js` (declaradas las dos). Tiene su propio manual para añadir idiomas, en `doc/*/` |
 | Teclatlon | compartido | `teclatlon:locale` | `en` | sí | `doc/*/i18n.md` | `data.js` guarda listas por locale (declarado). `assets/js/gate.js` es el control del dispositivo, no el idioma |
 
