@@ -371,6 +371,30 @@ uno es explícito.
 
 ---
 
+## 8. Trabajo con varias sesiones
+
+Las reglas están en `CLAUDE.md` §3.2. Esta sección recoge el detalle práctico.
+
+### 8.1 Worktrees
+
+Créalos fuera de OneDrive, una carpeta por tarea con las apps como hermanas: `D:\worktrees-<tarea>\<app>`. Las comprobaciones comparan cada app con las carpetas vecinas, así que si el cambio toca un original compartido, mantén un worktree de `apptonomia` junto a las apps.
+
+### 8.2 Puertos de prueba
+
+Cada app tiene su puerto por defecto en `playwright.config.js`; apptonomia, memofun y teclatlon comparten el 4173. Las apps que leen `PORT` pueden usar otro (`PORT=4300 npm run test:ui`, en bash). El de apptonomia es fijo.
+
+En calculia y okeymoney una ejecución local reutiliza cualquier servidor que ya esté en el puerto, que puede servir otro worktree: las pruebas pasan sin probar tus ficheros. Comprueba que el puerto está libre antes de validar.
+
+Además, dos validaciones completas a la vez sobrecargan la máquina y provocan timeouts en los clics.
+
+### 8.3 Turno de publicación
+
+Anuncia tu turno al empezar a validar, no solo al publicar: una validación tarda horas. Publica solo lo que ha pasado la validación sobre el último `origin/main`: si se ha movido, haz rebase y valida otra vez. Cuando cambia un original compartido, el turno incluye todas las apps que reciben la copia, con apptonomia primero.
+
+### 8.4 Ejecuciones en segundo plano
+
+Una ejecución lanzada por una sesión muere cuando la sesión termina. Antes de ceder o esperar un turno, comprueba que sigue viva y, si no, avisa a las sesiones que esperan.
+
 <!-- suite:technical:begin -->
 ## C. Técnica común de la suite
 
