@@ -197,7 +197,7 @@
     },
     "doc/templates/.githooks/pre-push": {
       "type": "reviewed",
-      "id": "437d379e4fb240135b800990044827aa37b877e5"
+      "id": "ccc3b0aeca1741f99cb4d82dbfe92b7ba58672c5"
     },
     "doc/templates/.github/ISSUE_TEMPLATE/bug.es.md": {
       "type": "reviewed",
@@ -549,7 +549,7 @@
     },
     "doc/templates/scripts/checks/check-version-bump.js": {
       "type": "reviewed",
-      "id": "76dfc2109ff8ae80edc09e35ccd4662931353a83"
+      "id": "5896b57039ee74c3d5cda9d450d7fa5dee859a67"
     },
     "doc/templates/scripts/checks/check.js": {
       "type": "reviewed",
@@ -585,7 +585,7 @@
     },
     "doc/templates/scripts/checks/validate.js": {
       "type": "reviewed",
-      "id": "999ee02c75f2a60f5e3c9253d3700e337026ab52"
+      "id": "edfece81950f5f205d72da276968a56100e204d2"
     },
     "doc/templates/scripts/dev/serve.js": {
       "type": "reviewed",
@@ -645,7 +645,7 @@
     "scripts/checks/check-version-bump.js": {
       "type": "copy",
       "from": "scripts/suite/check-version-bump.js",
-      "id": "76dfc2109ff8ae80edc09e35ccd4662931353a83"
+      "id": "5896b57039ee74c3d5cda9d450d7fa5dee859a67"
     },
     "scripts/checks/i18n.js": {
       "type": "copy",
@@ -759,9 +759,13 @@
       "type": "reviewed",
       "id": "7144406519d9d4d18e6f2d3da0f262e5c641ffb6"
     },
+    "scripts/suite/check-sw-redirects.js": {
+      "type": "reviewed",
+      "id": "75134cb234d9ecaf479288062d55b0c8fffba1f4"
+    },
     "scripts/suite/check-version-bump.js": {
       "type": "reviewed",
-      "id": "76dfc2109ff8ae80edc09e35ccd4662931353a83"
+      "id": "5896b57039ee74c3d5cda9d450d7fa5dee859a67"
     },
     "scripts/suite/ci-cd-app-md.js": {
       "type": "reviewed",
@@ -845,7 +849,7 @@
     },
     "scripts/suite/git-hooks/pre-push": {
       "type": "reviewed",
-      "id": "437d379e4fb240135b800990044827aa37b877e5"
+      "id": "ccc3b0aeca1741f99cb4d82dbfe92b7ba58672c5"
     },
     "scripts/suite/header-problems.js": {
       "type": "reviewed",
@@ -1013,7 +1017,7 @@
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",
-      "id": "208ee2dbf8ccf643e9369eb577b2a6d34857dfd3"
+      "id": "ac81f5fe39f842a446b4daacffc45a8e4727310b"
     },
     "scripts/suite/test-check-drift.js": {
       "type": "reviewed",
@@ -1077,7 +1081,7 @@
     },
     "scripts/suite/validate.js": {
       "type": "reviewed",
-      "id": "999ee02c75f2a60f5e3c9253d3700e337026ab52"
+      "id": "edfece81950f5f205d72da276968a56100e204d2"
     },
     "tests/config.spec.js": {
       "type": "copy",

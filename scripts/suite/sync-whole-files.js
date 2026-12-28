@@ -220,7 +220,21 @@ const FILES = [
     ]
   },
   {
-    // The stylesheet organisation check. Each app runs its copy in its own lint.
+    // The service worker stores no redirected response (npm run test:sw-redirects). apptonomia has no service worker.
+    canonical: 'check-sw-redirects.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/browser/check-sw-redirects.js' },
+      { app: 'ludia', dest: 'scripts/browser/check-sw-redirects.js' },
+      { app: 'memofun', dest: 'scripts/browser/check-sw-redirects.js' },
+      { app: 'okeymoney', dest: 'scripts/browser/check-sw-redirects.js' },
+      { app: 'routime', dest: 'scripts/browser/check-sw-redirects.js' },
+      { app: 'sinonimia', dest: 'scripts/browser/check-sw-redirects.js' },
+      { app: 'teclatlon', dest: 'scripts/browser/check-sw-redirects.js' }
+    ]
+  },
+  {
+    // The stylesheet organisation check, with the names of the pages, scripts and stylesheets. Each app
+    // runs its copy in its own lint; apptonomia runs the original.
     canonical: 'check-suite-css.js',
     targets: [
       { app: 'calculia', dest: 'scripts/checks/check-suite-css.js' },
