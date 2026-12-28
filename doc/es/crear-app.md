@@ -268,10 +268,11 @@ Reglas que no se rompen:
   `apptonomia/scripts/suite/sync-suite-test-kit.js`). Replica el
   comportamiento de Cloudflare, y `playwright.config.js` lo
   levanta como `webServer`.
-- **El smoke canónico es `tests/smoke.spec.js`** (3 tests: home + cajón
-  de ajustes con la fila de idioma, sin scroll horizontal a 320 px, y
-  el 404 con estado 404). Está sincronizado; los flujos propios de la
-  app van en `tests/app.spec.js`.
+- **El smoke canónico es `tests/smoke.spec.js`** (las partes de cada
+  tipo de página, sin scroll horizontal a 320 px, y el 404 con estado
+  404). `tests/config.spec.js` demuestra que el cajón de ajustes y el
+  selector de idioma funcionan en la app. Los dos están sincronizados;
+  los flujos propios de la app van en `tests/app.spec.js`.
 - **Lo compartido se prueba una sola vez**, en apptonomia. La app no repite esa prueba: ver
   [`tecnico.md`](tecnico.md) §6.2.1.
 
@@ -507,7 +508,7 @@ cópiala literal y ajusta el campo `name:`.
 | `changes` | `validate.js --needs-browser` | Si la subida cambia algo más que documentos; si no, se saltan los jobs de navegador | — |
 | `ui-smoke` | `npm run test:ui`, en dos partes a la vez | Smoke canónico + specs de la app en Chromium | La spec que falla |
 | `ui-crawl` | `npm run test:crawl` (opcional), en cuatro jobs a la vez | El crawler: recorre las rutas públicas y pulsa todos los controles | La ruta o el control que falla |
-| `ui-app` | `npm run test:picker`, `test:sw`, `test:sw-redirects` y los tests propios de la app | El selector de idioma, el service worker y sus redirecciones | El test que falla |
+| `ui-app` | `npm run test:sw`, `test:sw-redirects` y los tests propios de la app | El service worker y sus redirecciones | El test que falla |
 | `contrast` | `npm run test:contrast` | El contraste de todos los textos en los tres temas | El color que indique la salida |
 | `suite-drift` | `check-drift.js` y los checks de documentos de apptonomia | Los archivos compartidos coinciden con la plantilla | Corrige el original y replícalo |
 | `i18n-smoke` (opcional, no viene en la plantilla) | `node scripts/checks/i18n-keys-smoke.js` | Cada clave `data-i18n*` está registrada para cada locale | Añade la clave que falta a `strings.<locale>.js` |

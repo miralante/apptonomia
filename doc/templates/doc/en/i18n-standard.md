@@ -38,7 +38,7 @@ The engine resolves the active locale in this order. The first valid value wins:
 
 `setLocale(loc)` stores the preference and, when the URL carries `?lang=`, writes the chosen locale there: `?lang=` wins over the preference, so a stale one would undo the choice. It then reloads the page, unless the page has registered a repaint with `window.LocalePicker.repaint(fn)`; in that case the picker repaints in place and must not reload, to keep the page's state. The shared picker (`locale-picker.js`) does the common part of every in-place change: it sets `<html lang>`, updates `?lang=` in the address bar only when it is already there, calls `App.i18n.apply()`, runs each registered `fn(locale)`, and closes the settings drawer. A page registers its repaint after `DOMContentLoaded`, because the picker is deferred. A page with no dynamic text registers an empty function.
 
-**Links with `?lang=`.** Internal links carry no `?lang=`. When a reader arrives with a supported `?lang=` and has no stored preference yet, the engine stores that locale, and the next pages keep it. A stored preference is never overwritten: there the link decides only the page it opens. `npm run test:picker` checks both cases on the landing, `about/` and `legal/`.
+**Links with `?lang=`.** Internal links carry no `?lang=`. When a reader arrives with a supported `?lang=` and has no stored preference yet, the engine stores that locale, and the next pages keep it. A stored preference is never overwritten: there the link decides only the page it opens. `picker-smoke.js` checks both cases once, in apptonomia, on the app of the template (`check-template.js --ui`).
 
 ## 3. Storage
 

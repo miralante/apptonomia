@@ -227,7 +227,7 @@ There is no build step. To preview the landing, serve the folder with any static
 - `npm run lint:suite`: every sync script in check mode, the lock and the shared documents, across all the apps. It needs the sibling folders, so CI does not run it.
 - `npm run lint:claude`: the `CLAUDE.md` of every app against the template, and the links, commands, files and sections they cite.
 - `npm run lint:lock`: the file lock in every app.
-- `npm run test:ui`, `npm run test:picker`, `npm run test:contrast`, `npm run test:i18n`: the landing's browser, picker, contrast and locale tests.
+- `npm run test:ui`, `npm run test:contrast`, `npm run test:i18n`: the landing's browser, contrast and locale tests.
 - Before a push, and only then: `npm run validate`, `node scripts/checks/check-forbidden-terms.js` and `node scripts/suite/check-drift.js --app . --project apptonomia`. Do not push if one fails.
 
 Running the gate in every app: [`doc/en/technical.md`](doc/en/technical.md) §6.1. Test matrix, release steps and deployment: [`CI-CD.md`](CI-CD.md).

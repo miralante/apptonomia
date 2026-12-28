@@ -266,10 +266,11 @@ Rules that don't get broken:
   `apptonomia/scripts/suite/sync-suite-test-kit.js`). It replicates the
   Cloudflare behaviour, and `playwright.config.js` runs it as the
   `webServer`.
-- **The canonical smoke is `tests/smoke.spec.js`** (3 tests: home +
-  settings drawer with the language row, no horizontal scroll at 320 px,
-  and the 404 with its status). It is synced; the app's own flows go in
-  `tests/app.spec.js`.
+- **The canonical smoke is `tests/smoke.spec.js`** (the parts of
+  each kind of page, no horizontal scroll at 320 px, and the 404 with its
+  status). `tests/config.spec.js` proves that the settings drawer and the
+  language picker work in the app. Both are synced; the app's own flows go
+  in `tests/app.spec.js`.
 - **A shared part is tested once**, in apptonomia. The app does not repeat that test: see
   [`technical.md`](technical.md) §6.2.1.
 
@@ -494,7 +495,7 @@ copy it verbatim and adjust the `name:` field.
 | `changes` | `validate.js --needs-browser` | Whether the push changes more than documents; if not, the browser jobs are skipped | — |
 | `ui-smoke` | `npm run test:ui`, in two parallel parts | Canonical smoke + the app's specs in Chromium | The failing spec |
 | `ui-crawl` | `npm run test:crawl` (optional), in four parallel jobs | The crawler: it walks every public route and presses every control | The failing route or control |
-| `ui-app` | `npm run test:picker`, `test:sw`, `test:sw-redirects` and the tests only this app has | The language picker, the service worker and its redirects | The failing test |
+| `ui-app` | `npm run test:sw`, `test:sw-redirects` and the tests only this app has | The service worker and its redirects | The failing test |
 | `contrast` | `npm run test:contrast` | The contrast of every text in the three themes | The colour named in the output |
 | `suite-drift` | `check-drift.js` and the document checks of apptonomia | The shared files match the template | Fix the canon and replicate it |
 | `i18n-smoke` (optional, not in the template) | `node scripts/checks/i18n-keys-smoke.js` | Every `data-i18n*` key is registered for every locale | Add the missing key to `strings.<locale>.js` |

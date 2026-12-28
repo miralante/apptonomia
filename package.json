@@ -7,7 +7,6 @@
     "lint:suite": "node scripts/suite/lint-suite-sync.js",
     "lint:markup": "node scripts/checks/suite-markup.js && node scripts/checks/suite-branding.js",
     "test:ui": "playwright test",
-    "test:picker": "node scripts/browser/picker-smoke.js",
     "test:contrast": "node scripts/suite/contrast/measure.mjs",
     "lint:readme": "node scripts/suite/readme-sections.js --check",
     "lint:claude": "node scripts/suite/claude-sections.js --check",

@@ -137,27 +137,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
-      - name: Set up Node.js
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-        with:
-          node-version-file: .node-version
-
-      - name: Install Playwright (CI only, not a project dependency)
-        # The system libraries come from slow mirrors and the runner already has what Chromium needs (see ui-setup).
-        run: |
-          npm install -g playwright@1.63.0
-          npx playwright install chromium
-          timeout 45 npx playwright install-deps chromium || echo "::warning::system libraries not refreshed; using the ones of the runner"
+      - name: Set up the browser tests
+        uses: ./.github/actions/ui-setup
 
       - name: Generate an app from doc/templates and run its gates
         # scripts/dev/new-app.js into a temp folder, then its check.js, smoke-sw.js,
-        # suite-markup.js, check-secrets.js and Playwright smoke suite.
+        # suite-markup.js, check-secrets.js, its Playwright smoke suite and the full test of the
+        # settings drawer and the language picker, which no app repeats.
         run: node scripts/checks/check-template.js --ui
 
   playwright:
     name: Playwright UI suite
-    # The portal's own browser regression suite (tests/*.spec.js), and the
-    # locale picker smoke test.
+    # The portal's own browser regression suite (tests/*.spec.js).
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -169,9 +160,6 @@ jobs:
 
       - name: Run Playwright UI suite
         run: npm run test:ui
-
-      - name: Run locale picker smoke test
-        run: npm run test:picker
 
   contrast:
     name: text contrast

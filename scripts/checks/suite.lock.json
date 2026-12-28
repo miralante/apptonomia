@@ -39,11 +39,11 @@
     },
     "CI-CD.md": {
       "type": "reviewed",
-      "id": "c2a0dc86be31a6b57148ffabe0aec9ef33a923c5"
+      "id": "01c271cc047df4562079fd3720ee36c4052d7aa5"
     },
     "CLAUDE.md": {
       "type": "reviewed",
-      "id": "09d8040081b8996456afa29e5dad11492d34c0df"
+      "id": "d77466d430df42e0e12ec9aa3928d905dd75ab35"
     },
     "CODE_OF_CONDUCT.es.md": {
       "type": "reviewed",
@@ -136,7 +136,7 @@
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "030c48284fb4b7ceed8fe78dbdfe1e493fa6664f"
+      "id": "c06eec26cb13f955e0bacc9756b2b7ba283936ee"
     },
     "doc/en/roles.md": {
       "type": "reviewed",
@@ -163,7 +163,7 @@
     },
     "doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "de18dda337bcfaf345f729524171f95808df2094"
+      "id": "a260d1c86b33e4a0723be5324e5f7e8963833c49"
     },
     "doc/es/roles.md": {
       "type": "reviewed",
@@ -217,7 +217,7 @@
     },
     "doc/templates/.github/workflows/validate.yml": {
       "type": "reviewed",
-      "id": "14eee8a79bdeaab6136d5b0d129aebbf9da69e83"
+      "id": "7e4fba90383acc92b58f5627870814b24185624b"
     },
     "doc/templates/.graphifyignore": {
       "type": "reviewed",
@@ -241,11 +241,11 @@
     },
     "doc/templates/CI-CD.md": {
       "type": "reviewed",
-      "id": "c2a0dc86be31a6b57148ffabe0aec9ef33a923c5"
+      "id": "01c271cc047df4562079fd3720ee36c4052d7aa5"
     },
     "doc/templates/CLAUDE.md": {
       "type": "reviewed",
-      "id": "462ef3760c0c787d091b435b44c2124a640c329f"
+      "id": "a36c841135ca12a15b917a748e2acd7a6575c4da"
     },
     "doc/templates/CODE_OF_CONDUCT.es.md": {
       "type": "reviewed",
@@ -285,11 +285,11 @@
     },
     "doc/templates/TEMPLATES.es.md": {
       "type": "reviewed",
-      "id": "3551b12785d70f2165b1101979a5421f1b059cea"
+      "id": "cbc6c4d78fa8a7e5f89a5ebf4d00b92dd673a6fe"
     },
     "doc/templates/TEMPLATES.md": {
       "type": "reviewed",
-      "id": "e8bbb42bcef273df9636a5b1486ac2f1ca607684"
+      "id": "28924a88faad6482e1f8e5a179da6f8918355e74"
     },
     "doc/templates/THIRD_PARTY_LICENSES.md": {
       "type": "reviewed",
@@ -437,11 +437,11 @@
     },
     "doc/templates/doc/en/i18n-standard.md": {
       "type": "reviewed",
-      "id": "df67a647ca928637d7dd498267e3bd85af262fde"
+      "id": "a2ae476dc947fe651b3945c4e9b9af82834282ce"
     },
     "doc/templates/doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "89fa35bd11f573d715cb4c14f6fa31b9b6f09e5c"
+      "id": "ccd7de36e0b886429703363da2fb8383b27c999e"
     },
     "doc/templates/doc/en/index.md": {
       "type": "reviewed",
@@ -473,11 +473,11 @@
     },
     "doc/templates/doc/es/i18n-standard.md": {
       "type": "reviewed",
-      "id": "c191aaa95a2677ad3fb00a041717625a5ee65888"
+      "id": "464c239d2d1ccf91ed9e5c174a2f7ddfa7e09906"
     },
     "doc/templates/doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "be091628bc2ae42dcef8f7a8b38eab510622ce6f"
+      "id": "a5a2e6cba6390167c29c5a72483ed44d44bffa9f"
     },
     "doc/templates/doc/es/indice.md": {
       "type": "reviewed",
@@ -585,7 +585,7 @@
     },
     "doc/templates/scripts/checks/validate.js": {
       "type": "reviewed",
-      "id": "edfece81950f5f205d72da276968a56100e204d2"
+      "id": "48c42743ca46a00a6cbf879540e09bd8b097a312"
     },
     "doc/templates/scripts/dev/serve.js": {
       "type": "reviewed",
@@ -605,7 +605,7 @@
     },
     "doc/templates/tests/config.spec.js": {
       "type": "reviewed",
-      "id": "21dec02b43bfef59458a3b83b8bee7e1cc013423"
+      "id": "2fceef29558ea4deb9bfa1b29f4c6401db032d90"
     },
     "doc/templates/tests/header-problems.js": {
       "type": "reviewed",
@@ -621,7 +621,7 @@
     },
     "doc/templates/tests/smoke.spec.js": {
       "type": "reviewed",
-      "id": "3df165421f1f8a01caad522b569d90ef2119683b"
+      "id": "c5c39395d4d14fc35cf38a94bdd6367e83c4ab0f"
     },
     "doc/templates/wrangler.toml": {
       "type": "reviewed",
@@ -631,11 +631,6 @@
       "type": "copy",
       "from": "scripts/suite/suite-header-test.js",
       "id": "f57180606acf1ecb3fe1e1d1b5024e75f9f5c165"
-    },
-    "scripts/browser/picker-smoke.js": {
-      "type": "copy",
-      "from": "scripts/suite/picker-smoke.js",
-      "id": "d5b5354124f404d56832a87c7cf5456a96a7afea"
     },
     "scripts/checks/check-deploy.js": {
       "type": "copy",
@@ -785,7 +780,7 @@
     },
     "scripts/suite/config.spec.js": {
       "type": "reviewed",
-      "id": "21dec02b43bfef59458a3b83b8bee7e1cc013423"
+      "id": "2fceef29558ea4deb9bfa1b29f4c6401db032d90"
     },
     "scripts/suite/contrast/README.md": {
       "type": "reviewed",
@@ -865,7 +860,7 @@
     },
     "scripts/suite/picker-smoke.js": {
       "type": "reviewed",
-      "id": "d5b5354124f404d56832a87c7cf5456a96a7afea"
+      "id": "6bb4f830d8bce0e4d20275ac822f4bb8087b0c02"
     },
     "scripts/suite/prepaint.js": {
       "type": "reviewed",
@@ -911,6 +906,10 @@
       "type": "reviewed",
       "id": "4a183b2c430be5956666d1dbcf1d72c5b5495b58"
     },
+    "scripts/suite/settings.spec.js": {
+      "type": "reviewed",
+      "id": "338a0e863cb14a1b5065c20bd2f9ba9ac6657c89"
+    },
     "scripts/suite/shape-smoke.spec.js": {
       "type": "reviewed",
       "id": "a9d6c4a1247cb08ccb609ceb5f9d30a8633b36e0"
@@ -921,7 +920,7 @@
     },
     "scripts/suite/smoke.spec.js": {
       "type": "reviewed",
-      "id": "3df165421f1f8a01caad522b569d90ef2119683b"
+      "id": "c5c39395d4d14fc35cf38a94bdd6367e83c4ab0f"
     },
     "scripts/suite/stars-engine.js": {
       "type": "reviewed",
@@ -1013,7 +1012,7 @@
     },
     "scripts/suite/sync-suite-test-kit.js": {
       "type": "reviewed",
-      "id": "e9b0663cba906868b3a43428ef48df80fbd28e6b"
+      "id": "713d305f975249f71a65a494c8ef56ab5d85ce6f"
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",
@@ -1077,16 +1076,16 @@
     },
     "scripts/suite/ui-smoke.js": {
       "type": "reviewed",
-      "id": "78826b31dd0cab78e0d447bd7a9bd0d63408b103"
+      "id": "04f1775ef3e255ac9d58765940c3e98eccf0b893"
     },
     "scripts/suite/validate.js": {
       "type": "reviewed",
-      "id": "edfece81950f5f205d72da276968a56100e204d2"
+      "id": "48c42743ca46a00a6cbf879540e09bd8b097a312"
     },
     "tests/config.spec.js": {
       "type": "copy",
       "from": "scripts/suite/config.spec.js",
-      "id": "21dec02b43bfef59458a3b83b8bee7e1cc013423"
+      "id": "2fceef29558ea4deb9bfa1b29f4c6401db032d90"
     },
     "tests/header-problems.js": {
       "type": "copy",
@@ -1106,7 +1105,7 @@
     "tests/smoke.spec.js": {
       "type": "copy",
       "from": "scripts/suite/smoke.spec.js",
-      "id": "3df165421f1f8a01caad522b569d90ef2119683b"
+      "id": "c5c39395d4d14fc35cf38a94bdd6367e83c4ab0f"
     }
   }
 }

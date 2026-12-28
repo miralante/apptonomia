@@ -295,7 +295,8 @@ nunca se editan a mano.
 |---|---|---|---|---|
 | Humo de estructura de páginas, `tests/smoke.spec.js` | `scripts/suite/smoke.spec.js` | todas las apps, con `sync-suite-test-kit.js` | `npm run test:ui` en `validate.yml` | sí |
 | Contrato de cabecera de mazos, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | todas las apps; solo se ejecuta con `shape: deck-driven` | `npm run test:ui` | sí |
-| Humo del selector de idioma, `scripts/browser/picker-smoke.js` | `scripts/suite/picker-smoke.js` | todas las apps menos la plantilla | `npm run test:picker` | sí, donde la app lo conecte |
+| Cajón de ajustes y selector de idioma en la app, `tests/config.spec.js` | `scripts/suite/config.spec.js` | todas las apps, con `sync-suite-test-kit.js` | `npm run test:ui` | sí |
+| Cajón de ajustes y selector de idioma, completo | `scripts/suite/settings.spec.js`, `scripts/suite/picker-smoke.js` y la parte de ajustes de `ui-smoke.js` | ninguna: se ejecutan una vez, sobre la app de la plantilla | `node scripts/checks/check-template.js --ui` en apptonomia | sí, en apptonomia |
 | Rastreador de UI, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | todas las apps, con `sync-suite-crawler.js`; teclatlon mantiene la suya | `npm run test:crawl` (la CI reparte sus rutas en cuatro trabajos, `UI_SMOKE_SHARD=1/4`; cada uno recorre dos a la vez, `UI_SMOKE_WORKERS`) | sí |
 | Pruebas de actividades | ninguno: `scripts/browser/smoke.js` en routime, `scripts/browser/run-activity-tests.js` en calculia | routime, calculia | `npm run test:activities` | sí en las dos |
 | Contraste del texto, `scripts/browser/contrast/` | `scripts/suite/contrast/` | todas las apps, con `sync-whole-files.js` | `npm run test:contrast` | sí |
@@ -305,11 +306,6 @@ nunca se editan a mano.
 
 Estado conocido en el momento de escribir esto:
 
-- **El humo del selector de idioma de Sinonimia falla.** Su selector de idioma no
-  tiene el cajón de engranaje ni `locale-settings.js`, así que las comprobaciones
-  compartidas no le aplican. No está conectado en `package.json` ni en
-  `validate.yml`. Arreglarlo implica pasar Sinonimia al cajón compartido, que es una
-  decisión de producto, no un cambio de prueba.
 - **El humo del service worker se ha bifurcado.** Las siete copias de las apps
   difieren de la plantilla, que tiene 57 líneas y necesita `scripts/dev/serve.js` y
   `scripts/checks/sw-files.js`. En las apps solo existe `serve.js`. Igualarlas es un
@@ -344,6 +340,10 @@ Esta es la norma para las partes y las pruebas nuevas, en todas las apps de la s
    propósito: la prueba de la plantilla tiene que fallar.
 5. **Un fallo que solo aparece en una app** lleva su prueba en esa app. Si la causa está en la parte compartida, la
    prueba va también a la plantilla.
+
+El cajón de ajustes y el selector de idioma ya siguen esta norma. El rastreador sigue probando en cada app sus
+sonidos, el tamaño de letra que guardó una versión anterior de la app y sus propios datos: cada app tiene su
+código para eso.
 
 Antes de añadir una prueba, pregunta qué podría hacerla fallar en una app y no en las demás. Si la respuesta es
 «nada», su sitio es la plantilla.

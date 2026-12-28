@@ -4,13 +4,17 @@
  * passes its own gates.
  *
  *   node scripts/checks/check-template.js            # structural gates
- *   node scripts/checks/check-template.js --ui       # also the Playwright smoke suite
+ *   node scripts/checks/check-template.js --ui       # also the browser tests
  *   node scripts/checks/check-template.js --keep     # keep the generated app and print its path
  *
  * It creates a throw-away app with scripts/dev/new-app.js in the OS temp folder and
  * runs, inside it: scripts/checks/check.js, scripts/checks/i18n.js, scripts/checks/smoke-sw.js,
- * scripts/checks/suite-markup.js and scripts/checks/check-secrets.js (and, with --ui,
- * `playwright test` from the machine-wide install). Any failure fails this script.
+ * scripts/checks/suite-markup.js and scripts/checks/check-secrets.js. Any failure fails this script.
+ *
+ * With --ui it also runs the smoke suite of the app and the full test of the settings drawer and the
+ * language picker: settings.spec.js, picker-smoke.js and the settings part of the crawler. Those shared
+ * parts are tested in full here and nowhere else (doc/en/technical.md §6.2.1). It needs
+ * @playwright/test, a devDependency of apptonomia (`npm ci`).
  * The template can no longer break without CI noticing.
  */
 'use strict';
@@ -23,6 +27,9 @@ const { createApp, valuesFor, listFiles, isText, TEMPLATE_DIR } = require('../de
 
 const keep = process.argv.includes('--keep');
 const ui = process.argv.includes('--ui');
+const ROOT = path.resolve(__dirname, '..', '..');
+const SUITE = path.join(ROOT, 'scripts', 'suite');
+const MODULES = path.join(ROOT, 'node_modules');
 const dest = fs.mkdtempSync(path.join(os.tmpdir(), 'apptonomia-template-'));
 const app = path.join(dest, 'demo-app');
 
@@ -41,8 +48,8 @@ function demoValues() {
   return demo;
 }
 
-function run(label, command, args) {
-  const result = spawnSync(command, args, { cwd: app, encoding: 'utf8', shell: process.platform === 'win32' && command !== process.execPath });
+function run(label, command, args, env) {
+  const result = spawnSync(command, args, { cwd: app, encoding: 'utf8', env: { ...process.env, ...env } });
   const output = `${result.stdout || ''}${result.stderr || ''}`.trim();
   if (result.status !== 0) {
     console.error(`✗ ${label}\n${output.replace(/^/gm, '    ')}`);
@@ -50,6 +57,20 @@ function run(label, command, args) {
   }
   console.log(`ok       ${label}${output ? ' — ' + output.split('\n').pop() : ''}`);
   return true;
+}
+
+/* The browser tests. The generated app has no node_modules: it borrows the ones of apptonomia. */
+function runBrowserTests() {
+  const env = { NODE_PATH: MODULES };
+  const put = (from, to) => fs.copyFileSync(path.join(SUITE, from), path.join(app, to));
+  put('settings.spec.js', 'tests/settings.spec.js');
+  put('ui-smoke.js', 'scripts/browser/ui-smoke.js');
+  const results = [
+    run('playwright test', process.execPath, [path.join(MODULES, '@playwright', 'test', 'cli.js'), 'test'], env),
+    run('scripts/suite/picker-smoke.js', process.execPath, [path.join(SUITE, 'picker-smoke.js'), app], env),
+    run('settings of the crawler', process.execPath, ['scripts/browser/ui-smoke.js'], { ...env, UI_SMOKE_SETTINGS_ONLY: '1' }),
+  ];
+  return results.every(Boolean);
 }
 
 let ok = true;
@@ -68,7 +89,7 @@ try {
   ok = run('scripts/checks/suite-markup.js', process.execPath, ['scripts/checks/suite-markup.js']) && ok;
   ok = run('scripts/checks/check-config.js', process.execPath, ['scripts/checks/check-config.js']) && ok;
   ok = run('scripts/checks/check-secrets.js', process.execPath, ['scripts/checks/check-secrets.js']) && ok;
-  if (ui) ok = run('playwright test', 'playwright', ['test']) && ok;
+  if (ui) ok = runBrowserTests() && ok;
 } catch (e) {
   console.error(`✗ new-app.js: ${e.message}`);
   ok = false;

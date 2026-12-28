@@ -38,7 +38,8 @@ despliega. Después sigue [`../es/crear-app.md`](../es/crear-app.md) §3.
 
 **La plantilla está probada.** `node scripts/checks/check-template.js --ui`
 genera una app desechable y ejecuta su `check.js`, `smoke-sw.js`,
-`suite-markup.js`, `check-secrets.js` y el smoke compartido de Playwright. La CI
+`suite-markup.js`, `check-secrets.js`, el smoke compartido de Playwright y la
+prueba completa del cajón de ajustes y el selector de idioma. La CI
 del metaproyecto lo ejecuta en cada push: un cambio aquí que rompa una
 app nueva rompe la build.
 

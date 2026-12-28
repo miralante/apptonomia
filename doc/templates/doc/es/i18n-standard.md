@@ -38,7 +38,7 @@ El motor resuelve el locale activo en este orden. Gana el primer valor válido:
 
 `setLocale(loc)` guarda la preferencia y, si la URL lleva `?lang=`, pone ahí el idioma elegido: `?lang=` gana a la preferencia, así que uno antiguo desharía la elección. Después recarga la página, salvo que la página haya registrado un repintado con `window.LocalePicker.repaint(fn)`; en ese caso el picker repinta en sitio y no debe recargar, para conservar el estado de la página. El picker compartido (`locale-picker.js`) hace la parte común de todo cambio en sitio: pone `<html lang>`, actualiza el `?lang=` de la barra de direcciones solo si ya está, llama a `App.i18n.apply()`, ejecuta cada `fn(locale)` registrada y cierra el cajón de ajustes. Una página registra su repintado después de `DOMContentLoaded`, porque el picker es diferido. Una página sin texto dinámico registra una función vacía.
 
-**Enlaces con `?lang=`.** Los enlaces internos no llevan `?lang=`. Si la persona llega con un `?lang=` soportado y aún no tiene preferencia guardada, el motor guarda ese idioma, y las páginas siguientes lo mantienen. Una preferencia guardada nunca se sobrescribe: ahí el enlace decide solo la página que abre. `npm run test:picker` comprueba los dos casos en la portada, `about/` y `legal/`.
+**Enlaces con `?lang=`.** Los enlaces internos no llevan `?lang=`. Si la persona llega con un `?lang=` soportado y aún no tiene preferencia guardada, el motor guarda ese idioma, y las páginas siguientes lo mantienen. Una preferencia guardada nunca se sobrescribe: ahí el enlace decide solo la página que abre. `picker-smoke.js` comprueba los dos casos una vez, en apptonomia, sobre la app de la plantilla (`check-template.js --ui`).
 
 ## 3. Almacenamiento
 

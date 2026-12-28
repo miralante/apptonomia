@@ -349,7 +349,8 @@ write, and where the test runs. Copies are never edited by hand.
 |---|---|---|---|---|
 | Page-structure smoke, `tests/smoke.spec.js` | `scripts/suite/smoke.spec.js` | every app, by `sync-suite-test-kit.js` | `npm run test:ui` in `validate.yml` | yes |
 | Deck header contract, `tests/shape-smoke.spec.js` | `scripts/suite/shape-smoke.spec.js` | every app; it runs only for `shape: deck-driven` | `npm run test:ui` | yes |
-| Locale picker smoke, `scripts/browser/picker-smoke.js` | `scripts/suite/picker-smoke.js` | every app except the template | `npm run test:picker` | yes, where the app wires it |
+| Settings drawer and language picker in the app, `tests/config.spec.js` | `scripts/suite/config.spec.js` | every app, by `sync-suite-test-kit.js` | `npm run test:ui` | yes |
+| Settings drawer and language picker, in full | `scripts/suite/settings.spec.js`, `scripts/suite/picker-smoke.js` and the settings part of `ui-smoke.js` | none: they run once, on the app of the template | `node scripts/checks/check-template.js --ui` in apptonomia | yes, in apptonomia |
 | UI crawler, `scripts/browser/ui-smoke.js` | `scripts/suite/ui-smoke.js` | every app, by `sync-suite-crawler.js`; teclatlon keeps its own | `npm run test:crawl` (CI splits its routes over four jobs, `UI_SMOKE_SHARD=1/4`; each walks two at a time, `UI_SMOKE_WORKERS`) | yes |
 | Activity tests | none: `scripts/browser/smoke.js` in routime, `scripts/browser/run-activity-tests.js` in calculia | routime, calculia | `npm run test:activities` | yes in both |
 | Text contrast, `scripts/browser/contrast/` | `scripts/suite/contrast/` | every app, by `sync-whole-files.js` | `npm run test:contrast` | yes |
@@ -359,10 +360,6 @@ write, and where the test runs. Copies are never edited by hand.
 
 Known state at the time of writing:
 
-- **Sinonimia's picker smoke fails.** Its language picker has no gear drawer and
-  no `locale-settings.js`, so the shared checks do not apply. It is not wired
-  into `package.json` or `validate.yml`. Fixing it means moving sinonimia to the
-  shared drawer, which is a product decision, not a test change.
 - **The service-worker smoke has forked.** The seven app copies differ from the
   template, which is 57 lines and needs `scripts/dev/serve.js` and
   `scripts/checks/sw-files.js`. Only `serve.js` exists in the apps. Making them
@@ -397,6 +394,9 @@ This is the rule for new parts and new tests, in every app of the suite.
    the template test must fail.
 5. **A fault that only one app shows** gets its test in that app. If the cause is in the shared part, the test goes
    to the template too.
+
+The settings drawer and the language picker follow this rule. The crawler still tests in each app its sounds,
+the text size that an older version of the app saved, and its own data: each app has its own code for them.
 
 Before adding a test, ask what could make it fail in one app and not in the others. If the answer is
 "nothing", it belongs to the template.

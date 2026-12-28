@@ -39,7 +39,8 @@ pushes and never deploys. Then follow
 
 **The template is tested.** `node scripts/checks/check-template.js --ui`
 generates a throw-away app and runs its `check.js`, `smoke-sw.js`,
-`suite-markup.js`, `check-secrets.js` and the shared Playwright smoke. The
+`suite-markup.js`, `check-secrets.js`, the shared Playwright smoke and the full
+test of the settings drawer and the language picker. The
 metaproject CI runs it on every push, so a change here that breaks a
 new app fails the build.
 

@@ -11,7 +11,7 @@
 //   shape-smoke.spec.js -> <app>/tests/shape-smoke.spec.js (the contract of the app's shape)
 //   404-page.html      -> <app>/404.html                  (rendered with the app's values)
 //   celebration-page.html -> <app>/celebration/index.html (rendered with the app's values)
-//   picker-smoke.js    -> <app>/scripts/browser/picker-smoke.js (whole file, copied as is)
+//   config.spec.js     -> <app>/tests/config.spec.js      (the proof that the settings drawer works in the app)
 //   check-config.js    -> <app>/scripts/checks/check-config.js (whole file, copied as is)
 //   check-secrets.js   -> <app>/scripts/checks/check-secrets.js (whole file, copied as is; the one secret scanner of the siblings)
 //
@@ -273,11 +273,6 @@ function targetsOf(app) {
     { rel: path.join(app, 'tests', 'shape-smoke.spec.js'), canonical: 'shape-smoke.spec.js' },
     { rel: path.join(app, 'tests', 'config.spec.js'), canonical: 'config.spec.js' }
   ];
-  /* The locale picker smoke (drawer, Escape, theme buttons, language dropdown), run with
-     `npm run test:picker`. The scaffold (doc/templates) is not an npm app: it is left out. */
-  if (app !== 'apptonomia/doc/templates') {
-    targets.push({ rel: path.join(app, 'scripts', 'browser', 'picker-smoke.js'), canonical: 'picker-smoke.js' });
-  }
   /* The portal has no scripts/checks/check-common.js of its own, so its checker
      (which requires it) stays out of the portal; it is checked by scripts/checks/check.js. */
   if (app !== 'apptonomia') {

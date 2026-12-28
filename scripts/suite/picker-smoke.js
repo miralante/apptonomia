@@ -1,9 +1,10 @@
 // Smoke test for the shared locale picker and its gear drawer. Serves one app
 // folder, opens its home page in headless Chromium and checks the drawer, the
 // Escape key, the theme buttons and the language dropdown. Exits 1 on any failure.
-// Usage (from the app root): node scripts/browser/picker-smoke.js [appFolder=.] [page=index.html]
-// Canonical copy: apptonomia/scripts/suite/picker-smoke.js, synced to every app by
-// scripts/suite/sync-suite-test-kit.js. It needs @playwright/test (a devDependency of each app).
+// Usage (from apptonomia): node scripts/suite/picker-smoke.js [appFolder=.] [page=index.html]
+// The picker is the same in every app, so this runs once, on the app of the template
+// (scripts/checks/check-template.js --ui); it is not copied to the apps.
+// It needs @playwright/test (a devDependency of apptonomia).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
