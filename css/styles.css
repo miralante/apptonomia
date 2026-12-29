@@ -417,4 +417,4 @@
     }
 
 /* The name in the header of an inner page is a paragraph, in the soft ink of the portal's paragraphs. */
-p.suite-chrome-name { --suite-name-color: var(--color-text-soft); }
+p.suite-chrome-appname { --suite-name-color: var(--color-text-soft); }

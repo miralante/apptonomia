@@ -4,7 +4,7 @@
    by sync-suite-blocks.js into the template's suite-base.css, which sync-suite-base.js
    copies to every app. Never edit a copy by hand.
 
-   The four zones of a screen: header (suite-chrome), instruction (.instruction),
+   The four zones of a screen: header (suite-chrome), instruction (.suite-chrome-instruction),
    body (this class) and footer (suite-chrome). The body is the screen's own section:
    its cards, then its action buttons as the last row. It sits inside the page's
    .suite-main, which sets the width and the gutters of the whole page.

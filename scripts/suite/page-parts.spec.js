@@ -53,7 +53,7 @@ async function expectHeaderParts(page) {
   const brand = header.locator('.suite-chrome-brand');
   await expect(brand).toBeVisible();
   await expect(brand.locator('img.suite-chrome-logo, .suite-chrome-mark')).toHaveCount(1);
-  await expect(header.locator('.suite-chrome-name')).not.toBeEmpty();
+  await expect(header.locator('.suite-chrome-appname')).not.toBeEmpty();
   if ((await header.getAttribute('data-suite-byline')) !== null) {
     await expect(header.locator('.suite-chrome-byline')).toBeVisible();
   }
@@ -119,7 +119,7 @@ test('the home shows the portal link in the byline, the details row and the star
     await expect(header.locator(`.suite-chrome-byline a[href="${portal || 'https://apptonomia.uk/'}"]`)).toHaveCount(1);
   }
   if ((await page.locator('[data-suite-details]').count()) > 0) {
-    await expect(page.locator('.suite-chrome-details')).toBeVisible();
+    await expect(page.locator('.suite-chrome-tagline')).toBeVisible();
   }
   if ((await page.locator('[data-suite-stars]').count()) > 0) {
     await expect(page.locator('.suite-chrome-controls [data-suite-stars]')).toHaveCount(1);
@@ -154,7 +154,7 @@ test('the celebration page is a celebration page, with the components and the ac
   await expect(screen.locator('.message')).not.toBeEmpty();
   /* The achievement screen has NEITHER a flow block NOR a progress bar: no row above the footer,
      and no bar under the header. Its "A por más" button is a plain button inside the screen. */
-  await expect(page.locator('[data-suite-flow-block], .suite-chrome-flow')).toHaveCount(0);
+  await expect(page.locator('[data-suite-flow-block], .suite-chrome-actions')).toHaveCount(0);
   await expect(page.locator('[data-suite-progress], .suite-chrome-progress')).toHaveCount(0);
   await expect(screen.locator('.celebration-more')).toHaveCount(1);
   /* Like the 404, the page has no dictionary: it carries each text in both languages and shows

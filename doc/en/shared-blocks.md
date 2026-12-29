@@ -357,7 +357,7 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
   that it is `#progressBar`. The achievement screen forbids a progress bar: neither the celebration page nor the celebration activity has one, and `suite-markup.js` and the smoke check it. While an achievement shows, `celebrate.css` hides the bar row too.
 
 - **Instruction.** It has its own block, `<div data-suite-instruction-block>` (with the class
-  `suite-chrome-instruction`), written **before `<main>`**: header, progress bar, instruction
+  `suite-chrome-instructions`), written **before `<main>`**: header, progress bar, instruction
   block, `main` and footer. Home, hub and activity pages may carry it; a hub always carries
   it. No page instruction goes inside `main`: `suite-markup.js` fails it. In an activity, each
   screen's instruction stays inside its `<section>`, marked `data-suite-instruction`: the
@@ -409,6 +409,6 @@ contract. The full usage comment is at the top of `scripts/suite/suite-chrome.js
 
 Both follow one template: an icon, then the name.
 
-- **Title.** Every activity block declares its icon: `<div class="suite-chrome-activity" data-suite-activity data-suite-icon="⚖️">`, with the heading inside. Use the icon of the activity's menu card. A single-page app calls `App.suiteChrome.setTitle(name, icon)`.
+- **Title.** Every activity block declares its icon: `<div class="suite-chrome-title" data-suite-activity data-suite-icon="⚖️">`, with the heading inside. Use the icon of the activity's menu card. A single-page app calls `App.suiteChrome.setTitle(name, icon)`.
 - **Subtitle.** Declared in the page's HTML, like the title: `<p class="suite-chrome-subtitle" data-suite-subtitle><span class="suite-chrome-subtitle-text">Name</span></p>` (add `hidden` on a page that has none). Icon and name sit on one line. The page's text is in its locale strings. Only a subtitle that changes while the page is open is set from JS, with `App.suiteChrome.setSubtitle(name, icon)` (or `setSubtitle('')` to hide it); it uses the element the page already declares, and builds one only when the page has none.
 - **Checks.** `suite-markup.js` fails on an activity block without `data-suite-icon`; the shared smoke fails on a rendered header with no title, no icon, or a subtitle on two lines.

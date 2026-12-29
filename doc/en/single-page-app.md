@@ -22,7 +22,7 @@ the checks can follow them, and which script names every app uses.
 ```html
 <body data-suite-kind="home" data-suite-screens data-suite-blocks>
   <div data-suite-header ...></div>
-  <div class="suite-chrome-activity" data-suite-activity data-suite-icon="⌨️" id="suiteActivity" hidden>
+  <div class="suite-chrome-title" data-suite-activity data-suite-icon="⌨️" id="suiteActivity" hidden>
     <h2>Activity title</h2>
   </div>
   <main id="content">

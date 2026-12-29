@@ -362,7 +362,7 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
   que hay una sola y que es `#progressBar`. En la pantalla de logros la barra de progreso está prohibida: ni la página de celebración ni la actividad de celebración pueden llevarla, y `suite-markup.js` y el smoke lo comprueban. Mientras se muestra el logro, `celebrate.css` oculta también la fila de la barra.
 
 - **Instrucción.** Va en su propio bloque, `<div data-suite-instruction-block>` (con la clase
-  `suite-chrome-instruction`), escrito **antes de `<main>`**: cabecera, barra de progreso,
+  `suite-chrome-instructions`), escrito **antes de `<main>`**: cabecera, barra de progreso,
   bloque de instrucción, `main` y pie. Pueden llevarlo las páginas de inicio, de grupo (hub) y
   de actividad; el hub lo lleva siempre. Ninguna instrucción de página va dentro de `main`:
   `suite-markup.js` lo falla. En una actividad, la instrucción de cada pantalla se queda dentro
@@ -414,6 +414,6 @@ El comentario de uso completo está al principio de `scripts/suite/suite-chrome.
 
 Los dos siguen una misma plantilla: un icono y después el nombre.
 
-- **Título.** Cada bloque de actividad declara su icono: `<div class="suite-chrome-activity" data-suite-activity data-suite-icon="⚖️">`, con el encabezado dentro. Usa el icono de la tarjeta de la actividad en el menú. Una app de una sola página llama a `App.suiteChrome.setTitle(nombre, icono)`.
+- **Título.** Cada bloque de actividad declara su icono: `<div class="suite-chrome-title" data-suite-activity data-suite-icon="⚖️">`, con el encabezado dentro. Usa el icono de la tarjeta de la actividad en el menú. Una app de una sola página llama a `App.suiteChrome.setTitle(nombre, icono)`.
 - **Subtítulo.** Se declara en el HTML de la página, igual que el título: `<p class="suite-chrome-subtitle" data-suite-subtitle><span class="suite-chrome-subtitle-text">Nombre</span></p>` (con `hidden` en una página que no lo tenga). Icono y nombre van en una sola línea. El texto de la página está en sus cadenas de idioma. Solo se cambia desde JS, con `App.suiteChrome.setSubtitle(nombre, icono)` (o `setSubtitle('')` para ocultarlo), cuando el subtítulo cambia mientras la página está abierta; usa el elemento que la página ya declara, y solo crea uno si la página no tiene ninguno.
 - **Comprobaciones.** `suite-markup.js` falla si un bloque de actividad no tiene `data-suite-icon`; el smoke compartido falla si una cabecera dibujada no tiene título, no tiene icono o el subtítulo ocupa dos líneas.

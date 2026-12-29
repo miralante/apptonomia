@@ -8,7 +8,7 @@
    carries .is-celebrating and the rows of both are hidden (the menu row and the bar
    are kept in the DOM, so the app's own steps still find them). */
 body.is-celebrating .suite-chrome-progress,
-body.is-celebrating .suite-chrome-flow {
+body.is-celebrating .suite-chrome-actions {
   display: none;
 }
 
