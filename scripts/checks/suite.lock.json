@@ -285,11 +285,11 @@
     },
     "doc/templates/TEMPLATES.es.md": {
       "type": "reviewed",
-      "id": "cbc6c4d78fa8a7e5f89a5ebf4d00b92dd673a6fe"
+      "id": "bf081ff2c586db07016a612582432fc326d3c9ec"
     },
     "doc/templates/TEMPLATES.md": {
       "type": "reviewed",
-      "id": "28924a88faad6482e1f8e5a179da6f8918355e74"
+      "id": "082fd6e42da67323c9f38adacba7fb90446ac0fb"
     },
     "doc/templates/THIRD_PARTY_LICENSES.md": {
       "type": "reviewed",
@@ -513,7 +513,7 @@
     },
     "doc/templates/package.json": {
       "type": "reviewed",
-      "id": "a09bbb05363c59889a4d89de47332a4402e2eab4"
+      "id": "ee82adae84454f2058efd5df3d1351b9bf06e770"
     },
     "doc/templates/playwright.config.js": {
       "type": "reviewed",
@@ -542,6 +542,10 @@
     "doc/templates/scripts/checks/check-deploy.js": {
       "type": "reviewed",
       "id": "309a1bbbeb73a35f30766b8d247afccffe97d9e2"
+    },
+    "doc/templates/scripts/checks/check-emojis.js": {
+      "type": "reviewed",
+      "id": "40b189bde7eaa73d139587b9f90244406b73c3ca"
     },
     "doc/templates/scripts/checks/check-secrets.js": {
       "type": "reviewed",
@@ -585,7 +589,7 @@
     },
     "doc/templates/scripts/checks/validate.js": {
       "type": "reviewed",
-      "id": "48c42743ca46a00a6cbf879540e09bd8b097a312"
+      "id": "97002f4e83e8cef063c1d25520b6ac3a0a4421c9"
     },
     "doc/templates/scripts/dev/serve.js": {
       "type": "reviewed",
@@ -725,6 +729,10 @@
     "scripts/suite/check-drift.js": {
       "type": "reviewed",
       "id": "9137705ebc1623601147194ba73fc6deb4ab59f3"
+    },
+    "scripts/suite/check-emojis.js": {
+      "type": "reviewed",
+      "id": "40b189bde7eaa73d139587b9f90244406b73c3ca"
     },
     "scripts/suite/check-i18n-contract.js": {
       "type": "reviewed",
@@ -1016,11 +1024,15 @@
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",
-      "id": "ac81f5fe39f842a446b4daacffc45a8e4727310b"
+      "id": "54f4b9f82180f960e55907ca2d7ad67750f7a118"
     },
     "scripts/suite/test-check-drift.js": {
       "type": "reviewed",
       "id": "f70a07d0d365627880398718838ae5861e552439"
+    },
+    "scripts/suite/test-check-emojis.js": {
+      "type": "reviewed",
+      "id": "d1eb412090d165dfa56650b0a7589ae75b50c477"
     },
     "scripts/suite/test-ci-cd-app-md.js": {
       "type": "reviewed",
@@ -1080,7 +1092,7 @@
     },
     "scripts/suite/validate.js": {
       "type": "reviewed",
-      "id": "48c42743ca46a00a6cbf879540e09bd8b097a312"
+      "id": "97002f4e83e8cef063c1d25520b6ac3a0a4421c9"
     },
     "tests/config.spec.js": {
       "type": "copy",

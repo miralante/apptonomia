@@ -89,6 +89,7 @@ try {
   ok = run('scripts/checks/suite-markup.js', process.execPath, ['scripts/checks/suite-markup.js']) && ok;
   ok = run('scripts/checks/check-config.js', process.execPath, ['scripts/checks/check-config.js']) && ok;
   ok = run('scripts/checks/check-secrets.js', process.execPath, ['scripts/checks/check-secrets.js']) && ok;
+  ok = run('scripts/checks/check-emojis.js', process.execPath, ['scripts/checks/check-emojis.js']) && ok;
   if (ui) ok = runBrowserTests() && ok;
 } catch (e) {
   console.error(`✗ new-app.js: ${e.message}`);

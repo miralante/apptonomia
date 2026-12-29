@@ -162,6 +162,17 @@ que fallan a la vez suelen ser un mismo nombre, cambiado solo en un lado. El `ap
 guarda las excepciones: `"checkNames": { "allow": ["nombre"], "data": ["assets/js/data."] }`, con los
 nombres que deben quedarse y el principio de las rutas de los scripts que guardan contenido.
 
+### Emojis que cualquier ordenador puede dibujar
+
+`check-emojis.js` se ejecuta en el `npm run lint` de cada app y en el del portal. Falla cuando una página, un
+script, una hoja de estilo o un JSON lleva un emoji que Windows 10 no puede dibujar. Windows 10 ya no recibe
+emojis nuevos: uno más reciente se ve como un cuadro vacío (🪙, 🪥) y uno compuesto más reciente se parte en
+dos dibujos (🧑‍⚕️). En muchas actividades el dibujo es la pista.
+
+Usa un emoji más antiguo con el mismo significado: 👩‍⚕️ para una médica, 🦷 para lavarse los dientes. Si
+ninguno dice lo mismo, dibuja la imagen en SVG o cambia la palabra. El control no admite excepciones. No mira
+las banderas de países, que Windows dibuja siempre como dos letras.
+
 ## Bloques del main
 
 Cada tipo de página tiene su `main` hecho de bloques con nombre, en un orden fijo. Un

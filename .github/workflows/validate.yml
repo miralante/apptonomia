@@ -60,6 +60,7 @@ jobs:
           npm run test:security-md
           npm run test:i18n-engine
           npm run test:i18n-check
+          npm run test:check-emojis
           npm run test:ci-cd-app-md
 
   forbidden-terms:

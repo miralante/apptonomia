@@ -7,6 +7,7 @@
 //   carousel.js     -> calculia assets/js/carousel.js, the template assets/js/carousel.js
 //   recall-card.js  -> memofun assets/js/recall-card.js, the template assets/js/recall-card.js
 //   check-suite-css.js -> scripts/checks/check-suite-css.js of every suite app
+//   check-emojis.js -> scripts/checks/check-emojis.js of every suite app and of the template
 //   doc/templates/about/styles.css -> about/styles.css of the portal and of every app (about/ and legal/)
 //   doc/<lang>/roles.md -> doc/<lang>/roles.md of every sibling (canon: apptonomia/doc/<lang>/roles.md)
 //   doc/en/accessibility.md, doc/es/accesibilidad.md -> the same path of every sibling and of the template
@@ -244,6 +245,21 @@ const FILES = [
       { app: 'okeymoney', dest: 'scripts/checks/check-suite-css.js' },
       { app: 'ludia', dest: 'scripts/checks/check-suite-css.js' },
       { app: 'sinonimia', dest: 'scripts/checks/check-suite-css.js' }
+    ]
+  },
+  {
+    // The emoji check: Windows 10 must draw every emoji of the app. Each app runs its copy in its own
+    // lint; apptonomia runs the original.
+    canonical: 'check-emojis.js',
+    targets: [
+      { app: 'calculia', dest: 'scripts/checks/check-emojis.js' },
+      { app: 'memofun', dest: 'scripts/checks/check-emojis.js' },
+      { app: 'routime', dest: 'scripts/checks/check-emojis.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/check-emojis.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/check-emojis.js' },
+      { app: 'ludia', dest: 'scripts/checks/check-emojis.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/check-emojis.js' },
+      { app: 'apptonomia/doc/templates', dest: 'scripts/checks/check-emojis.js' }
     ]
   },
   {

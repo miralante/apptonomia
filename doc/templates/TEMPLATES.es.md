@@ -38,8 +38,8 @@ despliega. Después sigue [`../es/crear-app.md`](../es/crear-app.md) §3.
 
 **La plantilla está probada.** `node scripts/checks/check-template.js --ui`
 genera una app desechable y ejecuta su `check.js`, `smoke-sw.js`,
-`suite-markup.js`, `check-secrets.js`, el smoke compartido de Playwright y la
-prueba completa del cajón de ajustes y el selector de idioma. La CI
+`suite-markup.js`, `check-secrets.js`, `check-emojis.js`, el smoke compartido de
+Playwright y la prueba completa del cajón de ajustes y el selector de idioma. La CI
 del metaproyecto lo ejecuta en cada push: un cambio aquí que rompa una
 app nueva rompe la build.
 
@@ -86,6 +86,7 @@ doc/templates/
 │   ├── sw-files.js            ← el único lector de sw.js, compartido por los tres anteriores
 │   ├── serve.js               ← servidor local que se comporta como Cloudflare
 │   ├── check-secrets.js
+│   ├── check-emojis.js        ← Windows 10 puede dibujar todos los emojis
 │   └── checks/suite-markup.js ← sincronizado: auditoría de cabecera/pie
 ├── .github/                   ← workflow de CI y plantillas de issues
 └── CLAUDE.md, README*, CONTRIBUTING*, CODE_OF_CONDUCT*, SECURITY*,

@@ -161,6 +161,17 @@ both fail are usually one name, renamed on one side only. The app's `app.config.
 exceptions: `"checkNames": { "allow": ["name"], "data": ["assets/js/data."] }`, with the names that must
 stay and the start of the paths of scripts that hold content.
 
+### Emojis that every computer can draw
+
+`check-emojis.js` runs in each app's `npm run lint` and in the portal's. It fails when a page, a script,
+a stylesheet or a JSON file has an emoji that Windows 10 cannot draw. Windows 10 gets no new emojis, so a
+newer one shows as an empty box (🪙, 🪥) and a newer joined one is split into two pictures (🧑‍⚕️). In many
+activities the picture is the clue.
+
+Use an older emoji with the same meaning: 👩‍⚕️ for a doctor, 🦷 for brushing teeth. When none says the same,
+draw the picture as SVG or change the word. The check has no exceptions. It does not look at country flags,
+which Windows always draws as two letters.
+
 ## Main blocks
 
 Each kind of page has its `main` made of named blocks, in a fixed order. A block is a

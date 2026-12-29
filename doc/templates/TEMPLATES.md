@@ -39,8 +39,8 @@ pushes and never deploys. Then follow
 
 **The template is tested.** `node scripts/checks/check-template.js --ui`
 generates a throw-away app and runs its `check.js`, `smoke-sw.js`,
-`suite-markup.js`, `check-secrets.js`, the shared Playwright smoke and the full
-test of the settings drawer and the language picker. The
+`suite-markup.js`, `check-secrets.js`, `check-emojis.js`, the shared Playwright
+smoke and the full test of the settings drawer and the language picker. The
 metaproject CI runs it on every push, so a change here that breaks a
 new app fails the build.
 
@@ -87,6 +87,7 @@ doc/templates/
 │   ├── sw-files.js            ← the one sw.js parser the three above share
 │   ├── serve.js               ← local server that behaves like Cloudflare
 │   ├── check-secrets.js
+│   ├── check-emojis.js        ← every emoji can be drawn by Windows 10
 │   └── checks/suite-markup.js ← synced: shared header/footer audit
 ├── .github/                   ← CI workflow and issue templates
 └── CLAUDE.md, README*, CONTRIBUTING*, CODE_OF_CONDUCT*, SECURITY*,
