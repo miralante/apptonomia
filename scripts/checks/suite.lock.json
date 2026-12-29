@@ -94,7 +94,7 @@
     "assets/css/suite-base.css": {
       "type": "copy",
       "from": "doc/templates/assets/css/suite-base.css",
-      "id": "521e62116c445d71b1334cfaeabafdeb85bb0f8b"
+      "id": "113fed1fde67cb893acc4e76a85ecda5fe555cf2"
     },
     "assets/js/i18n.js#i18n-core": {
       "type": "copy",
@@ -345,7 +345,7 @@
     },
     "doc/templates/assets/css/suite-base.css": {
       "type": "reviewed",
-      "id": "521e62116c445d71b1334cfaeabafdeb85bb0f8b"
+      "id": "113fed1fde67cb893acc4e76a85ecda5fe555cf2"
     },
     "doc/templates/assets/fonts/atkinson-hyperlegible-400.woff2": {
       "type": "reviewed",
@@ -692,7 +692,7 @@
     },
     "scripts/suite/carousel.css": {
       "type": "reviewed",
-      "id": "ce45ae5b09a02a0abb4557e0276e8a184bb2fa30"
+      "id": "016b4540b74f17c39c4cc5b8f385bd3f85101cbb"
     },
     "scripts/suite/carousel.js": {
       "type": "reviewed",
