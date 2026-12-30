@@ -26,6 +26,9 @@
     "sync:design": "node scripts/suite/sync-suite-blocks.js --apply --only apptonomia,apptonomia/doc/templates && node scripts/suite/sync-suite-base.js --apply && node scripts/suite/sync-suite-chrome.js --apply && node scripts/suite/sync-suite-skin.js --apply",
     "test:skin": "node --test scripts/suite/test-suite-skin.js",
     "test:drift": "node --test scripts/suite/test-check-drift.js",
+    "test:validate-stamp": "node --test scripts/suite/test-validate-stamp.js",
+    "test:worktree-guard": "node --test scripts/suite/test-worktree-guard.js",
+    "test:publish-turn": "node --test scripts/suite/test-publish-turn.js",
     "test:lock": "node --test scripts/suite/test-suite-lock.js",
     "test:security-md": "node --test scripts/suite/test-security-md.js",
     "test:ci-cd-app-md": "node --test scripts/suite/test-ci-cd-app-md.js"

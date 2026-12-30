@@ -382,17 +382,23 @@ Las reglas están en `CLAUDE.md` §3.2. Esta sección recoge el detalle práctic
 
 Créalos fuera de OneDrive, una carpeta por tarea con las apps como hermanas: `D:\worktrees-<tarea>\<app>`. Las comprobaciones comparan cada app con las carpetas vecinas, así que si el cambio toca un original compartido, mantén un worktree de `apptonomia` junto a las apps.
 
+La regla es obligatoria y `scripts/checks/worktree-guard.js` la impone dos veces. El hook pre-commit rechaza un commit en un checkout principal. Un hook PreToolUse de cada agente rechaza allí la edición de un fichero versionado y anota cada edición (hora, agente, sesión, worktree, fichero) en `.git/edit-log.jsonl`; `who` la lista junto al trabajo sin confirmar de cada checkout. Los hooks de agente se configuran una vez por equipo, a partir de los ejemplos de `scripts/suite/agent-hooks/` (`<SUITE_ROOT>` es la carpeta que contiene las apps): Claude Code los lee en su `settings.json` y Codex en `$CODEX_HOME/hooks.json`, donde cada hook nuevo o cambiado hay que aprobarlo con `/hooks`. Solo ven las herramientas de edición: un fichero escrito por un script pasa y se detiene al hacer commit. Pruebas: `npm run test:worktree-guard`.
+
 ### 8.2 Puertos de prueba
 
-Cada app tiene su puerto por defecto en `playwright.config.js`; apptonomia, memofun y teclatlon comparten el 4173. Las apps que leen `PORT` pueden usar otro (`PORT=4300 npm run test:ui`, en bash). El de apptonomia es fijo.
+Cada app tiene su propio puerto por defecto en `playwright.config.js`, así que las pruebas de dos apps nunca coinciden en un servidor: apptonomia 4173, sinonimia 4174, calculia 4175, ludia 4176, okeymoney 4177, routime 4178, memofun 4179, teclatlon 4180. Una app nueva toma el siguiente libre. `PORT` lo cambia (`PORT=4300 npm run test:ui`), y hace falta cuando dos worktrees de la misma app prueban a la vez.
 
-En calculia y okeymoney una ejecución local reutiliza cualquier servidor que ya esté en el puerto, que puede servir otro worktree: las pruebas pasan sin probar tus ficheros. Comprueba que el puerto está libre antes de validar.
+Ninguna app reutiliza un servidor que ya esté en su puerto: si lo encuentra ocupado, la ejecución falla en vez de probar los ficheros de otro worktree.
 
 Además, dos validaciones completas a la vez sobrecargan la máquina y provocan timeouts en los clics.
 
 ### 8.3 Turno de publicación
 
 Anuncia tu turno al empezar a validar, no solo al publicar: una validación tarda horas. Publica solo lo que ha pasado la validación sobre el último `origin/main`: si se ha movido, haz rebase y valida otra vez. Cuando cambia un original compartido, el turno incluye todas las apps que reciben la copia, con apptonomia primero.
+
+El turno es además un fichero, `.git/publish-turn.json`, común a todos los worktrees de un repositorio y que nunca se sube. `scripts/checks/publish-turn.js` lo toma, lo muestra y lo libera (`take`, `status`, `release`), y el hook pre-push rechaza un push mientras lo tenga otro worktree. Un turno libre o caducado no bloquea a nadie. Solo funciona en este equipo: no llega a otro ordenador, a una sesión en la nube ni a Dependabot, y dos sesiones que comparten un checkout cuentan como una. Su prueba: `npm run test:publish-turn`.
+
+Entre un cambio y `main` hay dos controles. `npm run validate` sella los ficheros que ha aprobado (`.git/suite-validate.json`) y el hook pre-push rechaza otros (`npm run test:validate-stamp`). En GitHub, `scripts/suite/require-ci.js` muestra, activa (`--apply`) y retira (`--remove`) la regla que solo admite en `main` un commit cuyo trabajo `gate` haya pasado, también para administradores; activarla requiere la aprobación del usuario.
 
 ### 8.4 Ejecuciones en segundo plano
 

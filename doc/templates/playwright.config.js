@@ -23,6 +23,6 @@ module.exports = defineConfig({
   webServer: {
     command: `node scripts/dev/serve.js ${PORT}`,
     url: `http://127.0.0.1:${PORT}/`,
-    reuseExistingServer: !process.env.CI
+    reuseExistingServer: false
   }
 });

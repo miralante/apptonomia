@@ -26,7 +26,7 @@ const APPS = ['calculia', 'memofun', 'routime', 'teclatlon', 'okeymoney', 'ludia
 const SYNC = [
   'sync-suite-base.js', 'sync-suite-blocks.js', 'sync-suite-skin.js', 'sync-suite-chrome.js', 'sync-whole-files.js',
   'sync-suite-test-kit.js', 'sync-suite-crawler.js', 'sync-check-common.js', 'sync-stars-engine.js', 'sync-achievements-engine.js',
-  'sync-i18n-doc.js', 'sync-doc-blocks.js', 'sync-ci-cd-doc.js',
+  'sync-i18n-doc.js', 'sync-doc-blocks.js', 'sync-ci-cd-doc.js', 'sync-workspace.js',
   // The SECURITY files: each app's copy must be the template rendered with its values (security-md.js --apply writes).
   'security-md.js',
   // The CI-CD.app.md file: each app's copy must be the template rendered with its values (ci-cd-app-md.js --apply writes).

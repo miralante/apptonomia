@@ -145,6 +145,7 @@ const FILES = [
       { app: 'routime', dest: 'scripts/checks/validate.js' },
       { app: 'sinonimia', dest: 'scripts/checks/validate.js' },
       { app: 'teclatlon', dest: 'scripts/checks/validate.js' },
+      { app: 'apptonomia', dest: 'scripts/checks/validate.js' },
       { app: 'apptonomia/doc/templates', dest: 'scripts/checks/validate.js' }
     ]
   },
@@ -166,9 +167,10 @@ const FILES = [
   },
   {
     // Git hooks of the VERSION gate: pre-commit aligns sw.js, pre-push verifies it. sinonimia keeps
-    // its own hooks (LFS, ingest) and gets the two lines by hand, so it is not a target here.
+    // its own hooks (LFS, ingest) and gets the lines by hand, so it is not a target here.
     canonical: 'git-hooks/pre-commit',
     targets: [
+      { app: 'apptonomia', dest: '.githooks/pre-commit' },
       { app: 'calculia', dest: '.githooks/pre-commit' },
       { app: 'memofun', dest: '.githooks/pre-commit' },
       { app: 'okeymoney', dest: '.githooks/pre-commit' },
@@ -179,8 +181,40 @@ const FILES = [
     ]
   },
   {
+    // No edits and no commits in a main checkout. The pre-commit hook runs it.
+    canonical: 'worktree-guard.js',
+    targets: [
+      { app: 'apptonomia', dest: 'scripts/checks/worktree-guard.js' },
+      { app: 'calculia', dest: 'scripts/checks/worktree-guard.js' },
+      { app: 'memofun', dest: 'scripts/checks/worktree-guard.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/worktree-guard.js' },
+      { app: 'routime', dest: 'scripts/checks/worktree-guard.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/worktree-guard.js' },
+      { app: 'ludia', dest: 'scripts/checks/worktree-guard.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/worktree-guard.js' },
+      { app: 'apptonomia/doc/templates', dest: 'scripts/checks/worktree-guard.js' }
+    ]
+  },
+  {
+    // The publishing turn: one session publishes at a time. The pre-push hook runs it.
+    canonical: 'publish-turn.js',
+    targets: [
+      { app: 'apptonomia', dest: 'scripts/checks/publish-turn.js' },
+      { app: 'calculia', dest: 'scripts/checks/publish-turn.js' },
+      { app: 'memofun', dest: 'scripts/checks/publish-turn.js' },
+      { app: 'okeymoney', dest: 'scripts/checks/publish-turn.js' },
+      { app: 'routime', dest: 'scripts/checks/publish-turn.js' },
+      { app: 'teclatlon', dest: 'scripts/checks/publish-turn.js' },
+      { app: 'ludia', dest: 'scripts/checks/publish-turn.js' },
+      { app: 'sinonimia', dest: 'scripts/checks/publish-turn.js' },
+      { app: 'apptonomia/doc/templates', dest: 'scripts/checks/publish-turn.js' }
+    ]
+  },
+  {
+    // sinonimia keeps its own pre-push (LFS) and gets the line by hand.
     canonical: 'git-hooks/pre-push',
     targets: [
+      { app: 'apptonomia', dest: '.githooks/pre-push' },
       { app: 'calculia', dest: '.githooks/pre-push' },
       { app: 'memofun', dest: '.githooks/pre-push' },
       { app: 'okeymoney', dest: '.githooks/pre-push' },

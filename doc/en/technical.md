@@ -432,17 +432,23 @@ The rules are in `CLAUDE.md` §3.2. This section holds the practical detail.
 
 Create them outside OneDrive, one folder per task with the apps side by side: `D:\worktrees-<task>\<app>`. The checks compare each app with the folders beside it, so keep an `apptonomia` worktree next to the apps when the change touches a shared original.
 
+The rule is mandatory and `scripts/checks/worktree-guard.js` enforces it twice. The pre-commit hook refuses a commit in a main checkout. A PreToolUse hook of each agent refuses the edit of a versioned file there, and records every edit (time, agent, session, worktree, file) in `.git/edit-log.jsonl`; `who` lists it with the uncommitted work of every checkout. The agent hooks are set up once per machine, from the examples in `scripts/suite/agent-hooks/` (`<SUITE_ROOT>` is the folder that holds the apps): Claude Code takes them in its `settings.json`, Codex in `$CODEX_HOME/hooks.json`, where each new or changed hook must be trusted with `/hooks`. They see edit tools only: a file written by a script passes and is stopped at commit. Tests: `npm run test:worktree-guard`.
+
 ### 8.2 Test ports
 
-Each app has its default port in `playwright.config.js`; apptonomia, memofun and teclatlon share 4173. Apps that read `PORT` can use another one (`PORT=4300 npm run test:ui`). Apptonomia's is fixed.
+Each app has its own default port in `playwright.config.js`, so the suites of two apps never meet on a server: apptonomia 4173, sinonimia 4174, calculia 4175, ludia 4176, okeymoney 4177, routime 4178, memofun 4179, teclatlon 4180. A new app takes the next free one. `PORT` changes it (`PORT=4300 npm run test:ui`), which two worktrees of the same app need when they test at once.
 
-In calculia and okeymoney a local run reuses any server already on the port, which may serve another worktree: the tests then pass without testing your files. Check that the port is free before validating.
+No app reuses a server that is already on its port: a run that finds it taken fails instead of testing another worktree's files.
 
 Two full validations at once also overload the machine and cause click timeouts.
 
 ### 8.3 Publishing turn
 
 Announce your turn when you start validating, not only when you publish: a validation takes hours. Push only what passed validation on top of the latest `origin/main`: if it moved, rebase and validate again. When a shared original changes, the turn covers every app that takes the copy, apptonomia first.
+
+The turn is also a file, `.git/publish-turn.json`, shared by all the worktrees of a repository and never committed. `scripts/checks/publish-turn.js` takes, shows and releases it (`take`, `status`, `release`), and the pre-push hook refuses a push while another worktree holds it. A free or expired turn blocks nobody. It only works on this machine: it does not reach another computer, a cloud session or Dependabot, and two sessions that share a checkout count as one. Its test: `npm run test:publish-turn`.
+
+Two checks stand between a change and `main`. `npm run validate` stamps the files it passed (`.git/suite-validate.json`) and the pre-push hook refuses others (`npm run test:validate-stamp`). On GitHub, `scripts/suite/require-ci.js` shows, sets (`--apply`) and removes (`--remove`) the rule that takes into `main` only a commit whose `gate` job passed, administrators included; setting it needs the user's approval.
 
 ### 8.4 Background runs
 
