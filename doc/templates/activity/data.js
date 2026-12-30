@@ -8,7 +8,7 @@
      options   three answers (the first is not always the right one)
      correct   index of the right answer in options
      hints     one hint per option, in the same order; the right one is ''
-     explanation  why the right answer is right (shown after a second wrong try)
+     explanation  why the right answer is right (shown with the right answer)
    ============================================================ */
 var ACTIVITY_DATA = {
   es: [

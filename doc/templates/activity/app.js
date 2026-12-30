@@ -2,13 +2,14 @@
 
    This is the scaffold of an activity page. It shows the three blocks of the
    answer round, in the order of the suite:
-     right try   the chosen answer stays, the others hide, the app says it is right,
-                 a star is kept, and «Siguiente →» shows at once (no pause)
-     wrong try   the answer is disabled and the hint shows; the other answers wait
-                 for «Entendido» (App.feedback.lockUntilAck, feedback.js)
-     second miss the explanation of the item replaces the hint, in the same block
-   A wrong try is never punished. The round ends with the achievement screen
-   (App.feedback.celebrate); «A por más» starts a new round.
+     right try   the chosen answer stays, the others hide, the app says it is right and
+                 explains why, and «Siguiente →» shows at once (no pause)
+     wrong try   every time: the answer is disabled and the hint of that option shows;
+                 the other answers wait for «Entendido» (App.feedback.lockUntilAck)
+   A wrong try is never punished, and it never gives away the answer: the explanation
+   comes with the right one. A finished round gives one star, and only the round: never
+   an answer. The round ends with the achievement screen (App.feedback.celebrate);
+   «A por más» starts a new round.
 
    The content is in data.js (ACTIVITY_DATA). Stars are kept under STORAGE_PREFIX,
    so the gear drawer's reset clears them with the rest of the app's data. */
@@ -17,7 +18,6 @@
 
   var STORAGE_PREFIX = '{{SLUG}}:';
   var ROUND_SIZE = 3;
-  var SECOND_MISS_AT = 2;
 
   function byId(id) { return document.getElementById(id); }
 
@@ -36,7 +36,6 @@
   var items = [];
   var idx = 0;
   var current = null;
-  var attempts = 0;
   var solved = false;
   var controls = [];
 
@@ -71,7 +70,6 @@
   function render() {
     current = items[idx];
     solved = false;
-    attempts = 0;
     controls = [];
     el.question.textContent = current.text;
     el.options.innerHTML = '';
@@ -107,30 +105,19 @@
     App.feedback.markCorrect(btn, controls);
     btn.classList.add('correct');
     el.helpBlock.classList.add('hidden');
-    App.feedback.success(el.feedback);
-    addStar();
-    paintStars();
+    App.feedback.success(el.feedback, current.explanation);
     el.btnNext.classList.remove('hidden');
     el.btnNext.focus();
   }
 
   function wrong(btn, index) {
-    attempts += 1;
     btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(el.feedback);
     var hint = current.hints[index];
     el.hint.textContent = (hint ? App.i18n.t('activity.hintLabel') + ' ' + hint : '');
     /* The other answers wait for «Entendido»; it also clears the message of the try. */
-    App.feedback.lockUntilAck(controls, el.helpBlock, function () {
-      if (attempts >= SECOND_MISS_AT) showExplanation();
-    }, el.feedback);
-  }
-
-  /* After the second wrong try, the explanation of the item replaces the hint. */
-  function showExplanation() {
-    el.hint.textContent = current.explanation;
-    el.helpBlock.classList.remove('hidden');
+    App.feedback.lockUntilAck(controls, el.helpBlock, null, el.feedback);
   }
 
   el.btnNext.addEventListener('click', function () {
@@ -140,9 +127,8 @@
   });
 
   /* The progress line of the achievement screen: "Ya tienes X estrellas · A por las Y
-     estrellas" (the stars engine, as in the other apps of the suite). The activity gives
-     a star for every right answer, so the line goes with the star the screen
-     congratulates. */
+     estrellas" (the stars engine, as in the other apps of the suite). It goes with the
+     star of the round, the one the screen congratulates. */
   function starLine() {
     if (!window.ApptonomiaStars) return '';
     return window.ApptonomiaStars.line(readStars(), { t: App.i18n.t, reached: 'stars.reached', goal: 'stars.goal' });
@@ -151,6 +137,8 @@
   function finish() {
     if (el.progressFill) el.progressFill.style.width = '100%';
     if (el.progressText) el.progressText.textContent = items.length + ' / ' + items.length;
+    addStar();
+    paintStars();
     App.feedback.celebrate(App.i18n.t('core.roundComplete'), start, starLine());
   }
 
