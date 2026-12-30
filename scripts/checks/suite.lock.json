@@ -104,7 +104,7 @@
     "assets/css/suite-base.css": {
       "type": "copy",
       "from": "doc/templates/assets/css/suite-base.css",
-      "id": "6d63785f107aacd8231e2fe61aed6c7ed996c65e"
+      "id": "7ddce67b8ea955e858b3f67f66a3262cb1c97ff1"
     },
     "assets/js/i18n.js#i18n-core": {
       "type": "copy",
@@ -137,7 +137,7 @@
     },
     "doc/en/accessibility.md": {
       "type": "reviewed",
-      "id": "e27251c65742fee2b34a712916d56cf89d06c2bf"
+      "id": "314b0d4151aea21a57abeb5c932317c9d7390951"
     },
     "doc/en/design.md#design": {
       "type": "copy",
@@ -164,7 +164,7 @@
     },
     "doc/es/accesibilidad.md": {
       "type": "reviewed",
-      "id": "faccd4e4cba4d0f6104cb2456f2059285473093c"
+      "id": "d1b843d5f26fce108b21a97eef0c61c0aeff1089"
     },
     "doc/es/diseno.md#design": {
       "type": "copy",
@@ -355,7 +355,7 @@
     },
     "doc/templates/assets/css/suite-base.css": {
       "type": "reviewed",
-      "id": "6d63785f107aacd8231e2fe61aed6c7ed996c65e"
+      "id": "7ddce67b8ea955e858b3f67f66a3262cb1c97ff1"
     },
     "doc/templates/assets/fonts/atkinson-hyperlegible-400.woff2": {
       "type": "reviewed",
@@ -439,7 +439,7 @@
     },
     "doc/templates/doc/en/accessibility.md": {
       "type": "reviewed",
-      "id": "e27251c65742fee2b34a712916d56cf89d06c2bf"
+      "id": "314b0d4151aea21a57abeb5c932317c9d7390951"
     },
     "doc/templates/doc/en/design.md": {
       "type": "reviewed",
@@ -475,7 +475,7 @@
     },
     "doc/templates/doc/es/accesibilidad.md": {
       "type": "reviewed",
-      "id": "faccd4e4cba4d0f6104cb2456f2059285473093c"
+      "id": "d1b843d5f26fce108b21a97eef0c61c0aeff1089"
     },
     "doc/templates/doc/es/diseno.md": {
       "type": "reviewed",
@@ -721,7 +721,7 @@
     },
     "scripts/suite/answer-round.css": {
       "type": "reviewed",
-      "id": "dca1c06f0374441c70145e9f346b4680aa65cba3"
+      "id": "c20732c5ef9d80ef3ca888b491ba14d2f4fc6a4b"
     },
     "scripts/suite/answer-round.js": {
       "type": "reviewed",
