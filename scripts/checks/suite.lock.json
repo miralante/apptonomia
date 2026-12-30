@@ -365,7 +365,7 @@
     },
     "doc/templates/assets/js/achievements-engine.js": {
       "type": "reviewed",
-      "id": "9a0184b56549bc4711453df273a6365f480c5370"
+      "id": "e5605f52b66b8edb35a0d293cf423676d70478e5"
     },
     "doc/templates/assets/js/app.js": {
       "type": "reviewed",
@@ -676,7 +676,7 @@
     },
     "scripts/suite/achievements-engine.js": {
       "type": "reviewed",
-      "id": "9a0184b56549bc4711453df273a6365f480c5370"
+      "id": "e5605f52b66b8edb35a0d293cf423676d70478e5"
     },
     "scripts/suite/answer-round.css": {
       "type": "reviewed",
@@ -728,7 +728,7 @@
     },
     "scripts/suite/check-drift.js": {
       "type": "reviewed",
-      "id": "9137705ebc1623601147194ba73fc6deb4ab59f3"
+      "id": "53342d1e3ada98e1f1ce3ed12469f4153eae5510"
     },
     "scripts/suite/check-emojis.js": {
       "type": "reviewed",
@@ -972,7 +972,7 @@
     },
     "scripts/suite/sync-achievements-engine.js": {
       "type": "reviewed",
-      "id": "b860a814a863b243a3852faf1e4bf145cd7a70b5"
+      "id": "7e389bd26dd4e88f72c4fb2a3f614ec0d8bd6a61"
     },
     "scripts/suite/sync-check-common.js": {
       "type": "reviewed",

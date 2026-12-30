@@ -27,7 +27,7 @@ const CHROME_CSS = { template: 'assets/css/suite-base.css' };
 const PROJECTS = {
   apptonomia: { testKit: true, markup: true, i18n: true, suiteBase: true },
   calculia: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
-  ludia: { testKit: true, markup: true, common: true, i18n: true, suiteBase: true },
+  ludia: { testKit: true, markup: true, common: true, i18n: true, achievements: true, suiteBase: true },
   memofun: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
   okeymoney: { testKit: true, markup: true, common: true, i18n: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
   routime: { testKit: true, markup: true, common: true, i18n: true, stars: true, achievements: true, feedback: ['answer-round', 'reward-screen', 'celebrate'], suiteBase: true },
@@ -51,6 +51,7 @@ const STARS = {
   teclatlon: 'assets/js/stars-engine.js', template: 'assets/js/stars-engine.js',
 };
 const ACHIEVEMENTS = {
+  ludia: 'assets/js/achievements-engine.js',
   calculia: 'assets/js/achievements-engine.js', okeymoney: 'assets/js/achievements-engine.js',
   memofun: 'assets/js/achievements-engine.js', routime: 'assets/js/achievements-engine.js',
   teclatlon: 'assets/js/achievements-engine.js', template: 'assets/js/achievements-engine.js',
