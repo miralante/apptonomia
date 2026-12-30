@@ -137,7 +137,7 @@
     },
     "doc/en/accessibility.md": {
       "type": "reviewed",
-      "id": "314b0d4151aea21a57abeb5c932317c9d7390951"
+      "id": "4f421738091f106115c48ea486fef0320c412495"
     },
     "doc/en/design.md#design": {
       "type": "copy",
@@ -164,7 +164,7 @@
     },
     "doc/es/accesibilidad.md": {
       "type": "reviewed",
-      "id": "d1b843d5f26fce108b21a97eef0c61c0aeff1089"
+      "id": "6c00dbffe7181d848f58f328c7b5b7db509d95a5"
     },
     "doc/es/diseno.md#design": {
       "type": "copy",
@@ -439,7 +439,7 @@
     },
     "doc/templates/doc/en/accessibility.md": {
       "type": "reviewed",
-      "id": "314b0d4151aea21a57abeb5c932317c9d7390951"
+      "id": "4f421738091f106115c48ea486fef0320c412495"
     },
     "doc/templates/doc/en/design.md": {
       "type": "reviewed",
@@ -475,7 +475,7 @@
     },
     "doc/templates/doc/es/accesibilidad.md": {
       "type": "reviewed",
-      "id": "d1b843d5f26fce108b21a97eef0c61c0aeff1089"
+      "id": "6c00dbffe7181d848f58f328c7b5b7db509d95a5"
     },
     "doc/templates/doc/es/diseno.md": {
       "type": "reviewed",
