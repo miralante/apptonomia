@@ -97,6 +97,20 @@ test('a suite turn covers every repository named', (t) => {
   assert.equal(turn(apptonomia.one, 'take', '--who', 'One', '--repos', 'apptonomia,calculia').code, 0);
   assert.notEqual(push(calculia.two).code, 0);
   assert.notEqual(push(apptonomia.two).code, 0);
+  assert.equal(push(calculia.one).code, 0, 'the holder pushes the sibling from its own worktree');
+  assert.equal(push(apptonomia.one).code, 0);
+  assert.equal(turn(apptonomia.one, 'release', '--repos', 'apptonomia,calculia').code, 0);
+  assert.equal(fs.existsSync(file(calculia)), false);
+});
+
+test('a suite turn needs a worktree of each repository beside the current one', (t) => {
+  const { apptonomia } = suite(t);
+  const alone = path.join(path.dirname(apptonomia.main), '..', 'alone', 'apptonomia');
+  git(apptonomia.main, 'worktree', 'add', '-q', '-b', 'alone', alone);
+  const res = turn(alone, 'take', '--who', 'One', '--repos', 'apptonomia,calculia');
+  assert.equal(res.code, 1);
+  assert.match(res.out, /no worktree of calculia/);
+  assert.equal(fs.existsSync(file(apptonomia)), false);
 });
 
 test('an expired turn blocks nobody and can be taken over', (t) => {

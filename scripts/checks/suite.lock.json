@@ -53,7 +53,7 @@
     },
     "CLAUDE.md": {
       "type": "reviewed",
-      "id": "ad1b0226c31fca08b03bc600b0e97a371516d766"
+      "id": "9d59265ed9fe15f5670b339e316fdd9c33699875"
     },
     "CODE_OF_CONDUCT.es.md": {
       "type": "reviewed",
@@ -255,7 +255,7 @@
     },
     "doc/templates/CLAUDE.md": {
       "type": "reviewed",
-      "id": "3035dc8e9a76ba5050455b0e212b68d4f54c09a6"
+      "id": "04015ff0f19e0533d3fe6a5f2f7126c59caa4484"
     },
     "doc/templates/CODE_OF_CONDUCT.es.md": {
       "type": "reviewed",
@@ -575,7 +575,7 @@
     },
     "doc/templates/scripts/checks/publish-turn.js": {
       "type": "reviewed",
-      "id": "835d6be2352e9a4946b08c61044dfd424f0dad95"
+      "id": "6f803cd3e7868107a10e6a2ea5a9825db7a8cdad"
     },
     "doc/templates/scripts/checks/run-checks.js": {
       "type": "reviewed",
@@ -672,7 +672,7 @@
     "scripts/checks/publish-turn.js": {
       "type": "copy",
       "from": "scripts/suite/publish-turn.js",
-      "id": "835d6be2352e9a4946b08c61044dfd424f0dad95"
+      "id": "6f803cd3e7868107a10e6a2ea5a9825db7a8cdad"
     },
     "scripts/checks/smoke-prod.js": {
       "type": "rendered",
@@ -921,7 +921,7 @@
     },
     "scripts/suite/publish-turn.js": {
       "type": "reviewed",
-      "id": "835d6be2352e9a4946b08c61044dfd424f0dad95"
+      "id": "6f803cd3e7868107a10e6a2ea5a9825db7a8cdad"
     },
     "scripts/suite/readme-sections.js": {
       "type": "reviewed",
@@ -1125,7 +1125,7 @@
     },
     "scripts/suite/test-publish-turn.js": {
       "type": "reviewed",
-      "id": "c3bf3d13a32f702b4101c97eeb39be5c665564d5"
+      "id": "a409da28327614c42809f13965a1ec6f64cf6845"
     },
     "scripts/suite/test-security-md.js": {
       "type": "reviewed",
@@ -1169,7 +1169,7 @@
     },
     "scripts/suite/workspace/CLAUDE.md": {
       "type": "reviewed",
-      "id": "0090001b86d94e6f4078c76563550f361cc7e7a2"
+      "id": "b8844b8de619a41fa4c16d3d58463a98069fa6d0"
     },
     "scripts/suite/worktree-guard.js": {
       "type": "reviewed",
