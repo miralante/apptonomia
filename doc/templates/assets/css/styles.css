@@ -50,6 +50,15 @@ body {
   background: var(--color-bg);
 }
 
+/* Activities are one centred column, with room at both sides on a computer screen; a phone
+   uses its whole width. */
+body[data-suite-kind="activity"] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
 h1, h2, h3 { font-family: 'Nunito', 'Atkinson Hyperlegible', system-ui, sans-serif; line-height: 1.2; }
 
 main { flex: 1 0 auto; }
