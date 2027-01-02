@@ -296,6 +296,11 @@ function targetsOf(app) {
       });
     }
       targets.push({
+        rel: path.join(app, 'assets', 'js', 'locale-strings.js'),
+        canonical: path.join('doc', 'templates', 'assets', 'js', 'locale-strings.js'),
+        source: path.join(SUITE_ROOT, 'apptonomia', 'doc', 'templates', 'assets', 'js', 'locale-strings.js')
+      });
+      targets.push({
         rel: path.join(app, 'assets', 'js', 'locale-settings.js'),
         canonical: path.join('doc', 'templates', 'assets', 'js', 'locale-settings.js'),
         source: path.join(SUITE_ROOT, 'apptonomia', 'doc', 'templates', 'assets', 'js', 'locale-settings.js')

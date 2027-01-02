@@ -67,9 +67,9 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
     await page.waitForTimeout(400);
     const opened = await page.evaluate(() => {
       const d = document.getElementById('accessibility-settings');
-      return { expanded: document.querySelector('.locale-settings-trigger').getAttribute('aria-expanded'), hidden: d ? d.hidden : null, title: d && d.querySelector('[data-settings-title]').textContent };
+      return { expanded: document.querySelector('.locale-settings-trigger').getAttribute('aria-expanded'), open: d ? d.open : null, title: d && d.querySelector('[data-settings-title]').textContent };
     });
-    check('gear opens the drawer', opened.expanded === 'true' && opened.hidden === false, opened);
+    check('gear opens the drawer', opened.expanded === 'true' && opened.open === true, opened);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(400);
     const closed = await page.evaluate(() => document.querySelector('.locale-settings-trigger').getAttribute('aria-expanded'));

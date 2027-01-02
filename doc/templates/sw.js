@@ -53,6 +53,7 @@ var FILES = [
   './assets/js/locale-picker-config.js',
   './assets/js/locale-picker.js',
   './assets/js/locale-settings.js',
+  './assets/js/locale-strings.js',
   './assets/js/sw-register.js',
   './assets/js/app.js',
   './activity/',

@@ -101,6 +101,18 @@ contribuye no lo reinvente por app.
   (una copia de seguridad, importar un mazo) viven en una página oculta de
   esa app, con el mismo nombre de ruta donde se usen (`datos/`).
 
+**Parte común y parte propia.** El cajón se monta en este orden: idioma, filas comunes de
+presentación (tema, tamaño de letra, contraste, sonidos), filas propias de la app, las dos filas de
+datos y la nota final. Una app añade sus filas en un contenedor de su página, indicado con
+`extraRowsId`, que pueden usar las clases comunes (`locale-settings-row`, `locale-settings-options`);
+el componente las mueve al cajón, antes de las filas de datos. Las filas también se pueden declarar
+como datos en `rows` de la misma configuración (`choice`, `toggle`, `slot` para marcado de la
+página y `note`), con los textos en los diccionarios de la app; esa app carga la configuración y
+`locale-picker.js` antes que sus propios scripts y sin `defer`. Los textos del componente están en
+`locale-strings.js`. La app que sustituye las filas
+comunes por las suyas declara `standardRows: false` y `soundSettings: false` (Teclatlon). Borrar
+queda siempre al final.
+
 ### 5.2 Convención que sigue cada hermano que envía una PWA
 
 1. **Un prefijo de `localStorage` por app.** Decláralo como

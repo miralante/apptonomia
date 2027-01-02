@@ -99,7 +99,7 @@
     "assets/css/locale-picker.css": {
       "type": "copy",
       "from": "doc/templates/assets/css/locale-picker.css",
-      "id": "5e6d1387afd34a58f7a96235a8a92e09fe2688bd"
+      "id": "76a1e4bf2094486ae763ce575df55c3ee5da839c"
     },
     "assets/css/suite-base.css": {
       "type": "copy",
@@ -114,17 +114,22 @@
     "assets/js/locale-picker.js": {
       "type": "copy",
       "from": "doc/templates/assets/js/locale-picker.js",
-      "id": "7f5c4d02daf5db17fe91980b1aa9d40551016612"
+      "id": "8856c7e46f9dc774549c8279eed283280b400cf7"
     },
     "assets/js/locale-settings.js": {
       "type": "copy",
       "from": "doc/templates/assets/js/locale-settings.js",
-      "id": "9ed473f858d6e9142279141a679427190352ffe3"
+      "id": "e5bfb19ff46989b865a3818cc225e387a3910525"
+    },
+    "assets/js/locale-strings.js": {
+      "type": "copy",
+      "from": "doc/templates/assets/js/locale-strings.js",
+      "id": "2b3066b7210ba9335787891787fdf030cc1c6445"
     },
     "assets/js/prepaint.js": {
       "type": "copy",
       "from": "scripts/suite/prepaint.js",
-      "id": "c9eb51f99f02fa47309098e4db2f8e9244172c58"
+      "id": "725278716f0d1dedc75a580c5fe425ec37b4e721"
     },
     "assets/js/suite-chrome.js": {
       "type": "copy",
@@ -347,7 +352,7 @@
     },
     "doc/templates/assets/css/locale-picker.css": {
       "type": "reviewed",
-      "id": "5e6d1387afd34a58f7a96235a8a92e09fe2688bd"
+      "id": "76a1e4bf2094486ae763ce575df55c3ee5da839c"
     },
     "doc/templates/assets/css/styles.css": {
       "type": "reviewed",
@@ -399,15 +404,19 @@
     },
     "doc/templates/assets/js/locale-picker.js": {
       "type": "reviewed",
-      "id": "7f5c4d02daf5db17fe91980b1aa9d40551016612"
+      "id": "8856c7e46f9dc774549c8279eed283280b400cf7"
     },
     "doc/templates/assets/js/locale-settings.js": {
       "type": "reviewed",
-      "id": "9ed473f858d6e9142279141a679427190352ffe3"
+      "id": "e5bfb19ff46989b865a3818cc225e387a3910525"
+    },
+    "doc/templates/assets/js/locale-strings.js": {
+      "type": "reviewed",
+      "id": "2b3066b7210ba9335787891787fdf030cc1c6445"
     },
     "doc/templates/assets/js/prepaint.js": {
       "type": "reviewed",
-      "id": "c9eb51f99f02fa47309098e4db2f8e9244172c58"
+      "id": "725278716f0d1dedc75a580c5fe425ec37b4e721"
     },
     "doc/templates/assets/js/recall-card.js": {
       "type": "reviewed",
@@ -623,7 +632,7 @@
     },
     "doc/templates/sw.js": {
       "type": "reviewed",
-      "id": "98f7fe2b80c1c7996c0590465fbbf82b8329c19f"
+      "id": "b083516721166ca537b0067a19ec0a9ac665b2bf"
     },
     "doc/templates/tests/config.spec.js": {
       "type": "reviewed",
@@ -761,7 +770,7 @@
     },
     "scripts/suite/check-config.js": {
       "type": "reviewed",
-      "id": "57157f18a978c593c98c6c7374c49b73d15d6e56"
+      "id": "9f1619a2ded7ed0f89019e694225203d17a16b1a"
     },
     "scripts/suite/check-deploy.js": {
       "type": "reviewed",
@@ -913,11 +922,11 @@
     },
     "scripts/suite/picker-smoke.js": {
       "type": "reviewed",
-      "id": "6bb4f830d8bce0e4d20275ac822f4bb8087b0c02"
+      "id": "3de12c0ed4198e5ea5da04000e25deb455079d5a"
     },
     "scripts/suite/prepaint.js": {
       "type": "reviewed",
-      "id": "c9eb51f99f02fa47309098e4db2f8e9244172c58"
+      "id": "725278716f0d1dedc75a580c5fe425ec37b4e721"
     },
     "scripts/suite/publish-turn.js": {
       "type": "reviewed",
@@ -969,7 +978,7 @@
     },
     "scripts/suite/settings.spec.js": {
       "type": "reviewed",
-      "id": "338a0e863cb14a1b5065c20bd2f9ba9ac6657c89"
+      "id": "f877c5879cd87ba7d448ce76d16e0a6c977a5bae"
     },
     "scripts/suite/shape-smoke.spec.js": {
       "type": "reviewed",
@@ -1073,7 +1082,7 @@
     },
     "scripts/suite/sync-suite-test-kit.js": {
       "type": "reviewed",
-      "id": "713d305f975249f71a65a494c8ef56ab5d85ce6f"
+      "id": "42ec3da7a65e80f97912628721c1ebeef1d64fea"
     },
     "scripts/suite/sync-whole-files.js": {
       "type": "reviewed",

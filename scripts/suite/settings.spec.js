@@ -166,3 +166,144 @@ test('the language picker selects and remembers English', async ({ page }) => {
   await expect(picker.locator('.locale-picker-current')).toHaveText('EN');
   expect(await page.evaluate((key) => localStorage.getItem(key), config.storageKey)).toBe('en');
 });
+
+/* ---------- drawer structure and keyboard ---------- */
+
+test('opening the drawer again drops a confirmation left pending', async ({ page }) => {
+  await page.goto('./');
+  const drawer = await openDrawer(page);
+  await drawer.locator('[data-settings-reset]').click();
+  await expect(drawer.locator('[data-settings-reset-yes]')).toBeVisible();
+  await drawer.locator('[data-settings-close]').click();
+  await expect(drawer).toBeHidden();
+  await openDrawer(page);
+  await expect(drawer.locator('[data-settings-reset-yes]')).toBeHidden();
+  await expect(drawer.locator('[data-settings-reset]')).toBeVisible();
+});
+
+test('Tab stays inside the open drawer', async ({ page }) => {
+  await page.goto('./');
+  const drawer = await openDrawer(page);
+  await expect(drawer.locator('[data-settings-close]')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(drawer.locator(':focus')).toHaveCount(1);
+  await page.keyboard.press('Tab');
+  await expect(drawer.locator('[data-settings-close]')).toBeFocused();
+});
+
+/* An app with its own rows (extraRowsId, standardRows: false), built on the fly. */
+test('the app\'s own rows go before the data rows, with no shared leftovers', async ({ page }) => {
+  await page.route('**/locale-picker-config.js', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()) + `
+      Object.assign(window.LocalePickerConfig, { standardRows: false, soundSettings: false, extraRowsId: 'testExtra' });
+      (function add() {
+        if (document.readyState === 'loading') { document.addEventListener('readystatechange', add, { once: true }); return; }
+        document.body.insertAdjacentHTML('beforeend',
+          '<div id="testExtra"><div class="locale-settings-row" data-test-own>Own row</div></div>');
+      })();`;
+    await route.fulfill({ response, body });
+  });
+  await page.goto('./');
+  const drawer = await openDrawer(page);
+  await expect(drawer.locator('input[type="checkbox"]')).toHaveCount(0);
+  const order = await drawer.locator('.locale-settings-drawer-body > *').evaluateAll((rows) =>
+    rows.map((row) => ['data-test-own', 'data-settings-reset-row'].find((name) => row.hasAttribute(name)) || ''));
+  expect(order.filter(Boolean)).toEqual(['data-test-own', 'data-settings-reset-row']);
+});
+
+test('the language can be chosen with the keyboard alone', async ({ page }) => {
+  await page.goto('./');
+  await openDrawer(page);
+  const button = page.locator('.locale-picker-btn');
+  await button.focus();
+  await page.keyboard.press('Enter');
+  const selected = page.locator('.locale-picker-panel li[aria-selected="true"]');
+  await expect(selected).toBeFocused();
+  const current = await selected.getAttribute('data-locale');
+
+  /* Escape closes the list and leaves the drawer open. */
+  await page.keyboard.press('Escape');
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#accessibility-settings')).toHaveClass(/is-open/);
+
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  const other = await page.locator('.locale-picker-panel li:focus').getAttribute('data-locale');
+  expect(other).not.toBe(current);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('lang', other);
+});
+
+test('the drawer is a modal dialog: Escape and a click outside close it', async ({ page }) => {
+  await page.goto('./');
+  const drawer = await openDrawer(page);
+  expect(await drawer.evaluate((el) => el.tagName === 'DIALOG' && el.matches(':modal'))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(drawer).toBeHidden();
+  await expect(page.locator('.locale-settings-trigger')).toBeFocused();
+  await openDrawer(page);
+  await page.mouse.click(10, 300);
+  await expect(drawer).toBeHidden();
+  await expect(page.locator('.locale-settings-trigger')).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('a saved theme is on the page before the drawer is built', async ({ page }) => {
+  await page.goto('./');
+  const drawer = await openDrawer(page);
+  await drawer.locator('[data-settings-theme="dark"]').click();
+  /* Without the picker, only prepaint.js can set the theme. The template's home has no
+     prepaint.js tag (the apps' homes do): its celebration page has it. */
+  await page.route('**/locale-picker.js', (route) => route.abort());
+  await page.goto('./celebration/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('every dictionary of the component has the same texts', async ({ page }) => {
+  await page.goto('./');
+  await openDrawer(page);
+  const keys = await page.evaluate(() => Object.values(window.LocalePickerStrings).map((dict) => Object.keys(dict).sort().join()));
+  expect(keys.length).toBeGreaterThanOrEqual(2);
+  expect(new Set(keys).size).toBe(1);
+});
+
+/* Rows declared in the config (cfg.rows), built on the fly. */
+test('the rows declared in the config are drawn in the drawer, in order', async ({ page }) => {
+  await page.route('**/locale-picker-config.js', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()) + `
+      document.body.insertAdjacentHTML('beforeend', '<div id="testExtra"><div id="testSlot">Slot</div></div>');
+      Object.assign(window.LocalePickerConfig, { extraRowsId: 'testExtra', rows: [
+        { type: 'choice', label: 'pickOne', buttonClass: 'btn-test', data: 'data-test', options: [{ value: 'a', text: 'A' }] },
+        { type: 'slot', id: 'testSlot' },
+        { type: 'toggle', id: 'testToggle', label: 'switchIt', help: 'switchHelp' }
+      ] });`;
+    await route.fulfill({ response, body });
+  });
+  await page.goto('./');
+  const drawer = await openDrawer(page);
+  await expect(drawer.locator('.btn-test[data-test="a"]')).toHaveText('A');
+  await expect(drawer.locator('#testToggle')).toHaveCount(1);
+  const order = await drawer.locator('.btn-test, #testSlot, #testToggle').evaluateAll((els) =>
+    els.map((el) => el.id || el.className));
+  expect(order).toEqual(['btn-icon btn-test', 'testSlot', 'testToggle']);
+});
+
+test('closing frees the page at once, and reopening at once shows the drawer', async ({ page }) => {
+  await page.goto('./');
+  const drawer = await openDrawer(page);
+  /* In one task: nothing may wait for a timer or for the dialog's close event. */
+  const inert = await page.evaluate(() => {
+    const gear = document.querySelector('.locale-settings-trigger');
+    document.querySelector('[data-settings-close]').click();
+    const blocked = !!document.querySelector('dialog:modal');
+    gear.click();
+    return blocked;
+  });
+  expect(inert).toBe(false);
+  await page.waitForTimeout(400);
+  await expect(drawer).toHaveClass(/is-open/);
+  await expect(drawer.locator('[data-settings-close]')).toBeInViewport();
+  await expect(page.locator('.locale-settings-trigger')).toHaveAttribute('aria-expanded', 'true');
+});

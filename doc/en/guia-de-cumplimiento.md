@@ -97,6 +97,16 @@ per app.
   deck import) live in a hidden page of that app, with the same route name
   wherever they are used (`datos/`).
 
+**Shared part and app part.** The drawer is built in this order: language, shared display rows
+(theme, text size, contrast, sounds), the app's own rows, the two data rows and the closing note.
+An app adds its rows in a container of its page named by `extraRowsId`, which can use the shared classes
+(`locale-settings-row`, `locale-settings-options`); the component moves them into the drawer,
+before the data rows. Rows can also be declared as data in `rows` of the same configuration
+(`choice`, `toggle`, `slot` for markup of the page, `note`), with the texts in the app's own
+dictionaries; such an app loads the configuration and `locale-picker.js` before its own scripts
+and without `defer`. The component's own texts live in `locale-strings.js`. An app that replaces the shared display rows with its own sets
+`standardRows: false` and `soundSettings: false` (Teclatlon). Deleting always stays last.
+
 ### 5.2 Convention every PWA-shipping sibling follows
 
 1. **One `localStorage` prefix per app.** Declare it as a constant
