@@ -556,7 +556,7 @@
     },
     "doc/templates/scripts/checks/check-config.js": {
       "type": "reviewed",
-      "id": "57157f18a978c593c98c6c7374c49b73d15d6e56"
+      "id": "9f1619a2ded7ed0f89019e694225203d17a16b1a"
     },
     "doc/templates/scripts/checks/check-deploy.js": {
       "type": "reviewed",
@@ -652,7 +652,7 @@
     },
     "doc/templates/tests/smoke.spec.js": {
       "type": "reviewed",
-      "id": "c046c74f4e5f65ddc436738b0a9f096fa8610690"
+      "id": "256b77077fc0226857c828012a0ce6abea88b77d"
     },
     "doc/templates/wrangler.toml": {
       "type": "reviewed",
